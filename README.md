@@ -183,7 +183,7 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - La curva tiene que mostrar cuándo baja, no solo la subida.
 - Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.
-- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no va debajo del dedo ni fuera de la pantalla. Deslizar hacia arriba mueve la página.
+- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no tapa la línea, no va debajo del dedo ni sale de la pantalla: aparece al pie de la gráfica o justo encima. Deslizar hacia arriba mueve la página.
 - **Los carteles de la curva** no se cortan ni se pisan. Si uno no entra, se mueve el texto, nunca el dibujo.
 - **El panel:** la X se ve siempre; el botón Atrás del teléfono lo cierra; al cerrar se vuelve al botón de donde se abrió, sin mover la página. En celular la animación se detiene mientras el panel tapa el mapa.
 - **Si una tabla no entra,** un aviso dice que sigue hacia el costado.

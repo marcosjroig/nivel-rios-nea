@@ -301,10 +301,10 @@
       svg.querySelector("#cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);
       const tip = $("cinfo"); tip.hidden = false;
       tip.innerHTML = `<strong>${dia(c.date)}</strong><br>` + todos.filter((p) => p.date === c.date).map((p) => `${esc(p.q)}: ${txt(p)}`).join("<br>");
-      const dedo = e.pointerType === "touch", y = e.clientY - caja.top, arriba = y - tip.offsetHeight - 36;
+      const dedo = e.pointerType === "touch", y = e.clientY - caja.top, abajo = H - m.b - tip.offsetHeight - 8;
       tip.style.left = `${Math.min(Math.max(0, dedo ? px - tip.offsetWidth / 2 : px + 12), W - tip.offsetWidth)}px`;
-      // con el dedo va por encima de la yema; si ahí se sale de la pantalla, por debajo de la mano
-      tip.style.top = `${!dedo ? H - m.b - tip.offsetHeight - 60 : caja.top + arriba >= 4 ? arriba : y + 44}px`;
+      // con el dedo no tapa ni la yema ni la línea: va al pie de la gráfica; si ahí están el dedo o la línea, justo encima de la gráfica
+      tip.style.top = `${!dedo ? H - m.b - tip.offsetHeight - 60 : Math.max(y, Y(c.level_m)) < abajo - 24 ? abajo : Math.max(-tip.offsetHeight - 4, 4 - caja.top)}px`;
     };
     svg.onpointercancel = () => { $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); }; // el dedo está moviendo la página
     svg.onpointerleave = (e) => { if (e.pointerType === "touch") return; // al levantar el dedo, el valor queda
