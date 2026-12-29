@@ -44,7 +44,7 @@ Si este README no coincide con `REGLAS.md` en un cálculo o en un número, manda
 | NASA POWER | Lluvia caída, por día, desde 1981 | Media |
 | Open-Meteo | Lluvia prevista, hasta 16 días | Media |
 | GDELT | Noticias, solo como contexto | Baja |
-| DMH Paraguay | Altura de Asunción, una por día | Alta |
+| DMH Paraguay | Altura de Asunción, Concepción y Rosario, una por día. Las tres entran en la cuenta de Clorinda y Formosa | Alta |
 | INA, reporte diario | Qué espera el INA en cada tramo; se lee solo | Alta |
 
 Prefectura se usó en la carga inicial. No se consulta desde GitHub porque su sitio no responde a esos servidores.
@@ -347,7 +347,7 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 **Datos**
 - Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
 - Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de satélite. Los de la NOAA casi se cortan en agosto de 2025.
-- **Alturas del Paraguay más arriba:** Concepción, Rosario, Porto Murtinho y Ladário. La DMH de Paraguay las publica todos los días; falta sumarlas a la cuenta y ver si baja el error. Es lo que más falta para Clorinda, Formosa y Asunción: hoy no hay ninguna escala río arriba de Pilcomayo.
+- **Alturas del Paraguay todavía más arriba:** Porto Murtinho y Ladário, para ver si ayudan a 30 días. Concepción, Rosario y Asunción ya están en la cuenta. También falta probar si sirven para Corrientes.
 - Turbinado y vertido de Yacyretá por separado.
 - Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.
 - Noticias: GDELT rechaza consultas seguidas. Consultarlo menos o usar otra fuente gratuita.

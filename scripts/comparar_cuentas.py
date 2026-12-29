@@ -19,6 +19,8 @@ def variantes(ciudad):
     otra = lambda **k: {**copy.deepcopy(m), **k}  # noqa: E731
     yield "la de la página", m, {}
     yield "sabiendo la lluvia que iba a caer", m, {"lluvia": C.cayo}
+    if m.get("paraguay"):
+        yield "sin los puertos de Paraguay", {k: v for k, v in m.items() if k != "paraguay"}, {}
     yield "sin puertos vecinos (respaldo)", m, {"respaldo": True}
     if "aprende_rio_alto_m" in m:
         yield "aprendida con todos los días, no solo altos", {x: v for x, v in m.items() if x != "aprende_rio_alto_m"}, {}

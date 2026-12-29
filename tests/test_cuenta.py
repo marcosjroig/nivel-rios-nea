@@ -147,9 +147,34 @@ def test_a_cada_ciudad_solo_la_lluvia_que_le_llega():
 
 def test_la_calibracion_y_reglas_usan_las_mismas_variables():
     for i, mod in REGLAS["modelo"].items():
-        for cual in ("principal", "respaldo"):
-            assert MODELO["rivers"][i][cual]["features"] == W.nombres(mod, cual == "respaldo")
-        assert ("alto" in MODELO["rivers"][i]) == ("aprende_rio_alto_m" in mod)
+        for cual, variables in W.opciones(mod):
+            assert MODELO["rivers"][i][cual]["features"] == variables
+            assert cual in ce.MEDIDA[i] and cual in frase.MEDIDA[i], (i, cual)
+            if cual in W.ALTO:
+                assert (W.ALTO[cual] in MODELO["rivers"][i]) == ("aprende_rio_alto_m" in mod)
+
+
+def test_clorinda_y_formosa_miran_el_paraguay_rio_arriba_y_si_falta_siguen_con_la_cuenta_anterior():
+    for i in ("clorinda", "formosa"):
+        s = Cuenca(copy.deepcopy(INS), INS["series"], HOY).sendas(i)
+        assert s["model"] == "principal" and not s["notice"]
+        for p, nombre in (("concepcion", "Concepción"), ("rosario", "Rosario (Paraguay)"), ("asuncion", "Asunción")):
+            sin = {k: v for k, v in INS["series"].items() if k != "h_" + p}
+            x = Cuenca(copy.deepcopy(INS), sin, HOY).sendas(i)
+            assert x["model"] == "sin_paraguay" and x["notice"].endswith(f"de {nombre}."), (i, p, x["notice"])
+        nada = {k: v for k, v in INS["series"].items() if k[2:] not in ("concepcion", "corrientes")}
+        assert Cuenca(copy.deepcopy(INS), nada, HOY).sendas(i)["model"] == "respaldo"
+    for i in ("corrientes", "itati", "paso_patria"):
+        assert "sin_paraguay" not in MODELO["rivers"][i]
+
+
+def test_si_no_hay_datos_de_paraguay_la_pagina_lo_dice_y_no_lo_nombra_como_fuente():
+    e = estado(lambda i: [i["series"].pop("h_" + p) for p in ("concepcion", "rosario")])
+    for i in ("clorinda", "formosa"):
+        c = ciudad(e, i)
+        assert "Concepción" in c["own"]["notice"] and "Concepción" not in " ".join(c["why"]["learning"]["steps"])
+        assert "dmh" not in [k for _, k in c["why"]["learning"]["sources"]]
+    assert "Concepción" in " ".join(ciudad(estado(), "clorinda")["why"]["learning"]["steps"])
 
 
 def test_la_pagina_calcula_lo_mismo_que_el_entrenamiento():
@@ -191,7 +216,7 @@ def test_se_explica_como_aprende_la_cuenta():
         t = c["why"]["learning"]
         assert (t is None) == (c["id"] == "posadas")
         if t:
-            assert "que no había visto" in t["text"] and f"{c['fall']['certainty']['error_cm']['7']} cm" in t["text"] and len(t["sources"]) == 4
+            assert "que no había visto" in t["text"] and f"{c['fall']['certainty']['error_cm']['7']} cm" in t["text"] and len(t["sources"]) == (5 if c["id"] in ("clorinda", "formosa", "asuncion") else 4)
 
 
 # ---------------------------------------------------------------- cuánto acierta

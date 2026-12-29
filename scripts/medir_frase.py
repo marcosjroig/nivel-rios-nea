@@ -69,7 +69,7 @@ def main():
     sal = {"nota": "Generado por scripts/medir_frase.py. pct: en qué parte de los casos se cumplió la frase, el menor de los grupos con casos suficientes.", "rivers": {}}
     for ciudad, m in C.MODELO.items():
         sal["rivers"][ciudad] = {}
-        for n, cuales in (("principal", W.nombres(m)), ("respaldo", W.nombres(m, True))):
+        for n, cuales in W.opciones(m):
             print(ciudad, n)
             sal["rivers"][ciudad][n] = medir(m, cuales)
     (C.D / "frase.json").write_text(json.dumps(sal, ensure_ascii=False) + "\n", "utf-8")

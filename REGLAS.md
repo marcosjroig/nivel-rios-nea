@@ -17,8 +17,9 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
    - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
    En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
+   **Clorinda y Formosa** miran además el río Paraguay más arriba (`paraguay`: Concepción, Rosario y Asunción, de la DMH). Se sumaron porque bajan el error; Alberdi se probó y no lo baja.
 3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. La altura es la oficial de Paraguay (DMH); si es más nueva que la de Clorinda, se copian los cambios desde ese día. **Posadas** no lleva pronóstico: la altura la maneja la represa.
-4. **Respaldo:** si a un puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
+4. **Respaldo:** si falta un puerto de Paraguay, Clorinda y Formosa vuelven a la cuenta que no los usa (`sin_paraguay`), y se dice. Si a otro puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
 5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
 6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
 7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
@@ -144,8 +145,8 @@ Seguridad y claridad para el vecino:
     "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["parana_medio", "parana_alto"], "evac_m": 7.5},
-    "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
-    "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
+    "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
+    "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
   "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "fechas_de_la_chance": [16, 30, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},

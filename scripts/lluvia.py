@@ -23,7 +23,8 @@ GRUPOS = {  # afluentes que se mueven juntos
 
 def nombres(m, respaldo=False):
     """Variables de la cuenta de una ciudad. m: su parte de REGLAS["modelo"]. El respaldo usa solo el propio puerto y la lluvia de cada afluente."""
-    yo, otros, niveles = m["propio"], [] if respaldo else m["puertos"], [] if respaldo else m["niveles"]
+    py = m.get("paraguay", [])  # puertos del Paraguay río arriba, que publica la DMH
+    yo, otros, niveles = m["propio"], [] if respaldo else m["puertos"] + py, [] if respaldo else m["niveles"] + py
     x = [f"d:{p}:{a}:{b}" for p in [yo, *otros] for a, b in CAMBIOS] + [f"n:{p}" for p in [yo, *niveles]]
     if not respaldo and m.get("frenado"):
         q = m["frenado"]
@@ -31,6 +32,15 @@ def nombres(m, respaldo=False):
     lugares = [i for g in m["lluvia"] for i in GRUPOS[g]] if respaldo else m["lluvia"]
     x += [f"r:{g}:{a}:{b}" for g in lugares for a, b in (VENTANAS[:5] if respaldo else VENTANAS)]
     return x + ["oni", "cst"] + [f"f:{g}" for g in m["lluvia"]]
+
+
+def opciones(m):
+    """Las cuentas de una ciudad, de la mejor a la que pide menos datos: si a una le falta un puerto, se usa la siguiente."""
+    medio = [("sin_paraguay", nombres({k: v for k, v in m.items() if k != "paraguay"}))] if m.get("paraguay") else []
+    return [("principal", nombres(m)), *medio, ("respaldo", nombres(m, True))]
+
+
+ALTO = {"principal": "alto", "sin_paraguay": "alto_sin_paraguay"}  # cómo se llama, en modelo_lluvia.json, la que aprendió solo de río alto
 
 
 def solo_rio_alto(m, h0):

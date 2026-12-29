@@ -26,7 +26,8 @@ DATA = RAIZ / "data"
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
 NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
-           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
+           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté",
+           "h_concepcion": "altura de Concepción (Paraguay)", "h_rosario": "altura de Rosario (Paraguay)", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
 
 def leer(p, defecto=None):
@@ -83,7 +84,8 @@ def actualizar(ins, cal, ahora):
             serie(k)(r)
             ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
         intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
-    intentar("DMH Asunción", fu.dmh_asuncion, serie("h_asuncion"), ["h_asuncion"], "DMH", NOMBRES["h_asuncion"], lambda: ult("h_asuncion"))
+    for p, (_, nombre, *_) in fu.DMH_PUERTOS.items():
+        intentar(f"DMH {nombre}", lambda p=p: fu.dmh(p), serie("h_" + p), ["h_" + p], "DMH", NOMBRES["h_" + p], lambda p=p: ult("h_" + p))
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))
     intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal de los afluentes de Brasil",
              lambda: ult(*(k for k in ins["series"] if k.startswith("q_af_"))))

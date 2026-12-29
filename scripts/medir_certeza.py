@@ -35,7 +35,7 @@ def caminos(m, cuales, dias):
     Igual que la página: con el río alto usa la cuenta que aprendió solo de días así, si la ciudad la tiene."""
     n, a = np.flatnonzero(dias), C.ANIO[dias]
     h = C.H[m["propio"]].values[n]
-    alto = np.array([W.solo_rio_alto(m, x) for x in h]) & (cuales == W.nombres(m))
+    alto = np.array([W.solo_rio_alto(m, x) for x in h]) & (cuales != W.nombres(m, True))
     P = np.full((len(n), len(KS)), np.nan)
     for j, k in enumerate(KS):
         V = C.cuentas(m, cuales, k, C.tipica).values[n]
@@ -307,7 +307,7 @@ def main():
     f = lambda z: z and f"{z['pct']}% ({z['between'][0]}-{z['between'][1]}; {z['seasons']} t)"  # noqa: E731
     for ciudad, m in C.MODELO.items():
         sal["rivers"][ciudad] = {}
-        for n, cuales in (("principal", W.nombres(m)), ("respaldo", W.nombres(m, True))):
+        for n, cuales in W.opciones(m):
             x = sal["rivers"][ciudad][n] = medir(ciudad, m, cuales, carpeta / f"predicho_{ciudad}.csv" if carpeta and n == "principal" else None)
             for s, v in x["situations"].items():
                 print(f"{ciudad} {n} {s}: {v['days']} días, {v['seasons']} temporadas, ancho {v['width']}, más alto probado {x['highest_m']}\n   error y sesgo", {k: (v["error_cm"][str(k)]["error"], v["error_cm"][str(k)]["bias"]) for k in VER},

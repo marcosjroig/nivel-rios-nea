@@ -16,7 +16,8 @@ A5 = "https://alerta.ina.gob.ar/a5"
 WFS = ("https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature"
        "&typeName=public2:last_prono_public_by_var&outputFormat=application/json")
 REPORTE = A5 + "/diario/reporte_diario"
-DMH = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218"
+DMH = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code="
+DMH_PUERTOS = {"asuncion": (2000086218, "Asunción", -3, 13), "concepcion": (2000086134, "Concepción", -3, 13), "rosario": (2000086183, "Rosario", -3, 13)}
 ONS = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_{y}.csv"
 METEO = "https://api.open-meteo.com/v1/forecast"
 
@@ -137,12 +138,13 @@ def parse_dmh(pagina, localidad, lo, hi):
     return pts
 
 
-def dmh_asuncion(paginas=3):
+def dmh(puerto, paginas=3):
     """Trae 15 días por página: alcanza con 3 para el último mes y medio."""
+    codigo, nombre, lo, hi = DMH_PUERTOS[puerto]
     pts = {}
     for n in range(1, paginas + 1):
-        pts.update(parse_dmh(bajar(f"{DMH}&page={n}").decode("utf-8", "replace"), "Asunción", -3, 13))
-    return {"unit": "m", "source": "dmh", "url": DMH, "points": [list(x) for x in sorted(pts.items())]}
+        pts.update(parse_dmh(bajar(f"{DMH}{codigo}&page={n}").decode("utf-8", "replace"), nombre, lo, hi))
+    return {"unit": "m", "source": "dmh", "url": f"{DMH}{codigo}", "points": [list(x) for x in sorted(pts.items())]}
 
 
 def ina_reporte():

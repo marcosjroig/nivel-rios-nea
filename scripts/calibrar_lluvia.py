@@ -146,7 +146,8 @@ def main():
     for ciudad, m in MODELO.items():
         sal["rivers"][ciudad] = {}
         alto = m.get("aprende_rio_alto_m")
-        for nombre, cuales, desde in [("principal", W.nombres(m), None), ("respaldo", W.nombres(m, True), None)] + ([("alto", W.nombres(m), alto)] if alto else []):
+        casos = [(n, c, None) for n, c in W.opciones(m)]
+        for nombre, cuales, desde in casos + [(W.ALTO[n], c, alto) for n, c, _ in casos if alto and n in W.ALTO]:
             hs, crudo = {}, {}
             for k in KS:
                 aj = Ajuste(m, cuales, k, desde)

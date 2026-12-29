@@ -153,7 +153,7 @@ def aprende(c):
     z, a = f["certainty"], f["certainty"]["learned"]
     ref = "clorinda" if f["borrowed"] else c["id"]
     mod = REGLAS["modelo"][ref]
-    otros = [PUERTOS[p] for p in dict.fromkeys(mod["puertos"] + mod["niveles"])]
+    otros = [PUERTOS[p] for p in dict.fromkeys(mod["puertos"] + mod["niveles"] + (mod["paraguay"] if a["paraguay"] else []))]
     miro = (f"La computadora miró {exacto(a['days'])} días de {a['seasons']} temporadas desde {a['from']}, con el río en {CIUDADES[ref]} a menos de {num(mod['aprende_rio_alto_m'] if a['only_high'] else REGLAS['probado_desde_m_bajo_evacuacion']).rstrip('0').rstrip(',')} m de la marca de evacuación, o más alto. "
             "De ahí aprendió qué hizo el río en los días siguientes. ")
     solo = "Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. " if a["only_high"] else ""
@@ -166,7 +166,7 @@ def aprende(c):
                       f"Suma la lluvia que cayó en los afluentes en los últimos {60 if a['fallback'] else 120} días y la que falta caer: el pronóstico hasta el día {REGLAS['pronostico_dias']}, y después la normal del mes.",
                       "Agrega cuánto marca El Niño.",
                       f"Multiplica cada dato por el peso que aprendió y suma todo. El resultado es cuánto cambiaría el río a {lista([str(k) for k in REGLAS['dias_de_la_cuenta'] if k <= REGLAS['horizonte_maximo_dias']])} días. Entre esos días va una línea."],
-            "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
+            "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], *([["Altura del Paraguay más arriba, una por día desde 1981", "dmh"]] if a["paraguay"] else []), ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
 
 
 def metros(v):

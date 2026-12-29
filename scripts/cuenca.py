@@ -13,7 +13,8 @@ D = Path(__file__).resolve().parent.parent / "data"
 leer = lambda n: json.loads((D / n).read_text("utf-8"))  # noqa: E731
 TRIM = {"DJF": "diciembre-febrero", "JFM": "enero-marzo", "FMA": "febrero-abril", "MAM": "marzo-mayo", "AMJ": "abril-junio", "MJJ": "mayo-julio", "JJA": "junio-agosto",
         "JAS": "julio-septiembre", "ASO": "agosto-octubre", "SON": "septiembre-noviembre", "OND": "octubre-diciembre", "NDJ": "noviembre-enero"}
-PUERTOS = {"itaibate": "Itá Ibaté", "itati": "Itatí", "paso_patria": "Paso de la Patria", "iguazu": "Puerto Iguazú", "corrientes": "Corrientes", "clorinda": "Clorinda", "formosa": "Formosa"}
+PUERTOS = {"itaibate": "Itá Ibaté", "itati": "Itatí", "paso_patria": "Paso de la Patria", "iguazu": "Puerto Iguazú", "corrientes": "Corrientes", "clorinda": "Clorinda", "formosa": "Formosa",
+           "asuncion": "Asunción", "concepcion": "Concepción", "rosario": "Rosario (Paraguay)"}
 
 
 class Cuenca:
@@ -165,7 +166,7 @@ class Cuenca:
         if not u:
             return None
         hoy, nino = u[0].astimezone(m.ART).date(), self.oni[-1][2] >= REGLAS["el_nino"]["umbral_oni"]
-        for cual in ("principal", "respaldo"):
+        for cual, _ in W.opciones(conf):
             mod = self.modelo["rivers"][ciudad][cual]
             puertos = sorted({p for c in mod["features"] if c[0] in "dnx" and ":" in c for p in c.split(":")[1:] if not p.isdigit()})
             lugares = list(dict.fromkeys(c.split(":")[1] for c in mod["features"] if c[:2] in ("r:", "f:")))
@@ -175,8 +176,8 @@ class Cuenca:
                 if None in h.values():
                     continue
                 cayo, viene, falta = self.lluvias(lugares, dia)
-                if cual == "principal" and W.solo_rio_alto(conf, h[ciudad][-1]):
-                    mod = self.modelo["rivers"][ciudad].get("alto", mod)
+                if cual in W.ALTO and W.solo_rio_alto(conf, h[ciudad][-1]):
+                    mod = self.modelo["rivers"][ciudad].get(W.ALTO[cual], mod)
                 x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])
                 q = "con" if nino else "sin"
                 clima, fac = self.modelo["climate_mm_day"][q], {**self.modelo["scenario_factors"][q], "normal": 1.0}
@@ -184,9 +185,10 @@ class Cuenca:
                 t = list(zip(s["poca"], s["normal"], s["mucha"]))
                 s = {"poca": [min(v) for v in t], "normal": s["normal"], "mucha": [max(v) for v in t]}
                 aviso = []
-                if cual == "respaldo":
-                    sin = [p for p in dict.fromkeys(conf["puertos"] + conf["niveles"]) if all(self.alturas(p, hoy - timedelta(days=k)) is None for k in range(REGLAS["atraso_maximo_dias"] + 1))]
-                    aviso.append("Hoy la cuenta es menos precisa: faltan lecturas recientes de " + " y ".join(PUERTOS[p] for p in sin or conf["puertos"]) + ".")
+                if cual != "principal":
+                    otros = conf.get("paraguay", []) + ([] if cual == "sin_paraguay" else conf["puertos"] + conf["niveles"])
+                    sin = [p for p in dict.fromkeys(otros) if all(self.alturas(p, hoy - timedelta(days=k)) is None for k in range(REGLAS["atraso_maximo_dias"] + 1))]
+                    aviso.append("Hoy la cuenta es menos precisa: faltan lecturas recientes de " + " y ".join(PUERTOS[p] for p in sin or otros) + ".")
                 if falta > REGLAS["lluvia_faltante_dias"]:
                     aviso.append(f"Faltan {falta} de los últimos 30 días de lluvia en algún afluente: esos días cuentan como un día típico.")
                 if any(len(v) < 7 for v in viene.values()):
