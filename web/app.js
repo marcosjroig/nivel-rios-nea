@@ -283,7 +283,7 @@
   }
 
   // ------------------------------------------------------------ detalle
-  const TABS = [["facil", "Fácil"], ["tecnico", "Técnico"], ["fuentes", "Fuentes"]];
+  const TABS = [["facil", "Resumen"], ["tecnico", "Técnico"], ["fuentes", "Fuentes"]];
   function detalle() {
     const n = E.nodes.find((x) => x.id === sel);
     if (!n) return;
