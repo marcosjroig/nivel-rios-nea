@@ -1,7 +1,7 @@
 {
- "schema_version": "1.1",
- "generated_at": "2026-12-29T09:29-03:00",
- "mode": "en_vivo",
+ "schema_version": "1.2",
+ "generated_at": "2026-12-29T09:41-03:00",
+ "mode": "parcial",
  "headline": {
   "station": "corrientes",
   "level_m": 8.27,
@@ -60,6 +60,24 @@
    "url": null,
    "confidence": "media"
   },
+  "nasa_power": {
+   "name": "NASA POWER, lluvia diaria por satélite desde 1981",
+   "kind": "api",
+   "url": "https://power.larc.nasa.gov/",
+   "confidence": "media"
+  },
+  "noaa": {
+   "name": "NOAA, índice de El Niño (ONI)",
+   "kind": "parte_oficial",
+   "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php",
+   "confidence": "alta"
+  },
+  "gdelt": {
+   "name": "GDELT, buscador de noticias (solo contexto)",
+   "kind": "noticia",
+   "url": "https://www.gdeltproject.org/",
+   "confidence": "baja"
+  },
   "open_meteo": {
    "name": "Open-Meteo, lluvia estimada por modelos",
    "kind": "api",
@@ -67,7 +85,7 @@
    "confidence": "media"
   },
   "estimacion": {
-   "name": "Cálculo propio (docs/METODO.md)",
+   "name": "Cálculo propio (REGLAS.md)",
    "kind": "estimacion",
    "url": null,
    "confidence": "media"
@@ -174,8 +192,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 57.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 57.7,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -186,8 +204,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 57.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 57.7,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -198,8 +216,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 57.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 57.7,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -341,8 +359,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -353,8 +371,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -479,8 +497,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -617,8 +635,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -629,8 +647,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -762,8 +780,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -782,12 +800,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. La fecha más probable en que saldría del nivel de evacuación es el 22 de enero; en 6 de cada 10 casos parecidos cayó entre el 12 de enero y el 29 de enero.",
+     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. Lo más probable es que salga del nivel de evacuación hacia el 24 de enero, pero si llueve mucho puede tardar más de cuatro meses.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -905,8 +923,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -925,12 +943,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. La fecha más probable en que saldría del nivel de evacuación es el 25 de enero; en 6 de cada 10 casos parecidos cayó entre el 14 de enero y el 2 de febrero. Ojo: el Paraguay viene muy crecido y va a seguir largando agua durante semanas, así que puede tardar más que eso.",
+     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. Lo más probable es que salga del nivel de evacuación hacia el 17 de febrero, pero si llueve mucho puede tardar más de cuatro meses. Ojo: el Paraguay viene muy crecido y va a seguir largando agua durante semanas, así que puede tardar más que eso.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -1044,12 +1062,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto hacia el 3 de enero, y después empezaría a bajar. La fecha más probable en que habría bajado un metro es el 27 de enero; en 6 de cada 10 casos parecidos cayó entre el 23 de enero y el 6 de febrero.",
+     "text": "Llegaría a su punto más alto hacia el 3 de enero, y después empezaría a bajar. La fecha más probable en que habría bajado un metro es el 22 de enero, con un rango que va del 15 de enero al 12 de febrero.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 8 crecidas del Paraguay medidas en Puerto Pilcomayo, que está enfrente, desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 25 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 8 crecidas del Paraguay medidas en Puerto Pilcomayo, que está enfrente, desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 25 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -1189,8 +1207,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1201,8 +1219,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1221,12 +1239,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto hacia el 4 de enero, y después empezaría a bajar. Bajar el primer metro llevaría hasta el 27 de enero. Para que salga del nivel de evacuación faltan varios meses: en los casos más rápidos sería desde el 22 de abril.",
+     "text": "Llegaría a su punto más alto hacia el 4 de enero, y después empezaría a bajar. Con las crecidas pasadas no se ve una fecha clara para salir de evacuación: puede tardar varios meses. Bajar un metro llevaría hasta el 23 de enero.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 8 crecidas del Paraguay medidas en Puerto Pilcomayo desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 25 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 8 crecidas del Paraguay medidas en Puerto Pilcomayo desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 25 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -1356,8 +1374,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1376,12 +1394,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto entre el 4 de enero y el 9 de enero, y después empezaría a bajar. La fecha más probable en que saldría del nivel de evacuación es el 9 de abril; en 6 de cada 10 casos parecidos cayó entre el 14 de marzo y el 18 de mayo.",
+     "text": "Llegaría a su punto más alto entre el 4 de enero y el 9 de enero, y después empezaría a bajar. Bajar el primer metro llevaría hasta el 26 de enero. Para que salga del nivel de evacuación faltan varios meses: en los casos más rápidos sería desde el 20 de marzo.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 8 crecidas del Paraguay medidas en Formosa y Puerto Pilcomayo desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 32 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 8 crecidas del Paraguay medidas en Formosa y Puerto Pilcomayo desde 1970. En las más parecidas, bajar un metro llevó 34 días (1983), 27 días (1992), 32 días (2016). En ninguna hubo otra subida grande antes de los dos meses. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -1449,8 +1467,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1461,8 +1479,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1649,8 +1667,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1661,8 +1679,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1673,8 +1691,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:29-03:00",
-     "publication_lag_h": 33.5,
+     "captured_at": "2026-12-29T09:41-03:00",
+     "publication_lag_h": 33.7,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1704,12 +1722,12 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. La fecha más probable en que saldría del nivel de evacuación es el 19 de enero; en 6 de cada 10 casos parecidos cayó entre el 10 de enero y el 23 de enero. Ojo: el Paraguay viene muy crecido y va a seguir largando agua durante semanas, así que puede tardar más que eso.",
+     "text": "Llegaría a su punto más alto entre el 29 de diciembre y el 4 de enero, y después empezaría a bajar. Si llueve lo típico, saldría del nivel de evacuación hacia el 21 de enero. Pero no es seguro: puede ser desde el 12 de enero hasta el 11 de marzo. Ojo: el Paraguay viene muy crecido y va a seguir largando agua durante semanas, así que puede tardar más que eso.",
      "kind": "estimacion"
     },
     {
      "title": "De dónde sale esa fecha",
-     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover.",
+     "text": "Miramos 24 crecidas del Paraná medidas en Corrientes desde 1970. En las más parecidas, bajar un metro llevó 37 días (1983), 10 días (1998), 13 días (1992). En 14 de las 24 el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer.",
      "kind": "estimacion"
     },
     {
@@ -1754,7 +1772,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 43,
    "stale": false,
    "impact_dq_m3s": [
@@ -1799,7 +1817,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 51,
    "stale": false,
    "impact_dq_m3s": [
@@ -1844,7 +1862,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 57,
    "stale": false,
    "impact_dq_m3s": [
@@ -1874,7 +1892,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 64,
    "stale": false
   },
@@ -1896,7 +1914,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 50,
    "stale": false
   },
@@ -1918,7 +1936,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 73,
    "stale": false
   },
@@ -1940,7 +1958,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 67,
    "stale": false
   },
@@ -1962,7 +1980,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 59,
    "stale": false
   },
@@ -1984,7 +2002,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 44,
    "stale": false
   },
@@ -2006,7 +2024,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:29-03:00",
+   "at": "2026-12-29T09:41-03:00",
    "api_mm": 42,
    "stale": false
   }
@@ -2183,17 +2201,30 @@
      "level_m": 8.29
     },
     "minus_1m": {
-     "early": "2027-01-07",
+     "early": "2027-01-08",
      "mid": "2027-01-11",
-     "late": "2027-01-21"
+     "late": "2027-02-08",
+     "scenarios": {
+      "poca": "2027-01-09",
+      "normal": "2027-01-11",
+      "mucha": "2027-01-17"
+     },
+     "back_above": "2027-04-02"
     },
     "below_evac": {
-     "early": "2027-01-10",
-     "mid": "2027-01-19",
-     "late": "2027-01-23"
+     "early": "2027-01-12",
+     "mid": "2027-01-21",
+     "late": "2027-03-11",
+     "scenarios": {
+      "poca": "2027-01-12",
+      "normal": "2027-01-21",
+      "mucha": "2027-03-11"
+     },
+     "back_above": null
     },
     "cases": 24,
     "rebound_cases": 14,
+    "rain_weight": 0.5,
     "examples": [
      {
       "year": "1983",
@@ -2265,177 +2296,268 @@
      },
      {
       "date": "2027-01-05",
-      "level_m": 7.78,
-      "low_m": 7.17,
-      "high_m": 8.38,
+      "level_m": 7.79,
+      "low_m": 7.19,
+      "high_m": 8.39,
       "phase": "bajada"
      },
      {
       "date": "2027-01-06",
-      "level_m": 7.66,
-      "low_m": 7.03,
-      "high_m": 8.27,
+      "level_m": 7.69,
+      "low_m": 7.08,
+      "high_m": 8.29,
       "phase": "bajada"
      },
      {
       "date": "2027-01-07",
-      "level_m": 7.54,
-      "low_m": 6.88,
-      "high_m": 8.17,
+      "level_m": 7.59,
+      "low_m": 6.97,
+      "high_m": 8.2,
       "phase": "bajada"
      },
      {
       "date": "2027-01-08",
-      "level_m": 7.45,
-      "low_m": 6.78,
-      "high_m": 8.1,
+      "level_m": 7.51,
+      "low_m": 6.89,
+      "high_m": 8.12,
       "phase": "bajada"
      },
      {
       "date": "2027-01-09",
-      "level_m": 7.37,
-      "low_m": 6.67,
-      "high_m": 8.02,
+      "level_m": 7.42,
+      "low_m": 6.8,
+      "high_m": 8.04,
       "phase": "bajada"
      },
      {
       "date": "2027-01-10",
-      "level_m": 7.31,
-      "low_m": 6.6,
-      "high_m": 8.01,
+      "level_m": 7.36,
+      "low_m": 6.73,
+      "high_m": 7.98,
       "phase": "bajada"
      },
      {
       "date": "2027-01-11",
-      "level_m": 7.21,
-      "low_m": 6.5,
-      "high_m": 7.95,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-12",
-      "level_m": 7.19,
-      "low_m": 6.42,
+      "level_m": 7.26,
+      "low_m": 6.64,
       "high_m": 7.9,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-13",
-      "level_m": 7.15,
-      "low_m": 6.27,
+      "date": "2027-01-12",
+      "level_m": 7.23,
+      "low_m": 6.58,
       "high_m": 7.86,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-14",
-      "level_m": 7.13,
-      "low_m": 6.13,
+      "date": "2027-01-13",
+      "level_m": 7.19,
+      "low_m": 6.51,
       "high_m": 7.83,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-14",
+      "level_m": 7.17,
+      "low_m": 6.43,
+      "high_m": 7.8,
       "phase": "bajada"
      },
      {
       "date": "2027-01-15",
       "level_m": 7.15,
-      "low_m": 6.03,
-      "high_m": 7.82,
+      "low_m": 6.37,
+      "high_m": 7.78,
       "phase": "bajada"
      },
      {
       "date": "2027-01-16",
-      "level_m": 7.14,
-      "low_m": 6.16,
-      "high_m": 7.8,
+      "level_m": 7.13,
+      "low_m": 6.4,
+      "high_m": 7.75,
       "phase": "bajada"
      },
      {
       "date": "2027-01-17",
       "level_m": 7.09,
-      "low_m": 6.01,
-      "high_m": 7.75,
+      "low_m": 6.31,
+      "high_m": 7.71,
       "phase": "bajada"
      },
      {
       "date": "2027-01-18",
-      "level_m": 7.03,
-      "low_m": 6.0,
-      "high_m": 7.74,
+      "level_m": 7.04,
+      "low_m": 6.27,
+      "high_m": 7.68,
       "phase": "bajada"
      },
      {
       "date": "2027-01-19",
-      "level_m": 7.02,
-      "low_m": 6.01,
-      "high_m": 7.75,
+      "level_m": 7.03,
+      "low_m": 6.27,
+      "high_m": 7.69,
       "phase": "bajada"
      },
      {
       "date": "2027-01-20",
-      "level_m": 6.96,
-      "low_m": 5.85,
-      "high_m": 7.73,
+      "level_m": 7.0,
+      "low_m": 6.2,
+      "high_m": 7.67,
       "phase": "bajada"
      },
      {
       "date": "2027-01-21",
-      "level_m": 6.8,
-      "low_m": 5.81,
+      "level_m": 6.93,
+      "low_m": 6.16,
       "high_m": 7.62,
       "phase": "bajada"
      },
      {
       "date": "2027-01-22",
-      "level_m": 6.81,
-      "low_m": 5.8,
-      "high_m": 7.52,
+      "level_m": 6.93,
+      "low_m": 6.15,
+      "high_m": 7.59,
       "phase": "bajada"
      },
      {
       "date": "2027-01-23",
-      "level_m": 6.65,
-      "low_m": 5.78,
-      "high_m": 7.4,
+      "level_m": 6.85,
+      "low_m": 6.12,
+      "high_m": 7.53,
       "phase": "bajada"
      },
      {
       "date": "2027-01-24",
-      "level_m": 6.5,
-      "low_m": 5.72,
-      "high_m": 7.41,
+      "level_m": 6.78,
+      "low_m": 6.08,
+      "high_m": 7.52,
       "phase": "bajada"
      },
      {
       "date": "2027-01-25",
-      "level_m": 6.46,
-      "low_m": 5.71,
-      "high_m": 7.42,
+      "level_m": 6.76,
+      "low_m": 6.06,
+      "high_m": 7.53,
       "phase": "bajada"
      },
      {
       "date": "2027-01-26",
-      "level_m": 6.41,
-      "low_m": 5.7,
-      "high_m": 7.39,
+      "level_m": 6.74,
+      "low_m": 6.05,
+      "high_m": 7.52,
       "phase": "bajada"
      },
      {
       "date": "2027-01-27",
-      "level_m": 6.37,
-      "low_m": 5.66,
-      "high_m": 7.23,
+      "level_m": 6.72,
+      "low_m": 6.03,
+      "high_m": 7.46,
       "phase": "bajada"
      },
      {
       "date": "2027-01-28",
-      "level_m": 6.34,
-      "low_m": 5.61,
-      "high_m": 7.33,
+      "level_m": 6.71,
+      "low_m": 6.01,
+      "high_m": 7.51,
       "phase": "bajada"
      },
      {
       "date": "2027-01-29",
-      "level_m": 6.3,
-      "low_m": 5.57,
-      "high_m": 7.34,
+      "level_m": 6.69,
+      "low_m": 5.98,
+      "high_m": 7.53,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-30",
+      "level_m": 6.68,
+      "low_m": 5.97,
+      "high_m": 7.52,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-31",
+      "level_m": 6.66,
+      "low_m": 5.94,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-01",
+      "level_m": 6.65,
+      "low_m": 5.91,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-02",
+      "level_m": 6.62,
+      "low_m": 5.87,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-03",
+      "level_m": 6.59,
+      "low_m": 5.84,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-04",
+      "level_m": 6.62,
+      "low_m": 5.85,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-05",
+      "level_m": 6.61,
+      "low_m": 5.84,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-06",
+      "level_m": 6.58,
+      "low_m": 5.77,
+      "high_m": 7.5,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-07",
+      "level_m": 6.53,
+      "low_m": 5.72,
+      "high_m": 7.49,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 6.51,
+      "low_m": 5.65,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-09",
+      "level_m": 6.48,
+      "low_m": 5.65,
+      "high_m": 7.5,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 6.48,
+      "low_m": 5.63,
+      "high_m": 7.51,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
+      "level_m": 6.55,
+      "low_m": 5.62,
+      "high_m": 7.52,
       "phase": "bajada"
      }
     ],
@@ -2466,7 +2588,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2026-12-29T09:29-03:00"
+    "captured_at": "2026-12-29T09:41-03:00"
    },
    "outlook": {
     "text": "El INA espera que el río oscile cerca del pico o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
@@ -2489,7 +2611,49 @@
      "level_m": 3.7,
      "source": "estimacion"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Desde el 4 de enero bajaría unos 9 cm por día. Desde el 11 de enero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Lo que llega por el Paraná",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que llega por el Paraguay",
+      "text": "En Clorinda subió 74 cm en 7 días. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 39 mm en la cuenca media del Paraná (parecido a lo normal: 42 mm) y 80 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 9 de enero; con la lluvia típica de El Niño, el 11 de enero; con mucha lluvia, el 17 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 18 días (la mitad de las veces fue menos y la mitad más, en 12 crecidas). Sin El Niño llevó 9 días, en 7 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 5 cm más bajo; 1982, 3 cm más bajo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 11 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 23 días. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm); bajaron Yacyretá (−3.400 m³/s), Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). Son dos empujes contrarios: por eso en Corrientes el río cambia de a poco.",
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 7 a 10 días en llegar a Corrientes, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Corrientes no hace crecer el río: llena las calles y los desagües. Se esperan 58 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Pilcomayo (alto), Centro de Paraguay (Manduvirá) y Paranaíba. Vienen aflojando: Tebicuary, Misiones y este de Paraguay, Iguazú, Apa, Aquidabán, Ypané y Jejuí, Ivaí y Piquirí, Paranapanema, Alto Paraguay y Pantanal, Grande y Tietê."
+   }
   },
   {
    "id": "paso_patria",
@@ -2650,17 +2814,30 @@
      "level_m": 8.86
     },
     "minus_1m": {
-     "early": "2027-01-07",
+     "early": "2027-01-08",
      "mid": "2027-01-11",
-     "late": "2027-01-21"
+     "late": "2027-02-08",
+     "scenarios": {
+      "poca": "2027-01-09",
+      "normal": "2027-01-11",
+      "mucha": "2027-01-17"
+     },
+     "back_above": "2027-04-02"
     },
     "below_evac": {
-     "early": "2027-01-14",
-     "mid": "2027-01-25",
-     "late": "2027-02-02"
+     "early": "2027-01-22",
+     "mid": "2027-02-17",
+     "late": null,
+     "scenarios": {
+      "poca": "2027-01-22",
+      "normal": "2027-02-17",
+      "mucha": null
+     },
+     "back_above": null
     },
     "cases": 24,
     "rebound_cases": 14,
+    "rain_weight": 0.5,
     "examples": [
      {
       "year": "1983",
@@ -2732,219 +2909,275 @@
      },
      {
       "date": "2027-01-05",
-      "level_m": 8.35,
-      "low_m": 7.74,
-      "high_m": 8.95,
+      "level_m": 8.36,
+      "low_m": 7.76,
+      "high_m": 8.96,
       "phase": "bajada"
      },
      {
       "date": "2027-01-06",
-      "level_m": 8.23,
-      "low_m": 7.6,
-      "high_m": 8.84,
+      "level_m": 8.26,
+      "low_m": 7.65,
+      "high_m": 8.86,
       "phase": "bajada"
      },
      {
       "date": "2027-01-07",
-      "level_m": 8.11,
-      "low_m": 7.45,
-      "high_m": 8.74,
+      "level_m": 8.16,
+      "low_m": 7.54,
+      "high_m": 8.77,
       "phase": "bajada"
      },
      {
       "date": "2027-01-08",
-      "level_m": 8.02,
-      "low_m": 7.35,
-      "high_m": 8.67,
+      "level_m": 8.08,
+      "low_m": 7.46,
+      "high_m": 8.69,
       "phase": "bajada"
      },
      {
       "date": "2027-01-09",
-      "level_m": 7.94,
-      "low_m": 7.24,
-      "high_m": 8.59,
+      "level_m": 7.99,
+      "low_m": 7.37,
+      "high_m": 8.61,
       "phase": "bajada"
      },
      {
       "date": "2027-01-10",
-      "level_m": 7.88,
-      "low_m": 7.17,
-      "high_m": 8.58,
+      "level_m": 7.93,
+      "low_m": 7.3,
+      "high_m": 8.55,
       "phase": "bajada"
      },
      {
       "date": "2027-01-11",
-      "level_m": 7.78,
-      "low_m": 7.07,
-      "high_m": 8.52,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-12",
-      "level_m": 7.76,
-      "low_m": 6.99,
+      "level_m": 7.83,
+      "low_m": 7.21,
       "high_m": 8.47,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-13",
-      "level_m": 7.72,
-      "low_m": 6.84,
+      "date": "2027-01-12",
+      "level_m": 7.8,
+      "low_m": 7.15,
       "high_m": 8.43,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-14",
-      "level_m": 7.7,
-      "low_m": 6.7,
+      "date": "2027-01-13",
+      "level_m": 7.76,
+      "low_m": 7.08,
       "high_m": 8.4,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-14",
+      "level_m": 7.74,
+      "low_m": 7.0,
+      "high_m": 8.37,
       "phase": "bajada"
      },
      {
       "date": "2027-01-15",
       "level_m": 7.72,
-      "low_m": 6.6,
-      "high_m": 8.39,
+      "low_m": 6.94,
+      "high_m": 8.35,
       "phase": "bajada"
      },
      {
       "date": "2027-01-16",
-      "level_m": 7.71,
-      "low_m": 6.73,
-      "high_m": 8.37,
+      "level_m": 7.7,
+      "low_m": 6.97,
+      "high_m": 8.32,
       "phase": "bajada"
      },
      {
       "date": "2027-01-17",
       "level_m": 7.66,
-      "low_m": 6.58,
-      "high_m": 8.32,
+      "low_m": 6.88,
+      "high_m": 8.28,
       "phase": "bajada"
      },
      {
       "date": "2027-01-18",
-      "level_m": 7.6,
-      "low_m": 6.57,
-      "high_m": 8.31,
+      "level_m": 7.61,
+      "low_m": 6.84,
+      "high_m": 8.25,
       "phase": "bajada"
      },
      {
       "date": "2027-01-19",
-      "level_m": 7.59,
-      "low_m": 6.58,
-      "high_m": 8.32,
+      "level_m": 7.6,
+      "low_m": 6.84,
+      "high_m": 8.26,
       "phase": "bajada"
      },
      {
       "date": "2027-01-20",
-      "level_m": 7.53,
-      "low_m": 6.42,
-      "high_m": 8.3,
+      "level_m": 7.57,
+      "low_m": 6.77,
+      "high_m": 8.24,
       "phase": "bajada"
      },
      {
       "date": "2027-01-21",
-      "level_m": 7.37,
-      "low_m": 6.38,
+      "level_m": 7.5,
+      "low_m": 6.73,
       "high_m": 8.19,
       "phase": "bajada"
      },
      {
       "date": "2027-01-22",
-      "level_m": 7.38,
-      "low_m": 6.37,
-      "high_m": 8.09,
+      "level_m": 7.5,
+      "low_m": 6.72,
+      "high_m": 8.16,
       "phase": "bajada"
      },
      {
       "date": "2027-01-23",
-      "level_m": 7.22,
-      "low_m": 6.35,
-      "high_m": 7.97,
+      "level_m": 7.42,
+      "low_m": 6.69,
+      "high_m": 8.1,
       "phase": "bajada"
      },
      {
       "date": "2027-01-24",
-      "level_m": 7.07,
-      "low_m": 6.29,
-      "high_m": 7.98,
+      "level_m": 7.35,
+      "low_m": 6.65,
+      "high_m": 8.09,
       "phase": "bajada"
      },
      {
       "date": "2027-01-25",
-      "level_m": 7.03,
-      "low_m": 6.28,
-      "high_m": 7.99,
+      "level_m": 7.33,
+      "low_m": 6.63,
+      "high_m": 8.1,
       "phase": "bajada"
      },
      {
       "date": "2027-01-26",
-      "level_m": 6.98,
-      "low_m": 6.27,
-      "high_m": 7.96,
+      "level_m": 7.31,
+      "low_m": 6.62,
+      "high_m": 8.09,
       "phase": "bajada"
      },
      {
       "date": "2027-01-27",
-      "level_m": 6.94,
-      "low_m": 6.23,
-      "high_m": 7.8,
+      "level_m": 7.29,
+      "low_m": 6.6,
+      "high_m": 8.03,
       "phase": "bajada"
      },
      {
       "date": "2027-01-28",
-      "level_m": 6.91,
-      "low_m": 6.18,
-      "high_m": 7.9,
+      "level_m": 7.28,
+      "low_m": 6.58,
+      "high_m": 8.08,
       "phase": "bajada"
      },
      {
       "date": "2027-01-29",
-      "level_m": 6.87,
-      "low_m": 6.14,
-      "high_m": 7.91,
+      "level_m": 7.26,
+      "low_m": 6.55,
+      "high_m": 8.1,
       "phase": "bajada"
      },
      {
       "date": "2027-01-30",
-      "level_m": 6.84,
-      "low_m": 6.11,
-      "high_m": 7.89,
+      "level_m": 7.25,
+      "low_m": 6.54,
+      "high_m": 8.09,
       "phase": "bajada"
      },
      {
       "date": "2027-01-31",
-      "level_m": 6.79,
-      "low_m": 6.07,
-      "high_m": 7.84,
+      "level_m": 7.23,
+      "low_m": 6.51,
+      "high_m": 8.08,
       "phase": "bajada"
      },
      {
       "date": "2027-02-01",
-      "level_m": 6.74,
-      "low_m": 6.0,
-      "high_m": 7.81,
+      "level_m": 7.22,
+      "low_m": 6.48,
+      "high_m": 8.08,
       "phase": "bajada"
      },
      {
       "date": "2027-02-02",
-      "level_m": 6.67,
-      "low_m": 5.93,
-      "high_m": 7.8,
+      "level_m": 7.19,
+      "low_m": 6.44,
+      "high_m": 8.08,
       "phase": "bajada"
      },
      {
       "date": "2027-02-03",
-      "level_m": 6.6,
-      "low_m": 5.88,
-      "high_m": 7.78,
+      "level_m": 7.16,
+      "low_m": 6.41,
+      "high_m": 8.08,
       "phase": "bajada"
      },
      {
       "date": "2027-02-04",
-      "level_m": 6.65,
-      "low_m": 5.89,
-      "high_m": 7.74,
+      "level_m": 7.19,
+      "low_m": 6.42,
+      "high_m": 8.08,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-05",
+      "level_m": 7.18,
+      "low_m": 6.41,
+      "high_m": 8.08,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-06",
+      "level_m": 7.15,
+      "low_m": 6.34,
+      "high_m": 8.07,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-07",
+      "level_m": 7.1,
+      "low_m": 6.29,
+      "high_m": 8.06,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 7.08,
+      "low_m": 6.22,
+      "high_m": 8.08,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-09",
+      "level_m": 7.05,
+      "low_m": 6.22,
+      "high_m": 8.07,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 7.05,
+      "low_m": 6.2,
+      "high_m": 8.08,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
+      "level_m": 7.12,
+      "low_m": 6.19,
+      "high_m": 8.09,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-12",
+      "level_m": 7.11,
+      "low_m": 6.13,
+      "high_m": 8.07,
       "phase": "bajada"
      }
     ],
@@ -2969,7 +3202,49 @@
      "level_m": 7,
      "source": "ina_reporte"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Desde el 4 de enero bajaría unos 9 cm por día. Desde el 11 de enero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Lo que llega por el Paraná",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que llega por el Paraguay",
+      "text": "En Clorinda subió 74 cm en 7 días. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 39 mm en la cuenca media del Paraná (parecido a lo normal: 42 mm) y 80 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 9 de enero; con la lluvia típica de El Niño, el 11 de enero; con mucha lluvia, el 17 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 18 días (la mitad de las veces fue menos y la mitad más, en 12 crecidas). Sin El Niño llevó 9 días, en 7 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 5 cm más bajo; 1982, 3 cm más bajo. Son datos de Corrientes, el puerto cercano con más años medidos.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 11 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 23 días. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm); bajaron Yacyretá (−3.400 m³/s) e Itaipú (−3.800 m³/s). Son dos empujes contrarios: por eso en Paso de la Patria el río cambia de a poco.",
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 7 días en llegar a Paso de la Patria, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Paso de la Patria no hace crecer el río: llena las calles y los desagües. Se esperan 45 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Pilcomayo (alto), Centro de Paraguay (Manduvirá) y Paranaíba. Vienen aflojando: Tebicuary, Misiones y este de Paraguay, Iguazú, Apa, Aquidabán, Ypané y Jejuí, Ivaí y Piquirí, Paranapanema, Alto Paraguay y Pantanal, Grande y Tietê."
+   }
   },
   {
    "id": "itati",
@@ -3130,17 +3405,30 @@
      "level_m": 9.0
     },
     "minus_1m": {
-     "early": "2027-01-07",
+     "early": "2027-01-08",
      "mid": "2027-01-11",
-     "late": "2027-01-21"
+     "late": "2027-02-08",
+     "scenarios": {
+      "poca": "2027-01-09",
+      "normal": "2027-01-11",
+      "mucha": "2027-01-17"
+     },
+     "back_above": "2027-04-02"
     },
     "below_evac": {
-     "early": "2027-01-12",
-     "mid": "2027-01-22",
-     "late": "2027-01-29"
+     "early": "2027-01-14",
+     "mid": "2027-01-24",
+     "late": null,
+     "scenarios": {
+      "poca": "2027-01-14",
+      "normal": "2027-01-24",
+      "mucha": null
+     },
+     "back_above": null
     },
     "cases": 24,
     "rebound_cases": 14,
+    "rain_weight": 0.5,
     "examples": [
      {
       "year": "1983",
@@ -3212,198 +3500,268 @@
      },
      {
       "date": "2027-01-05",
-      "level_m": 8.49,
-      "low_m": 7.88,
-      "high_m": 9.09,
+      "level_m": 8.5,
+      "low_m": 7.9,
+      "high_m": 9.1,
       "phase": "bajada"
      },
      {
       "date": "2027-01-06",
-      "level_m": 8.37,
-      "low_m": 7.74,
-      "high_m": 8.98,
+      "level_m": 8.4,
+      "low_m": 7.79,
+      "high_m": 9.0,
       "phase": "bajada"
      },
      {
       "date": "2027-01-07",
-      "level_m": 8.25,
-      "low_m": 7.59,
-      "high_m": 8.88,
+      "level_m": 8.3,
+      "low_m": 7.68,
+      "high_m": 8.91,
       "phase": "bajada"
      },
      {
       "date": "2027-01-08",
-      "level_m": 8.16,
-      "low_m": 7.49,
-      "high_m": 8.81,
+      "level_m": 8.22,
+      "low_m": 7.6,
+      "high_m": 8.83,
       "phase": "bajada"
      },
      {
       "date": "2027-01-09",
-      "level_m": 8.08,
-      "low_m": 7.38,
-      "high_m": 8.73,
+      "level_m": 8.13,
+      "low_m": 7.51,
+      "high_m": 8.75,
       "phase": "bajada"
      },
      {
       "date": "2027-01-10",
-      "level_m": 8.02,
-      "low_m": 7.31,
-      "high_m": 8.72,
+      "level_m": 8.07,
+      "low_m": 7.44,
+      "high_m": 8.69,
       "phase": "bajada"
      },
      {
       "date": "2027-01-11",
-      "level_m": 7.92,
-      "low_m": 7.21,
-      "high_m": 8.66,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-12",
-      "level_m": 7.9,
-      "low_m": 7.13,
+      "level_m": 7.97,
+      "low_m": 7.35,
       "high_m": 8.61,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-13",
-      "level_m": 7.86,
-      "low_m": 6.98,
+      "date": "2027-01-12",
+      "level_m": 7.94,
+      "low_m": 7.29,
       "high_m": 8.57,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-14",
-      "level_m": 7.84,
-      "low_m": 6.84,
+      "date": "2027-01-13",
+      "level_m": 7.9,
+      "low_m": 7.22,
       "high_m": 8.54,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-14",
+      "level_m": 7.88,
+      "low_m": 7.14,
+      "high_m": 8.51,
       "phase": "bajada"
      },
      {
       "date": "2027-01-15",
       "level_m": 7.86,
-      "low_m": 6.74,
-      "high_m": 8.53,
+      "low_m": 7.08,
+      "high_m": 8.49,
       "phase": "bajada"
      },
      {
       "date": "2027-01-16",
-      "level_m": 7.85,
-      "low_m": 6.87,
-      "high_m": 8.51,
+      "level_m": 7.84,
+      "low_m": 7.11,
+      "high_m": 8.46,
       "phase": "bajada"
      },
      {
       "date": "2027-01-17",
       "level_m": 7.8,
-      "low_m": 6.72,
-      "high_m": 8.46,
+      "low_m": 7.02,
+      "high_m": 8.42,
       "phase": "bajada"
      },
      {
       "date": "2027-01-18",
-      "level_m": 7.74,
-      "low_m": 6.71,
-      "high_m": 8.45,
+      "level_m": 7.75,
+      "low_m": 6.98,
+      "high_m": 8.39,
       "phase": "bajada"
      },
      {
       "date": "2027-01-19",
-      "level_m": 7.73,
-      "low_m": 6.72,
-      "high_m": 8.46,
+      "level_m": 7.74,
+      "low_m": 6.98,
+      "high_m": 8.4,
       "phase": "bajada"
      },
      {
       "date": "2027-01-20",
-      "level_m": 7.67,
-      "low_m": 6.56,
-      "high_m": 8.44,
+      "level_m": 7.71,
+      "low_m": 6.91,
+      "high_m": 8.38,
       "phase": "bajada"
      },
      {
       "date": "2027-01-21",
-      "level_m": 7.51,
-      "low_m": 6.52,
+      "level_m": 7.64,
+      "low_m": 6.87,
       "high_m": 8.33,
       "phase": "bajada"
      },
      {
       "date": "2027-01-22",
-      "level_m": 7.52,
-      "low_m": 6.51,
-      "high_m": 8.23,
+      "level_m": 7.64,
+      "low_m": 6.86,
+      "high_m": 8.3,
       "phase": "bajada"
      },
      {
       "date": "2027-01-23",
-      "level_m": 7.36,
-      "low_m": 6.49,
-      "high_m": 8.11,
+      "level_m": 7.56,
+      "low_m": 6.83,
+      "high_m": 8.24,
       "phase": "bajada"
      },
      {
       "date": "2027-01-24",
-      "level_m": 7.21,
-      "low_m": 6.43,
-      "high_m": 8.12,
+      "level_m": 7.49,
+      "low_m": 6.79,
+      "high_m": 8.23,
       "phase": "bajada"
      },
      {
       "date": "2027-01-25",
-      "level_m": 7.17,
-      "low_m": 6.42,
-      "high_m": 8.13,
+      "level_m": 7.47,
+      "low_m": 6.77,
+      "high_m": 8.24,
       "phase": "bajada"
      },
      {
       "date": "2027-01-26",
-      "level_m": 7.12,
-      "low_m": 6.41,
-      "high_m": 8.1,
+      "level_m": 7.45,
+      "low_m": 6.76,
+      "high_m": 8.23,
       "phase": "bajada"
      },
      {
       "date": "2027-01-27",
-      "level_m": 7.08,
-      "low_m": 6.37,
-      "high_m": 7.94,
+      "level_m": 7.43,
+      "low_m": 6.74,
+      "high_m": 8.17,
       "phase": "bajada"
      },
      {
       "date": "2027-01-28",
-      "level_m": 7.05,
-      "low_m": 6.32,
-      "high_m": 8.04,
+      "level_m": 7.42,
+      "low_m": 6.72,
+      "high_m": 8.22,
       "phase": "bajada"
      },
      {
       "date": "2027-01-29",
-      "level_m": 7.01,
-      "low_m": 6.28,
-      "high_m": 8.05,
+      "level_m": 7.4,
+      "low_m": 6.69,
+      "high_m": 8.24,
       "phase": "bajada"
      },
      {
       "date": "2027-01-30",
-      "level_m": 6.98,
-      "low_m": 6.25,
-      "high_m": 8.03,
+      "level_m": 7.39,
+      "low_m": 6.68,
+      "high_m": 8.23,
       "phase": "bajada"
      },
      {
       "date": "2027-01-31",
-      "level_m": 6.93,
-      "low_m": 6.21,
-      "high_m": 7.98,
+      "level_m": 7.37,
+      "low_m": 6.65,
+      "high_m": 8.22,
       "phase": "bajada"
      },
      {
       "date": "2027-02-01",
-      "level_m": 6.88,
-      "low_m": 6.14,
-      "high_m": 7.95,
+      "level_m": 7.36,
+      "low_m": 6.62,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-02",
+      "level_m": 7.33,
+      "low_m": 6.58,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-03",
+      "level_m": 7.3,
+      "low_m": 6.55,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-04",
+      "level_m": 7.33,
+      "low_m": 6.56,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-05",
+      "level_m": 7.32,
+      "low_m": 6.55,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-06",
+      "level_m": 7.29,
+      "low_m": 6.48,
+      "high_m": 8.21,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-07",
+      "level_m": 7.24,
+      "low_m": 6.43,
+      "high_m": 8.2,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 7.22,
+      "low_m": 6.36,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-09",
+      "level_m": 7.19,
+      "low_m": 6.36,
+      "high_m": 8.21,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 7.19,
+      "low_m": 6.34,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
+      "level_m": 7.26,
+      "low_m": 6.33,
+      "high_m": 8.23,
       "phase": "bajada"
      }
     ],
@@ -3428,7 +3786,44 @@
      "level_m": 7.5,
      "source": "ina_reporte"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 2 a 3 días. Desde el 4 de enero bajaría unos 9 cm por día. Desde el 11 de enero bajaría unos 2 cm por día, porque en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Lo que llega por el Paraná",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 39 mm en la cuenca media del Paraná (parecido a lo normal: 42 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 9 de enero; con la lluvia típica de El Niño, el 11 de enero; con mucha lluvia, el 17 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 18 días (la mitad de las veces fue menos y la mitad más, en 12 crecidas). Sin El Niño llevó 9 días, en 7 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 5 cm más bajo; 1982, 3 cm más bajo. Son datos de Corrientes, el puerto cercano con más años medidos.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 11 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 23 días. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": "En los últimos 3 días bajaron Yacyretá (−3.400 m³/s), Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). Cuando esa agua llegue a Itatí, el río debería aflojar.",
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 5 días en llegar a Itatí, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Itatí no hace crecer el río: llena las calles y los desagües. Se esperan 41 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Paranaíba. Vienen aflojando: Misiones y este de Paraguay, Iguazú, Ivaí y Piquirí, Paranapanema, Grande y Tietê."
+   }
   },
   {
    "id": "posadas",
@@ -3816,7 +4211,19 @@
      "level_m": 9.84,
      "source": "estimacion"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "No se espera una subida ni una bajada grande. Posadas está sobre el lago de Yacyretá y la altura la maneja la represa: casi todo lo que entra, sale.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": "En los últimos 3 días bajaron Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). En Posadas casi no se nota, porque la altura la maneja la represa Yacyretá.",
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 1 a 3 días en llegar a Posadas, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Posadas no hace crecer el río: llena las calles y los desagües. Se esperan 10 mm en 3 días.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Paranaíba. Vienen aflojando: Misiones y este de Paraguay, Iguazú, Ivaí y Piquirí, Paranapanema, Grande y Tietê."
+   }
   },
   {
    "id": "formosa",
@@ -3973,17 +4380,30 @@
      "level_m": 11.15
     },
     "minus_1m": {
-     "early": "2027-01-31",
-     "mid": "2027-02-05",
-     "late": "2027-02-12"
+     "early": "2027-01-19",
+     "mid": "2027-01-26",
+     "late": "2027-02-16",
+     "scenarios": {
+      "poca": "2027-01-25",
+      "normal": "2027-01-26",
+      "mucha": "2027-01-27"
+     },
+     "back_above": null
     },
     "below_evac": {
-     "early": "2027-03-14",
-     "mid": "2027-04-09",
-     "late": "2027-05-18"
+     "early": "2027-03-20",
+     "mid": null,
+     "late": null,
+     "scenarios": {
+      "poca": "2027-03-20",
+      "normal": null,
+      "mucha": null
+     },
+     "back_above": null
     },
     "cases": 8,
     "rebound_cases": 0,
+    "rain_weight": 1.0,
     "examples": [
      {
       "year": "1983",
@@ -4090,702 +4510,639 @@
      },
      {
       "date": "2027-01-10",
-      "level_m": 11.15,
-      "low_m": 10.61,
-      "high_m": 11.69,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-11",
-      "level_m": 11.14,
-      "low_m": 10.6,
-      "high_m": 11.68,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-12",
-      "level_m": 11.13,
-      "low_m": 10.59,
-      "high_m": 11.67,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-13",
       "level_m": 11.12,
       "low_m": 10.58,
       "high_m": 11.66,
       "phase": "meseta"
      },
      {
-      "date": "2027-01-14",
-      "level_m": 11.1,
-      "low_m": 10.56,
-      "high_m": 11.64,
+      "date": "2027-01-11",
+      "level_m": 11.09,
+      "low_m": 10.55,
+      "high_m": 11.63,
       "phase": "meseta"
      },
      {
-      "date": "2027-01-15",
-      "level_m": 11.08,
-      "low_m": 10.54,
-      "high_m": 11.62,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-16",
-      "level_m": 11.06,
-      "low_m": 10.51,
-      "high_m": 11.6,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-17",
-      "level_m": 11.03,
+      "date": "2027-01-12",
+      "level_m": 11.02,
       "low_m": 10.48,
-      "high_m": 11.57,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-18",
-      "level_m": 11.01,
-      "low_m": 10.47,
       "high_m": 11.56,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-19",
-      "level_m": 10.99,
-      "low_m": 10.44,
-      "high_m": 11.53,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-20",
+      "date": "2027-01-13",
       "level_m": 10.95,
-      "low_m": 10.4,
+      "low_m": 10.41,
       "high_m": 11.49,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-21",
-      "level_m": 10.9,
-      "low_m": 10.35,
-      "high_m": 11.45,
+      "date": "2027-01-14",
+      "level_m": 10.88,
+      "low_m": 10.34,
+      "high_m": 11.42,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-22",
-      "level_m": 10.86,
-      "low_m": 10.3,
-      "high_m": 11.4,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-23",
+      "date": "2027-01-15",
       "level_m": 10.81,
-      "low_m": 10.25,
-      "high_m": 11.36,
+      "low_m": 10.27,
+      "high_m": 11.35,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-24",
-      "level_m": 10.72,
-      "low_m": 10.17,
-      "high_m": 11.29,
+      "date": "2027-01-16",
+      "level_m": 10.74,
+      "low_m": 10.2,
+      "high_m": 11.28,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-25",
+      "date": "2027-01-17",
       "level_m": 10.67,
-      "low_m": 10.12,
-      "high_m": 11.25,
+      "low_m": 10.13,
+      "high_m": 11.21,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-26",
-      "level_m": 10.65,
-      "low_m": 10.08,
-      "high_m": 11.23,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-27",
+      "date": "2027-01-18",
       "level_m": 10.59,
-      "low_m": 10.02,
-      "high_m": 11.16,
+      "low_m": 10.05,
+      "high_m": 11.13,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-28",
-      "level_m": 10.5,
-      "low_m": 9.94,
-      "high_m": 11.09,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-29",
-      "level_m": 10.47,
-      "low_m": 9.89,
+      "date": "2027-01-19",
+      "level_m": 10.53,
+      "low_m": 9.99,
       "high_m": 11.07,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-30",
+      "date": "2027-01-20",
       "level_m": 10.47,
-      "low_m": 9.86,
-      "high_m": 11.05,
+      "low_m": 9.93,
+      "high_m": 11.01,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-31",
+      "date": "2027-01-21",
       "level_m": 10.41,
-      "low_m": 9.78,
-      "high_m": 11.0,
+      "low_m": 9.87,
+      "high_m": 10.95,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-01",
-      "level_m": 10.34,
-      "low_m": 9.72,
-      "high_m": 10.94,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-02",
-      "level_m": 10.27,
-      "low_m": 9.62,
+      "date": "2027-01-22",
+      "level_m": 10.35,
+      "low_m": 9.81,
       "high_m": 10.89,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-03",
-      "level_m": 10.24,
-      "low_m": 9.55,
-      "high_m": 10.86,
+      "date": "2027-01-23",
+      "level_m": 10.29,
+      "low_m": 9.75,
+      "high_m": 10.83,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-04",
-      "level_m": 10.18,
+      "date": "2027-01-24",
+      "level_m": 10.23,
+      "low_m": 9.69,
+      "high_m": 10.77,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-25",
+      "level_m": 10.17,
+      "low_m": 9.63,
+      "high_m": 10.71,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-26",
+      "level_m": 10.11,
+      "low_m": 9.56,
+      "high_m": 10.65,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-27",
+      "level_m": 10.05,
+      "low_m": 9.5,
+      "high_m": 10.59,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-28",
+      "level_m": 10.03,
       "low_m": 9.48,
-      "high_m": 10.8,
+      "high_m": 10.58,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-05",
-      "level_m": 10.09,
-      "low_m": 9.44,
-      "high_m": 10.74,
+      "date": "2027-01-29",
+      "level_m": 10.01,
+      "low_m": 9.46,
+      "high_m": 10.56,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-06",
-      "level_m": 10.0,
+      "date": "2027-01-30",
+      "level_m": 9.99,
+      "low_m": 9.43,
+      "high_m": 10.54,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-31",
+      "level_m": 9.97,
+      "low_m": 9.41,
+      "high_m": 10.52,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-01",
+      "level_m": 9.95,
       "low_m": 9.39,
-      "high_m": 10.66,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-07",
-      "level_m": 10.02,
-      "low_m": 9.39,
-      "high_m": 10.66,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-08",
-      "level_m": 10.02,
-      "low_m": 9.39,
-      "high_m": 10.64,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-09",
-      "level_m": 9.93,
-      "low_m": 9.34,
-      "high_m": 10.57,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-10",
-      "level_m": 9.87,
-      "low_m": 9.3,
       "high_m": 10.51,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-11",
-      "level_m": 9.81,
-      "low_m": 9.24,
-      "high_m": 10.47,
+      "date": "2027-02-02",
+      "level_m": 9.93,
+      "low_m": 9.36,
+      "high_m": 10.49,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-12",
-      "level_m": 9.79,
-      "low_m": 9.2,
+      "date": "2027-02-03",
+      "level_m": 9.91,
+      "low_m": 9.34,
+      "high_m": 10.48,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-04",
+      "level_m": 9.89,
+      "low_m": 9.31,
+      "high_m": 10.46,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-05",
+      "level_m": 9.87,
+      "low_m": 9.28,
       "high_m": 10.44,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-13",
+      "date": "2027-02-06",
+      "level_m": 9.85,
+      "low_m": 9.26,
+      "high_m": 10.43,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-07",
+      "level_m": 9.83,
+      "low_m": 9.23,
+      "high_m": 10.41,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 9.81,
+      "low_m": 9.2,
+      "high_m": 10.4,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-09",
+      "level_m": 9.79,
+      "low_m": 9.18,
+      "high_m": 10.39,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 9.77,
+      "low_m": 9.15,
+      "high_m": 10.37,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
       "level_m": 9.75,
-      "low_m": 9.14,
-      "high_m": 10.38,
+      "low_m": 9.12,
+      "high_m": 10.36,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-12",
+      "level_m": 9.75,
+      "low_m": 9.11,
+      "high_m": 10.36,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-13",
+      "level_m": 9.74,
+      "low_m": 9.09,
+      "high_m": 10.36,
       "phase": "bajada"
      },
      {
       "date": "2027-02-14",
-      "level_m": 9.72,
+      "level_m": 9.73,
       "low_m": 9.08,
-      "high_m": 10.34,
+      "high_m": 10.36,
       "phase": "bajada"
      },
      {
       "date": "2027-02-15",
-      "level_m": 9.69,
+      "level_m": 9.73,
       "low_m": 9.06,
-      "high_m": 10.31,
+      "high_m": 10.36,
       "phase": "bajada"
      },
      {
       "date": "2027-02-16",
-      "level_m": 9.68,
-      "low_m": 9.02,
-      "high_m": 10.28,
+      "level_m": 9.72,
+      "low_m": 9.04,
+      "high_m": 10.37,
       "phase": "bajada"
      },
      {
       "date": "2027-02-17",
-      "level_m": 9.64,
-      "low_m": 8.96,
-      "high_m": 10.24,
+      "level_m": 9.72,
+      "low_m": 9.03,
+      "high_m": 10.37,
       "phase": "bajada"
      },
      {
       "date": "2027-02-18",
-      "level_m": 9.56,
-      "low_m": 8.91,
-      "high_m": 10.2,
+      "level_m": 9.71,
+      "low_m": 9.01,
+      "high_m": 10.37,
       "phase": "bajada"
      },
      {
       "date": "2027-02-19",
-      "level_m": 9.54,
-      "low_m": 8.86,
-      "high_m": 10.28,
+      "level_m": 9.7,
+      "low_m": 8.99,
+      "high_m": 10.37,
       "phase": "bajada"
      },
      {
       "date": "2027-02-20",
-      "level_m": 9.53,
-      "low_m": 8.83,
-      "high_m": 10.28,
+      "level_m": 9.7,
+      "low_m": 8.97,
+      "high_m": 10.38,
       "phase": "bajada"
      },
      {
       "date": "2027-02-21",
-      "level_m": 9.5,
-      "low_m": 8.77,
-      "high_m": 10.27,
+      "level_m": 9.69,
+      "low_m": 8.96,
+      "high_m": 10.38,
       "phase": "bajada"
      },
      {
       "date": "2027-02-22",
-      "level_m": 9.48,
-      "low_m": 8.74,
-      "high_m": 10.27,
+      "level_m": 9.69,
+      "low_m": 8.94,
+      "high_m": 10.38,
       "phase": "bajada"
      },
      {
       "date": "2027-02-23",
-      "level_m": 9.45,
-      "low_m": 8.68,
-      "high_m": 10.28,
+      "level_m": 9.68,
+      "low_m": 8.92,
+      "high_m": 10.39,
       "phase": "bajada"
      },
      {
       "date": "2027-02-24",
-      "level_m": 9.42,
-      "low_m": 8.66,
-      "high_m": 10.26,
+      "level_m": 9.68,
+      "low_m": 8.9,
+      "high_m": 10.39,
       "phase": "bajada"
      },
      {
       "date": "2027-02-25",
-      "level_m": 9.39,
-      "low_m": 8.63,
-      "high_m": 10.23,
+      "level_m": 9.67,
+      "low_m": 8.88,
+      "high_m": 10.39,
       "phase": "bajada"
      },
      {
       "date": "2027-02-26",
-      "level_m": 9.36,
-      "low_m": 8.6,
-      "high_m": 10.21,
+      "level_m": 9.66,
+      "low_m": 8.87,
+      "high_m": 10.4,
       "phase": "bajada"
      },
      {
       "date": "2027-02-27",
-      "level_m": 9.32,
-      "low_m": 8.55,
-      "high_m": 10.17,
+      "level_m": 9.64,
+      "low_m": 8.83,
+      "high_m": 10.38,
       "phase": "bajada"
      },
      {
       "date": "2027-02-28",
-      "level_m": 9.3,
-      "low_m": 8.5,
-      "high_m": 10.14,
+      "level_m": 9.61,
+      "low_m": 8.8,
+      "high_m": 10.36,
       "phase": "bajada"
      },
      {
       "date": "2027-03-01",
-      "level_m": 9.25,
-      "low_m": 8.47,
-      "high_m": 10.09,
+      "level_m": 9.59,
+      "low_m": 8.77,
+      "high_m": 10.34,
       "phase": "bajada"
      },
      {
       "date": "2027-03-02",
-      "level_m": 9.23,
-      "low_m": 8.43,
-      "high_m": 10.08,
+      "level_m": 9.56,
+      "low_m": 8.73,
+      "high_m": 10.32,
       "phase": "bajada"
      },
      {
       "date": "2027-03-03",
-      "level_m": 9.22,
-      "low_m": 8.39,
-      "high_m": 10.08,
+      "level_m": 9.54,
+      "low_m": 8.7,
+      "high_m": 10.3,
       "phase": "bajada"
      },
      {
       "date": "2027-03-04",
-      "level_m": 9.2,
-      "low_m": 8.35,
-      "high_m": 10.07,
+      "level_m": 9.51,
+      "low_m": 8.67,
+      "high_m": 10.28,
       "phase": "bajada"
      },
      {
       "date": "2027-03-05",
-      "level_m": 9.18,
+      "level_m": 9.48,
+      "low_m": 8.63,
+      "high_m": 10.26,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-06",
+      "level_m": 9.46,
+      "low_m": 8.6,
+      "high_m": 10.24,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-07",
+      "level_m": 9.43,
+      "low_m": 8.57,
+      "high_m": 10.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-08",
+      "level_m": 9.41,
+      "low_m": 8.53,
+      "high_m": 10.2,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-09",
+      "level_m": 9.38,
+      "low_m": 8.5,
+      "high_m": 10.19,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-10",
+      "level_m": 9.36,
+      "low_m": 8.46,
+      "high_m": 10.17,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-11",
+      "level_m": 9.33,
+      "low_m": 8.43,
+      "high_m": 10.15,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-12",
+      "level_m": 9.31,
+      "low_m": 8.4,
+      "high_m": 10.13,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-13",
+      "level_m": 9.28,
+      "low_m": 8.36,
+      "high_m": 10.11,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-14",
+      "level_m": 9.26,
+      "low_m": 8.33,
+      "high_m": 10.09,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-15",
+      "level_m": 9.23,
       "low_m": 8.3,
       "high_m": 10.07,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-06",
-      "level_m": 9.15,
-      "low_m": 8.28,
-      "high_m": 10.06,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-07",
-      "level_m": 9.14,
-      "low_m": 8.24,
+      "date": "2027-03-16",
+      "level_m": 9.2,
+      "low_m": 8.26,
       "high_m": 10.05,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-08",
-      "level_m": 9.16,
-      "low_m": 8.22,
-      "high_m": 10.01,
+      "date": "2027-03-17",
+      "level_m": 9.18,
+      "low_m": 8.23,
+      "high_m": 10.03,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-09",
+      "date": "2027-03-18",
       "level_m": 9.15,
-      "low_m": 8.2,
+      "low_m": 8.19,
+      "high_m": 10.02,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-19",
+      "level_m": 9.13,
+      "low_m": 8.16,
+      "high_m": 10.0,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-20",
+      "level_m": 9.1,
+      "low_m": 8.13,
       "high_m": 9.98,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-10",
-      "level_m": 9.14,
-      "low_m": 8.16,
+      "date": "2027-03-21",
+      "level_m": 9.08,
+      "low_m": 8.09,
+      "high_m": 9.96,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-22",
+      "level_m": 9.05,
+      "low_m": 8.06,
       "high_m": 9.94,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-11",
-      "level_m": 9.13,
-      "low_m": 8.12,
-      "high_m": 9.91,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-12",
-      "level_m": 9.12,
-      "low_m": 8.09,
-      "high_m": 9.88,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-13",
-      "level_m": 9.14,
-      "low_m": 8.06,
-      "high_m": 9.9,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-14",
-      "level_m": 9.15,
-      "low_m": 8.05,
+      "date": "2027-03-23",
+      "level_m": 9.03,
+      "low_m": 8.02,
       "high_m": 9.92,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-15",
-      "level_m": 9.13,
-      "low_m": 8.01,
-      "high_m": 9.91,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-16",
-      "level_m": 9.13,
+      "date": "2027-03-24",
+      "level_m": 9.0,
       "low_m": 7.99,
       "high_m": 9.9,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-17",
-      "level_m": 9.12,
-      "low_m": 7.94,
-      "high_m": 9.87,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-18",
-      "level_m": 9.1,
-      "low_m": 7.93,
-      "high_m": 9.85,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-19",
-      "level_m": 9.07,
-      "low_m": 7.88,
-      "high_m": 9.84,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-20",
-      "level_m": 9.06,
-      "low_m": 7.87,
-      "high_m": 9.83,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-21",
-      "level_m": 9.02,
-      "low_m": 7.84,
-      "high_m": 9.8,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-22",
-      "level_m": 9.01,
-      "low_m": 7.82,
-      "high_m": 9.78,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-23",
-      "level_m": 9.0,
-      "low_m": 7.85,
-      "high_m": 9.79,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-24",
-      "level_m": 8.95,
-      "low_m": 7.83,
-      "high_m": 9.77,
-      "phase": "bajada"
-     },
-     {
       "date": "2027-03-25",
-      "level_m": 8.91,
-      "low_m": 7.82,
-      "high_m": 9.76,
+      "level_m": 8.97,
+      "low_m": 7.96,
+      "high_m": 9.88,
       "phase": "bajada"
      },
      {
       "date": "2027-03-26",
-      "level_m": 8.89,
-      "low_m": 7.8,
-      "high_m": 9.76,
+      "level_m": 8.95,
+      "low_m": 7.92,
+      "high_m": 9.87,
       "phase": "bajada"
      },
      {
       "date": "2027-03-27",
-      "level_m": 8.85,
-      "low_m": 7.79,
-      "high_m": 9.75,
+      "level_m": 8.92,
+      "low_m": 7.89,
+      "high_m": 9.85,
       "phase": "bajada"
      },
      {
       "date": "2027-03-28",
-      "level_m": 8.81,
-      "low_m": 7.78,
-      "high_m": 9.73,
+      "level_m": 8.9,
+      "low_m": 7.85,
+      "high_m": 9.83,
       "phase": "bajada"
      },
      {
       "date": "2027-03-29",
-      "level_m": 8.77,
-      "low_m": 7.76,
-      "high_m": 9.75,
+      "level_m": 8.9,
+      "low_m": 7.85,
+      "high_m": 9.84,
       "phase": "bajada"
      },
      {
       "date": "2027-03-30",
-      "level_m": 8.76,
-      "low_m": 7.75,
-      "high_m": 9.77,
+      "level_m": 8.9,
+      "low_m": 7.84,
+      "high_m": 9.85,
       "phase": "bajada"
      },
      {
       "date": "2027-03-31",
-      "level_m": 8.7,
-      "low_m": 7.73,
-      "high_m": 9.76,
+      "level_m": 8.91,
+      "low_m": 7.83,
+      "high_m": 9.86,
       "phase": "bajada"
      },
      {
       "date": "2027-04-01",
-      "level_m": 8.66,
-      "low_m": 7.71,
-      "high_m": 9.76,
+      "level_m": 8.91,
+      "low_m": 7.83,
+      "high_m": 9.87,
       "phase": "bajada"
      },
      {
       "date": "2027-04-02",
-      "level_m": 8.62,
-      "low_m": 7.7,
-      "high_m": 9.74,
+      "level_m": 8.91,
+      "low_m": 7.82,
+      "high_m": 9.88,
       "phase": "bajada"
      },
      {
       "date": "2027-04-03",
-      "level_m": 8.58,
-      "low_m": 7.63,
-      "high_m": 9.72,
+      "level_m": 8.92,
+      "low_m": 7.81,
+      "high_m": 9.89,
       "phase": "bajada"
      },
      {
       "date": "2027-04-04",
-      "level_m": 8.54,
-      "low_m": 7.58,
-      "high_m": 9.69,
+      "level_m": 8.92,
+      "low_m": 7.8,
+      "high_m": 9.91,
       "phase": "bajada"
      },
      {
       "date": "2027-04-05",
-      "level_m": 8.55,
-      "low_m": 7.55,
-      "high_m": 9.69,
+      "level_m": 8.92,
+      "low_m": 7.8,
+      "high_m": 9.92,
       "phase": "bajada"
      },
      {
       "date": "2027-04-06",
-      "level_m": 8.41,
-      "low_m": 7.47,
-      "high_m": 9.66,
+      "level_m": 8.92,
+      "low_m": 7.79,
+      "high_m": 9.93,
       "phase": "bajada"
      },
      {
       "date": "2027-04-07",
-      "level_m": 8.36,
-      "low_m": 7.42,
-      "high_m": 9.65,
+      "level_m": 8.93,
+      "low_m": 7.78,
+      "high_m": 9.94,
       "phase": "bajada"
      },
      {
       "date": "2027-04-08",
-      "level_m": 8.3,
-      "low_m": 7.35,
-      "high_m": 9.61,
+      "level_m": 8.93,
+      "low_m": 7.78,
+      "high_m": 9.95,
       "phase": "bajada"
      },
      {
       "date": "2027-04-09",
-      "level_m": 8.28,
-      "low_m": 7.3,
-      "high_m": 9.58,
+      "level_m": 8.93,
+      "low_m": 7.77,
+      "high_m": 9.96,
       "phase": "bajada"
      },
      {
       "date": "2027-04-10",
-      "level_m": 8.24,
-      "low_m": 7.28,
-      "high_m": 9.57,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-11",
-      "level_m": 8.17,
-      "low_m": 7.25,
-      "high_m": 9.55,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-12",
-      "level_m": 8.14,
-      "low_m": 7.23,
-      "high_m": 9.54,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-13",
-      "level_m": 8.09,
-      "low_m": 7.21,
-      "high_m": 9.5,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-14",
-      "level_m": 8.06,
-      "low_m": 7.19,
-      "high_m": 9.48,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-15",
-      "level_m": 8.0,
-      "low_m": 7.15,
-      "high_m": 9.44,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-16",
-      "level_m": 7.99,
-      "low_m": 7.12,
-      "high_m": 9.43,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-17",
-      "level_m": 8.0,
-      "low_m": 7.1,
-      "high_m": 9.42,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-18",
-      "level_m": 8.0,
-      "low_m": 7.06,
-      "high_m": 9.4,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-04-19",
-      "level_m": 8.0,
-      "low_m": 7.06,
-      "high_m": 9.4,
+      "level_m": 8.94,
+      "low_m": 7.76,
+      "high_m": 9.97,
       "phase": "bajada"
      }
     ],
@@ -4820,7 +5177,44 @@
      "level_m": 3.92,
      "source": "estimacion"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río puede crecer unos 75 cm más, porque sus afluentes juntaron 730 mm de lluvia desde el 1 de octubre, contra 435 normales. Desde el 11 de enero bajaría unos 7 cm por día. Desde el 18 de enero bajaría unos 5 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Desde el 1 de febrero bajaría unos 1 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Por qué está tan alto",
+      "text": "En 7 días subió 134 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 80 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 24 mm en el Pantanal (menos que lo normal: 47 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 25 de enero; con la lluvia típica de El Niño, el 26 de enero; con mucha lluvia, el 27 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 34 días (la mitad de las veces fue menos y la mitad más, en 15 crecidas). Sin El Niño llevó 48 días, en 16 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 97 cm más bajo; 1997, 282 cm más bajo; 1982, 52 cm más bajo. Son datos de Clorinda, el puerto cercano con más años medidos.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 22 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 20 días. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm). Cuando esa agua llegue a Formosa, el río debería seguir creciendo.",
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 2 a 7 días en llegar a Formosa, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Formosa no hace crecer el río: llena las calles y los desagües. Se esperan 17 mm en 3 días.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto) y Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary, Apa, Aquidabán, Ypané y Jejuí y Alto Paraguay y Pantanal."
+   }
   },
   {
    "id": "clorinda",
@@ -4969,17 +5363,30 @@
      "level_m": 9.85
     },
     "minus_1m": {
-     "early": "2027-01-24",
-     "mid": "2027-01-27",
-     "late": "2027-02-07"
+     "early": "2027-01-16",
+     "mid": "2027-01-23",
+     "late": "2027-02-13",
+     "scenarios": {
+      "poca": "2027-01-23",
+      "normal": "2027-01-23",
+      "mucha": "2027-01-24"
+     },
+     "back_above": null
     },
     "below_evac": {
-     "early": "2027-04-22",
-     "mid": "2027-07-07",
-     "late": null
+     "early": null,
+     "mid": null,
+     "late": null,
+     "scenarios": {
+      "poca": null,
+      "normal": null,
+      "mucha": null
+     },
+     "back_above": null
     },
     "cases": 8,
     "rebound_cases": 0,
+    "rain_weight": 1.0,
     "examples": [
      {
       "year": "1983",
@@ -5051,828 +5458,1633 @@
      },
      {
       "date": "2027-01-05",
-      "level_m": 9.85,
-      "low_m": 8.94,
-      "high_m": 10.76,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-06",
       "level_m": 9.82,
       "low_m": 8.91,
       "high_m": 10.73,
       "phase": "meseta"
      },
      {
+      "date": "2027-01-06",
+      "level_m": 9.79,
+      "low_m": 8.88,
+      "high_m": 10.7,
+      "phase": "meseta"
+     },
+     {
       "date": "2027-01-07",
-      "level_m": 9.81,
-      "low_m": 8.9,
-      "high_m": 10.72,
+      "level_m": 9.76,
+      "low_m": 8.85,
+      "high_m": 10.67,
       "phase": "meseta"
      },
      {
       "date": "2027-01-08",
-      "level_m": 9.79,
-      "low_m": 8.88,
-      "high_m": 10.7,
-      "phase": "meseta"
+      "level_m": 9.74,
+      "low_m": 8.83,
+      "high_m": 10.65,
+      "phase": "bajada"
      },
      {
       "date": "2027-01-09",
-      "level_m": 9.79,
-      "low_m": 8.88,
-      "high_m": 10.7,
-      "phase": "meseta"
+      "level_m": 9.71,
+      "low_m": 8.8,
+      "high_m": 10.62,
+      "phase": "bajada"
      },
      {
       "date": "2027-01-10",
-      "level_m": 9.77,
-      "low_m": 8.85,
-      "high_m": 10.68,
-      "phase": "meseta"
+      "level_m": 9.68,
+      "low_m": 8.77,
+      "high_m": 10.59,
+      "phase": "bajada"
      },
      {
       "date": "2027-01-11",
-      "level_m": 9.73,
-      "low_m": 8.82,
-      "high_m": 10.64,
+      "level_m": 9.65,
+      "low_m": 8.74,
+      "high_m": 10.56,
       "phase": "bajada"
      },
      {
       "date": "2027-01-12",
-      "level_m": 9.66,
-      "low_m": 8.75,
-      "high_m": 10.58,
+      "level_m": 9.58,
+      "low_m": 8.67,
+      "high_m": 10.49,
       "phase": "bajada"
      },
      {
       "date": "2027-01-13",
-      "level_m": 9.63,
-      "low_m": 8.72,
-      "high_m": 10.55,
+      "level_m": 9.51,
+      "low_m": 8.6,
+      "high_m": 10.42,
       "phase": "bajada"
      },
      {
       "date": "2027-01-14",
-      "level_m": 9.58,
-      "low_m": 8.67,
-      "high_m": 10.5,
+      "level_m": 9.44,
+      "low_m": 8.53,
+      "high_m": 10.35,
       "phase": "bajada"
      },
      {
       "date": "2027-01-15",
-      "level_m": 9.52,
-      "low_m": 8.61,
-      "high_m": 10.45,
+      "level_m": 9.37,
+      "low_m": 8.46,
+      "high_m": 10.28,
       "phase": "bajada"
      },
      {
       "date": "2027-01-16",
-      "level_m": 9.48,
-      "low_m": 8.57,
-      "high_m": 10.41,
+      "level_m": 9.29,
+      "low_m": 8.38,
+      "high_m": 10.2,
       "phase": "bajada"
      },
      {
       "date": "2027-01-17",
-      "level_m": 9.42,
-      "low_m": 8.51,
-      "high_m": 10.36,
+      "level_m": 9.22,
+      "low_m": 8.31,
+      "high_m": 10.13,
       "phase": "bajada"
      },
      {
       "date": "2027-01-18",
-      "level_m": 9.37,
-      "low_m": 8.45,
-      "high_m": 10.31,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-19",
-      "level_m": 9.28,
-      "low_m": 8.37,
-      "high_m": 10.24,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-20",
-      "level_m": 9.26,
-      "low_m": 8.33,
-      "high_m": 10.22,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-21",
-      "level_m": 9.18,
-      "low_m": 8.26,
-      "high_m": 10.16,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-22",
-      "level_m": 9.13,
-      "low_m": 8.21,
-      "high_m": 10.1,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-23",
-      "level_m": 9.09,
-      "low_m": 8.16,
+      "level_m": 9.15,
+      "low_m": 8.24,
       "high_m": 10.06,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-24",
-      "level_m": 9.02,
-      "low_m": 8.09,
-      "high_m": 10.01,
+      "date": "2027-01-19",
+      "level_m": 9.09,
+      "low_m": 8.18,
+      "high_m": 10.0,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-25",
-      "level_m": 8.93,
-      "low_m": 8.0,
-      "high_m": 9.93,
+      "date": "2027-01-20",
+      "level_m": 9.03,
+      "low_m": 8.12,
+      "high_m": 9.94,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-26",
-      "level_m": 8.87,
-      "low_m": 7.94,
+      "date": "2027-01-21",
+      "level_m": 8.97,
+      "low_m": 8.06,
       "high_m": 9.88,
       "phase": "bajada"
      },
      {
-      "date": "2027-01-27",
+      "date": "2027-01-22",
+      "level_m": 8.91,
+      "low_m": 8.0,
+      "high_m": 9.82,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-23",
       "level_m": 8.85,
-      "low_m": 7.9,
-      "high_m": 9.86,
+      "low_m": 7.94,
+      "high_m": 9.76,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-24",
+      "level_m": 8.79,
+      "low_m": 7.88,
+      "high_m": 9.7,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-25",
+      "level_m": 8.73,
+      "low_m": 7.81,
+      "high_m": 9.64,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-26",
+      "level_m": 8.67,
+      "low_m": 7.75,
+      "high_m": 9.58,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-27",
+      "level_m": 8.61,
+      "low_m": 7.69,
+      "high_m": 9.52,
       "phase": "bajada"
      },
      {
       "date": "2027-01-28",
-      "level_m": 8.8,
-      "low_m": 7.82,
-      "high_m": 9.81,
+      "level_m": 8.59,
+      "low_m": 7.67,
+      "high_m": 9.5,
       "phase": "bajada"
      },
      {
       "date": "2027-01-29",
-      "level_m": 8.75,
-      "low_m": 7.79,
-      "high_m": 9.77,
+      "level_m": 8.57,
+      "low_m": 7.65,
+      "high_m": 9.48,
       "phase": "bajada"
      },
      {
       "date": "2027-01-30",
-      "level_m": 8.71,
-      "low_m": 7.75,
-      "high_m": 9.72,
+      "level_m": 8.55,
+      "low_m": 7.63,
+      "high_m": 9.46,
       "phase": "bajada"
      },
      {
       "date": "2027-01-31",
-      "level_m": 8.63,
-      "low_m": 7.69,
-      "high_m": 9.66,
+      "level_m": 8.53,
+      "low_m": 7.61,
+      "high_m": 9.45,
       "phase": "bajada"
      },
      {
       "date": "2027-02-01",
-      "level_m": 8.56,
-      "low_m": 7.62,
-      "high_m": 9.6,
+      "level_m": 8.51,
+      "low_m": 7.58,
+      "high_m": 9.43,
       "phase": "bajada"
      },
      {
       "date": "2027-02-02",
-      "level_m": 8.5,
+      "level_m": 8.49,
       "low_m": 7.56,
-      "high_m": 9.55,
+      "high_m": 9.41,
       "phase": "bajada"
      },
      {
       "date": "2027-02-03",
       "level_m": 8.47,
-      "low_m": 7.52,
-      "high_m": 9.52,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-04",
-      "level_m": 8.39,
-      "low_m": 7.44,
-      "high_m": 9.45,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-05",
-      "level_m": 8.34,
-      "low_m": 7.37,
+      "low_m": 7.54,
       "high_m": 9.39,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-06",
-      "level_m": 8.38,
-      "low_m": 7.41,
-      "high_m": 9.4,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-07",
-      "level_m": 8.41,
-      "low_m": 7.45,
-      "high_m": 9.4,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-08",
-      "level_m": 8.41,
-      "low_m": 7.42,
+      "date": "2027-02-04",
+      "level_m": 8.45,
+      "low_m": 7.51,
       "high_m": 9.38,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-09",
-      "level_m": 8.4,
-      "low_m": 7.37,
-      "high_m": 9.35,
+      "date": "2027-02-05",
+      "level_m": 8.43,
+      "low_m": 7.49,
+      "high_m": 9.36,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-10",
-      "level_m": 8.4,
-      "low_m": 7.35,
+      "date": "2027-02-06",
+      "level_m": 8.41,
+      "low_m": 7.47,
       "high_m": 9.34,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-11",
-      "level_m": 8.38,
-      "low_m": 7.28,
+      "date": "2027-02-07",
+      "level_m": 8.39,
+      "low_m": 7.44,
+      "high_m": 9.33,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 8.37,
+      "low_m": 7.42,
       "high_m": 9.31,
       "phase": "bajada"
      },
      {
+      "date": "2027-02-09",
+      "level_m": 8.35,
+      "low_m": 7.39,
+      "high_m": 9.29,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 8.33,
+      "low_m": 7.37,
+      "high_m": 9.28,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
+      "level_m": 8.31,
+      "low_m": 7.34,
+      "high_m": 9.26,
+      "phase": "bajada"
+     },
+     {
       "date": "2027-02-12",
-      "level_m": 8.34,
-      "low_m": 7.26,
-      "high_m": 9.27,
+      "level_m": 8.3,
+      "low_m": 7.33,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-13",
-      "level_m": 8.29,
-      "low_m": 7.23,
-      "high_m": 9.23,
+      "level_m": 8.3,
+      "low_m": 7.32,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-14",
-      "level_m": 8.23,
-      "low_m": 7.19,
-      "high_m": 9.24,
+      "level_m": 8.29,
+      "low_m": 7.31,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-15",
-      "level_m": 8.19,
-      "low_m": 7.15,
-      "high_m": 9.22,
+      "level_m": 8.29,
+      "low_m": 7.29,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-16",
-      "level_m": 8.13,
-      "low_m": 7.08,
-      "high_m": 9.19,
+      "level_m": 8.28,
+      "low_m": 7.28,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-17",
-      "level_m": 8.07,
-      "low_m": 7.03,
-      "high_m": 9.17,
+      "level_m": 8.27,
+      "low_m": 7.27,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-18",
-      "level_m": 8.01,
-      "low_m": 6.96,
-      "high_m": 9.15,
+      "level_m": 8.27,
+      "low_m": 7.25,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-19",
-      "level_m": 7.97,
-      "low_m": 6.93,
-      "high_m": 9.12,
+      "level_m": 8.26,
+      "low_m": 7.24,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-20",
-      "level_m": 7.94,
-      "low_m": 6.91,
-      "high_m": 9.09,
+      "level_m": 8.26,
+      "low_m": 7.23,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-21",
-      "level_m": 7.91,
-      "low_m": 6.88,
-      "high_m": 9.07,
+      "level_m": 8.25,
+      "low_m": 7.21,
+      "high_m": 9.25,
       "phase": "bajada"
      },
      {
       "date": "2027-02-22",
-      "level_m": 7.88,
-      "low_m": 6.84,
-      "high_m": 9.03,
+      "level_m": 8.24,
+      "low_m": 7.2,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-23",
-      "level_m": 7.83,
-      "low_m": 6.8,
-      "high_m": 8.99,
+      "level_m": 8.24,
+      "low_m": 7.18,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-24",
-      "level_m": 7.81,
-      "low_m": 6.77,
-      "high_m": 8.95,
+      "level_m": 8.23,
+      "low_m": 7.17,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-25",
-      "level_m": 7.77,
-      "low_m": 6.74,
-      "high_m": 8.93,
+      "level_m": 8.23,
+      "low_m": 7.15,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-26",
-      "level_m": 7.74,
-      "low_m": 6.7,
-      "high_m": 8.93,
+      "level_m": 8.22,
+      "low_m": 7.14,
+      "high_m": 9.26,
       "phase": "bajada"
      },
      {
       "date": "2027-02-27",
-      "level_m": 7.7,
-      "low_m": 6.66,
-      "high_m": 8.9,
+      "level_m": 8.2,
+      "low_m": 7.11,
+      "high_m": 9.24,
       "phase": "bajada"
      },
      {
       "date": "2027-02-28",
-      "level_m": 7.66,
-      "low_m": 6.62,
-      "high_m": 8.89,
+      "level_m": 8.17,
+      "low_m": 7.08,
+      "high_m": 9.22,
       "phase": "bajada"
      },
      {
       "date": "2027-03-01",
-      "level_m": 7.6,
-      "low_m": 6.58,
-      "high_m": 8.87,
+      "level_m": 8.14,
+      "low_m": 7.04,
+      "high_m": 9.2,
       "phase": "bajada"
      },
      {
       "date": "2027-03-02",
-      "level_m": 7.61,
+      "level_m": 8.12,
+      "low_m": 7.01,
+      "high_m": 9.17,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-03",
+      "level_m": 8.09,
+      "low_m": 6.98,
+      "high_m": 9.15,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-04",
+      "level_m": 8.07,
+      "low_m": 6.95,
+      "high_m": 9.13,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-05",
+      "level_m": 8.04,
+      "low_m": 6.92,
+      "high_m": 9.11,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-06",
+      "level_m": 8.02,
+      "low_m": 6.89,
+      "high_m": 9.09,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-07",
+      "level_m": 7.99,
+      "low_m": 6.86,
+      "high_m": 9.07,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-08",
+      "level_m": 7.97,
+      "low_m": 6.82,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-09",
+      "level_m": 7.94,
+      "low_m": 6.79,
+      "high_m": 9.03,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-10",
+      "level_m": 7.92,
+      "low_m": 6.76,
+      "high_m": 9.01,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-11",
+      "level_m": 7.89,
+      "low_m": 6.73,
+      "high_m": 8.99,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-12",
+      "level_m": 7.86,
+      "low_m": 6.7,
+      "high_m": 8.97,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-13",
+      "level_m": 7.84,
+      "low_m": 6.66,
+      "high_m": 8.94,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-14",
+      "level_m": 7.81,
+      "low_m": 6.63,
+      "high_m": 8.92,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-15",
+      "level_m": 7.79,
+      "low_m": 6.6,
+      "high_m": 8.9,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-03-16",
+      "level_m": 7.76,
       "low_m": 6.57,
       "high_m": 8.88,
       "phase": "bajada"
      },
      {
-      "date": "2027-03-03",
-      "level_m": 7.63,
-      "low_m": 6.57,
-      "high_m": 8.85,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-04",
-      "level_m": 7.66,
-      "low_m": 6.56,
-      "high_m": 8.82,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-05",
-      "level_m": 7.63,
-      "low_m": 6.53,
-      "high_m": 8.78,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-06",
-      "level_m": 7.63,
-      "low_m": 6.51,
-      "high_m": 8.76,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-07",
-      "level_m": 7.62,
-      "low_m": 6.49,
-      "high_m": 8.73,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-08",
-      "level_m": 7.6,
-      "low_m": 6.46,
-      "high_m": 8.73,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-09",
-      "level_m": 7.59,
-      "low_m": 6.45,
-      "high_m": 8.74,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-10",
-      "level_m": 7.58,
-      "low_m": 6.42,
-      "high_m": 8.74,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-11",
-      "level_m": 7.62,
-      "low_m": 6.41,
-      "high_m": 8.74,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-12",
-      "level_m": 7.67,
-      "low_m": 6.39,
-      "high_m": 8.75,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-13",
-      "level_m": 7.71,
-      "low_m": 6.39,
-      "high_m": 8.76,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-14",
-      "level_m": 7.68,
-      "low_m": 6.35,
-      "high_m": 8.74,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-15",
-      "level_m": 7.67,
-      "low_m": 6.34,
-      "high_m": 8.73,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-03-16",
-      "level_m": 7.63,
-      "low_m": 6.3,
-      "high_m": 8.69,
-      "phase": "bajada"
-     },
-     {
       "date": "2027-03-17",
-      "level_m": 7.62,
-      "low_m": 6.29,
-      "high_m": 8.67,
+      "level_m": 7.74,
+      "low_m": 6.54,
+      "high_m": 8.86,
       "phase": "bajada"
      },
      {
       "date": "2027-03-18",
-      "level_m": 7.6,
-      "low_m": 6.31,
-      "high_m": 8.68,
+      "level_m": 7.71,
+      "low_m": 6.5,
+      "high_m": 8.84,
       "phase": "bajada"
      },
      {
       "date": "2027-03-19",
-      "level_m": 7.56,
-      "low_m": 6.28,
-      "high_m": 8.65,
+      "level_m": 7.69,
+      "low_m": 6.47,
+      "high_m": 8.82,
       "phase": "bajada"
      },
      {
       "date": "2027-03-20",
-      "level_m": 7.52,
-      "low_m": 6.25,
-      "high_m": 8.63,
+      "level_m": 7.66,
+      "low_m": 6.44,
+      "high_m": 8.8,
       "phase": "bajada"
      },
      {
       "date": "2027-03-21",
-      "level_m": 7.49,
-      "low_m": 6.22,
-      "high_m": 8.63,
+      "level_m": 7.63,
+      "low_m": 6.41,
+      "high_m": 8.78,
       "phase": "bajada"
      },
      {
       "date": "2027-03-22",
-      "level_m": 7.45,
-      "low_m": 6.2,
-      "high_m": 8.61,
+      "level_m": 7.61,
+      "low_m": 6.37,
+      "high_m": 8.76,
       "phase": "bajada"
      },
      {
       "date": "2027-03-23",
-      "level_m": 7.41,
-      "low_m": 6.2,
-      "high_m": 8.58,
+      "level_m": 7.58,
+      "low_m": 6.34,
+      "high_m": 8.74,
       "phase": "bajada"
      },
      {
       "date": "2027-03-24",
-      "level_m": 7.37,
-      "low_m": 6.17,
-      "high_m": 8.57,
+      "level_m": 7.56,
+      "low_m": 6.31,
+      "high_m": 8.72,
       "phase": "bajada"
      },
      {
       "date": "2027-03-25",
-      "level_m": 7.36,
-      "low_m": 6.16,
-      "high_m": 8.56,
+      "level_m": 7.53,
+      "low_m": 6.28,
+      "high_m": 8.7,
       "phase": "bajada"
      },
      {
       "date": "2027-03-26",
-      "level_m": 7.3,
-      "low_m": 6.13,
-      "high_m": 8.54,
+      "level_m": 7.51,
+      "low_m": 6.24,
+      "high_m": 8.68,
       "phase": "bajada"
      },
      {
       "date": "2027-03-27",
-      "level_m": 7.25,
-      "low_m": 6.1,
-      "high_m": 8.52,
+      "level_m": 7.48,
+      "low_m": 6.21,
+      "high_m": 8.66,
       "phase": "bajada"
      },
      {
       "date": "2027-03-28",
-      "level_m": 7.21,
-      "low_m": 6.08,
-      "high_m": 8.52,
+      "level_m": 7.46,
+      "low_m": 6.18,
+      "high_m": 8.64,
       "phase": "bajada"
      },
      {
       "date": "2027-03-29",
-      "level_m": 7.17,
-      "low_m": 6.04,
-      "high_m": 8.51,
+      "level_m": 7.46,
+      "low_m": 6.17,
+      "high_m": 8.65,
       "phase": "bajada"
      },
      {
       "date": "2027-03-30",
-      "level_m": 7.13,
-      "low_m": 6.01,
-      "high_m": 8.5,
+      "level_m": 7.46,
+      "low_m": 6.17,
+      "high_m": 8.66,
       "phase": "bajada"
      },
      {
       "date": "2027-03-31",
-      "level_m": 7.14,
-      "low_m": 6.01,
-      "high_m": 8.5,
+      "level_m": 7.46,
+      "low_m": 6.16,
+      "high_m": 8.67,
       "phase": "bajada"
      },
      {
       "date": "2027-04-01",
-      "level_m": 6.99,
-      "low_m": 5.93,
-      "high_m": 8.46,
+      "level_m": 7.47,
+      "low_m": 6.16,
+      "high_m": 8.68,
       "phase": "bajada"
      },
      {
       "date": "2027-04-02",
-      "level_m": 6.94,
-      "low_m": 5.9,
-      "high_m": 8.44,
+      "level_m": 7.47,
+      "low_m": 6.15,
+      "high_m": 8.69,
       "phase": "bajada"
      },
      {
       "date": "2027-04-03",
-      "level_m": 6.88,
-      "low_m": 5.85,
-      "high_m": 8.39,
+      "level_m": 7.47,
+      "low_m": 6.15,
+      "high_m": 8.7,
       "phase": "bajada"
      },
      {
       "date": "2027-04-04",
-      "level_m": 6.86,
-      "low_m": 5.83,
-      "high_m": 8.36,
+      "level_m": 7.48,
+      "low_m": 6.14,
+      "high_m": 8.71,
       "phase": "bajada"
      },
      {
       "date": "2027-04-05",
-      "level_m": 6.81,
-      "low_m": 5.8,
-      "high_m": 8.34,
+      "level_m": 7.48,
+      "low_m": 6.14,
+      "high_m": 8.72,
       "phase": "bajada"
      },
      {
       "date": "2027-04-06",
-      "level_m": 6.75,
-      "low_m": 5.76,
-      "high_m": 8.32,
+      "level_m": 7.48,
+      "low_m": 6.13,
+      "high_m": 8.72,
       "phase": "bajada"
      },
      {
       "date": "2027-04-07",
-      "level_m": 6.71,
-      "low_m": 5.73,
-      "high_m": 8.3,
+      "level_m": 7.49,
+      "low_m": 6.13,
+      "high_m": 8.73,
       "phase": "bajada"
      },
      {
       "date": "2027-04-08",
-      "level_m": 6.66,
-      "low_m": 5.69,
-      "high_m": 8.26,
+      "level_m": 7.49,
+      "low_m": 6.12,
+      "high_m": 8.74,
       "phase": "bajada"
      },
      {
       "date": "2027-04-09",
-      "level_m": 6.62,
-      "low_m": 5.66,
-      "high_m": 8.24,
+      "level_m": 7.49,
+      "low_m": 6.12,
+      "high_m": 8.75,
       "phase": "bajada"
      },
      {
       "date": "2027-04-10",
-      "level_m": 6.57,
-      "low_m": 5.62,
-      "high_m": 8.2,
+      "level_m": 7.49,
+      "low_m": 6.11,
+      "high_m": 8.76,
       "phase": "bajada"
      },
      {
       "date": "2027-04-11",
-      "level_m": 6.55,
-      "low_m": 5.6,
-      "high_m": 8.14,
+      "level_m": 7.5,
+      "low_m": 6.11,
+      "high_m": 8.77,
       "phase": "bajada"
      },
      {
       "date": "2027-04-12",
-      "level_m": 6.55,
-      "low_m": 5.6,
-      "high_m": 8.11,
+      "level_m": 7.5,
+      "low_m": 6.1,
+      "high_m": 8.78,
       "phase": "bajada"
      },
      {
       "date": "2027-04-13",
-      "level_m": 6.55,
-      "low_m": 5.58,
-      "high_m": 8.06,
+      "level_m": 7.5,
+      "low_m": 6.09,
+      "high_m": 8.79,
       "phase": "bajada"
      },
      {
       "date": "2027-04-14",
-      "level_m": 6.54,
-      "low_m": 5.57,
-      "high_m": 8.05,
+      "level_m": 7.51,
+      "low_m": 6.09,
+      "high_m": 8.8,
       "phase": "bajada"
      },
      {
       "date": "2027-04-15",
-      "level_m": 6.54,
-      "low_m": 5.56,
-      "high_m": 8.04,
+      "level_m": 7.51,
+      "low_m": 6.08,
+      "high_m": 8.81,
       "phase": "bajada"
      },
      {
       "date": "2027-04-16",
-      "level_m": 6.58,
-      "low_m": 5.56,
-      "high_m": 8.02,
+      "level_m": 7.51,
+      "low_m": 6.08,
+      "high_m": 8.82,
       "phase": "bajada"
      },
      {
       "date": "2027-04-17",
-      "level_m": 6.6,
-      "low_m": 5.55,
-      "high_m": 8.01,
+      "level_m": 7.51,
+      "low_m": 6.07,
+      "high_m": 8.83,
       "phase": "bajada"
      },
      {
       "date": "2027-04-18",
-      "level_m": 6.62,
-      "low_m": 5.53,
-      "high_m": 8.0,
+      "level_m": 7.52,
+      "low_m": 6.06,
+      "high_m": 8.84,
       "phase": "bajada"
      },
      {
       "date": "2027-04-19",
-      "level_m": 6.7,
-      "low_m": 5.55,
-      "high_m": 7.98,
+      "level_m": 7.52,
+      "low_m": 6.06,
+      "high_m": 8.85,
       "phase": "bajada"
      },
      {
       "date": "2027-04-20",
-      "level_m": 6.72,
-      "low_m": 5.52,
-      "high_m": 7.96,
+      "level_m": 7.52,
+      "low_m": 6.05,
+      "high_m": 8.86,
       "phase": "bajada"
      },
      {
       "date": "2027-04-21",
-      "level_m": 6.72,
-      "low_m": 5.66,
-      "high_m": 7.94,
+      "level_m": 7.53,
+      "low_m": 6.05,
+      "high_m": 8.87,
       "phase": "bajada"
      },
      {
       "date": "2027-04-22",
-      "level_m": 6.73,
-      "low_m": 5.63,
-      "high_m": 7.89,
+      "level_m": 7.53,
+      "low_m": 6.04,
+      "high_m": 8.88,
       "phase": "bajada"
      },
      {
       "date": "2027-04-23",
-      "level_m": 6.75,
-      "low_m": 5.62,
-      "high_m": 7.86,
+      "level_m": 7.53,
+      "low_m": 6.03,
+      "high_m": 8.89,
       "phase": "bajada"
      },
      {
       "date": "2027-04-24",
-      "level_m": 6.79,
-      "low_m": 5.42,
-      "high_m": 7.85,
+      "level_m": 7.54,
+      "low_m": 6.03,
+      "high_m": 8.9,
       "phase": "bajada"
      },
      {
       "date": "2027-04-25",
-      "level_m": 6.86,
-      "low_m": 5.42,
-      "high_m": 7.86,
+      "level_m": 7.54,
+      "low_m": 6.02,
+      "high_m": 8.91,
       "phase": "bajada"
      },
      {
       "date": "2027-04-26",
-      "level_m": 6.9,
-      "low_m": 5.4,
-      "high_m": 7.87,
+      "level_m": 7.54,
+      "low_m": 6.02,
+      "high_m": 8.92,
       "phase": "bajada"
      },
      {
       "date": "2027-04-27",
-      "level_m": 6.89,
-      "low_m": 5.39,
-      "high_m": 7.84,
+      "level_m": 7.54,
+      "low_m": 6.01,
+      "high_m": 8.93,
       "phase": "bajada"
      },
      {
       "date": "2027-04-28",
-      "level_m": 6.78,
-      "low_m": 5.32,
-      "high_m": 7.75,
+      "level_m": 7.44,
+      "low_m": 5.9,
+      "high_m": 8.82,
       "phase": "bajada"
      },
      {
       "date": "2027-04-29",
-      "level_m": 6.74,
-      "low_m": 5.21,
-      "high_m": 7.71,
+      "level_m": 7.4,
+      "low_m": 5.86,
+      "high_m": 8.78,
       "phase": "bajada"
      },
      {
       "date": "2027-04-30",
-      "level_m": 6.67,
-      "low_m": 5.13,
-      "high_m": 7.75,
+      "level_m": 7.33,
+      "low_m": 5.79,
+      "high_m": 8.72,
       "phase": "bajada"
      },
      {
       "date": "2027-05-01",
-      "level_m": 6.56,
-      "low_m": 5.07,
-      "high_m": 7.71,
+      "level_m": 7.22,
+      "low_m": 5.68,
+      "high_m": 8.61,
       "phase": "bajada"
      },
      {
       "date": "2027-05-02",
-      "level_m": 6.7,
-      "low_m": 5.05,
-      "high_m": 7.74,
+      "level_m": 7.35,
+      "low_m": 5.82,
+      "high_m": 8.74,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-03",
+      "level_m": 7.63,
+      "low_m": 6.09,
+      "high_m": 9.01,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-04",
+      "level_m": 7.53,
+      "low_m": 6.0,
+      "high_m": 8.92,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-05",
+      "level_m": 7.6,
+      "low_m": 6.06,
+      "high_m": 8.99,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-06",
+      "level_m": 7.65,
+      "low_m": 6.12,
+      "high_m": 9.04,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-07",
+      "level_m": 7.59,
+      "low_m": 6.05,
+      "high_m": 8.97,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-08",
+      "level_m": 7.55,
+      "low_m": 6.01,
+      "high_m": 8.94,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-09",
+      "level_m": 7.43,
+      "low_m": 5.9,
+      "high_m": 8.82,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-10",
+      "level_m": 7.43,
+      "low_m": 5.9,
+      "high_m": 8.82,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-11",
+      "level_m": 7.37,
+      "low_m": 5.83,
+      "high_m": 8.75,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-12",
+      "level_m": 7.31,
+      "low_m": 5.78,
+      "high_m": 8.7,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-13",
+      "level_m": 7.28,
+      "low_m": 5.74,
+      "high_m": 8.66,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-14",
+      "level_m": 7.28,
+      "low_m": 5.74,
+      "high_m": 8.66,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-15",
+      "level_m": 7.28,
+      "low_m": 5.74,
+      "high_m": 8.66,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-16",
+      "level_m": 7.25,
+      "low_m": 5.72,
+      "high_m": 8.64,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-17",
+      "level_m": 7.25,
+      "low_m": 5.72,
+      "high_m": 8.64,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-18",
+      "level_m": 7.25,
+      "low_m": 5.72,
+      "high_m": 8.64,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-19",
+      "level_m": 7.24,
+      "low_m": 5.71,
+      "high_m": 8.63,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-20",
+      "level_m": 7.29,
+      "low_m": 5.75,
+      "high_m": 8.68,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-21",
+      "level_m": 7.4,
+      "low_m": 5.86,
+      "high_m": 8.79,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-22",
+      "level_m": 7.48,
+      "low_m": 5.95,
+      "high_m": 8.87,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-23",
+      "level_m": 7.53,
+      "low_m": 5.99,
+      "high_m": 8.91,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-24",
+      "level_m": 7.59,
+      "low_m": 6.05,
+      "high_m": 8.97,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-25",
+      "level_m": 7.64,
+      "low_m": 6.1,
+      "high_m": 9.03,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-26",
+      "level_m": 7.7,
+      "low_m": 6.17,
+      "high_m": 9.09,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-27",
+      "level_m": 7.77,
+      "low_m": 6.23,
+      "high_m": 9.15,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-28",
+      "level_m": 7.81,
+      "low_m": 6.27,
+      "high_m": 9.19,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-29",
+      "level_m": 7.84,
+      "low_m": 6.31,
+      "high_m": 9.23,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-30",
+      "level_m": 7.87,
+      "low_m": 6.34,
+      "high_m": 9.26,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-05-31",
+      "level_m": 7.87,
+      "low_m": 6.34,
+      "high_m": 9.26,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-01",
+      "level_m": 7.84,
+      "low_m": 6.31,
+      "high_m": 9.23,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-02",
+      "level_m": 7.84,
+      "low_m": 6.31,
+      "high_m": 9.23,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-03",
+      "level_m": 7.82,
+      "low_m": 6.28,
+      "high_m": 9.21,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-04",
+      "level_m": 7.79,
+      "low_m": 6.26,
+      "high_m": 9.18,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-05",
+      "level_m": 7.77,
+      "low_m": 6.23,
+      "high_m": 9.15,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-06",
+      "level_m": 7.72,
+      "low_m": 6.18,
+      "high_m": 9.1,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-07",
+      "level_m": 7.7,
+      "low_m": 6.17,
+      "high_m": 9.09,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-08",
+      "level_m": 7.68,
+      "low_m": 6.14,
+      "high_m": 9.06,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-09",
+      "level_m": 7.68,
+      "low_m": 6.14,
+      "high_m": 9.06,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-10",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-11",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-12",
+      "level_m": 7.65,
+      "low_m": 6.12,
+      "high_m": 9.04,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-13",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-14",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-15",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-16",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-17",
+      "level_m": 7.66,
+      "low_m": 6.13,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-18",
+      "level_m": 7.65,
+      "low_m": 6.12,
+      "high_m": 9.04,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-19",
+      "level_m": 7.64,
+      "low_m": 6.1,
+      "high_m": 9.03,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-20",
+      "level_m": 7.61,
+      "low_m": 6.08,
+      "high_m": 9.0,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-21",
+      "level_m": 7.57,
+      "low_m": 6.04,
+      "high_m": 8.96,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-22",
+      "level_m": 7.52,
+      "low_m": 5.99,
+      "high_m": 8.91,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-23",
+      "level_m": 7.48,
+      "low_m": 5.95,
+      "high_m": 8.87,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-24",
+      "level_m": 7.42,
+      "low_m": 5.88,
+      "high_m": 8.81,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-25",
+      "level_m": 7.35,
+      "low_m": 5.82,
+      "high_m": 8.74,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-26",
+      "level_m": 7.3,
+      "low_m": 5.77,
+      "high_m": 8.69,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-27",
+      "level_m": 7.22,
+      "low_m": 5.69,
+      "high_m": 8.61,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-28",
+      "level_m": 7.16,
+      "low_m": 5.63,
+      "high_m": 8.55,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-29",
+      "level_m": 7.1,
+      "low_m": 5.56,
+      "high_m": 8.48,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-06-30",
+      "level_m": 7.02,
+      "low_m": 5.48,
+      "high_m": 8.41,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-01",
+      "level_m": 6.95,
+      "low_m": 5.42,
+      "high_m": 8.34,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-02",
+      "level_m": 6.89,
+      "low_m": 5.35,
+      "high_m": 8.28,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-03",
+      "level_m": 6.84,
+      "low_m": 5.3,
+      "high_m": 8.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-04",
+      "level_m": 6.79,
+      "low_m": 5.25,
+      "high_m": 8.17,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-05",
+      "level_m": 6.72,
+      "low_m": 5.19,
+      "high_m": 8.11,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-06",
+      "level_m": 6.67,
+      "low_m": 5.13,
+      "high_m": 8.06,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-07",
+      "level_m": 6.62,
+      "low_m": 5.08,
+      "high_m": 8.01,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-08",
+      "level_m": 6.58,
+      "low_m": 5.04,
+      "high_m": 7.97,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-09",
+      "level_m": 6.49,
+      "low_m": 4.95,
+      "high_m": 7.88,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-10",
+      "level_m": 6.45,
+      "low_m": 4.92,
+      "high_m": 7.84,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-11",
+      "level_m": 6.38,
+      "low_m": 4.85,
+      "high_m": 7.77,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-12",
+      "level_m": 6.36,
+      "low_m": 4.83,
+      "high_m": 7.75,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-13",
+      "level_m": 6.24,
+      "low_m": 4.71,
+      "high_m": 7.63,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-14",
+      "level_m": 6.22,
+      "low_m": 4.68,
+      "high_m": 7.61,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-15",
+      "level_m": 6.19,
+      "low_m": 4.66,
+      "high_m": 7.58,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-16",
+      "level_m": 6.14,
+      "low_m": 4.61,
+      "high_m": 7.53,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-17",
+      "level_m": 6.07,
+      "low_m": 4.53,
+      "high_m": 7.46,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-18",
+      "level_m": 6.0,
+      "low_m": 4.46,
+      "high_m": 7.39,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-19",
+      "level_m": 5.91,
+      "low_m": 4.38,
+      "high_m": 7.3,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-20",
+      "level_m": 5.84,
+      "low_m": 4.31,
+      "high_m": 7.23,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-21",
+      "level_m": 5.82,
+      "low_m": 4.28,
+      "high_m": 7.2,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-22",
+      "level_m": 5.71,
+      "low_m": 4.18,
+      "high_m": 7.1,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-23",
+      "level_m": 5.69,
+      "low_m": 4.15,
+      "high_m": 7.08,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-24",
+      "level_m": 5.58,
+      "low_m": 4.05,
+      "high_m": 6.97,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-25",
+      "level_m": 5.52,
+      "low_m": 3.99,
+      "high_m": 6.91,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-26",
+      "level_m": 5.47,
+      "low_m": 3.93,
+      "high_m": 6.86,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-27",
+      "level_m": 5.44,
+      "low_m": 3.91,
+      "high_m": 6.83,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-28",
+      "level_m": 5.38,
+      "low_m": 3.84,
+      "high_m": 6.77,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-29",
+      "level_m": 5.34,
+      "low_m": 3.8,
+      "high_m": 6.73,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-30",
+      "level_m": 5.25,
+      "low_m": 3.71,
+      "high_m": 6.64,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-07-31",
+      "level_m": 5.22,
+      "low_m": 3.69,
+      "high_m": 6.61,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-01",
+      "level_m": 5.22,
+      "low_m": 3.68,
+      "high_m": 6.61,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-02",
+      "level_m": 5.19,
+      "low_m": 3.65,
+      "high_m": 6.57,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-03",
+      "level_m": 5.17,
+      "low_m": 3.63,
+      "high_m": 6.55,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-04",
+      "level_m": 5.13,
+      "low_m": 3.6,
+      "high_m": 6.52,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-05",
+      "level_m": 5.11,
+      "low_m": 3.57,
+      "high_m": 6.5,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-06",
+      "level_m": 5.09,
+      "low_m": 3.55,
+      "high_m": 6.48,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-07",
+      "level_m": 5.06,
+      "low_m": 3.52,
+      "high_m": 6.45,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-08",
+      "level_m": 5.08,
+      "low_m": 3.54,
+      "high_m": 6.47,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-09",
+      "level_m": 5.09,
+      "low_m": 3.56,
+      "high_m": 6.48,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-10",
+      "level_m": 5.13,
+      "low_m": 3.6,
+      "high_m": 6.52,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-11",
+      "level_m": 5.19,
+      "low_m": 3.65,
+      "high_m": 6.58,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-12",
+      "level_m": 5.27,
+      "low_m": 3.74,
+      "high_m": 6.66,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-13",
+      "level_m": 5.32,
+      "low_m": 3.78,
+      "high_m": 6.71,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-14",
+      "level_m": 5.37,
+      "low_m": 3.84,
+      "high_m": 6.76,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-15",
+      "level_m": 5.37,
+      "low_m": 3.84,
+      "high_m": 6.76,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-16",
+      "level_m": 5.36,
+      "low_m": 3.82,
+      "high_m": 6.74,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-17",
+      "level_m": 5.35,
+      "low_m": 3.82,
+      "high_m": 6.74,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-18",
+      "level_m": 5.34,
+      "low_m": 3.81,
+      "high_m": 6.73,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-19",
+      "level_m": 5.34,
+      "low_m": 3.8,
+      "high_m": 6.72,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-20",
+      "level_m": 5.3,
+      "low_m": 3.77,
+      "high_m": 6.69,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-21",
+      "level_m": 5.28,
+      "low_m": 3.74,
+      "high_m": 6.67,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-22",
+      "level_m": 5.08,
+      "low_m": 3.55,
+      "high_m": 6.47,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-23",
+      "level_m": 5.07,
+      "low_m": 3.54,
+      "high_m": 6.46,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-24",
+      "level_m": 5.05,
+      "low_m": 3.51,
+      "high_m": 6.44,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-08-25",
+      "level_m": 5.02,
+      "low_m": 3.49,
+      "high_m": 6.41,
       "phase": "bajada"
      }
     ],
@@ -5907,7 +7119,44 @@
      "level_m": 2.98,
      "source": "estimacion"
     }
-   ]
+   ],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río puede crecer unos 28 cm más, porque sus afluentes juntaron 730 mm de lluvia desde el 1 de octubre, contra 435 normales. Desde el 7 de enero bajaría unos 6 cm por día. Desde el 28 de enero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Por qué está tan alto",
+      "text": "En 7 días subió 74 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 80 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 24 mm en el Pantanal (menos que lo normal: 47 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 23 de enero; con la lluvia típica de El Niño, el 23 de enero; con mucha lluvia, el 24 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 34 días (la mitad de las veces fue menos y la mitad más, en 15 crecidas). Sin El Niño llevó 48 días, en 16 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 97 cm más bajo; 1997, 282 cm más bajo; 1982, 52 cm más bajo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 22 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 20 días. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": null,
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 1 a 5 días en llegar a Clorinda, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Clorinda no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto) y Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary, Apa, Aquidabán, Ypané y Jejuí y Alto Paraguay y Pantanal."
+   }
   },
   {
    "id": "asuncion",
@@ -5931,13 +7180,20 @@
      "level_m": 9.45
     },
     "minus_1m": {
-     "early": "2027-01-23",
-     "mid": "2027-01-27",
-     "late": "2027-02-06"
+     "early": "2027-01-15",
+     "mid": "2027-01-22",
+     "late": "2027-02-12",
+     "scenarios": {
+      "poca": "2027-01-22",
+      "normal": "2027-01-22",
+      "mucha": "2027-01-23"
+     },
+     "back_above": null
     },
     "below_evac": null,
     "cases": 8,
     "rebound_cases": 0,
+    "rain_weight": 1.0,
     "examples": [
      {
       "year": "1983",
@@ -6009,240 +7265,282 @@
      },
      {
       "date": "2027-01-04",
-      "level_m": 9.45,
-      "low_m": 8.54,
-      "high_m": 10.36,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-05",
       "level_m": 9.42,
       "low_m": 8.51,
       "high_m": 10.33,
       "phase": "meseta"
      },
      {
+      "date": "2027-01-05",
+      "level_m": 9.39,
+      "low_m": 8.48,
+      "high_m": 10.3,
+      "phase": "meseta"
+     },
+     {
       "date": "2027-01-06",
-      "level_m": 9.41,
-      "low_m": 8.5,
-      "high_m": 10.32,
+      "level_m": 9.36,
+      "low_m": 8.45,
+      "high_m": 10.27,
       "phase": "meseta"
      },
      {
       "date": "2027-01-07",
-      "level_m": 9.39,
-      "low_m": 8.48,
-      "high_m": 10.3,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-08",
-      "level_m": 9.39,
-      "low_m": 8.48,
-      "high_m": 10.3,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-09",
-      "level_m": 9.37,
-      "low_m": 8.46,
-      "high_m": 10.28,
-      "phase": "meseta"
-     },
-     {
-      "date": "2027-01-10",
       "level_m": 9.34,
-      "low_m": 8.42,
+      "low_m": 8.43,
       "high_m": 10.25,
       "phase": "bajada"
      },
      {
+      "date": "2027-01-08",
+      "level_m": 9.31,
+      "low_m": 8.4,
+      "high_m": 10.22,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-09",
+      "level_m": 9.28,
+      "low_m": 8.37,
+      "high_m": 10.19,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-10",
+      "level_m": 9.25,
+      "low_m": 8.34,
+      "high_m": 10.16,
+      "phase": "bajada"
+     },
+     {
       "date": "2027-01-11",
-      "level_m": 9.26,
-      "low_m": 8.35,
-      "high_m": 10.18,
+      "level_m": 9.18,
+      "low_m": 8.27,
+      "high_m": 10.09,
       "phase": "bajada"
      },
      {
       "date": "2027-01-12",
-      "level_m": 9.23,
-      "low_m": 8.32,
-      "high_m": 10.15,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-13",
-      "level_m": 9.18,
-      "low_m": 8.27,
-      "high_m": 10.1,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-14",
-      "level_m": 9.12,
-      "low_m": 8.21,
-      "high_m": 10.05,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-15",
-      "level_m": 9.09,
-      "low_m": 8.18,
+      "level_m": 9.11,
+      "low_m": 8.2,
       "high_m": 10.02,
       "phase": "bajada"
      },
      {
+      "date": "2027-01-13",
+      "level_m": 9.04,
+      "low_m": 8.13,
+      "high_m": 9.95,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-14",
+      "level_m": 8.97,
+      "low_m": 8.06,
+      "high_m": 9.88,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-15",
+      "level_m": 8.89,
+      "low_m": 7.98,
+      "high_m": 9.8,
+      "phase": "bajada"
+     },
+     {
       "date": "2027-01-16",
-      "level_m": 9.03,
-      "low_m": 8.12,
-      "high_m": 9.97,
+      "level_m": 8.82,
+      "low_m": 7.91,
+      "high_m": 9.73,
       "phase": "bajada"
      },
      {
       "date": "2027-01-17",
-      "level_m": 8.97,
-      "low_m": 8.06,
-      "high_m": 9.92,
+      "level_m": 8.75,
+      "low_m": 7.84,
+      "high_m": 9.66,
       "phase": "bajada"
      },
      {
       "date": "2027-01-18",
-      "level_m": 8.89,
-      "low_m": 7.98,
-      "high_m": 9.85,
+      "level_m": 8.69,
+      "low_m": 7.78,
+      "high_m": 9.6,
       "phase": "bajada"
      },
      {
       "date": "2027-01-19",
-      "level_m": 8.87,
-      "low_m": 7.94,
-      "high_m": 9.83,
+      "level_m": 8.63,
+      "low_m": 7.72,
+      "high_m": 9.54,
       "phase": "bajada"
      },
      {
       "date": "2027-01-20",
-      "level_m": 8.79,
-      "low_m": 7.87,
-      "high_m": 9.77,
+      "level_m": 8.57,
+      "low_m": 7.66,
+      "high_m": 9.48,
       "phase": "bajada"
      },
      {
       "date": "2027-01-21",
-      "level_m": 8.74,
-      "low_m": 7.82,
-      "high_m": 9.71,
+      "level_m": 8.51,
+      "low_m": 7.6,
+      "high_m": 9.42,
       "phase": "bajada"
      },
      {
       "date": "2027-01-22",
-      "level_m": 8.71,
-      "low_m": 7.77,
-      "high_m": 9.67,
+      "level_m": 8.45,
+      "low_m": 7.54,
+      "high_m": 9.36,
       "phase": "bajada"
      },
      {
       "date": "2027-01-23",
-      "level_m": 8.64,
-      "low_m": 7.7,
-      "high_m": 9.62,
+      "level_m": 8.39,
+      "low_m": 7.48,
+      "high_m": 9.3,
       "phase": "bajada"
      },
      {
       "date": "2027-01-24",
-      "level_m": 8.54,
-      "low_m": 7.61,
-      "high_m": 9.55,
+      "level_m": 8.33,
+      "low_m": 7.41,
+      "high_m": 9.24,
       "phase": "bajada"
      },
      {
       "date": "2027-01-25",
-      "level_m": 8.48,
-      "low_m": 7.55,
-      "high_m": 9.49,
+      "level_m": 8.27,
+      "low_m": 7.35,
+      "high_m": 9.18,
       "phase": "bajada"
      },
      {
       "date": "2027-01-26",
-      "level_m": 8.46,
-      "low_m": 7.51,
-      "high_m": 9.47,
+      "level_m": 8.21,
+      "low_m": 7.29,
+      "high_m": 9.12,
       "phase": "bajada"
      },
      {
       "date": "2027-01-27",
-      "level_m": 8.41,
-      "low_m": 7.44,
-      "high_m": 9.43,
+      "level_m": 8.19,
+      "low_m": 7.27,
+      "high_m": 9.1,
       "phase": "bajada"
      },
      {
       "date": "2027-01-28",
-      "level_m": 8.37,
-      "low_m": 7.41,
-      "high_m": 9.39,
+      "level_m": 8.17,
+      "low_m": 7.25,
+      "high_m": 9.08,
       "phase": "bajada"
      },
      {
       "date": "2027-01-29",
-      "level_m": 8.32,
-      "low_m": 7.37,
-      "high_m": 9.34,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-30",
-      "level_m": 8.25,
-      "low_m": 7.31,
-      "high_m": 9.28,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-01-31",
-      "level_m": 8.18,
-      "low_m": 7.24,
-      "high_m": 9.21,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-01",
-      "level_m": 8.12,
-      "low_m": 7.18,
-      "high_m": 9.16,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-02",
-      "level_m": 8.09,
-      "low_m": 7.14,
-      "high_m": 9.13,
-      "phase": "bajada"
-     },
-     {
-      "date": "2027-02-03",
-      "level_m": 8.01,
-      "low_m": 7.06,
+      "level_m": 8.15,
+      "low_m": 7.23,
       "high_m": 9.06,
       "phase": "bajada"
      },
      {
-      "date": "2027-02-04",
-      "level_m": 7.96,
-      "low_m": 7.0,
+      "date": "2027-01-30",
+      "level_m": 8.13,
+      "low_m": 7.21,
+      "high_m": 9.05,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-01-31",
+      "level_m": 8.11,
+      "low_m": 7.18,
+      "high_m": 9.03,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-01",
+      "level_m": 8.09,
+      "low_m": 7.16,
       "high_m": 9.01,
       "phase": "bajada"
      },
      {
+      "date": "2027-02-02",
+      "level_m": 8.07,
+      "low_m": 7.14,
+      "high_m": 8.99,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-03",
+      "level_m": 8.05,
+      "low_m": 7.11,
+      "high_m": 8.98,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-04",
+      "level_m": 8.03,
+      "low_m": 7.09,
+      "high_m": 8.96,
+      "phase": "bajada"
+     },
+     {
       "date": "2027-02-05",
-      "level_m": 8.0,
-      "low_m": 7.03,
-      "high_m": 9.02,
+      "level_m": 8.01,
+      "low_m": 7.07,
+      "high_m": 8.94,
       "phase": "bajada"
      },
      {
       "date": "2027-02-06",
-      "level_m": 8.03,
-      "low_m": 7.07,
-      "high_m": 9.02,
+      "level_m": 7.99,
+      "low_m": 7.04,
+      "high_m": 8.93,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-07",
+      "level_m": 7.97,
+      "low_m": 7.02,
+      "high_m": 8.91,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-08",
+      "level_m": 7.95,
+      "low_m": 6.99,
+      "high_m": 8.89,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-09",
+      "level_m": 7.93,
+      "low_m": 6.97,
+      "high_m": 8.88,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-10",
+      "level_m": 7.91,
+      "low_m": 6.94,
+      "high_m": 8.86,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-11",
+      "level_m": 7.9,
+      "low_m": 6.93,
+      "high_m": 8.86,
+      "phase": "bajada"
+     },
+     {
+      "date": "2027-02-12",
+      "level_m": 7.9,
+      "low_m": 6.92,
+      "high_m": 8.86,
       "phase": "bajada"
      }
     ],
@@ -6257,9 +7555,741 @@
    },
    "ina": null,
    "outlook": null,
-   "references": []
+   "references": [],
+   "why": {
+    "curve": [
+     {
+      "title": "En resumen",
+      "text": "El río puede crecer unos 28 cm más, porque sus afluentes juntaron 730 mm de lluvia desde el 1 de octubre, contra 435 normales. Desde el 6 de enero bajaría unos 6 cm por día. Desde el 27 de enero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Por qué está tan alto",
+      "text": "En 7 días subió 91 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
+      "kind": "api"
+     },
+     {
+      "title": "Lo que falta caer",
+      "text": "Para los próximos 7 días se esperan 80 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 24 mm en el Pantanal (menos que lo normal: 47 mm).",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué puede cambiar la fecha",
+      "text": "El primer metro lo bajaría así: con poca lluvia, el 22 de enero; con la lluvia típica de El Niño, el 22 de enero; con mucha lluvia, el 23 de enero.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Qué dice la historia",
+      "text": "Con El Niño, bajar el primer metro llevó 34 días (la mitad de las veces fue menos y la mitad más, en 15 crecidas). Sin El Niño llevó 48 días, en 16 crecidas. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: 2015, 97 cm más bajo; 1997, 282 cm más bajo; 1982, 52 cm más bajo. Son datos de Clorinda, el puerto cercano con más años medidos.",
+      "kind": "estimacion"
+     },
+     {
+      "title": "Cuánto creerle",
+      "text": "Probamos la cuenta con 22 crecidas pasadas como si no supiéramos el final. La fecha de salida de evacuación falló en promedio 20 días. Por eso damos un rango y no un día fijo.",
+      "kind": "estimacion"
+     }
+    ],
+    "upstream": null,
+    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 1 a 5 días en llegar a Asunción, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Asunción no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto) y Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary, Apa, Aquidabán, Ypané y Jejuí y Alto Paraguay y Pantanal."
+   }
   }
  ],
+ "basin": {
+  "groups": {
+   "paraguay_medio": {
+    "from": "2026-10-01",
+    "mm": 730,
+    "normal_mm": 435,
+    "ratio": 1.68,
+    "rank": 1,
+    "years": 46,
+    "next_highest": [
+     673,
+     2015
+    ],
+    "next": {
+     "mm": 80,
+     "normal_mm": 40,
+     "ratio": 2.0,
+     "days": 7
+    }
+   },
+   "pantanal": {
+    "from": "2026-10-01",
+    "mm": 361,
+    "normal_mm": 417,
+    "ratio": 0.87,
+    "rank": 32,
+    "years": 46,
+    "next_highest": [
+     618,
+     2001
+    ],
+    "next": {
+     "mm": 24,
+     "normal_mm": 47,
+     "ratio": 0.52,
+     "days": 7
+    }
+   },
+   "andes": {
+    "from": "2026-10-01",
+    "mm": 337,
+    "normal_mm": 267,
+    "ratio": 1.26,
+    "rank": 13,
+    "years": 46,
+    "next_highest": [
+     488,
+     1987
+    ],
+    "next": {
+     "mm": 106,
+     "normal_mm": 38,
+     "ratio": 2.8,
+     "days": 7
+    }
+   },
+   "parana_medio": {
+    "from": "2026-10-01",
+    "mm": 733,
+    "normal_mm": 475,
+    "ratio": 1.54,
+    "rank": 2,
+    "years": 46,
+    "next_highest": [
+     761,
+     1982
+    ],
+    "next": {
+     "mm": 39,
+     "normal_mm": 42,
+     "ratio": 0.93,
+     "days": 7
+    }
+   },
+   "parana_alto": {
+    "from": "2026-10-01",
+    "mm": 437,
+    "normal_mm": 479,
+    "ratio": 0.91,
+    "rank": 32,
+    "years": 46,
+    "next_highest": [
+     740,
+     1981
+    ],
+    "next": {
+     "mm": 19,
+     "normal_mm": 63,
+     "ratio": 0.3,
+     "days": 7
+    }
+   }
+  },
+  "tributaries": [
+   {
+    "id": "paranaiba",
+    "name": "Paranaíba",
+    "river": "parana",
+    "area_km2": 222000,
+    "last30": {
+     "mm": 123,
+     "normal_mm": 220,
+     "ratio": 0.56,
+     "rank": 45,
+     "years": 46
+    },
+    "next7": {
+     "mm": 21,
+     "normal_mm": 64,
+     "ratio": 0.32
+    },
+    "flow_m3s": 1437,
+    "flow_d7_m3s": 266,
+    "flow_at": "2026-12-27T00:00-03:00",
+    "contribution": "más"
+   },
+   {
+    "id": "grande",
+    "name": "Grande",
+    "river": "parana",
+    "area_km2": 143000,
+    "last30": {
+     "mm": 206,
+     "normal_mm": 220,
+     "ratio": 0.93,
+     "rank": 31,
+     "years": 46
+    },
+    "next7": {
+     "mm": 18,
+     "normal_mm": 68,
+     "ratio": 0.26
+    },
+    "flow_m3s": 1707,
+    "flow_d7_m3s": -711,
+    "flow_at": "2026-12-27T00:00-03:00",
+    "contribution": "menos"
+   },
+   {
+    "id": "tiete",
+    "name": "Tietê",
+    "river": "parana",
+    "area_km2": 72000,
+    "last30": {
+     "mm": 186,
+     "normal_mm": 174,
+     "ratio": 1.07,
+     "rank": 17,
+     "years": 46
+    },
+    "next7": {
+     "mm": 18,
+     "normal_mm": 51,
+     "ratio": 0.34
+    },
+    "flow_m3s": 952,
+    "flow_d7_m3s": -4055,
+    "flow_at": "2026-12-27T00:00-03:00",
+    "contribution": "menos"
+   },
+   {
+    "id": "paranapanema",
+    "name": "Paranapanema",
+    "river": "parana",
+    "area_km2": 106000,
+    "last30": {
+     "mm": 190,
+     "normal_mm": 155,
+     "ratio": 1.23,
+     "rank": 12,
+     "years": 46
+    },
+    "next7": {
+     "mm": 24,
+     "normal_mm": 44,
+     "ratio": 0.55
+    },
+    "flow_m3s": 3174,
+    "flow_d7_m3s": -406,
+    "flow_at": "2026-12-27T00:00-03:00",
+    "contribution": "menos"
+   },
+   {
+    "id": "ivai_piquiri",
+    "name": "Ivaí y Piquirí",
+    "river": "parana",
+    "area_km2": 60000,
+    "last30": {
+     "mm": 271,
+     "normal_mm": 164,
+     "ratio": 1.65,
+     "rank": 3,
+     "years": 46
+    },
+    "next7": {
+     "mm": 34,
+     "normal_mm": 43,
+     "ratio": 0.79
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "menos"
+   },
+   {
+    "id": "iguazu",
+    "name": "Iguazú",
+    "river": "parana",
+    "area_km2": 67000,
+    "last30": {
+     "mm": 264,
+     "normal_mm": 156,
+     "ratio": 1.7,
+     "rank": 6,
+     "years": 46
+    },
+    "next7": {
+     "mm": 48,
+     "normal_mm": 42,
+     "ratio": 1.15
+    },
+    "flow_m3s": 1448,
+    "flow_d7_m3s": -2680,
+    "flow_at": "2026-12-27T00:00-03:00",
+    "contribution": "menos"
+   },
+   {
+    "id": "misiones",
+    "name": "Misiones y este de Paraguay",
+    "river": "parana",
+    "area_km2": 80000,
+    "last30": {
+     "mm": 376,
+     "normal_mm": 170,
+     "ratio": 2.21,
+     "rank": 1,
+     "years": 46
+    },
+    "next7": {
+     "mm": 55,
+     "normal_mm": 39,
+     "ratio": 1.44
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "menos"
+   },
+   {
+    "id": "pantanal",
+    "name": "Alto Paraguay y Pantanal",
+    "river": "paraguay",
+    "area_km2": 370000,
+    "last30": {
+     "mm": 129,
+     "normal_mm": 171,
+     "ratio": 0.75,
+     "rank": 40,
+     "years": 46
+    },
+    "next7": {
+     "mm": 24,
+     "normal_mm": 47,
+     "ratio": 0.52
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "menos"
+   },
+   {
+    "id": "norte_paraguay",
+    "name": "Apa, Aquidabán, Ypané y Jejuí",
+    "river": "paraguay",
+    "area_km2": 60000,
+    "last30": {
+     "mm": 204,
+     "normal_mm": 157,
+     "ratio": 1.3,
+     "rank": 9,
+     "years": 46
+    },
+    "next7": {
+     "mm": 44,
+     "normal_mm": 45,
+     "ratio": 0.97
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "menos"
+   },
+   {
+    "id": "chaco",
+    "name": "Chaco",
+    "river": "paraguay",
+    "area_km2": 150000,
+    "last30": {
+     "mm": 228,
+     "normal_mm": 137,
+     "ratio": 1.67,
+     "rank": 3,
+     "years": 46
+    },
+    "next7": {
+     "mm": 99,
+     "normal_mm": 40,
+     "ratio": 2.49
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "igual"
+   },
+   {
+    "id": "asuncion_central",
+    "name": "Centro de Paraguay (Manduvirá)",
+    "river": "paraguay",
+    "area_km2": 30000,
+    "last30": {
+     "mm": 568,
+     "normal_mm": 168,
+     "ratio": 3.38,
+     "rank": 1,
+     "years": 46
+    },
+    "next7": {
+     "mm": 71,
+     "normal_mm": 36,
+     "ratio": 1.96
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "más"
+   },
+   {
+    "id": "tebicuary",
+    "name": "Tebicuary",
+    "river": "paraguay",
+    "area_km2": 28000,
+    "last30": {
+     "mm": 474,
+     "normal_mm": 158,
+     "ratio": 3.0,
+     "rank": 1,
+     "years": 46
+    },
+    "next7": {
+     "mm": 64,
+     "normal_mm": 34,
+     "ratio": 1.86
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "menos"
+   },
+   {
+    "id": "pilcomayo",
+    "name": "Pilcomayo (alto)",
+    "river": "paraguay",
+    "area_km2": 90000,
+    "last30": {
+     "mm": 176,
+     "normal_mm": 111,
+     "ratio": 1.58,
+     "rank": 9,
+     "years": 46
+    },
+    "next7": {
+     "mm": 105,
+     "normal_mm": 34,
+     "ratio": 3.07
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "más"
+   },
+   {
+    "id": "bermejo",
+    "name": "Bermejo",
+    "river": "paraguay",
+    "area_km2": 123000,
+    "last30": {
+     "mm": 256,
+     "normal_mm": 131,
+     "ratio": 1.94,
+     "rank": 2,
+     "years": 46
+    },
+    "next7": {
+     "mm": 106,
+     "normal_mm": 40,
+     "ratio": 2.64
+    },
+    "flow_m3s": null,
+    "flow_d7_m3s": null,
+    "flow_at": null,
+    "contribution": "igual"
+   }
+  ],
+  "nino": {
+   "active": true,
+   "oni": 2.73,
+   "season": "septiembre-noviembre",
+   "year": 2026,
+   "rank": 1,
+   "since": 1950,
+   "previous": [
+    {
+     "year": 2015,
+     "oni": 2.28
+    },
+    {
+     "year": 1997,
+     "oni": 2.24
+    },
+    {
+     "year": 1982,
+     "oni": 1.82
+    }
+   ],
+   "days_1m": {
+    "corrientes_con": {
+     "n": 12,
+     "median": 18
+    },
+    "corrientes_sin": {
+     "n": 7,
+     "median": 9
+    },
+    "clorinda_con": {
+     "n": 15,
+     "median": 34
+    },
+    "clorinda_sin": {
+     "n": 16,
+     "median": 48
+    }
+   }
+  },
+  "compare": {
+   "corrientes": {
+    "evac_m": 7.0,
+    "now": {
+     "year": 2026,
+     "oni": 2.73,
+     "level_m": 8.27,
+     "rain": {
+      "paraguay_medio": 730,
+      "parana_medio": 733
+     }
+    },
+    "strong": [
+     {
+      "year": 2023,
+      "oni": 1.74,
+      "rain": {
+       "paraguay_medio": 408,
+       "parana_medio": 672
+      },
+      "rain_after90": {
+       "paraguay_medio": 298,
+       "parana_medio": 327
+      },
+      "level_m": 4.5,
+      "d30_cm": -85,
+      "days_over": 0,
+      "max_after_m": 4.5,
+      "days_to_minus_1m": 21,
+      "days_to_evac": 0
+     },
+     {
+      "year": 2015,
+      "oni": 2.28,
+      "rain": {
+       "paraguay_medio": 673,
+       "parana_medio": 716
+      },
+      "rain_after90": {
+       "paraguay_medio": 577,
+       "parana_medio": 575
+      },
+      "level_m": 7.32,
+      "d30_cm": -5,
+      "days_over": 44,
+      "max_after_m": 7.47,
+      "days_to_minus_1m": 42,
+      "days_to_evac": 5
+     },
+     {
+      "year": 1997,
+      "oni": 2.24,
+      "rain": {
+       "paraguay_medio": 506,
+       "parana_medio": 641
+      },
+      "rain_after90": {
+       "paraguay_medio": 572,
+       "parana_medio": 634
+      },
+      "level_m": 5.86,
+      "d30_cm": -96,
+      "days_over": 49,
+      "max_after_m": 8.39,
+      "days_to_minus_1m": 31,
+      "days_to_evac": 0
+     },
+     {
+      "year": 1987,
+      "oni": 1.41,
+      "rain": {
+       "paraguay_medio": 396,
+       "parana_medio": 473
+      },
+      "rain_after90": {
+       "paraguay_medio": 357,
+       "parana_medio": 384
+      },
+      "level_m": 3.38,
+      "d30_cm": 107,
+      "days_over": 0,
+      "max_after_m": 5.82,
+      "days_to_minus_1m": null,
+      "days_to_evac": 0
+     },
+     {
+      "year": 1982,
+      "oni": 1.82,
+      "rain": {
+       "paraguay_medio": 392,
+       "parana_medio": 761
+      },
+      "rain_after90": {
+       "paraguay_medio": 291,
+       "parana_medio": 582
+      },
+      "level_m": 7.35,
+      "d30_cm": -3,
+      "days_over": 181,
+      "max_after_m": 8.98,
+      "days_to_minus_1m": null,
+      "days_to_evac": null
+     }
+    ],
+    "without": {
+     "years": 30,
+     "rain": {
+      "paraguay_medio": 381,
+      "parana_medio": 436
+     },
+     "level_m": 3.33,
+     "days_over": 2
+    },
+    "closest": 2015,
+    "slope": {
+     "group": "parana_medio",
+     "cm_per_100mm": 97,
+     "corr": 0.77,
+     "years": 45
+    }
+   },
+   "clorinda": {
+    "evac_m": 6.0,
+    "now": {
+     "year": 2026,
+     "oni": 2.73,
+     "level_m": 9.57,
+     "rain": {
+      "paraguay_medio": 730,
+      "parana_medio": 733
+     }
+    },
+    "strong": [
+     {
+      "year": 2023,
+      "oni": 1.74,
+      "rain": {
+       "paraguay_medio": 408,
+       "parana_medio": 672
+      },
+      "rain_after90": {
+       "paraguay_medio": 298,
+       "parana_medio": 327
+      },
+      "level_m": 2.27,
+      "d30_cm": -121,
+      "days_over": 0,
+      "max_after_m": 2.27,
+      "days_to_minus_1m": 21,
+      "days_to_evac": 0
+     },
+     {
+      "year": 2015,
+      "oni": 2.28,
+      "rain": {
+       "paraguay_medio": 673,
+       "parana_medio": 716
+      },
+      "rain_after90": {
+       "paraguay_medio": 577,
+       "parana_medio": 575
+      },
+      "level_m": 8.23,
+      "d30_cm": -97,
+      "days_over": 158,
+      "max_after_m": 8.3,
+      "days_to_minus_1m": 31,
+      "days_to_evac": 129
+     },
+     {
+      "year": 1997,
+      "oni": 2.24,
+      "rain": {
+       "paraguay_medio": 506,
+       "parana_medio": 641
+      },
+      "rain_after90": {
+       "paraguay_medio": 572,
+       "parana_medio": 634
+      },
+      "level_m": 7.27,
+      "d30_cm": -282,
+      "days_over": 102,
+      "max_after_m": 7.6,
+      "days_to_minus_1m": 19,
+      "days_to_evac": 21
+     },
+     {
+      "year": 1987,
+      "oni": 1.41,
+      "rain": {
+       "paraguay_medio": 396,
+       "parana_medio": 473
+      },
+      "rain_after90": {
+       "paraguay_medio": 357,
+       "parana_medio": 384
+      },
+      "level_m": 2.97,
+      "d30_cm": 27,
+      "days_over": 35,
+      "max_after_m": 7.75,
+      "days_to_minus_1m": null,
+      "days_to_evac": 0
+     },
+     {
+      "year": 1982,
+      "oni": 1.82,
+      "rain": {
+       "paraguay_medio": 392,
+       "parana_medio": 761
+      },
+      "rain_after90": {
+       "paraguay_medio": 291,
+       "parana_medio": 582
+      },
+      "level_m": 7.3,
+      "d30_cm": -52,
+      "days_over": 181,
+      "max_after_m": 9.22,
+      "days_to_minus_1m": null,
+      "days_to_evac": null
+     }
+    ],
+    "without": {
+     "years": 26,
+     "rain": {
+      "paraguay_medio": 383,
+      "parana_medio": 442
+     },
+     "level_m": 2.74,
+     "days_over": 8
+    },
+    "closest": 2015,
+    "slope": {
+     "group": "paraguay_medio",
+     "cm_per_100mm": 78,
+     "corr": 0.44,
+     "years": 41
+    }
+   }
+  },
+  "news": [],
+  "rain_at": "2026-12-29T09:41-03:00",
+  "wide_days": 21,
+  "why_compare": {
+   "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 44 de los 180 días siguientes sobre evacuación. Ahora hay más agua que entonces: lo prudente es esperar que tarde por lo menos eso. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
+   "clorinda": "El año más parecido es 2015. A esta fecha habían caído 673 mm en la cuenca media del Paraguay; ahora cayeron 730: 57 mm más. El río en Clorinda está 134 cm más alto que ese día. Aquella vez, 30 días después estaba 97 cm más bajo, y pasó 158 de los 180 días siguientes sobre evacuación. Ahora hay más agua que entonces: lo prudente es esperar que tarde por lo menos eso. Sin El Niño, a esta fecha el río está en promedio en 2,74 m y pasa 8 días sobre evacuación en los seis meses siguientes."
+  },
+  "why_dams": "Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (18.100 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
+  "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
+ },
  "fetch_log": [
   {
    "name": "INA h_corrientes",
@@ -6320,6 +8350,156 @@
    "name": "ONS Itaipú",
    "ok": true,
    "error": null
+  },
+  {
+   "name": "ONS afluentes",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia paranaiba",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida paranaiba",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia grande",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida grande",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia tiete",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida tiete",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia paranapanema",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida paranapanema",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia ivai_piquiri",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida ivai_piquiri",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia misiones",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida misiones",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia pantanal",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida pantanal",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia norte_paraguay",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida norte_paraguay",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia chaco",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida chaco",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia asuncion_central",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida asuncion_central",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia tebicuary",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida tebicuary",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia pilcomayo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida pilcomayo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia bermejo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia medida bermejo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Noticias",
+   "ok": false,
+   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests"
   },
   {
    "name": "INA pronóstico",
