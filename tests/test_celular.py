@@ -167,4 +167,6 @@ def test_las_tablas_anchas_avisan_que_siguen():
 def test_la_lluvia_dice_poca_media_o_fuerte_con_su_color():
     assert '"fuerte" : v >= LLUVIA_ALGO ? "media" : "poca"' in JS and "Algo:" not in JS and '"algo"' not in JS
     css = (RAIZ / "web/estilo.css").read_text("utf-8")
-    assert all(f".llu .{c} u{{background:" in css for c in ("poca", "media", "fuerte"))
+    color = {(p, c): css.split(f".{p} .{c} u{{background:")[1][:7] for p in ("arriba", "ciudad") for c in ("poca", "media", "fuerte")}
+    assert len(set(color.values())) == 6  # la de la ciudad no usa los colores de la que sube el río
+    assert JS.index("esta lluvia sí hace subir el río") < JS.index("casi no sube el río, puede inundar calles")

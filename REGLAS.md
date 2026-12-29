@@ -211,7 +211,7 @@ Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computa
   - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
   - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
-- **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" (verde) si son menos de 15 mm, "media" (naranja) de 15 a 49 y "fuerte" (rojo oscuro) desde 50. Nunca se escribe "algo": no se entiende. Es una ayuda para leer los milímetros, no una alerta.
+- **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "media" de 15 a 49 y "fuerte" desde 50. Va en dos partes. Primero **río arriba**, la que sí hace subir el río y tarda días: verde, naranja y rojo oscuro. Después **las ciudades**, que casi no sube el río pero puede inundar calles: tonos de azul, para que no parezca una alarma del río. Nunca se escribe "algo": no se entiende. Es una ayuda para leer los milímetros, no una alerta.
 - **Afluentes:** "más", "menos" o "igual" es lo mismo que "crece", "afloja" o "igual" de la explicación.
 - **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en la "i" de la curva. El promedio y la altura habitual, en celular y en computadora, también.
 
