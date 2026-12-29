@@ -376,7 +376,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     otro = "h_corrientes" if i in ("formosa", "clorinda", "asuncion") else "h_clorinda"
     uo, up = m.ultimo(S.get(otro)), m.ultimo(S.get("h_clorinda"))
     alto = i not in ("formosa", "clorinda", "asuncion") and bool(up and up[1] >= REGLAS["modelo"]["clorinda"]["evac_m"])
-    cert = Certeza(ref, s["model"], h0 if ref == i else m.ultimo(S["h_" + ref])[1], hoy, alto)
+    cert = Certeza(ref, s["model"], h0 if ref == i else m.ultimo(S["h_" + ref])[1], hoy, alto, s["strong_nino"])
     if ref != i:
         cert.motivo = "vecino"
     r = bajada.proyectar(hoy, h0, paths, cert, evac, pico_oficial)

@@ -8,6 +8,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+import fechas
 from reglas import REGLAS
 
 MEDIDA = json.loads((Path(__file__).resolve().parent.parent / "data" / "certeza.json").read_text("utf-8"))["rivers"]
@@ -38,11 +39,13 @@ def de_cada_10(n):
 
 
 class Certeza:
-    def __init__(self, ciudad, cuenta, h0, hoy: date, paraguay_alto):
+    def __init__(self, ciudad, cuenta, h0, hoy: date, paraguay_alto, nino_fuerte=False):
+        self.ciudad, self.cuenta, self.h0, self.nino_fuerte = ciudad, cuenta, h0, nino_fuerte
         x, h = MEDIDA[ciudad][cuenta], h0
         self.motivo = "alto" if h > x["highest_m"] else "bajo" if h < x["evac_m"] - REGLAS["probado_desde_m_bajo_evacuacion"] else None
         self.alto, sit = x["highest_m"], "sobre" if h >= x["evac_m"] else "cerca" if h >= x["evac_m"] - 1 else "resto"
-        self.s = x["situations"][sit]
+        self.s, self.grupo = x["situations"][sit], "resto" if sit == "resto" else "alto"
+        self.errores = fechas.errores(ciudad, cuenta, self.grupo)
         self.casos = [self.s["certainty"]] + ([self.s["apart"]["high_paraguay"]] if paraguay_alto and "high_paraguay" in self.s["apart"] else [])
         self.paraguay_alto, self.chance = paraguay_alto, x["chance"]
         self.margen = {int(k): v for k, v in self.s["margin_cm"].items()}
@@ -83,22 +86,16 @@ class Certeza:
         return SIN[self.motivo] + (f". A 7 días acertó {p // 10 or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
 
     def chances(self, camino, d0, nivel):
-        """[(menor, mayor)] por día: chance de que el río ya haya pasado para abajo de 'nivel'. d0: día del punto más alto de la curva 'camino'."""
-        t = self.s["min_error_cm"]
-        tablas = [t["all"]] + ([t["high_paraguay"]] if self.paraguay_alto else [])
-        pts, a, b = [(max(d0, 1), 0.0, 0.0)], 0.0, 0.0
-        for d in R["dias_de_la_chance"]:
-            if d <= pts[0][0] or d >= len(camino):
-                continue
-            x = 100 * (nivel - min(camino[max(d0, 1):d + 1]))
-            p = [parte(q[str(d)], x) for q in tablas if str(d) in q]
-            if p:
-                a, b = max(a, min(p)), max(b, max(p))
-                pts.append((d, a, b))
-        out = [(0.0, 0.0)] * pts[0][0]
-        for (d, a, b), (e, f, g) in zip(pts, pts[1:]):
-            out += [(a + (f - a) * k / (e - d), b + (g - b) * k / (e - d)) for k in range(e - d)]
-        return out + [pts[-1][1:]]
+        """Chance, por día, de que el río ya haya pasado para abajo de 'nivel' (fechas.py). d0: día del punto más alto de la curva 'camino'."""
+        return fechas.chances(camino, d0, nivel, self.errores)
+
+    def fecha_estimada(self, clave, hoy, ch, dias):
+        """El campo 'estimate' de una tarjeta, o None con el río tan bajo que no se probó. dias: lo que dio fechas.estimar."""
+        if self.motivo == "bajo":
+            return None
+        nunca = "en los años que probamos el río nunca estuvo tan alto"
+        sin = f"no hay con qué comprobarla: {nunca}" if self.motivo == "alto" else ("no hay con qué comprobarla: copia los cambios del puerto vecino" + (f", y {nunca}" if self.h0 > self.alto else "")) if self.motivo else None
+        return fechas.bloque(hoy, ch, dias, fechas.acierto(self.ciudad, self.cuenta, self.grupo, clave, self.paraguay_alto, self.nino_fuerte), sin)
 
     def se_puede(self, clave, n=None):
         """La chance se muestra solo si se probó en bastantes temporadas y lo que dijo se pareció a lo que pasó (REGLAS.md).

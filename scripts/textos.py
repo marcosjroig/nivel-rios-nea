@@ -116,16 +116,16 @@ def punto_alto(puntos, hoy, h0, nivel, oficial=None, ciudad=None, bajando=False)
 
 
 def plazo(k, evac):
-    """Cuándo bajaría de la marca de evacuación (o bajaría un metro): con su rango si cabe en 30 días; si no, con la chance de que pase antes."""
-    que = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro"
+    """Cuándo bajaría de la marca de evacuación (o habría bajado un metro): la fecha estimada siempre con su rango. Si es poco segura, se dice."""
+    que, e, n = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro", k["estimate"], k["chance"]
     if k["when"] == "rango":
         return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva."
-    n = k["chance"]
-    if k["when"] == "no":
-        s = " Probablemente siga sobre la marca de evacuación por más de un mes" if evac else " Bajar un metro llevaría más de un mes"
-        return s + (f": la chance de que baje antes es de {de_cada_10(n)}." if n is not None else ".")
-    s = f" {que}, como pronto, hacia el {fecha(k['early'])}"
-    return s + (f". La chance de que pase en los próximos 30 días es de {de_cada_10(n)}." if n is not None else ", y puede tardar más de un mes.")
+    if e and e["date"]:
+        s = f" {que} hacia el {fecha(e['date'])}: " + (entre(e["from"], e["to"]) if e["to"] else f"como pronto el {fecha(e['from'])}, y puede tardar más de cuatro meses")
+        return s + (f". La chance de que pase en los próximos 30 días es de {de_cada_10(n)}." if n is not None else ". Es una estimación poco segura." if "no hay con qué" in e["sure"] or "poco segura" in e["sure"] else ".")
+    if e:
+        return f" {'Seguiría sobre la marca de evacuación' if evac else 'Bajar un metro llevaría'} hasta después del {fecha(e['from'])}, aunque no es seguro."
+    return " Todavía no se puede estimar cuándo."
 
 
 def cuando_baja(b, evac, hoy):
@@ -151,7 +151,7 @@ def cuando_baja(b, evac, hoy):
     k = b["below_evac"] if evac else b["minus_1m"]
     if not k:
         return t
-    if evac and k["when"] == "no" and b["minus_1m"]["when"] != "no":
+    if evac and k["when"] == "no" and b["minus_1m"]["when"] != "no" and b["minus_1m"]["estimate"]:
         t += plazo(b["minus_1m"], False)
     return t + plazo(k, bool(evac))
 
