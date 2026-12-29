@@ -38,7 +38,7 @@ Pares que publica el INA, 2023 a 2026. A 8,27 m, cada 1.000 m³/s más suben uno
 ## La cuenta del pronóstico
 Una por ciudad, en `scripts/lluvia.py`. Se ajusta con `scripts/calibrar_lluvia.py` y queda en `data/modelo_lluvia.json`.
 
-**Qué estima.** Cuánto cambia la altura del puerto a 1, 2, 3, 5, 7, 10, 14, 16, 21 y 30 días. Entre esos días va una línea. También a 45 y 60, pero solo para saber qué tan lejos queda la bajada: no se muestra una altura.
+**Qué estima.** Cuánto cambia la altura del puerto a 1, 2, 3, 5, 7, 10, 14, 16, 21 y 30 días. Entre esos días va una línea. También de 45 a 120, pero solo para estimar la fecha en que habrá bajado: no se muestra una altura.
 
 **Con qué.** Altura y cambios de los últimos días en ese puerto y en los vecinos; altura del otro río; lluvia caída en los afluentes en los últimos 120 días y lluvia que falta caer; época del año, y El Niño con el atraso con que se publica. En Corrientes y Paso de la Patria hay además un término de freno: cuánto pesa que los dos ríos vengan altos a la vez.
 
@@ -135,41 +135,106 @@ La fila de Clorinda ya tiene también la cuenta que aprende solo con el río alt
 El porcentaje de la página es el menor de los que corresponden, redondeado para abajo. Son pocas temporadas: en Corrientes, a 30 días, el 79 % puede estar entre 69 y 89. Lo peor fue 1982/83: a 30 días acertó 54 % en Corrientes y 24 % en Paso de la Patria, y el río quedó más alto que lo calculado.
 
 ### Chance de que baje para una fecha
-Sale de los errores del nivel más bajo alcanzado hasta cada día. "Dijo" y "pasó" son porcentajes, también en temporadas que la cuenta no vio.
+Sale de caminos simulados (sección siguiente). "Dijo" y "pasó" son porcentajes, a 7, 14, 21, 30, 45, 60, 75, 90 y 120 días, también en temporadas que la cuenta no vio.
 
 | Ciudad | Qué | Dijo 1 a 3 de cada 10 | Dijo 4 a 6 | Dijo 7 a 9 | Días | Temporadas |
 |---|---|---|---|---|---|---|
-| Corrientes | Baja un metro | dijo 20, pasó 32 | dijo 50, pasó 60 | dijo 83, pasó 90 | 1292 | 27 |
-| Corrientes | Baja de la marca | dijo 19, pasó 21 | dijo 51, pasó 46 | dijo 87, pasó 86 | 590 | 13 |
-| Paso de la Patria | Baja un metro | dijo 21, pasó 30 | dijo 51, pasó 58 | dijo 83, pasó 90 | 1208 | 25 |
-| Paso de la Patria | Baja de la marca | dijo 20, pasó 16 | dijo 50, pasó 55 | dijo 87, pasó 89 | 619 | 16 |
-| Itatí | Baja un metro | dijo 20, pasó 26 | dijo 50, pasó 55 | dijo 85, pasó 91 | 863 | 21 |
-| Itatí | Baja de la marca | dijo 21, pasó 24 | dijo 49, pasó 55 | dijo 87, pasó 91 | 441 | 14 |
-| Clorinda | Baja un metro | dijo 19, pasó 29 | dijo 48, pasó 56 | dijo 76, pasó 85 | 3710 | 34 |
-| Clorinda | Baja de la marca | dijo 22, pasó 29 | dijo 50, pasó 51 | dijo 80, pasó 81 | 2187 | 25 |
+| Corrientes | Baja un metro | dijo 19, pasó 32 | dijo 52, pasó 62 | dijo 86, pasó 94 | 1290 | 27 |
+| Corrientes | Baja de la marca | dijo 19, pasó 12 | dijo 51, pasó 36 | dijo 88, pasó 90 | 588 | 13 |
+| Paso de la Patria | Baja un metro | dijo 20, pasó 29 | dijo 52, pasó 62 | dijo 86, pasó 93 | 1208 | 25 |
+| Paso de la Patria | Baja de la marca | dijo 21, pasó 15 | dijo 52, pasó 46 | dijo 88, pasó 92 | 619 | 16 |
+| Itatí | Baja un metro | dijo 22, pasó 25 | dijo 51, pasó 55 | dijo 87, pasó 94 | 863 | 21 |
+| Itatí | Baja de la marca | dijo 22, pasó 30 | dijo 48, pasó 52 | dijo 89, pasó 95 | 441 | 14 |
+| Clorinda | Baja un metro | dijo 19, pasó 30 | dijo 50, pasó 56 | dijo 81, pasó 85 | 3703 | 34 |
+| Clorinda | Baja de la marca | dijo 20, pasó 22 | dijo 52, pasó 50 | dijo 82, pasó 81 | 2228 | 26 |
 
-En las cuatro ciudades se separan 15 puntos o menos. Con chances bajas suele quedarse corta: pasa un poco más seguido que lo que dice. En los cuatro El Niño fuertes, en Corrientes, bajar un metro: dijo 32 y pasó 31; bajar de la marca: dijo 53 y pasó 51. En esta crecida: 38 y 38; 65 y 71. En Formosa hay 1 o 2 temporadas por grupo: no se muestra.
+La separación más grande es la de Corrientes, bajar de la marca: dijo 51 y pasó 36, justo en el tope de 15 puntos. Ahí el río baja más tarde de lo que se dice. La cuenta anterior, medida en los mismos plazos, tenía el mismo defecto (56 y 38, contra 55 y 36). Se probó corregirlo con lo que pasó en las otras temporadas: acerca esos números, pero empeora el puntaje en 9 de los 10 casos. No se puso. En Formosa son 4 a 7 temporadas por grupo: no se muestra.
 
 **"Casi no baja"** (menos de medio metro en 30 días). En general está bien medido, pero en los El Niño fuertes, en Corrientes, dijo 27 y pasó 46. La página lo avisa al lado.
+
+### La fecha estimada y el puntaje de Brier (29/12/2026)
+`scripts/medir_fechas.py` mide y escribe `data/fechas.json`; `scripts/fechas.py` simula en la página, en Python puro. Hasta esta fecha el repo **no usaba Brier**: había solo la tabla de "dijo" y "pasó".
+
+**Cómo se simula.** Camino = altura de la cuenta + un error completo, de 0 a 120 días, que la cuenta cometió en un día de otra temporada. Se guardan hasta 8 días por temporada, repartidos, y cada temporada pesa igual. La chance de un día es la parte de los caminos que ya cruzó. La cuenta de altura se estiró a 75, 90 y 120 días solo para esto: de 1 a 60 días no cambió ni un número.
+
+**Brier,** con el río sobre la marca o a menos de un metro. Promedio de los nueve plazos. 0 es perfecto; decir siempre 5 de cada 10 da 0,25. La cuenta anterior llegaba a 60 días: para comparar se la estiró a 120.
+
+| Ciudad | Qué | Días | Temporadas | Frecuencia histórica | Cuenta anterior | **Ahora** | Mejora contra la anterior | Mejora contra la frecuencia |
+|---|---|---|---|---|---|---|---|---|
+| Corrientes | Baja un metro | 1290 | 27 | 0,119 | 0,086 | **0,084** | +2 % | +29 % |
+| Corrientes | Baja de la marca | 588 | 13 | 0,137 | 0,089 | **0,086** | +4 % | +37 % |
+| Paso de la Patria | Baja un metro | 1208 | 25 | 0,116 | 0,083 | **0,079** | +4 % | +32 % |
+| Paso de la Patria | Baja de la marca | 619 | 16 | 0,129 | 0,074 | **0,072** | +2 % | +44 % |
+| Itatí | Baja un metro | 863 | 21 | 0,117 | 0,073 | **0,070** | +3 % | +40 % |
+| Itatí | Baja de la marca | 441 | 14 | 0,094 | 0,057 | **0,052** | +8 % | +45 % |
+| Clorinda | Baja un metro | 3703 | 34 | 0,188 | 0,120 | **0,122** | −2 % | +35 % |
+| Clorinda | Baja de la marca | 2228 | 26 | 0,228 | 0,120 | **0,099** | +18 % | +57 % |
+| Formosa | Baja un metro | 527 | 7 | 0,168 | 0,414 | **0,110** | +73 % | +35 % |
+| Formosa | Baja de la marca | 260 | 5 | 0,193 | 0,476 | **0,086** | +82 % | +55 % |
+
+- **La mejora contra la cuenta anterior es chica** en el Paraná: 2 a 8 %. Sorteando las temporadas al azar, gana en 9 de cada 10 sorteos o más en todos los casos menos dos: bajar un metro en Corrientes (8 a 9 de cada 10) y en Clorinda, donde es un empate (2 % peor, dentro del ruido). Se usa igual en los dos objetivos porque con caminos distintos la marca podía salir antes que el metro.
+- En Clorinda, bajar de la marca, la mejora es de 18 %. En Formosa la cuenta anterior no se podía calcular (pedía 5 temporadas): la comparación que vale ahí es contra la frecuencia histórica.
+- Con el Paraguay alto, bajar un metro mejora 6 a 8 %, y bajar de la marca en Paso de la Patria empeora 1 %.
+- Casi todo lo que se gana contra la frecuencia histórica es hasta el día 30 o 45. A 90 y 120 días, en el Paraná, da casi lo mismo.
+- Con el río a más de un metro por debajo de la marca, bajar un metro empata con la cuenta anterior (entre 2 % peor y 3 % mejor).
+
+**Las fechas,** donde se conocen los 120 días siguientes. Entre paréntesis, las temporadas:
+
+| Ciudad | Qué | Error de la fecha, en días | Días de ancho del rango | El rango acertó: todos los años | Con el Paraguay alto | El Niño fuertes | En los El Niño fuertes, el error |
+|---|---|---|---|---|---|---|---|
+| Corrientes | Baja un metro | 10 | 38 | 82 % (26) | 77 % (13) | 62 % (3) | 33 |
+| Corrientes | Baja de la marca | 11 | 13 | 74 % (12) | 69 % (8) | 54 % (3) | 34 |
+| Paso de la Patria | Baja un metro | 10 | 32 | 85 % (23) | 78 % (11) | 61 % (3) | 32 |
+| Paso de la Patria | Baja de la marca | 9 | 13 | 82 % (14) | 78 % (8) | 51 % (3) | 34 |
+| Itatí | Baja un metro | 8 | 23 | 83 % (19) | 77 % (9) | 51 % (3) | 29 |
+| Itatí | Baja de la marca | 6 | 10 | 82 % (12) | 74 % (6) | 55 % (3) | 16 |
+| Clorinda | Baja un metro | 19 | 64 | 84 % (33) | — | 90 % (3) | 22 |
+| Clorinda | Baja de la marca | 16 | 55 | 89 % (23) | — | 86 % (3) | 25 |
+| Formosa | Baja un metro | 22 | 48 | 80 % (7) | — | 79 % (1) | 22 |
+| Formosa | Baja de la marca | 12 | 25 | 77 % (5) | — | 95 % (1) | 6 |
+
+- El error de la fecha era parecido leyendo la cuenta anterior en la mitad de la chance (Corrientes 11, Clorinda 17 a 20). Lo que cambia es que ahora la página la da, con su rango y cuánto se cumplió.
+- **Límite serio:** los El Niño fuertes completos son 3 (1983, 1998 y 2016). En el Paraná el rango acertó entre 51 y 62 %, la fecha erró un mes en Corrientes y Paso de la Patria, y casi siempre porque el río bajó más tarde. Hoy vale ese número, y la página lo dice.
+- Rango de 2 a 8 de cada 10: es la mitad de ancho, pero acierta 61 a 76 %, y 40 a 47 % en los El Niño fuertes del Paraná. Se dejó de 1 a 9, el mismo de las tarjetas y de la frase.
+- **Coherencia con la curva:** usar el día en que la cruza la curva, cuando la cruza, erra lo mismo que la mitad de la chance (diferencias de un día o menos en promedio). También que la marca se corra lo mismo que el metro.
+
+**Lo que se probó y no se puso** (Brier por 100, Corrientes; bajar un metro / bajar de la marca):
+
+| Variante | Puntaje |
+|---|---|
+| Errores de la cuenta, todas las temporadas iguales (**la que quedó**) | 8,2 / 8,6 |
+| Lluvia de cada año pasado, más el error que queda sabiendo la lluvia | 8,3 / 8,9 |
+| Lo mismo, con más peso a los años de El Niño parecidos | 8,2 / 8,7 |
+| Más peso a los días con la misma altura | 8,0 / 8,7 |
+| Más peso a los años con El Niño parecido | 8,1 / 8,5 |
+| Más peso a los días con el Paraguay igual de alto | 8,2 / 8,6 |
+| Lo que cambió el río en otros años, sin la cuenta | 12,2 / 12,5 |
+| Mitad simulación, mitad cuenta anterior | 8,2 / 8,7 |
+| Mitad simulación, mitad frecuencia histórica | 9,0 / 9,8 |
+
+Son empates o peores: quedó la más simple. Las variantes se eligieron mirando estos mismos años, así que la mejora real puede ser algo menor. Simular con la lluvia de otros años no agrega nada, porque los errores guardados ya traen la lluvia que no se esperaba.
 
 ### La frase de cada ciudad
 `scripts/medir_frase.py` mide cuántas veces se cumplió "seguiría sobre la marca de evacuación por lo menos hasta tal día". El día es el anterior a que la chance de bajar llegue a 1 de cada 10. Entre paréntesis, las temporadas:
 
 | Ciudad | Todos los años | Paraguay alto | El Niño fuertes | Esta crecida | Días probados |
 |---|---|---|---|---|---|
-| Corrientes | 95 % (8) | 92 % (5) | 91 % (4) | 100 % (1) | 262 |
-| Paso de la Patria | 94 % (8) | 91 % (5) | 92 % (4) | 100 % (1) | 295 |
-| Itatí | 80 % (7) | 76 % (6) | 65 % (4) | 100 % (1) | 129 |
-| Clorinda | 87 % (20) | — | 87 % (3) | — | 1563 |
-| Formosa | 85 % (4) | — | 94 % (1) | — | 185 |
+| Corrientes | 96 % (8) | 94 % (5) | 93 % (4) | 100 % (1) | 301 |
+| Paso de la Patria | 93 % (8) | 89 % (5) | 89 % (4) | 100 % (1) | 315 |
+| Itatí | 81 % (9) | 65 % (5) | 58 % (4) | 100 % (1) | 153 |
+| Clorinda | 96 % (19) | — | 96 % (3) | — | 1600 |
+| Formosa | 97 % (4) | — | 96 % (1) | — | 174 |
 
-- En Corrientes la frase abarca 12 días en promedio, y 23 en Clorinda.
-- **Itatí** no llega: en los El Niño fuertes se cumplió 65 %. Ahí va la altura a 7 días, que acertó 82 % en todos los años y 83 % en esta crecida.
-- **Se probó avanzar más,** hasta una chance de 2 o 3 de cada 10. Se gana cerca de un día y se acierta menos: en Corrientes baja de 91 a 84 y a 50 %; en Paso de la Patria, de 91 a 70 y a 65 %. No se puso.
+- La tabla es con la chance simulada (29/12/2026). Con la cuenta anterior daba 91, 91, 65, 87 y 85 % en el peor grupo.
+- En Corrientes la frase abarca 13 días en promedio, y 23 en Clorinda.
+- **Itatí** no llega: en los El Niño fuertes se cumplió 58 %. Ahí va la altura a 7 días, que acertó 82 % en todos los años y 83 % en esta crecida.
+- **Se probó avanzar más,** hasta una chance de 2 o 3 de cada 10. Se gana cerca de un día y se acierta menos: en Corrientes baja de 93 a 90 y a 84 %; en Paso de la Patria, de 89 a 71 y a 67 %. No se puso.
 - **También se probó elegir ese tope** dentro del entrenamiento. Pidiendo 80 % al elegir, en temporadas no vistas quedaba entre 72 y 84 %. El valor fijo es más simple y acierta más.
 - **"No llegaría a la marca",** con el río por debajo: en los El Niño fuertes no se cumplió lo suficiente. No se puso.
 
 ### ¿Se achicó el rango de fechas?
+Medido antes de pasar a los caminos simulados.
+
 Con los mismos días y el mismo horizonte de 120 días que la cuenta anterior:
 
 | Corrientes | Anterior | Ahora | Si se supiera la lluvia |
@@ -282,7 +347,7 @@ La DMH de Paraguay publica una altura por día. Se bajaron Concepción, Rosario 
 - Los 236 mm del 19/12/2026 en el centro de Paraguay parecen exagerados: cuatro pronósticos de la NOAA daban entre 38 y 85. Llovió fuerte, pero no hay un pluviómetro publicado para saber cuánto.
 
 ### Cuándo rehacerla
-Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar_historia.py`, `bajar_alturas.py`, `calibrar_lluvia.py`, `medir_certeza.py`, y las pruebas. No lo hace el programa solo: un dato malo podría torcer la cuenta sin que nadie lo vea.
+Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar_historia.py`, `bajar_alturas.py`, `calibrar_lluvia.py`, `medir_certeza.py`, `medir_fechas.py`, `medir_frase.py`, y las pruebas. No lo hace el programa solo: un dato malo podría torcer la cuenta sin que nadie lo vea.
 
 ## La lluvia prevista
 - La de Open-Meteo llega al día 16 en los 14 afluentes.

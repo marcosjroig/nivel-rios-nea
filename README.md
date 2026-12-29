@@ -102,7 +102,7 @@ Son ventanas orientativas, no horas exactas.
 ### Hasta dónde se habla
 - **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y cuánto acertó en otros años.
 - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única, con tres casos: llueve poco, lo normal o mucho.
-- **Después del día 30:** ni curva ni fecha. Se dice "más de un mes".
+- **Después del día 30:** no hay curva. Para "bajó un metro" y "bajó de la marca" va una fecha estimada, con su rango y cuánto se cumplió, mirando hasta 120 días (`scripts/fechas.py`).
 
 ### La cuenta
 - **Una por ciudad:** Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa.
@@ -126,7 +126,7 @@ Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y l
 2. Se muestra el número más bajo entre todos los años, los días con el Paraguay alto y esta crecida.
 3. Se ve siempre en las tarjetas. Si no se pudo medir, dice "sin %" y por qué.
 4. La chance de una fecha ("4 de cada 10") se muestra solo si en otros años lo que dijo se pareció a lo que pasó.
-5. Ninguna fecha estimada va sola: lleva su rango. Si el final no entra en 30 días, no hay fecha.
+5. Ninguna fecha estimada va sola: lleva su rango y cuántas veces se cumplieron rangos así.
 6. Debajo de las tarjetas va una frase por ciudad: lo más útil que se cumplió 8 de cada 10 veces o más. Si ninguna llega, se dice que es poco segura.
 
 El detalle está en [REGLAS.md, sección 2](REGLAS.md#2-cómo-se-calcula).
@@ -160,7 +160,7 @@ Se usa la primera situación que se cumpla:
 | Está normal, a más de 1 m de evacuación | "El río está quieto y lejos de la marca de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" |
 
-Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), la primera fecha posible con la chance a 30 días, o "probablemente siga sobre la marca de evacuación por más de un mes".
+Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), la fecha estimada con su rango y la chance a 30 días, o "en más de la mitad de los caminos que simulamos sigue sobre la marca hasta después de tal fecha".
 
 ### Redacción
 - Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
@@ -242,6 +242,7 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 pip install numpy pandas
 python scripts/calibrar_lluvia.py   # ajusta las cuentas; escribe data/modelo_lluvia.json
 python scripts/medir_certeza.py     # mide errores, porcentajes y chances; escribe data/certeza.json
+python scripts/medir_fechas.py      # mide las fechas estimadas (Brier); escribe data/fechas.json
 python scripts/medir_frase.py       # mide si se cumple la frase de cada ciudad; escribe data/frase.json
 python scripts/comparar_cuentas.py  # compara la cuenta con sus variantes; no escribe nada
 pip install scikit-learn lightgbm
@@ -273,6 +274,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/subcuencas.json` | Los 14 afluentes, sus superficies y puntos de lluvia |
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
 | `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
+| `data/fechas.json` | Errores con que se simulan los caminos del río, y qué tan buenas fueron las fechas (Brier) |
 | `data/certeza.json` | Cuánto erró y cuánto acertó la cuenta, con días y temporadas |
 | `data/aprendizaje_banco.json` | Cuánto erró cada cuenta que se probó, con días y temporadas |
 | `data/aprendizaje_prevista.json` | La lluvia que se preveía en 606 días de río alto (NOAA GEFS), solo para probar |
@@ -292,7 +294,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
 | `scripts/aprendizaje_banco.py`, `aprendizaje_prevista.py` | Prueban otras cuentas y bajan pronósticos viejos de lluvia |
-| `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `medir_frase.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
+| `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `medir_fechas.py`, `medir_frase.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
 | `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
 | **Página y pruebas** | |
 | `web/` | HTML, SVG, canvas y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |

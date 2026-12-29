@@ -93,8 +93,7 @@ class Certeza:
         """El campo 'estimate' de una tarjeta, o None con el río tan bajo que no se probó. dias: lo que dio fechas.estimar."""
         if self.motivo == "bajo":
             return None
-        nunca = "en los años que probamos el río nunca estuvo tan alto"
-        sin = f"no hay con qué comprobarla: {nunca}" if self.motivo == "alto" else ("no hay con qué comprobarla: copia los cambios del puerto vecino" + (f", y {nunca}" if self.h0 > self.alto else "")) if self.motivo else None
+        sin = None if not self.motivo else "no hay con qué comprobarla: " + ("el río está más alto que lo probado" if self.h0 > self.alto else "se copia del puerto vecino")
         return fechas.bloque(hoy, ch, dias, fechas.acierto(self.ciudad, self.cuenta, self.grupo, clave, self.paraguay_alto, self.nino_fuerte), sin)
 
     def se_puede(self, clave, n=None):
