@@ -140,13 +140,38 @@ def parse_ons(texto, embalse="ITAIPU"):
             if c in cab and p[cab.index(c)].strip():
                 out[k][p[ifec][:10]] = round(float(p[cab.index(c)].replace(",", ".")))
     if not out["q_itaipu_out"]:
-        raise ValueError("la ONS no trae datos de Itaipú")
+        raise ValueError(f"la ONS no trae datos de {embalse}")
     return {k: [list(x) for x in sorted(v.items())][-45:] for k, v in out.items() if v}
 
 
-def ons_itaipu():
+# Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná
+ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS"}
+_ons = {}
+
+
+def _ons_texto():
     url = ONS.format(y=datetime.now(ART).year)
-    datos = parse_ons(bajar(url, timeout=180).decode("utf-8", "replace"))
+    if url not in _ons:
+        _ons[url] = bajar(url, timeout=180).decode("utf-8", "replace")
+    return url, _ons[url]
+
+
+def ons_afluentes():
+    url, txt = _ons_texto()
+    out = {}
+    for k, emb in ONS_AFLUENTES.items():
+        try:
+            out["q_af_" + k] = {"unit": "m3/s", "points": parse_ons(txt, emb)["q_itaipu_out"], "source": "ons", "url": url}
+        except (ValueError, KeyError):
+            continue
+    if not out:
+        raise ValueError("la ONS no trae los afluentes")
+    return out
+
+
+def ons_itaipu():
+    url, txt = _ons_texto()
+    datos = parse_ons(txt)
     return {k: {"unit": "m3/s", "points": v, "source": "ons", "url": url} for k, v in datos.items()}
 
 
@@ -172,3 +197,56 @@ def lluvia(region):
     url = (f"{METEO}?latitude={lat}&longitude={lon}&daily=precipitation_sum,precipitation_probability_max"
            "&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires")
     return {**parse_lluvia(json.loads(bajar(url))), "source": "open_meteo", "url": url}
+
+
+POWER = "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&format=JSON"
+
+
+def lluvia_medida(sub, dias=135):
+    """mm por día de un afluente en los últimos meses (NASA POWER, la misma fuente que la historia). {fecha: mm}"""
+    hoy = datetime.now(ART).date()
+    acc = {}
+    for lat, lon in sub["points"]:
+        js = json.loads(bajar(f"{POWER}&latitude={lat}&longitude={lon}&start={hoy - timedelta(days=dias):%Y%m%d}&end={hoy:%Y%m%d}", timeout=120))
+        for k, v in js["properties"]["parameter"]["PRECTOTCORR"].items():
+            if v >= 0:
+                acc.setdefault(f"{k[:4]}-{k[4:6]}-{k[6:]}", []).append(v)
+    if len(acc) < 60:
+        raise ValueError("NASA POWER devolvió pocos días")
+    return {k: round(sum(v) / len(v), 1) for k, v in sorted(acc.items())}
+
+
+def lluvia_prevista(sub):
+    """mm por día de un afluente: últimos 10 días y 16 de pronóstico (Open-Meteo). {fecha: mm}"""
+    lat, lon = (",".join(str(p[i]) for p in sub["points"]) for i in (0, 1))
+    js = json.loads(bajar(f"{METEO}?latitude={lat}&longitude={lon}&daily=precipitation_sum&past_days=10&forecast_days=16&timezone=America%2FArgentina%2FBuenos_Aires"))
+    js = js if isinstance(js, list) else [js]
+    out = {}
+    for i, f in enumerate(js[0]["daily"]["time"]):
+        v = [x["daily"]["precipitation_sum"][i] for x in js if x["daily"]["precipitation_sum"][i] is not None]
+        if v:
+            out[f] = round(sum(v) / len(v), 1)
+    return out
+
+
+GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22rio%20Parana%22%20OR%20%22rio%20Paraguay%22%29%20crecida%20sourcecountry%3AAR"
+         "&mode=artlist&maxrecords=25&timespan=3d&sort=datedesc&format=json")
+
+
+def parse_noticias(js, maximo=6):
+    out, vistos = [], set()
+    for a in js.get("articles", []):
+        t = " ".join((a.get("title") or "").split())
+        if not t or not str(a.get("url", "")).startswith("https://") or norm(t)[:50] in vistos:
+            continue
+        vistos.add(norm(t)[:50])
+        d = a.get("seendate", "")
+        out.append({"title": t[:160], "url": a["url"], "site": a.get("domain"), "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}"})
+    return out[:maximo]
+
+
+def noticias():
+    r = parse_noticias(json.loads(bajar(GDELT, timeout=60)))
+    if not r:
+        raise ValueError("sin noticias en los últimos 3 días")
+    return r

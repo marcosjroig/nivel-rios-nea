@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 import motor as m
+from reglas import REGLAS
 
 MITADES = {0.5: "medio metro", 1.0: "un metro", 1.5: "un metro y medio", 2.0: "dos metros", 2.5: "dos metros y medio",
            3.0: "tres metros", 3.5: "tres metros y medio", 4.0: "cuatro metros", 4.5: "cuatro metros y medio", 5.0: "cinco metros"}
@@ -86,16 +87,24 @@ def cuando_baja(b, evac, hoy):
         k, que = b["minus_1m"], "habría bajado un metro"
     if not k:
         return t
+    if k.get("back_above") and evac:
+        fin = f" Si llueve mucho, después podría volver a pasar esa marca hacia el {fecha(k['back_above'])}."
+    else:
+        fin = ""
+    if k["mid"] and not k["late"]:
+        return t + f" Lo más probable es que {que.replace('saldría', 'salga').replace('habría bajado', 'baje')} hacia el {fecha(k['mid'])}, pero si llueve mucho puede tardar más de cuatro meses." + fin
     if k["early"] and not k["late"]:
         x = b["minus_1m"]["mid"]
         return t + (f" Bajar el primer metro llevaría hasta el {fecha(x)}." if x and evac else "") + f" Para que {que.replace('saldría', 'salga').replace('habría bajado', 'baje')} faltan varios meses: en los casos más rápidos sería desde el {fecha(k['early'])}."
     if not k["mid"]:
         x = b["minus_1m"]["mid"]
         return t + " Con las crecidas pasadas no se ve una fecha clara para salir de evacuación: puede tardar varios meses." + (f" Bajar un metro llevaría hasta el {fecha(x)}." if x else "")
+    if (datetime.fromisoformat(k["late"]) - datetime.fromisoformat(k["mid"])).days > REGLAS["rango_ancho_dias"]:
+        return t + f" Si llueve lo típico, {que} hacia el {fecha(k['mid'])}. Pero no es seguro: puede ser desde el {fecha(k['early'])} hasta el {fecha(k['late'])}." + fin
     t += f" La fecha más probable en que {que} es el {fecha(k['mid'])}"
     if k["early"] and k["late"]:
-        t += f"; en 6 de cada 10 casos parecidos cayó entre el {fecha(k['early'])} y el {fecha(k['late'])}"
-    return t + "."
+        t += f", con un rango que va del {fecha(k['early'])} al {fecha(k['late'])}"
+    return t + "." + fin
 
 
 def explicar(n, nodos, ciudades, S, cal):
@@ -104,7 +113,7 @@ def explicar(n, nodos, ciudades, S, cal):
     yac, ita, py = S.get("q_yacyreta_out"), S.get("q_itaipu_out"), S.get("h_clorinda")
     dy, di, dpy = (m.delta(x, 24) if x else None for x in (yac, ita, py))
     out = []
-    if h is None and q is None and n["type"] != "confluence":
+    if (h is None if n["type"] == "gauge" else q is None and n["type"] != "confluence"):
         return [B("Qué está pasando", "Ahora no tenemos una lectura de este punto. Cuando la fuente vuelva a publicar, aparece acá.")]
 
     # ------------------------------------------------ represas y confluencia
@@ -194,7 +203,7 @@ def explicar(n, nodos, ciudades, S, cal):
         if b["examples"]:
             t += "En las más parecidas, bajar un metro llevó " + ", ".join(f"{x['days_1m']} días ({x['year']})" for x in b["examples"]) + ". "
         t += (f"En {b['rebound_cases']} de las {b['cases']} el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. " if b["rebound_cases"] else "En ninguna hubo otra subida grande antes de los dos meses. ")
-        t += "Los años de El Niño, como este, pesan más en la cuenta. No sabe qué va a llover."
+        t += "Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer." if b["rain_weight"] else "Los años de El Niño, como este, pesan más en la cuenta."
         out.append(B("De dónde sale esa fecha", t, "estimacion"))
     elif i == "iguazu" and di is not None:
         t = ("Itaipú ya suelta menos agua que antes, así que lo esperable es que siga bajando o quede quieto." if di < -300 else "Itaipú está soltando más agua: puede subir en 1 a 2 días." if di > 300 else "Itaipú suelta lo mismo que ayer: no se esperan cambios grandes.")

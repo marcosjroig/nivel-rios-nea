@@ -12,7 +12,7 @@ CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
 
 
 def estado():
-    ins = json.loads((RAIZ / "data/insumos.json").read_text("utf-8"))
+    ins = json.loads((RAIZ / "tests/insumos_prueba.json").read_text("utf-8"))
     return construir(ins, CAL, datetime.fromisoformat("2026-12-29T07:00:00-03:00"))
 
 
@@ -38,7 +38,7 @@ def test_toda_ciudad_dice_cuando_baja():
             continue
         assert max(p["level_m"] for p in pts) > pts[-1]["level_m"], "la curva tiene que terminar bajando"
         k = f["below_evac"] or f["minus_1m"]
-        assert k["early"] <= k["mid"] <= (k["late"] or "9999") and f["peak"]["from"] <= f["peak"]["to"] < k["mid"]
+        assert f["peak"]["from"] <= f["peak"]["to"] < k["early"] <= (k["mid"] or "9999") <= (k["late"] or "9999")
         assert "Cuándo baja" in [x["title"] for x in next(n for n in estado()["nodes"] if n["id"] == c["id"])["easy"]]
 
 

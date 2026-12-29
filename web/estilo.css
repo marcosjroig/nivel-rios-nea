@@ -65,3 +65,9 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 @media(max-width:600px){.top,nav,.aviso,main,footer,.ciudades{padding-inline:16px}.cb{padding:14px}.lab{font-size:23px;stroke-width:6px}.lab .n{font-size:24px}.lab .m,.lab .dd,.tuya{display:none}#ciudades{flex-wrap:wrap}.rio{font-size:20px}.rio.p{font-size:23px}.rio:not(.p){display:none}}
 #hitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#hitos:not(:empty){margin-bottom:14px}#hitos div{display:grid;gap:2px;background:#eef5fa;border-radius:8px;padding:10px 12px;font-size:14px}#hitos strong{font-size:20px;line-height:1.2}#hitos div:last-child{background:#dff2e6}
 #porque p{margin-top:10px;font-size:15px}.i.g{height:9px;border:0;border-radius:5px;background:#1b7f4755}#curva text.hito{font-weight:700;fill:#0d5730;font-size:15px;paint-order:stroke;stroke:#fff;stroke-width:4px}
+
+.pq{margin-top:12px;padding:12px 14px;border-radius:8px;background:#eaf3fb}.pq p{margin-top:6px}.pq summary{padding-bottom:2px}
+#afl{min-width:520px}.corte th{background:var(--navy);color:#fff;padding:5px 10px}#nino h3{font-size:16px;margin:14px 0 8px}
+.barras{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}.barras i{height:18px;border-radius:0 4px 4px 0;background:#8fa9c2}.barras i.n{background:#2f749f}
+#noti li{padding:8px 0;border-bottom:1px solid var(--line)}
+#comp{min-width:640px}#comp .ahora td{background:#eaf3fb}#elnino h3{font-size:16px;margin:16px 0 8px}

@@ -71,7 +71,21 @@ En la crecida de diciembre de 2026, a 7 días quedaron cortas en promedio 30 cm 
 4. En años de El Niño, las crecidas de El Niño cuentan triple.
 5. Cada crecida da una fecha. Se muestra la del medio y el rango donde caen 6 de cada 10.
 
-Prueba (`python scripts/backtest.py`), estimando cada crecida solo con las otras: error típico de 6 días en Corrientes (11 casos) y 16 días en Puerto Pilcomayo (25 casos). La fecha real cayó dentro del rango en 7 de 11 y 16 de 25. **Fallo importante:** en el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses y la cuenta daba semanas. La cuenta no conoce la lluvia futura.
+Prueba (`python scripts/backtest.py`), estimando cada crecida solo con las otras: error típico de 6 días en Corrientes (11 casos) y 16 días en Puerto Pilcomayo (25 casos). La fecha real cayó dentro del rango en 7 de 11 y 16 de 25. **Fallo importante:** en el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses y la cuenta daba semanas.
+
+### Lluvia, afluentes y El Niño
+`scripts/lluvia.py` estima el cambio de altura de 3 a 120 días a partir de la altura y su tendencia, la lluvia de los últimos 120 días en cada grupo de afluentes, la lluvia prevista, el índice de El Niño y, para Corrientes, la altura del Paraguay. Se calibra con `scripts/calibrar_lluvia.py` (1981-2026).
+
+Prueba con cada crecida estimada sin sus propios años y **sin conocer la lluvia futura**. Error medio de la fecha de salida de evacuación, en días:
+
+| Río | Crecidas | Solo historia | Solo lluvia | Combinado |
+|---|---|---|---|---|
+| Puerto Pilcomayo, todas | 22 | 23,3 | 33,7 | 19,5 |
+| Puerto Pilcomayo, grandes | 10 | 33,0 | 21,5 | 21,5 |
+| Corrientes, todas | 11 | 23,5 | 25,3 | 23,0 |
+| Corrientes, grandes | 4 | 27,8 | 30,5 | 27,0 |
+
+En Corrientes la lluvia mejora poco la fecha: son pocos casos y pesan 1982 y 1983. En 1982 y 2015, con El Niño fuerte y el río ya sobre evacuación a fines de diciembre, el río casi no bajó en 30 días. Por eso el rango de fechas se estira hasta incluir esos casos. Las reglas están en `REGLAS.md`.
 
 Itatí y Paso de la Patria usan las bajadas de Corrientes, y Asunción las de Puerto Pilcomayo, por falta de historial propio. Se copian los cambios, no las alturas.
 

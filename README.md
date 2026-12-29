@@ -35,6 +35,9 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 | `data/noticias.json` | Lecturas de prensa cargadas a mano, de baja confianza |
 | `scripts/fuentes.py` | Conectores, uno por fuente |
 | `scripts/motor.py` | Cálculos puros, sin red |
+| `REGLAS.md` | **Reglas de cálculo y de texto. El programa lee su configuración de acá** |
+| `scripts/reglas.py`, `cuenca.py`, `lluvia.py` | Reglas, afluentes, El Niño y efecto de la lluvia |
+| `scripts/porque.py` | Los textos "Por qué decimos esto" |
 | `scripts/bajada.py` | Cuándo baja, según las crecidas pasadas. Se prueba con `scripts/backtest.py` |
 | `scripts/textos.py` | Explicaciones en palabras comunes |
 | `scripts/estado.py` | Arma el JSON final |
@@ -43,7 +46,7 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 El método, los supuestos y los errores medidos están en [docs/METODO.md](docs/METODO.md).
 
 ## Fuentes
-INA (API a5 y pronóstico), ONS Brasil (Itaipú) y Open-Meteo (lluvia). Prefectura se usó en la carga inicial, pero no se consulta desde GitHub porque su sitio no responde a esos servidores.
+INA (API a5 y pronóstico), ONS Brasil (Itaipú y afluentes), Open-Meteo (lluvia prevista), NASA POWER (lluvia desde 1981), NOAA (El Niño) y GDELT (noticias, solo contexto). Prefectura se usó en la carga inicial, pero no se consulta desde GitHub porque su sitio no responde a esos servidores.
 
 Para una lectura de prensa, agregar a `data/noticias.json`:
 `{"series": "h_asuncion", "at": "2026-12-29T07:00-03:00", "value": 9.25, "url": "https://..."}`. Solo se usa donde no hay fuente oficial.

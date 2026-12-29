@@ -1,385 +1,453 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "estado_parana.json",
- "type": "object",
- "required": [
-  "schema_version",
-  "generated_at",
-  "mode",
-  "headline",
-  "sources",
-  "nodes",
-  "rain_matrix",
-  "cities",
-  "fetch_log"
- ],
- "properties": {
-  "schema_version": {
-   "const": "1.1"
-  },
-  "generated_at": {
-   "type": "string"
-  },
-  "mode": {
-   "enum": [
-    "en_vivo",
-    "parcial",
-    "respaldo",
-    "inicial"
-   ]
-  },
-  "headline": {
-   "type": "object",
-   "required": [
-    "level_m",
-    "channel_status",
-    "drainage_status",
-    "observed_at",
-    "ttl_h"
-   ]
-  },
-  "sources": {
-   "type": "object",
-   "additionalProperties": {
-    "type": "object",
-    "required": [
-     "name",
-     "kind",
-     "url",
-     "confidence"
-    ]
-   }
-  },
-  "nodes": {
-   "type": "array",
-   "minItems": 1,
-   "items": {
-    "$ref": "#/$defs/node"
-   }
-  },
-  "rain_matrix": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/rain"
-   }
-  },
-  "fetch_log": {
-   "type": "array",
-   "items": {
-    "type": "object",
-    "required": [
-     "name",
-     "ok",
-     "error"
-    ]
-   }
-  },
-  "cities": {
-   "type": "array",
-   "minItems": 1,
-   "items": {
-    "type": "object",
-    "required": [
-     "id",
-     "name",
-     "intro",
-     "upstream",
-     "observed",
-     "own",
-     "ina",
-     "outlook",
-     "references",
-     "record",
-     "fall"
-    ]
-   }
-  }
- },
- "$defs": {
-  "kind": {
-   "enum": [
-    "api",
-    "parte_oficial",
-    "noticia",
-    "estimacion",
-    "muestra"
-   ]
-  },
-  "confidence": {
-   "enum": [
-    "alta",
-    "media",
-    "baja",
-    "sin_dato"
-   ]
-  },
-  "node": {
-   "type": "object",
-   "required": [
-    "id",
-    "name",
-    "type",
-    "status",
-    "trend",
-    "stale",
-    "main",
-    "easy_summary",
-    "technical",
-    "hydrology_balance",
-    "provenance",
-    "easy"
-   ],
-   "properties": {
-    "id": {
-     "type": "string",
-     "pattern": "^[a-z_]+$"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "estado_parana.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "mode",
+    "headline",
+    "sources",
+    "nodes",
+    "rain_matrix",
+    "cities",
+    "fetch_log",
+    "basin"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2"
     },
-    "name": {
-     "type": "string"
+    "generated_at": {
+      "type": "string"
     },
-    "type": {
-     "enum": [
-      "gauge",
-      "dam",
-      "confluence"
-     ]
+    "mode": {
+      "enum": [
+        "en_vivo",
+        "parcial",
+        "respaldo",
+        "inicial"
+      ]
     },
-    "status": {
-     "enum": [
-      "normal",
-      "alerta",
-      "evacuacion",
-      "record",
-      "sin_umbral",
-      "sin_dato"
-     ]
-    },
-    "trend": {
-     "enum": [
-      "sube",
-      "baja",
-      "estable",
-      null
-     ]
-    },
-    "stale": {
-     "type": "boolean"
-    },
-    "easy_summary": {
-     "type": "string",
-     "minLength": 10
-    },
-    "technical": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/value"
-     }
-    },
-    "hydrology_balance": {
-     "type": "object",
-     "required": [
-      "residual_m3s",
-      "uncertainty_cm_range",
-      "inputs_used",
-      "missing_sensors"
-     ],
-     "properties": {
-      "residual_m3s": {
-       "type": [
-        "number",
-        "null"
-       ]
-      },
-      "uncertainty_cm_range": {
-       "type": [
-        "array",
-        "null"
-       ]
-      },
-      "inputs_used": {
-       "type": "array"
-      },
-      "missing_sensors": {
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "provenance": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/prov"
-     }
-    },
-    "easy": {
-     "type": "array",
-     "minItems": 1,
-     "items": {
+    "headline": {
       "type": "object",
       "required": [
-       "title",
-       "text",
-       "kind"
+        "level_m",
+        "channel_status",
+        "drainage_status",
+        "observed_at",
+        "ttl_h"
+      ]
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "url",
+          "confidence"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "rain_matrix": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rain"
+      }
+    },
+    "fetch_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "ok",
+          "error"
+        ]
+      }
+    },
+    "cities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "intro",
+          "upstream",
+          "observed",
+          "own",
+          "ina",
+          "outlook",
+          "references",
+          "record",
+          "fall",
+          "why"
+        ]
+      }
+    },
+    "basin": {
+      "type": "object",
+      "required": [
+        "groups",
+        "tributaries",
+        "nino",
+        "news",
+        "rain_at",
+        "why_dams",
+        "why_nino",
+        "compare",
+        "why_compare"
       ],
       "properties": {
-       "title": {
-        "type": "string"
-       },
-       "text": {
-        "type": "string",
-        "minLength": 20
-       },
-       "kind": {
-        "enum": [
-         "api",
-         "parte_oficial",
-         "noticia",
-         "estimacion",
-         null
-        ]
-       }
+        "tributaries": {
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "river",
+              "last30",
+              "next7",
+              "flow_m3s",
+              "contribution"
+            ],
+            "properties": {
+              "river": {
+                "enum": [
+                  "parana",
+                  "paraguay"
+                ]
+              },
+              "contribution": {
+                "enum": [
+                  "más",
+                  "menos",
+                  "igual",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "news": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url",
+              "site",
+              "date"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        }
       }
-     }
     }
-   }
   },
-  "value": {
-   "description": "Ningún número sale sin fuente, momento y confianza.",
-   "type": "object",
-   "required": [
-    "key",
-    "label",
-    "value",
-    "unit",
-    "source",
-    "kind",
-    "at",
-    "confidence"
-   ],
-   "properties": {
-    "value": {
-     "type": [
-      "number",
-      "null"
-     ]
-    },
+  "$defs": {
     "kind": {
-     "$ref": "#/$defs/kind"
-    },
-    "confidence": {
-     "$ref": "#/$defs/confidence"
-    },
-    "at": {
-     "type": [
-      "string",
-      "null"
-     ]
-    }
-   },
-   "if": {
-    "properties": {
-     "value": {
-      "type": "number"
-     }
-    }
-   },
-   "then": {
-    "properties": {
-     "at": {
-      "type": "string"
-     },
-     "confidence": {
       "enum": [
-       "alta",
-       "media",
-       "baja"
+        "api",
+        "parte_oficial",
+        "noticia",
+        "estimacion",
+        "muestra"
       ]
-     }
-    }
-   }
-  },
-  "prov": {
-   "type": "object",
-   "required": [
-    "mode",
-    "source_name",
-    "url",
-    "captured_at",
-    "confidence",
-    "notes"
-   ],
-   "properties": {
-    "mode": {
-     "$ref": "#/$defs/kind"
     },
     "confidence": {
-     "$ref": "#/$defs/confidence"
+      "enum": [
+        "alta",
+        "media",
+        "baja",
+        "sin_dato"
+      ]
     },
-    "url": {
-     "type": [
-      "string",
-      "null"
-     ]
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "status",
+        "trend",
+        "stale",
+        "main",
+        "easy_summary",
+        "technical",
+        "hydrology_balance",
+        "provenance",
+        "easy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "gauge",
+            "dam",
+            "confluence"
+          ]
+        },
+        "status": {
+          "enum": [
+            "normal",
+            "alerta",
+            "evacuacion",
+            "record",
+            "sin_umbral",
+            "sin_dato"
+          ]
+        },
+        "trend": {
+          "enum": [
+            "sube",
+            "baja",
+            "estable",
+            null
+          ]
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "easy_summary": {
+          "type": "string",
+          "minLength": 10
+        },
+        "technical": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "hydrology_balance": {
+          "type": "object",
+          "required": [
+            "residual_m3s",
+            "uncertainty_cm_range",
+            "inputs_used",
+            "missing_sensors"
+          ],
+          "properties": {
+            "residual_m3s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "uncertainty_cm_range": {
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "inputs_used": {
+              "type": "array"
+            },
+            "missing_sensors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/prov"
+          }
+        },
+        "easy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "text",
+              "kind"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 20
+              },
+              "kind": {
+                "enum": [
+                  "api",
+                  "parte_oficial",
+                  "noticia",
+                  "estimacion",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
     },
-    "captured_at": {
-     "type": "string"
+    "value": {
+      "description": "Ningún número sale sin fuente, momento y confianza.",
+      "type": "object",
+      "required": [
+        "key",
+        "label",
+        "value",
+        "unit",
+        "source",
+        "kind",
+        "at",
+        "confidence"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "alta",
+              "media",
+              "baja"
+            ]
+          }
+        }
+      }
     },
-    "notes": {
-     "type": [
-      "string",
-      "null"
-     ]
+    "prov": {
+      "type": "object",
+      "required": [
+        "mode",
+        "source_name",
+        "url",
+        "captured_at",
+        "confidence",
+        "notes"
+      ],
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/kind"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rain": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "last5_mm",
+        "prob_today",
+        "trend",
+        "lag_by_city",
+        "impact_cm",
+        "kind",
+        "confidence",
+        "at"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "api",
+            "parte_oficial",
+            "noticia",
+            "estimacion",
+            "muestra",
+            "sin_dato"
+          ]
+        },
+        "prob_today": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "last5_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lag_by_city": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
     }
-   }
-  },
-  "rain": {
-   "type": "object",
-   "required": [
-    "id",
-    "name",
-    "last5_mm",
-    "prob_today",
-    "trend",
-    "lag_by_city",
-    "impact_cm",
-    "kind",
-    "confidence",
-    "at"
-   ],
-   "properties": {
-    "kind": {
-     "enum": [
-      "api",
-      "parte_oficial",
-      "noticia",
-      "estimacion",
-      "muestra",
-      "sin_dato"
-     ]
-    },
-    "prob_today": {
-     "type": [
-      "number",
-      "null"
-     ]
-    },
-    "last5_mm": {
-     "type": [
-      "number",
-      "null"
-     ]
-    },
-    "lag_by_city": {
-     "type": "object",
-     "additionalProperties": {
-      "type": "array",
-      "minItems": 2,
-      "maxItems": 2
-     }
-    }
-   }
   }
- }
 }

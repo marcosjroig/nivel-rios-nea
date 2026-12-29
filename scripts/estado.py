@@ -6,7 +6,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import bajada
+import cuenca as cu
 import motor as m
+import porque
 from textos import explicar
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
@@ -21,8 +23,11 @@ FUENTES = {
     "infobae": ("Infobae, 27/12/2026", "noticia", "https://www.infobae.com/america/america-latina/2026/12/27/la-crecida-del-rio-paraguay-sigue-fuera-de-control-supero-su-maximo-historico-y-preven-que-llegue-a-970-metros-en-asuncion/", "baja"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
+    "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "api", "https://power.larc.nasa.gov/", "media"),
+    "noaa": ("NOAA, índice de El Niño (ONI)", "parte_oficial", "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php", "alta"),
+    "gdelt": ("GDELT, buscador de noticias (solo contexto)", "noticia", "https://www.gdeltproject.org/", "baja"),
     "open_meteo": ("Open-Meteo, lluvia estimada por modelos", "api", "https://open-meteo.com/", "media"),
-    "estimacion": ("Cálculo propio (docs/METODO.md)", "estimacion", None, "media"),
+    "estimacion": ("Cálculo propio (REGLAS.md)", "estimacion", None, "media"),
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
@@ -256,6 +261,12 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     ciudades, cortos = [], {
         "corrientes": m.estimar_7_dias(S, cal, curva),
         **{k: m.estimar_alturas(S, v) for k, v in cal["forecast_level"].items()}}
+    ult = m.ultimo(S.get("h_corrientes"))
+    cuenca = cu.Cuenca(ins, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
+    lluvia_rio = {r: cuenca.sendas(r, S.get("h_" + r)) for r in ("corrientes", "clorinda")}
+    base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
+            "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
+            "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "wide_days": cu.REGLAS["rango_ancho_dias"]}
     for c in cal["cities"]:
         serie = "h_" + c["id"]
         obs = [{"date": a[:10], "level_m": v} for a, v in (S.get(serie) or {}).get("points", [])][-31:]
@@ -267,7 +278,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             ref.append({"label": "Promedio de diciembre", "level_m": cal["december_mean_m"], "source": "estimacion"})
         elif serie in cal["quantiles"]:
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
-        propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), cal["el_nino"]["active"])
+        propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), base["nino"]["active"], lluvia_rio, base["compare"])
         texto = (out or {}).get("cities", {}).get(c["id"])
         rec = c["max"][1] if c["max"] else None
         cruza = next((p["date"] for p in propio["points"] if rec and p["level_m"] >= rec), None)
@@ -279,20 +290,25 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
         n["easy_summary"] = " ".join(x["text"] for x in n["easy"][:2])
+    for c in ciudades:
+        c["why"] = {"curve": porque.curva(c, por_id, S, base, cuenca.modelo), "upstream": porque.rio_arriba(c, por_id, S),
+                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base)}
+    base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
+    base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     cor = nodos[-1]
     u = m.ultimo(S.get("h_corrientes"))
     return {
-        "schema_version": "1.1", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo,
+        "schema_version": "1.2", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo,
         "headline": {"station": "corrientes", "level_m": niv, "delta_24h_m": cor["main"]["delta_24h_m"], "channel_status": cor["status"],
                      "drainage_status": cor.get("drainage", {}).get("status"), "observed_at": u[0].isoformat(timespec="minutes") if u else None, "ttl_h": TTL_H},
         "sources": {k: {"name": v[0], "kind": v[1], "url": v[2], "confidence": v[3]} for k, v in FUENTES.items()},
         "nodes": nodos, "rain_matrix": matriz,
-        "cities": ciudades,
+        "cities": ciudades, "basin": base,
         "fetch_log": registro or [],
     }
 
 
-def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino):
+def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino, lluvia_rio=None, comparado=None):
     """Curva completa de una ciudad: corto plazo propio (o el del puerto vecino) y después la bajada histórica."""
     u, f = m.ultimo(S.get("h_" + c["id"])), c["fall"]
     if not u:
@@ -307,7 +323,15 @@ def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino):
     if f["like"]:  # sin modelo propio: se aplican los CAMBIOS que se esperan en el puerto vecino
         d = h0 - m.ultimo(S["h_" + f["like"]])[1]
         pts = [{**p, **{k: round(p[k] + d, 2) for k in ("level_m", "low_m", "high_m")}} for p in pts]
-    r = bajada.proyectar(hoy, h0, pts, bajada.juntar(crecidas, f["events"]), evac, f["usual_m"], pico_oficial, nino=nino)
+    paraguay = c["id"] in ("formosa", "clorinda", "asuncion")
+    ref = "clorinda" if paraguay else "corrientes"
+    limite, sendas = crecidas[ref]["evac_m"], None
+    if lluvia_rio and lluvia_rio.get(ref):  # los puertos sin modelo propio usan los CAMBIOS del puerto de referencia
+        sendas = {"paths": lluvia_rio[ref], "peso": cu.peso_lluvia("paraguay" if paraguay else "parana", m.ultimo(S["h_" + ref])[1] - limite)}
+    altos = [x for x in comparado[ref]["strong"] if x["level_m"] >= limite] if nino and comparado else []
+    pisos = {k: min(181 if x[q] is None else x[q] for x in altos) for k, q in (("minus_1m", "days_to_minus_1m"), ("evac", "days_to_evac"))} if altos else None
+    r = bajada.proyectar(hoy, h0, pts, bajada.juntar(crecidas, f["events"]), evac, f["usual_m"], pico_oficial, nino=nino, lluvia=sendas,
+                         rio="paraguay" if paraguay else "parana", pisos=pisos)
     return {"points": r.pop("points"), "missing": []}, {**r, "stable": False, "basis": f["basis"], "borrowed": bool(f["like"])}
 
 

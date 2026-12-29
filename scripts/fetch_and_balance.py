@@ -75,6 +75,17 @@ def actualizar(ins, cal, ahora):
             ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
         intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k])
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"])
+    intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [])
+    af = ins.setdefault("lluvia_afluentes", {"medida": {}, "prevista": {}, "medida_at": None})
+    vieja = not af["medida_at"] or (ahora - datetime.fromisoformat(af["medida_at"])).total_seconds() > 20 * 3600
+    for sub in (s for r in leer(DATA / "subcuencas.json")["rios"].values() for s in r):
+        intentar(f"Pronóstico de lluvia {sub['id']}", lambda s=sub: fu.lluvia_prevista(s), lambda d, s=sub: af["prevista"].update({s["id"]: d}), [])
+        if vieja:  # la NASA publica una vez por día
+            intentar(f"Lluvia medida {sub['id']}", lambda s=sub: fu.lluvia_medida(s), lambda d, s=sub: af["medida"].update({s["id"]: d}), [])
+    if vieja and af["medida"]:
+        af["medida_at"] = sello
+    af["prevista_at"] = sello if af["prevista"] else af.get("prevista_at")
+    intentar("Noticias", fu.noticias, lambda r: ins.update(noticias=r), [])
     intentar("INA pronóstico", fu.ina_pronostico, lambda r: ins.update(forecast_ina={**r, "captured_at": sello}), [])
     for reg_ll in cal["rain"]["regions"]:
         intentar(f"Lluvia {reg_ll['id']}", lambda r=reg_ll: fu.lluvia(r),
@@ -92,7 +103,7 @@ def huella(estado):
     """Firma del contenido sin las horas de captura: define si vale la pena un commit."""
     def limpiar(o):
         if isinstance(o, dict):
-            return {k: limpiar(v) for k, v in o.items() if k not in ("generated_at", "captured_at", "publication_lag_h", "fetch_log", "url")}
+            return {k: limpiar(v) for k, v in o.items() if k not in ("generated_at", "captured_at", "publication_lag_h", "fetch_log", "url", "rain_at")}
         return [limpiar(x) for x in o] if isinstance(o, list) else o
     return hashlib.sha256(json.dumps(limpiar(estado), sort_keys=True).encode()).hexdigest()
 

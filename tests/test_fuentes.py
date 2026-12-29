@@ -17,7 +17,7 @@ OBS = [{"timestart": "2026-12-28T03:00:00.000Z", "valor": 8.27}, {"timestart": "
 
 
 def cargar():
-    return json.loads((RAIZ / "data/insumos.json").read_text("utf-8")), json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
+    return json.loads((RAIZ / "tests/insumos_prueba.json").read_text("utf-8")), json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
 
 
 def test_ina_ordena_pasa_a_hora_argentina_y_descarta_absurdos():
