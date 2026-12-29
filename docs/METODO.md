@@ -612,6 +612,8 @@ Miradas y no usadas:
 - **ECMWF directo y WRF del SMN en Amazon:** archivos que exigen librerías pesadas. El europeo ya llega por MET Noruega.
 - **SIMEPAR:** no permite lectura automática (403). Hay que pedirles los datos. Las estaciones del instituto del agua de Paraná (IAT, 342 activas o no en la lista) sí salen por la ANA: `telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=&dataInicio=&dataFim=`.
 - **GruMA (UFSM):** certificado autofirmado y sin datos para leer; habría que escribirles.
+- **Pendientes, sin probar:** SENAMHI de Bolivia (cabeceras del Pilcomayo y el Bermejo; servirían Tarija, Villamontes y Bermejo, no Santa Cruz de la Sierra, que es de otra cuenca) y CEMTEC de Mato Grosso do Sul (Alto Paraguay). La red donde se trabaja no los permite.
+- **MERGE y las estaciones IAT e INMET (por la ANA) dentro de la cuenta:** no se probó si bajan el error. Hoy sirven solo para controlar.
 - **`ws.smn.gob.ar`** contestó 503 y **`www.smn.gob.ar`** 403.
 
 ## Lo que se probó y no se puso
