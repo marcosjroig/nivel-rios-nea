@@ -113,3 +113,42 @@ def test_entra_en_el_estado(S):
     e = construir(leer("tests/insumos_cuenta.json"), leer("data/calibracion.json"), datetime(2026, 12, 29, 14, tzinfo=ART))
     jsonschema.validate(e, leer("schema/estado_parana.schema.json"))
     assert e["basin"]["balance"]["date"] == HOY.isoformat()
+
+
+def _estado(h_corrientes):
+    from datetime import datetime
+    from estado import construir
+    from motor import ART
+    leer = lambda p: json.loads((RAIZ / p).read_text("utf-8"))  # noqa: E731
+    ins = leer("tests/insumos_cuenta.json")
+    sube = h_corrientes - ins["series"]["h_corrientes"]["points"][-1][1]
+    for p in ins["series"]["h_corrientes"]["points"]:
+        p[1] = round(p[1] + sube, 2)
+    return construir(ins, leer("data/calibracion.json"), datetime(2026, 12, 29, 14, tzinfo=ART))
+
+
+@pytest.mark.parametrize("altura,nivel", [(8.27, "high"), (4.0, "low")])
+def test_todos_dicen_los_mismos_dias_de_viaje(altura, nivel):
+    """Tabla, textos y contraprueba leen de un solo lugar, según el río esté alto o bajo."""
+    e = _estado(altura)
+    d = CONF["travel"]["days"]["corrientes"]
+    ciudad = next(c for c in e["cities"] if c["id"] == "corrientes")
+    tabla = {u["node"]: [x // 24 for x in u["lag_h"]] for u in ciudad["upstream"]}
+    partes = {p["id"]: p["days"] for p in e["basin"]["balance"]["parts"]}
+    for q in ("itaipu", "iguazu"):
+        assert tabla[q] == partes[q] == d[q][nivel]
+    assert tabla["yacyreta"] == partes["resto_parana"] == d["yacyreta"][nivel]
+    nodo = {n["id"]: " ".join(x["text"] for x in n["easy"]) for n in e["nodes"]}
+    assert "A Corrientes en {} a {} días".format(*d["itaipu"][nivel]) in nodo["itaipu"]
+    assert "A Corrientes en {} a {}.".format(*d["yacyreta"][nivel]) in nodo["yacyreta"]
+
+
+def test_el_corte_del_rio_alto():
+    x = CONF["travel"]["high_from_m"]
+    assert cp.llegada("itaipu", "corrientes", x, CONF) == [4, 8] and cp.llegada("yacyreta", "corrientes", x, CONF) == [3, 7]
+    assert cp.llegada("itaipu", "corrientes", x - .01, CONF) == CONF["travel"]["days"]["corrientes"]["itaipu"]["low"]
+    assert cp.llegada("itaipu", "formosa", x, CONF) is None
+    for q in ("yacyreta", "itaipu", "iguazu"):  # los días que se dicen son los que usa el reparto
+        for r in ("low", "high"):
+            k = [int(j) for j in CONF["travel"][q][r]]
+            assert CONF["travel"]["days"]["corrientes"][q][r] == [min(k), max(k)]

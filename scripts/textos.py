@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 import motor as m
+from contraprueba import dia_fuerte, llegada, serie_paraguay
 from certeza import de_cada_10
 from reglas import REGLAS
 
@@ -174,6 +175,8 @@ def explicar(n, nodos, ciudades, S, cal):
     B = lambda titulo, texto, kind=None: {"title": titulo, "text": " ".join(texto.split()), "kind": kind}  # noqa: E731
     yac, ita, py = S.get("q_yacyreta_out"), S.get("q_itaipu_out"), S.get("h_clorinda")
     dy, di, dpy = (m.delta(x, 24) if x else None for x in (yac, ita, py))
+    hc = (m.ultimo(S.get("h_corrientes")) or (0, None))[1]  # con el río alto el agua tarda más
+    pico = dia_fuerte(hc) - (i == "itati")
     out = []
     if (h is None if n["type"] == "gauge" else q is None and n["type"] != "confluence"):
         return [B("Qué está pasando", "Ahora no tenemos una lectura de este punto. Cuando la fuente vuelva a publicar, aparece acá.")]
@@ -188,16 +191,16 @@ def explicar(n, nodos, ciudades, S, cal):
         if i == "itaipu":
             out.append(B("Por qué", "Toda el agua que cae en esa parte de Brasil baja hacia la represa. Las turbinas usan solo una parte. El resto pasa por el vertedero, que es la compuerta grande. "
                          "La represa no fabrica agua: deja pasar la que le llega, y guarda muy poca."))
-            out.append(B("A quién le llega", "A Posadas y a Yacyretá en 1 a 2 días. A Corrientes en 3 a 6 días. A Formosa y Clorinda no les llega: están sobre otro río, el Paraguay."))
+            out.append(B("A quién le llega", "A Posadas y a Yacyretá en 1 a 2 días. A Corrientes en {} a {} días. A Formosa y Clorinda no les llega: están sobre otro río, el Paraguay.".format(*llegada("itaipu", "corrientes", hc))))
         else:
             r = n["hydrology_balance"]["residual_m3s"]
             out.append(B("Por qué", "Yacyretá recibe casi toda su agua de Itaipú y del Iguazú"
                          + (f", más unos {miles(r)} m³/s de lluvias y arroyos de Misiones y Paraguay" if r and r > 500 else "") + ". Casi todo lo que entra, sale: su lago es chico para una crecida como esta."))
-            out.append(B("A quién le llega", "A Itatí en unos 2 a 3 días. A Paso de la Patria y Corrientes en 3 a 4 días."
+            out.append(B("A quién le llega", "A Itatí en {} a {} días. A Paso de la Patria en {} a {}. A Corrientes en {} a {}.".format(*(x for c in ("itati", "paso_patria", "corrientes") for x in llegada("yacyreta", c, hc)))
                          + (" Como ahora suelta menos, en esos días el Paraná debería empujar menos ahí." if n["trend"] == "baja" else " Como ahora suelta más, en esos días el Paraná debería empujar más ahí." if n["trend"] == "sube" else ""), "estimacion"))
         return out
     if n["type"] == "confluence":
-        yq, pq = m.ultimo(yac), m.ultimo(S.get("q_clorinda"))
+        yq, pq = m.ultimo(yac), m.ultimo(serie_paraguay(S))
         parte = f" De cada 10 litros que llegan acá, unos {round(10 * yq[1] / (yq[1] + pq[1]))} vienen por el Paraná y el resto por el Paraguay." if yq and pq else ""
         out.append(B("Qué está pasando", "Acá el Paraguay se mete en el Paraná, un poco antes de la ciudad de Corrientes." + parte))
         out.append(B("Por qué importa", "Es como dos avenidas llenas que se juntan en una sola. Cuando las dos vienen cargadas, se traban entre sí: el agua se frena, sube y tarda más en irse. "
@@ -223,15 +226,15 @@ def explicar(n, nodos, ciudades, S, cal):
 
     # por qué
     hace = lambda s, a, b: (lambda x, y: None if None in (x, y) else x - y)(*(m.valor_en(s, m.ultimo(serie)[0] - timedelta(days=k)) for k in (a, b))) if s and serie else None  # noqa: E731
-    empuje = hace(yac, 3, 6)
+    empuje = hace(yac, pico, pico + 3)
     par = (f" El Paraguay también creció ({round((dpy or 0) * 100)} cm en un día), y al juntarse los ríos frena la salida del Paraná." if (dpy or 0) > 0.02 else "")
     if i in ("corrientes", "paso_patria", "itati"):
         if empuje is None:
             t = "El agua que llega viene sobre todo de lo que soltó Yacyretá hace unos días."
         elif empuje > 300:
-            t = "Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más."
+            t = f"Está llegando ahora el agua que Yacyretá soltó hace unos {pico} días, cuando había abierto más."
         elif empuje < -300:
-            t = "El agua que llega ahora salió de Yacyretá hace unos 3 días, cuando ya soltaba un poco menos."
+            t = f"El agua que llega ahora salió de Yacyretá hace unos {pico} días, cuando ya soltaba un poco menos."
         else:
             t = "Yacyretá viene soltando mucha agua, y tarda unos días en llegar hasta acá."
         t += par if i != "itati" else ""
