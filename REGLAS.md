@@ -5,7 +5,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ## 1. Qué se mira, en este orden
 1. **El río hoy:** altura en cada ciudad y cuánto cambió en 1, 3 y 7 días. Fuente: INA.
 2. **Lo que viene de arriba:** caudal de Yacyretá, Itaipú, Iguazú y Paraguay, y los días que tarda en llegar.
-3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS). Los afluentes del Paraguay no tienen escalas oficiales al día: ahí solo se usa la lluvia, y se dice.
+3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS), con el Ivaí y el Piquirí medidos en sus últimos puestos, y el del Alto Paraguay en Porto Murtinho (ANA). Los demás afluentes del Paraguay no tienen caudal oficial al día: ahí solo se usa la lluvia, y se dice.
 4. **La historia:** 78 crecidas desde 1970 y la lluvia diaria desde 1981.
 5. **El Niño:** índice ONI de NOAA. Se compara la lluvia, la altura el mismo día del año y lo que hizo el río después, contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 6. **Noticias:** solo dan contexto o un dato que ninguna fuente oficial tiene. Nunca cambian un cálculo.
@@ -14,7 +14,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 1. **Hasta dónde se habla.** Lo pidió el dueño de la página y manda sobre lo demás:
    - **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y en qué parte de los casos acertó. La lluvia prevista llega hasta el día 16, pero acierta bien solo la primera semana.
    - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro (los bordes se redondean hacia afuera, para que el porcentaje siga valiendo), y la chance de que casi no baje si se pudo medir.
-   - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
+   - **Después del día 30:** no se dibuja la curva. Para "bajó un metro" y "bajó de la marca" sí se da una **fecha estimada, siempre con su rango y con cuánto se cumplió**, mirando hasta el día 120. Lo pidió el dueño: "más de un mes" no alcanza. Ver "La fecha estimada".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
    En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
    **Clorinda y Formosa** miran además el río Paraguay más arriba (`paraguay`: Concepción, Rosario y Asunción, de la DMH). Se sumaron porque bajan el error; Alberdi se probó y no lo baja.
@@ -35,6 +35,43 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 11. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
 12. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 
+### La contraprueba
+Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el agua? Sirve también para pescar un dato malo. Los números están en `data/contraprueba.json` y la medición en [docs/METODO.md](docs/METODO.md).
+1. **Cuánta agua pasa por Corrientes no se mide todos los días:** se calcula con la altura. La curva publicada se queda corta sobre 6,5 m; ahí usamos la suma de los ríos.
+2. **Se reparte** entre el Paraguay y el Paraná, y dentro del Paraná entre Itaipú, el Iguazú y el resto. Se usa el agua que salió de cada lugar hace los días que tarda en llegar, no la de hoy.
+   - **Con el río alto el agua tarda más.** Hasta Corrientes, con menos de 5,5 m (`high_from_m`): 2 a 5 días desde Yacyretá, 3 a 7 desde Itaipú y desde el Iguazú. Con 5,5 m o más: 3 a 7 desde Yacyretá, 4 a 8 desde Itaipú y desde el Iguazú.
+   - Esos días salen de un solo lugar (`travel` en `data/contraprueba.json`): la tabla, los textos y el reparto dicen siempre lo mismo. Nunca se escriben a mano en un texto. El pronóstico de altura no los usa.
+3. **Todo va con su margen:** 8 de cada 10 veces cayó ahí adentro. En crecida, el total ±5 %, el Paraná ±8 % y el Paraguay ±21 %. Si los ríos y la altura no cierran, el margen se abre y se dice.
+4. **El Paraguay se toma de Formosa,** no de Clorinda, que con el río alto da de más.
+5. **Quién lo hizo subir** se dice solo si en 7 días el agua cambió más de 5 % (`change_margin_rel`). Si no, "cambió poco".
+6. **Un dato es "dudoso"** por uno de cuatro motivos:
+   - **Falta.** Itaipú y el Iguazú publican un día más tarde: eso no es faltar.
+   - **Es imposible** para ese río.
+   - **No cierra:** se aparta 20 % o más de lo que dicen dos testigos distintos, uno de río arriba y otro de río abajo, los dos para el mismo lado.
+   - **Está repetido:** el mismo número 3 días o más, mientras los vecinos se movieron 12 a 14 %.
+7. **Hacen falta dos testigos.** Con uno solo no se sabe quién está mal, y no se le echa la culpa a nadie. Falsa alarma: 1 de cada 100 días. Un error chico, de 15 %, no se ve.
+8. **El dato que falta se deduce** con los ríos vecinos y lleva siempre "deducido, no medido" y su margen. Si no alcanza, se dice.
+9. No cambia el pronóstico de altura. Si la contraprueba falla, la página sigue sin ese bloque.
+
+### Dos fuentes del mismo dato
+1. **Manda la de siempre,** la que se probó con los otros años. La otra se baja igual, en cada vuelta, y se comparan los días que publicaron las dos.
+2. **La otra la reemplaza solo si se cumplen tres cosas** (`respaldo`): la de siempre está vieja, la otra trae un dato más nuevo, y venían coincidiendo (5 días o más, con 10 % o 10 cm de diferencia como mucho). Nunca se mezclan en una misma serie.
+3. **Queda anotado** en `fetch_log` cuánto se diferencian y cuál se usó. Hoy:
+
+| Dato | De siempre | La otra | Se diferencian |
+|---|---|---|---|
+| Lo que entra a Yacyretá | INA | Resumen diario de la EBY | 1 % |
+| Altura en Posadas | INA | Encarnación, enfrente (Armada y puertos de Paraguay, por la DMH) | 1 cm |
+| Caudal del Iguazú | INA, Andresito | ANA de Brasil, Cataratas | 17 %: solo se compara, no reemplaza |
+
+4. **Solo de la EBY** salen el agua que suelta el vertedero de Yacyretá y el nivel del lago. Lo que entra es el cálculo de la represa para ese día, no una medición.
+5. **Lo que no se puede leer solo no se usa.** Probado el 29/12/2026:
+   - Itaipú: el boletín es un PDF en `itaipudigital.sharepoint.com`, bloqueado en la red donde se probó. Sigue la ONS.
+   - Prefectura Naval Argentina: `contenidosweb.prefecturanaval.gob.ar/alturas` cortó la conexión.
+   - EBY argentina (`www.eby.org.ar`): certificado incompleto; no se saltea la seguridad.
+   - Armada de Paraguay (`www.armada.mil.py`): no respondió. Sus alturas ya llegan por la DMH.
+   - SGB de Brasil (`sace.sgb.gov.br`): bloqueado. INMET (`apitempo.inmet.gov.br`): respuesta vacía. SIMEPAR: pide comprobar que uno es una persona.
+
 ### Cuánto acierta: el porcentaje
 1. **"80 % seguro" quiere decir una sola cosa:** al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra. No es una opinión ni un puntaje.
 2. **Se muestra el número más bajo** entre tres: todos los años, los días con el Paraguay alto y esta crecida. Así es verdad también ahora.
@@ -42,12 +79,29 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 4. **Se ve siempre,** sin tocar nada, en las tarjetas, también en el celular. Si no se pudo medir, la tarjeta dice "sin %" y por qué.
 5. Tres casos: una **medición** no lleva porcentaje; un **cálculo probado** lo lleva; un **cálculo que no se pudo probar** lo dice, sin inventar un número.
 6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen se abre hasta cubrir esos errores. Y a más días crece por lo menos en proporción, hasta el día 14 (`esta_crecida_hasta_dia`): si a 3 días erró 40 cm, a 6 no puede decir menos de 80.
-7. **La chance de una fecha** ("4 de cada 10") sale de cuánto erró la cuenta en ese mismo plazo. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
-8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
+7. **La chance de una fecha** ("4 de cada 10") sale de simular muchos caminos del río y contar en cuántos ya bajó. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
+8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, el rango sigue igual, hasta el día 120, y se dice cuánto se cumplieron rangos así.
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
+### La fecha estimada
+Para "habrá bajado 1 metro" y "bajará de la marca de evacuación". Campo `estimate` de la página, cuenta en `scripts/fechas.py`.
+1. **Se simulan cientos de caminos del río.** Cada uno es la cuenta de hoy más un error que la cuenta cometió, de punta a punta, en un día de otro año. Así entran las lluvias que nadie esperaba y las bajadas lentas que pasaron de verdad. Cada temporada pesa igual.
+2. **La fecha es el día en que la mitad de los caminos ya bajó.** El rango va desde que bajó 1 de cada 10 hasta que bajaron 9 de cada 10.
+3. **No contradice a la curva.** Si la curva dibujada cruza esa altura, la fecha es ese día. Si no la cruza, la fecha cae después del dibujo. La marca nunca va antes que el metro si está más abajo.
+4. **Hay tres formas de decirla:**
+   - con rango entero: "hacia el 10 de febrero, entre el 12 de enero y el 22 de marzo";
+   - sin final, si el rango pasa de los 120 días que se miran: "como pronto el …, y puede tardar más de cuatro meses";
+   - sin fecha, si en 120 días no baja ni la mitad de los caminos: "después del …", con la chance de que pase antes si se pudo medir.
+5. **Qué tan segura es:** cuántas de cada 10 veces la fecha real cayó en el rango. Vale el número más bajo entre todos los años, el Paraguay alto y los El Niño fuertes. Con menos de 8 de cada 10 se dice "poco segura".
+6. **Con el río más alto que en todos los años probados** (hoy Formosa, Clorinda y Asunción) se da la fecha, pero se dice que no hay con qué comprobarla. Nunca un número que no se midió.
+
+**Qué es el puntaje de Brier.** Es la nota de las chances. Si dijimos "7 de cada 10" y pasó, erramos por 0,3; si no pasó, por 0,7. Ese error se multiplica por sí mismo y se promedia: 0 es perfecto, y decir siempre "5 de cada 10" da 0,25. Cuanto más bajo, mejor. Se mira junto con otra pregunta: cuando decimos 7 de cada 10, ¿pasa 7 de cada 10?
+- Una cuenta de chances nueva entra solo si baja el Brier en temporadas que no vio. Se mide con `scripts/medir_fechas.py`, que compara con la cuenta anterior y con decir siempre lo que pasó en promedio.
+- Los días de una misma crecida no son casos distintos: se cuentan las temporadas.
+- **En qué días se toma la nota** (`dias_de_la_chance`): 7, 14, 21, 30, 45, 60, 75, 90 y 120. Antes esa lista también armaba la chance, y por eso tenía el 10 y el 16. Ahora la chance se simula día por día y la lista es solo para tomar nota: se sacaron esos dos para que las dos primeras semanas no pesen de más, y se sumaron 75, 90 y 120.
+
 ### La frase de cada ciudad
-Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
+En computadora va debajo de las tres fechas; en celular, en la "i" de la curva (en Posadas, que no tiene fechas, a la vista). Es lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
 1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
 2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
 
@@ -80,7 +134,7 @@ El resumen cambia según la situación. Se usa la primera que se cumpla:
 - "Seguiría bajando" solo se escribe si el río ya está bajando. Si está quieto: "Podría bajar un poco". Si no: "Debería frenar".
 - Después van los cm por día de cada tramo, con su principio y su fin: "entre tal y tal fecha bajaría unos X cm por día". El motivo de que baje más lento se dice **una sola vez**.
 - El ritmo por día se dice solo dentro de los 16 días de pronóstico.
-- Cierra con una de tres frases: "entre tal y tal fecha"; "como pronto, hacia tal fecha", con la chance a 30 días; o "probablemente siga sobre la marca de evacuación por más de un mes", con la chance de que baje antes.
+- Cierra con una de tres frases: "entre tal y tal fecha", si el rango entra en 30 días; "hacia tal fecha: entre tal y tal", con la chance a 30 días; o "en más de la mitad de los caminos que simulamos sigue sobre la marca hasta después de tal fecha".
 - **No se llama bajada a un tramo que sube,** y la primera fecha del rango es la misma en la tarjeta y en la explicación.
 - En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca. La marca se midió en 5 días seguidos, así que se compara con los 5 días seguidos más lluviosos del pronóstico, no con los 7. Si el río ya sube, se dice "podría seguir subiendo", no "volver a subir".
 - **Cuándo está en su punto más alto y cuándo empieza a bajar** se lee siempre de la curva dibujada: el punto más alto es el tramo de meseta (a 10 cm o menos del máximo) y la bajada empieza el primer día de color bajada. Las tarjetas y los textos usan esas mismas fechas. Si el INA espera la bajada para más tarde, se dan las dos fechas y se dice cuál es de quién.
@@ -94,7 +148,6 @@ Reglas de redacción:
 - Un cálculo propio se dice como estimación. Nunca "va a bajar", sino "bajaría".
 - Nunca se escribe una fecha exacta sin su rango: ni la del punto más alto, ni la del récord, ni la de bajar un metro. El récord se da desde el primer día en que la sombra lo toca; si el borde bajo no llega, se dice que puede no pasar.
 - Si no hay datos para un rango honesto, no se da la fecha. Por eso una segunda subida se avisa sin día.
-- Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
 - El texto no reemplaza a Defensa Civil ni dice que ya pasó el peligro.
 - **Todo "sube" o "baja" dice en cuánto tiempo.** De una represa se dice "suelta menos agua que el día anterior"; "que ayer", solo si la lectura es de hoy. Si suelta lo mismo que hace 7 días pero en 3 días cambió 3 % o más, se dicen las dos cosas.
 - **Primero la lluvia que viene ahora, después lo que pasó otras veces,** aclarando "en otras crecidas, no en esta".
@@ -109,27 +162,40 @@ Reglas de redacción:
 - **"Sobre la marca de evacuación"** va entero en los carteles y en la leyenda. Solo en las etiquetas del mapa se acorta a "Sobre evacuación", porque el texto entero pisa el dibujo.
 - **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
-Lo que se ve primero (vista corta):
-- **Los cm por día** del recuadro grande son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Al lado se dice "promedio de 3 días". Si da 0, "casi quieto". Si faltan lecturas, se dice.
-- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de la tarjeta "Punto más alto".
+Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
+- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora la altura y el mapa van a la izquierda, la curva y lo que viene a la derecha, y la lluvia abajo.
+- **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
+- **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro desde su punto más alto (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
+- **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Qué tan segura es va siempre a la vista y tan legible como la fecha. Sin final: "o más tarde". Sin fecha: "después del…". Si no se probó: "todavía no se puede decir".
+- **Lo que viene de río arriba es una sola tabla,** con todos los ríos y las represas que llegan a esa ciudad, de más a menos agua (m³/s).
+  - Rojo y "más": manda más agua. Verde y "menos": se está normalizando. Gris: igual o sin dato. El color va siempre con una flecha y una palabra.
+  - Cada fila dice contra cuándo se compara: las represas y los puertos, contra el día anterior ("en 1 día"); los afluentes de Brasil, contra una semana antes ("en 7 días").
+  - Los que no tienen caudal medido van al final, ordenados por cuánto llovió en 30 días contra lo normal. Nunca se les pone un caudal inventado. Una línea de la tabla lo dice.
+  - El Iguazú va una sola vez, con lo que se mide en Andresito. Si falta, con Salto Caxias.
+  - "Viejo (27/12)": el último dato que publicaron, con su fecha.
+- **El reparto del agua** va arriba de esa tabla, solo en Corrientes y corto: cuánta pasa, cuánta viene del Paraná y cuánta del Paraguay, con su "más o menos". El Paraguay lleva en la tabla el mismo número que en el reparto. Un dato dudoso se dice a la vista y en su fila.
+- **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Empieza siempre con una frase corta, lo más importante. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
+- **Al pie, en una línea chica:** cuándo se actualizó la página y que no reemplaza las alertas oficiales.
+- **Los cm por día** son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Que es un promedio se dice al abrir la flechita. Si da 0, "casi quieto". Si faltan lecturas, se dice.
+- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de "Punto más alto".
   - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
   - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
 - **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
-- **Afluentes:** "más agua", "menos agua" o "igual" es lo mismo que "crece", "afloja" o "igual" de la tabla. Se dice cuántos tienen caudal medido y cuáles salen de la lluvia.
-- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en "Ver los números". El promedio y la altura habitual, en celular y en computadora, también.
+- **Afluentes:** "más", "menos" o "igual" es lo mismo que "crece", "afloja" o "igual" de la explicación.
+- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en la "i" de la curva. El promedio y la altura habitual, en celular y en computadora, también.
 
 Seguridad y claridad para el vecino:
-- **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.
+- **Qué hacer y a quién llamar va adentro de la flechita del cuadro de la altura,** y arriba de todo mientras no hay datos: "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). Que la página no reemplaza a los organismos oficiales se dice siempre, al pie.
 - **De dónde salen los teléfonos** (revisados el 29/12/2026). Un teléfono solo se cambia o se agrega con una fuente oficial:
   - Argentina, 103, Defensa Civil: [ENACOM, números especiales](https://www.enacom.gob.ar/numeros-especiales_p811), [Corrientes](https://seguridad.corrientes.gob.ar/home/direccion-de-defensa-civil), [Formosa](https://www.formosa.gob.ar/defensacivil) y [Misiones](http://www.proteccioncivil.misiones.gob.ar/index.php/telefonos-para-emergencias/).
   - Paraguay, 911, número único de emergencias en todo el país: [Ley 4739](https://www.bacn.gov.py/leyes-paraguayas/3143/crea-el-sistema-911-de-atencion-despacho-y-seguimiento-de-comunicaciones-de-emergencias).
-- **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y en la tarjeta va la altura de esa ciudad: "Baja de la marca de evacuación (7 m)".
+- **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y al lado va la altura de esa ciudad: "Cuándo habrá bajado de la marca de evacuación (7 m)".
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Satélite y modelos" (la lluvia), "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
-- **Cuándo se midió va al lado de la altura:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El título dice "hoy" solo si la lectura es de hoy.
-- **Cuándo se actualizó la página** va al lado de cuándo se midió: son dos cosas distintas.
-- **Junto a la altura del cartel de arriba** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
+- **Cuándo se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." Si el dato es viejo, eso se ve sin abrir nada.
+- **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
+- **Al lado de cuándo se midió** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
 - **Ningún dato que cambia se carga a mano.** Todo se busca solo cada 3 horas, también lo que dice el INA y la altura de Asunción. Si una fuente falla, queda el último dato con su fecha.
 - **"El INA espera que…" sale del reporte diario del INA** (`scripts/reporte_ina.py`), con reglas fijas:
     - Usa solo las frases sobre los próximos días y solo las del tramo de esa ciudad.
@@ -138,14 +204,14 @@ Seguridad y claridad para el vecino:
     - La fecha del pico oficial sale solo si el reporte la dice, o si dice "cerca del pico durante N días y después baja".
     - Lleva la fecha y el enlace al reporte. A los 4 días sin uno nuevo, se avisa que es viejo. No cambia nuestra cuenta.
 - **Las pruebas nunca leen los datos del día.** Usan datos guardados en `tests/`. Si no, un dato nuevo frenaría la página.
-- **El récord se avisa en "Hoy",** además de en "Qué pasará". Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
+- **El récord se avisa adentro del cuadro de la altura,** en la "i" de la curva y en el mapa. Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
 - **La etiqueta de cada altura sale del origen de ese dato,** en la curva, su leyenda y su tabla: "Medido (INA)" o "Medido (DMH Paraguay)". Nunca se escribe fija.
-- **"Ver los números"** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
+- **La tabla de números de la curva** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
 - **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
 - **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.
-- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa y en "Lo que viene de río arriba". Ningún otro texto lo tapa.
-- **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes.
-- **En la lista de fuentes** van solo las que se usan en ese momento.
+- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa. En la tabla de lo que viene, "viejo (27/12)". Ningún otro texto lo tapa.
+- **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en la "i" de la curva.
+- **En cada lista de fuentes** van solo las de esa parte que se usan en ese momento.
 
 ## 4. Configuración (la lee el programa)
 ```json
@@ -158,9 +224,10 @@ Seguridad y claridad para el vecino:
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
-  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "fechas_de_la_chance": [16, 30, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
+  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
-  "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60],
+  "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},
+  "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60, 75, 90, 120],
   "suavizar_dias": [21, 30],
   "probado_desde_m_bajo_evacuacion": 3,
   "hueco_maximo_dias": 4,
@@ -181,6 +248,7 @@ Seguridad y claridad para el vecino:
   "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
+  "respaldo": {"dias_minimos": 5, "diferencia_pct": 10, "diferencia_m": 0.1},
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
   "nombres_grupos": {
     "paraguay_medio": "la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco)",
@@ -197,6 +265,7 @@ Seguridad y claridad para el vecino:
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
 - En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 4 de cada 10 veces en Clorinda y 1 de cada 10 en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
+- **En los El Niño fuertes las fechas fallan más.** Son 3 crecidas completas (1983, 1998 y 2016): en el Paraná el rango acertó 5 o 6 de cada 10 veces, y cuando falló el río casi siempre bajó más tarde.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
 
@@ -204,7 +273,9 @@ Seguridad y claridad para el vecino:
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
-3. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-4. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+3. `python scripts/medir_fechas.py`, que vuelve a medir las fechas estimadas (Brier) y guarda los errores con que se simula.
+4. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
+5. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+6. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

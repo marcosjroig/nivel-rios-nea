@@ -49,7 +49,7 @@ def test_curva_hq_ida_y_vuelta_y_mas_plana_arriba():
     for h in (2.5, 5.0, 7.2, 8.27, 8.8):
         assert CURVA.altura(CURVA.caudal(h)) == pytest.approx(h, abs=1e-6)
     assert CURVA.cm_por_1000(3.0) > CURVA.cm_por_1000(8.0) > 0
-    assert CURVA.en_rango(8.0) and not CURVA.en_rango(8.8)
+    assert CURVA.en_rango(8.0) and not CURVA.en_rango(9.2)
 
 
 def test_delta_usa_la_misma_escala_y_no_adivina():

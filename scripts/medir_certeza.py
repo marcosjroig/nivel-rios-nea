@@ -22,7 +22,7 @@ import lluvia as W
 from reglas import REGLAS
 
 R = REGLAS["certeza"]
-GR = R["dias_de_la_chance"]
+GR, FE = R["dias_de_la_chance"], REGLAS["fecha_estimada"]
 KS, HASTA, TRAMOS = REGLAS["dias_de_la_cuenta"], REGLAS["horizonte_maximo_dias"], ((1, 7), (8, REGLAS["pronostico_dias"]), (REGLAS["pronostico_dias"] + 1, REGLAS["horizonte_maximo_dias"]))
 DIAS, ESTA = np.arange(1, max(REGLAS["dias_de_la_cuenta"]) + 1), int(C.ANIO[-1])  # ESTA: la temporada en curso
 FUERTES = (1983, 1998, 2016, ESTA)  # temporadas con El Niño fuerte y crecida grande
@@ -31,7 +31,7 @@ VER = (3, 7, 14, 16, 30)
 
 
 def caminos(m, cuales, dias):
-    """Altura estimada para los 60 días siguientes a cada día de 'dias' (filas), sin mirar su temporada ni las vecinas.
+    """Altura estimada para los 120 días siguientes a cada día de 'dias' (filas), sin mirar su temporada ni las vecinas.
     Igual que la página: con el río alto usa la cuenta que aprendió solo de días así, si la ciudad la tiene."""
     n, a = np.flatnonzero(dias), C.ANIO[dias]
     h = C.H[m["propio"]].values[n]
@@ -130,49 +130,63 @@ def minimo_desde(A, d0):
     return np.minimum.accumulate(np.where((DIAS >= np.maximum(d0, 1)[:, None]) & np.isfinite(A), A, 99), 1)
 
 
-def chances(P, Y, t, d0, nivel, paraguay):
-    """Chance de que el río ya haya pasado para abajo de 'nivel' en cada día de GR, con los errores de las OTRAS temporadas.
-    Los días con el Paraguay alto se miran además solo contra días así: (la menor, la mayor, si pasó de verdad o nan)."""
-    MP, MY = minimo_desde(P, d0), minimo_desde(Y, d0)
-    ve = (np.cumsum(np.isfinite(Y), 1) / DIAS >= .9) & np.isfinite(Y)
-    lo, hi, real = (np.zeros((len(P), len(GR))) for _ in range(3))
+def miembros(P, Y, t):
+    """Los errores de punta a punta con que se simula: hasta 'miembros_por_temporada' días de cada temporada, repartidos, en cm enteros y solo en los días de 'dias_del_error'.
+    Devuelve (filas, errores). La temporada en curso no entra hasta que se sepan los 120 días."""
+    E = np.round(100 * (Y - P)[:, np.array(FE["dias_del_error"]) - 1])
+    bien, f = np.isfinite(E).all(1), []
+    for a in np.unique(t[bien]):
+        n = np.flatnonzero(bien & (t == a))
+        f += list(n[np.unique(np.linspace(0, len(n) - 1, FE["miembros_por_temporada"]).round().astype(int))])
+    return np.array(f, int), E[f]
+
+
+def chances(P, Y, t, d0, nivel):
+    """Chance, para cada día, de que el río ya haya pasado para abajo de 'nivel': parte de los caminos simulados que ya lo cruzaron (fechas.py).
+    Cada temporada se simula solo con errores de las OTRAS, sin las vecinas."""
+    f, E = miembros(P, Y, t)
+    E = np.array([np.interp(DIAS, [0, *FE["dias_del_error"]], [0, *e]) for e in E], np.float32) / 100
+    d0, out = np.maximum(d0, 1), np.zeros((len(P), len(DIAS)))
     for a in np.unique(t):
-        yo = t == a
-        for j, d in enumerate(GR):
-            e, x, sale = (MY - MP)[:, d - 1], (nivel - MP[:, d - 1])[yo], []
-            for solo in (np.ones(len(P), bool), paraguay):
-                q = (abs(t - a) > 1) & ve[:, d - 1] & (d0 <= d) & solo
-                tt, inv, c = np.unique(t[q], return_inverse=True, return_counts=True)
-                if len(tt) >= R["temporadas_para_mostrar"]:
-                    o = np.argsort(e[q])
-                    p = np.r_[0, np.cumsum((1 / c)[inv][o])][np.searchsorted(e[q][o], x + .005, "right")] / len(tt)
-                    sale.append(p if solo.all() else np.where(paraguay[yo], p, sale[0]))
-            if sale:
-                lo[yo, j], hi[yo, j] = np.min(sale, 0) * (d0[yo] <= d), np.max(sale, 0) * (d0[yo] <= d)
-            real[yo, j] = np.where(ve[yo, d - 1] & (d0[yo] <= d) & np.isfinite(nivel[yo]), MY[yo, d - 1] <= nivel[yo] + .005, np.nan)
-    return np.maximum.accumulate(lo, 1), np.maximum.accumulate(hi, 1), real
-
-
-def dia_en(chance, p, d0):
-    """Día en que la chance llega a p; 999 si no llega."""
-    out = np.full(len(chance), 999.0)
-    for i, c in enumerate(chance):
-        if c[-1] >= p:
-            c, g = np.r_[0, c], np.r_[max(d0[i], 1), np.maximum(GR, d0[i] + 1)]
-            j = int(np.argmax(c >= p))
-            out[i] = round(g[j - 1] + (g[j] - g[j - 1]) * (p - c[j - 1]) / max(c[j] - c[j - 1], 1e-9))
+        q = abs(t[f] - a) > 1
+        if len(np.unique(t[f][q])) < 2:
+            continue
+        _, inv, c = np.unique(t[f][q], return_inverse=True, return_counts=True)
+        w, yo = (1 / c)[inv], np.flatnonzero(t == a)
+        for i in np.array_split(yo, len(yo) // 100 + 1):
+            ya = (P[i].astype(np.float32)[:, None] + E[q][None] <= nivel[i, None, None] + .005) & (DIAS >= d0[i, None, None])
+            out[i] = np.einsum("imd,m->id", np.logical_or.accumulate(ya, 2), w, dtype=float) / w.sum()
     return out
 
 
-def rango(baja, alta, m, d0):
+def cumplio(Y, d0, nivel):
+    """Si de verdad había cruzado, en los días de GR. nan si faltan lecturas o si el punto más alto todavía no llegó."""
+    MY = minimo_desde(Y, d0)
+    ve = (np.cumsum(np.isfinite(Y), 1) / DIAS >= .9) & np.isfinite(Y) & (d0[:, None] <= DIAS) & np.isfinite(nivel)[:, None]
+    return np.where(ve, MY <= nivel[:, None] + .005, np.nan)[:, np.array(GR) - 1]
+
+
+def dia_en(chance, p):
+    """Día en que la chance llega a p; 999 si no llega."""
+    q = chance >= p - 1e-9
+    return np.where(q.any(1), q.argmax(1) + 1, 999)
+
+
+def objetivos(pico, evac):
+    """Las dos alturas que se preguntan: un metro menos que el punto más alto, y la marca (si el río la pasa)."""
+    marca = np.full(len(pico), float(evac))
+    return {"minus_1m": pico - 1, "below_evac": np.where(pico > marca, marca, np.nan)}
+
+
+def rango(ch, m):
     """Primer y último día del rango. m: cuándo cruza la curva; el rango siempre la abarca."""
-    a, z = np.minimum(dia_en(alta, R["bordes_del_rango"][0], d0), m), dia_en(baja, R["bordes_del_rango"][1], d0)
+    a, z = np.minimum(dia_en(ch, R["bordes_del_rango"][0]), m), dia_en(ch, R["bordes_del_rango"][1])
     return a, np.where((m == 999) | (z == 999), 999, np.maximum(z, m))
 
 
-def probar(P, Y, h0, t, dia, evac, ancho, casos_aparte):
+def probar(P, Y, h0, t, dia, evac, ancho, casos_aparte, simuladas):
     """Certeza de una situación: el margen de cada temporada sale de las otras. ancho: qué parte de los errores entra en el margen.
-    Devuelve la certeza de todos los días, la de cada caso aparte y, para cada día y plazo, si cayó dentro."""
+    simuladas: las chances de chances(), por objetivo. Devuelve la certeza de todos los días, la de cada caso aparte y, para cada día y plazo, si cayó dentro."""
     lado = (1 - ancho) / 2
     E = Y - P
     lo, hi, extra = np.empty_like(P), np.empty_like(P), np.empty(len(P))
@@ -192,13 +206,12 @@ def probar(P, Y, h0, t, dia, evac, ancho, casos_aparte):
     entero = np.isfinite(Y[:, :HASTA]).sum(1) >= HASTA - 3
     for nombre, umbral, vale in (("minus_1m", pico - 1, entero), ("below_evac", np.full(len(P), evac), entero & (pico > evac))):
         m, r = primero(P, umbral, dpico), primero(Y, umbral, dpico)
-        nivel = np.where(pico > umbral, umbral, np.nan)
-        ch, ch_alta, paso = chances(P, Y, t, dpico, nivel, casos_aparte["high_paraguay"])
-        a, z = (np.where(v <= HASTA, v, 999) for v in rango(ch, ch_alta, m, dpico))
+        ch, paso = simuladas[nombre], cumplio(Y, dpico, np.where(pico > umbral, umbral, np.nan))
+        a, z = (np.where(v <= HASTA, v, 999) for v in rango(ch, m))
         # between: cayó entre las dos fechas. not_before: no fue antes de la primera. days_wide: ancho del rango (sin final cuenta hasta el día 31)
         ancho_d = np.where(vale, np.minimum(z, HASTA + 1) - np.minimum(a, HASTA + 1), np.nan)
         casos[nombre] = {"between": np.where(vale & (z != 999), (r >= a) & (r <= z), np.nan), "not_before": np.where(vale & (a != 999), r >= a, np.nan),
-                         "ancho": ancho_d, "chance": (ch, paso), "error": np.where(vale, abs(np.minimum(r, HASTA + 1) - np.minimum(m, HASTA + 1)), np.nan)}
+                         "ancho": ancho_d, "chance": (ch[:, np.array(GR) - 1], paso), "error": np.where(vale, abs(np.minimum(r, HASTA + 1) - np.minimum(m, HASTA + 1)), np.nan)}
 
     def resumir(q):
         o = {"levels": {str(k): certeza(en[q][:, k - 1], t[q]) for k in KS}, "peak": certeza(pasa[q], t[q]), "blocks": {f"{a}-{b}": certeza(promedio(en[q][:, a - 1:b]), t[q]) for a, b in TRAMOS}}
@@ -245,6 +258,11 @@ def medir(ciudad, m, cuales, csv=None):
     out = {"evac_m": evac, "from": str(y.index[dias][0].date()), "highest_m": round(float(h0[t < ESTA].max()), 2), "situations": {}}
     clase = np.where(h0 >= evac, 0, np.where(h0 >= evac - 1, 1, 2))
     prueba = {"minus_1m": [], "below_evac": [], "stays": []}
+    pico, d0, _ = picos(P, Y, h0)
+    simuladas = {k: np.zeros(P.shape) for k in ("minus_1m", "below_evac")}
+    for q in (clase <= 1, clase == 2):  # con el río alto se simula con errores de días altos; con el río bajo, de días bajos
+        for k, nivel in objetivos(pico, evac).items():
+            simuladas[k][q] = chances(P[q], Y[q], t[q], d0[q], nivel[q])
     for j, s in enumerate(SITUACIONES):
         q = clase == j
         juntas = len(np.unique(t[q & (t < ESTA)])) < R["temporadas_minimas"]
@@ -252,15 +270,12 @@ def medir(ciudad, m, cuales, csv=None):
             q = clase <= 1
         E = Y[q] - P[q]
         for ancho in np.arange(R["objetivo"], .97, .02):  # se abre hasta que, sin mirar cada temporada, acierte lo que dice
-            c, aparte, en, ch = probar(P[q], Y[q], h0[q], t[q], n[q], evac, ancho, {"high_paraguay": paraguay[q], "this_flood": t[q] == ESTA})
+            c, aparte, en, ch = probar(P[q], Y[q], h0[q], t[q], n[q], evac, ancho, {"high_paraguay": paraguay[q], "this_flood": t[q] == ESTA}, {k: v[q] for k, v in simuladas.items()})
             if np.mean([c["levels"][str(k)]["pct"] for k in (7, 14, 30)]) >= 100 * R["objetivo"] - 1:
                 break
         lado = (1 - ancho) / 2
         b, a = margenes(E, t[q], lado, 1 - lado)
-        pico, d0, real = picos(P[q], Y[q], h0[q])
-        eM, ve = 100 * (minimo_desde(Y[q], d0) - minimo_desde(P[q], d0)), (np.cumsum(np.isfinite(Y[q]), 1) / DIAS >= .9) & np.isfinite(Y[q])
-        tabla = {n: {str(d): [round(float(v)) for v in cuantiles(eM[z, d - 1], t[q][z], np.linspace(0, 1, 21))] for d in GR for z in [solo & ve[:, d - 1] & (d0 <= d)] if len(np.unique(t[q][z])) >= R["temporadas_para_mostrar"]}
-                 for n, solo in (("all", np.ones(q.sum(), bool)), ("high_paraguay", paraguay[q]))}
+        alto, _, real = picos(P[q], Y[q], h0[q])
         if s != "resto" and not (juntas and s == "cerca"):
             for k, v in ch.items():
                 prueba[k].append((*v, t[q], paraguay[q]))
@@ -270,8 +285,8 @@ def medir(ciudad, m, cuales, csv=None):
         out["situations"][s] = {"joined": juntas, "days": int(q.sum()), "seasons": len(np.unique(t[q])), "width": round(float(ancho), 2),
                                 "error_cm": {k: {n: v[n] for n in ("error", "bias")} for k, v in como(todo).items()},
                                 "margin_cm": {str(k): [round(100 * float(b[k - 1])), round(100 * float(a[k - 1]))] for k in KS},
-                                "peak_extra_cm": max(0, round(100 * float(cuantiles(real - pico, t[q], (R["punto_mas_alto"],))[0]))),
-                                "certainty": c, "apart": aparte, "min_error_cm": tabla, "error_30_cm": [round(100 * float(v)) for v in cuantiles(E[:, HASTA - 1], t[q], np.linspace(0, 1, 21))],
+                                "peak_extra_cm": max(0, round(100 * float(cuantiles(real - alto, t[q], (R["punto_mas_alto"],))[0]))),
+                                "certainty": c, "apart": aparte, "error_30_cm": [round(100 * float(v)) for v in cuantiles(E[:, HASTA - 1], t[q], np.linspace(0, 1, 21))],
                                 "years": {n: {k: v for k, v in como(z).items() if int(k) <= 30} for n, z in (("1982/83", t[q] == 1983), ("1997/98", t[q] == 1998), ("2015/16", t[q] == 2016), ("ahora", t[q] == ESTA), ("antes de 2001", t[q] < 2001)) if z.any()} if j == 0 else None}
     out["chance"] = {n: calibrada(*(np.concatenate(z) for z in zip(*v))) for n, v in prueba.items()}
     q = (t == ESTA) & (clase <= 1)
