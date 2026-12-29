@@ -209,7 +209,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 | Lluvia histórica, El Niño y caudales de Brasil ([historia.yml](.github/workflows/historia.yml)) | Una vez por mes |
 | Página ya abierta en el navegador | Vuelve a buscar los datos cada 10 minutos |
 
-La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si las pruebas fallan, no publica. La calibración no se rehace sola: se corre a mano.
+La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si GitHub falla al publicar, prueba otra vez a los 30 segundos. Si las pruebas fallan, no publica. La calibración no se rehace sola: se corre a mano.
 
 ## 8. Probarlo y ponerlo en línea
 
