@@ -405,7 +405,7 @@ En Corrientes, "solo días altos" da casi igual que la común porque la prueba, 
 | Fuente | Qué es | Resultado |
 |---|---|---|
 | NOAA GEFS, pronósticos guardados | La lluvia que se preveía cada día, 2000 a 2019 y desde 2023. Público | **Sirve para probar.** Muestra que usar la lluvia prevista baja el error (sección siguiente) |
-| ONS, caudales de ríos | Iguazú, Tibagi, Chopim, Ivaí, Piquirí y otros, por día. Datos abiertos, 1 o 2 días de atraso | No baja el error: igual o hasta 2,6 cm peor a 21 y 30 días |
+| ONS, caudales de ríos | Iguazú, Tibagi, Chopim, Ivaí, Piquirí y otros, por día. Datos abiertos, 1 o 2 días de atraso | De a uno, no baja el error: igual o hasta 2,6 cm peor a 21 y 30 días. Sumados y solo de 5 a 14 días, sirve en Itatí |
 | ERA5 | Lluvia de un modelo europeo, a 1 grado, hasta enero de 2023 | No baja el error; en Clorinda empeora |
 | Pluviómetros de NOAA (GHCN-Daily) | 38 útiles cerca de los afluentes. Dominio público | Casi todos se cortan en agosto de 2025: solo sirven para controlar |
 | Pluviómetros de NOAA (GSOD) | Resumen diario mundial | Sin datos de 2026 en la copia pública |
@@ -434,6 +434,30 @@ La DMH de Paraguay publica una altura por día. Se bajaron Concepción, Rosario 
 - **En esta crecida sigue quedando corta:** 34 cm de error a 7 días y 95 a 14, casi todo porque el río subió más.
 - Se eligió mirando estos mismos años: la mejora real puede ser algo menor.
 - Si falta un puerto, se vuelve a la cuenta anterior, con su propio acierto medido.
+
+### Itatí y los caudales de Brasil (29/12/2026)
+De 5 a 14 días, la altura de Itatí es el promedio de dos cuentas: la de siempre y otra igual que además mira dos caudales, en miles de m³/s y con 2 días de atraso (la ONS publica lo de ayer a las 17 h):
+- **q_arriba** = Porto Primavera + Rosana (Paranapanema).
+- **q_medio** = Ivaí + Piquirí + Ivinhema + Amambai + Iguatemi.
+
+Error medio en cm desde 2000, sin mirar la temporada ni las vecinas; cada temporada pesa igual. Antes → después:
+
+| Con el río... | Días y temporadas | 5 días | 7 días | 10 días | 14 días |
+|---|---|---|---|---|---|
+| **Itatí**, a menos de 1 m de la marca o más alto | 272 y 9 | 19,5 → **16,2** | 29,3 → **25,0** | 43,6 → **38,0** | 56,1 → **52,7** |
+| **Itatí**, sobre la marca | | 22,6 → **18,6** | 36,7 → **31,8** | 51,7 → **44,8** | 63,1 → **61,1** |
+| Corrientes, a menos de 1 m o más alto | 381 y 12 | 10,7 → 10,7 | 17,7 → 16,3 | 29,2 → 26,6 | 41,2 → 40,1 |
+| Corrientes, sobre la marca | | 9,8 → 11,4 | 14,6 → 14,6 | 24,8 → 25,9 | 46,4 → 46,8 |
+| Paso de la Patria, a menos de 1 m o más alto | 393 | 13,5 → 13,0 | 22,7 → 21,1 | 37,7 → 35,2 | 49,7 → 49,3 |
+| Paso de la Patria, sobre la marca | | 10,8 → 10,9 | 18,1 → 18,1 | 27,8 → 28,3 | 43,4 → 42,1 |
+
+- **Entra solo en Itatí.** En las otras dos no gana cuando el río está sobre la marca, que es cuando importa. En Itatí gana en 8 de 9 temporadas. En esta crecida: 35 → 32 cm a 7 días y 73 → 69 a 14.
+- **Contando también los años sin caudales** (desde 1981, 868 días), que es lo que muestra `comparar_cuentas.py`: 26,2 → 24,4 a 7 días y 56,7 → 55,4 a 14.
+- **No es casualidad del método:** con los caudales de dos años antes no gana (29,3 → 29,9 a 7 días). Con un día más de atraso gana algo menos (26,0).
+- **Con cuidado:** el promedio y los plazos se eligieron después de probar varias formas con las mismas temporadas. La mejora real puede ser un poco menor. Además, la historia de la ONS puede tener correcciones que el dato del día no tiene.
+- **Desde el día 16 no se usan:** a 30 días empeoraba entre 8 y 18 cm, porque desde 2000 hay menos crecidas para aprender.
+- **Si falta alguno de los siete caudales,** queda la cuenta de siempre y la página lo avisa.
+- **Posadas:** no cambia nada (9,2 → 9,1 cm a 7 días). El lago manda.
 
 ### Problemas encontrados en los datos
 - Corrientes tiene 37 días sin lectura desde 1981 (26 en enero de 2010); Clorinda, 319; Formosa, 99 desde 2006. Los huecos largos no se completan.
@@ -505,7 +529,8 @@ Mismas funciones que la contraprueba. Itaipú escondida se deduce con Puerto Igu
 
 | Qué | Resultado |
 |---|---|
-| Caudales de la ONS, Itaipú y Yacyretá en la cuenta | No baja el error cuando ya están los puertos vecinos |
+| Caudales de Itaipú, el Iguazú y Yacyretá en la cuenta | No baja el error cuando ya están los puertos vecinos |
+| Caudales de los ríos que van a Itaipú, en Corrientes y Paso de la Patria | Con el río sobre la marca no baja el error. En Itatí sí: ver "Itatí y los caudales de Brasil" |
 | Lluvia de cada afluente por separado | No baja el error contra la lluvia por grupos |
 | Afluente por afluente en m³/s, con embalses y retardo | No baja el error |
 | Estimar el caudal y pasarlo a altura | No baja el error |

@@ -166,8 +166,9 @@ def aprende(c):
             "steps": [f"Mira cuánto cambió el río en {CIUDADES[ref]} en los últimos 14 días" + (f", y también {'en ' + lista(otros)}." if not a["fallback"] else ". Hoy no usa los puertos vecinos, porque falta alguna lectura."),
                       f"Suma la lluvia que cayó en los afluentes en los últimos {60 if a['fallback'] else 120} días y la que falta caer: el pronóstico hasta el día {REGLAS['pronostico_dias']}, y después la normal del mes.",
                       "Agrega cuánto marca El Niño.",
+                      *([f"De {mod['caudales'][0]} a {mod['caudales'][-1]} días promedia dos cálculos: el de siempre y otro que mira además cuánta agua traen los ríos de Brasil que van a Itaipú."] if a["flows"] else []),
                       f"Multiplica cada dato por el peso que aprendió y suma todo. El resultado es cuánto cambiaría el río a {lista([str(k) for k in REGLAS['dias_de_la_cuenta'] if k <= REGLAS['horizonte_maximo_dias']])} días. Entre esos días va una línea."],
-            "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], *([["Altura del Paraguay más arriba, una por día desde 1981", "dmh"]] if a["paraguay"] else []), ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
+            "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], *([["Altura del Paraguay más arriba, una por día desde 1981", "dmh"]] if a["paraguay"] else []), *([["Caudales de los ríos de Brasil, uno por día desde 2000", "ons"]] if a["flows"] else []), ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
 
 
 def metros(v):

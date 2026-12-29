@@ -7,6 +7,7 @@ Cada variable tiene un nombre que dice cómo se arma, y la calibración y la pá
   r:lugar:a:b     lluvia caída en ese lugar entre hace b días y hace a días
   f:lugar         lluvia que falta caer
   oni, cst        El Niño y término fijo
+En lugar de un puerto puede ir uno de los CAUDALES, en miles de m3/s y de hace unos días, que es lo último publicado.
 Nunca se resta la altura de un puerto de la de otro.
 """
 from __future__ import annotations
@@ -19,6 +20,10 @@ GRUPOS = {  # afluentes que se mueven juntos
     "paraguay_medio": ["norte_paraguay", "chaco", "asuncion_central", "tebicuary"], "paraguay_arriba": ["norte_paraguay", "chaco", "asuncion_central"],
     "pantanal": ["pantanal"], "andes": ["pilcomayo", "bermejo"],
     "parana_medio": ["ivai_piquiri", "iguazu", "misiones", "paranapanema"], "parana_alto": ["paranaiba", "grande", "tiete"]}
+
+# Agua que va hacia Itaipú: qué series se suman. Entre las cinco últimas y Porto Primavera no hay agua contada dos veces
+CAUDALES = {"q_arriba": ["porto_primavera", "paranapanema"], "q_medio": ["ivai", "piquiri", "ivinhema", "amambai", "iguatemi"]}
+CLAVE = {k: ("q_af_" if g == "q_arriba" else "q_") + k for g, v in CAUDALES.items() for k in v}  # cómo se llama cada una en insumos.json
 
 
 def nombres(m, respaldo=False):
@@ -34,10 +39,16 @@ def nombres(m, respaldo=False):
     return x + ["oni", "cst"] + [f"f:{g}" for g in m["lluvia"]]
 
 
+def con_caudales(m):
+    """Las mismas variables de la cuenta principal y, al final, los caudales de los ríos que van a Itaipú."""
+    return nombres(m) + [f"d:{q}:{a}:{b}" for q in CAUDALES for a, b in CAMBIOS] + [f"n:{q}" for q in CAUDALES]
+
+
 def opciones(m):
     """Las cuentas de una ciudad, de la mejor a la que pide menos datos: si a una le falta un puerto, se usa la siguiente."""
     medio = [("sin_paraguay", nombres({k: v for k, v in m.items() if k != "paraguay"}))] if m.get("paraguay") else []
-    return [("principal", nombres(m)), *medio, ("respaldo", nombres(m, True))]
+    antes = [("con_caudales", con_caudales(m))] if m.get("caudales") else []
+    return [*antes, ("principal", nombres(m)), *medio, ("respaldo", nombres(m, True))]
 
 
 ALTO = {"principal": "alto", "sin_paraguay": "alto_sin_paraguay"}  # cómo se llama, en modelo_lluvia.json, la que aprendió solo de río alto
@@ -100,13 +111,17 @@ def suavizar(pts, cuales):
 def trayectoria(h0, x, modelo, fut, tope=None, suaves=()):
     """Altura para cada día 0..120. fut(grupo, k) -> mm esperados.
     tope: un dato más raro que 'tope' desvíos cuenta como 'tope'. La cuenta no puede saber qué pasa con algo que nunca vio."""
-    pts = [(0, h0)]
-    for k, m in ((int(k), m) for k, m in modelo["horizons"].items()):
+    def cambio(k, m):
         v = 0.0
-        for c, b, mu, sd in zip(modelo["features"], m["coef"], m["mean"], m["sd"]):
+        for c, b, mu, sd in zip(modelo["features"], m["coef"], m["mean"], m["sd"]):  # la principal no tiene coeficientes para los caudales, que van al final
             z = ((fut(c[2:], k) if c.startswith("f:") else x[c]) - mu) / sd
             v += b * (z if tope is None or sin_tope(c) else max(-tope, min(tope, z)))
-        pts.append((k, h0 + v))
+        return v
+
+    pts, otra = [(0, h0)], modelo.get("half", {})  # half: en esos plazos se promedia con la cuenta que además mira los caudales
+    for k, m in modelo["horizons"].items():
+        v = cambio(int(k), m)
+        pts.append((int(k), h0 + ((v + cambio(int(k), otra[k])) / 2 if k in otra else v)))
     return por_dia(suavizar(sorted(pts), suaves))
 
 

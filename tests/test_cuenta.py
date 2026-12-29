@@ -180,7 +180,7 @@ def test_si_no_hay_datos_de_paraguay_la_pagina_lo_dice_y_no_lo_nombra_como_fuent
 def test_la_pagina_calcula_lo_mismo_que_el_entrenamiento():
     """Rehace en Python puro, con los datos crudos, un día de 2016 que calibrar_lluvia.py dejó calculado con numpy."""
     leer = lambda n: json.loads((RAIZ / "data" / n).read_text("utf-8"))  # noqa: E731
-    al, ll = leer("alturas_historicas.json"), leer("lluvia_historica.json")
+    al, ll, ca = leer("alturas_historicas.json"), leer("lluvia_historica.json"), leer("caudales_historicos.json")
     areas = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
     for i, cuentas in MODELO["rivers"].items():
         for cual, mod in cuentas.items():
@@ -189,12 +189,35 @@ def test_la_pagina_calcula_lo_mismo_que_el_entrenamiento():
             n, k = (dia - date.fromisoformat(al["from"])).days + 1, (dia - date.fromisoformat(ll["from"])).days + 1
             pasado = {a: ll["rain"][a][k - 130:k] for a in areas}
             h = {p: W.rellenar(v[n - 30:n + 10], REGLAS["hueco_maximo_dias"])[15:30] for p, v in al["levels"].items()}
+            c = (dia - date.fromisoformat(ca["from"])).days + 1 - REGLAS["atraso_caudales_dias"]
+            h |= {q: [sum(ca["flow"][r][j] for r in v) / 1000 for j in range(c - 15, c)] for q, v in W.CAUDALES.items()}
             lluvias = {g: W.media_areal(pasado, areas, g) for g in W.GRUPOS} | pasado
             x = W.rasgos(mod["features"], h, lluvias, min(e["oni"], MODELO["oni_max"]), MODELO["medians"])
             clima = MODELO["climate_mm_day"]["con" if e["nino"] else "sin"]
             v = W.trayectoria(0, x, mod, lambda g, d: W.futura([], clima[g], dia, d, 1), REGLAS["tope_dato_raro"])
             for d, espera in zip(REGLAS["dias_de_la_cuenta"], e["change_m"]):
                 assert abs(v[d] - espera) < 0.005, (i, cual, d)
+
+
+def test_itati_mira_los_caudales_de_brasil_y_si_faltan_sigue_con_la_cuenta_de_siempre():
+    brasil = json.loads((RAIZ / "tests" / "insumos_alto_parana.json").read_text("utf-8"))["series"]
+    ser = {**INS["series"], **{k: brasil[k] for k in W.CLAVE.values()}}
+    cta = lambda s: Cuenca(copy.deepcopy(INS), s, HOY).sendas("itati")  # noqa: E731
+    con, sin = cta(ser), cta(INS["series"])
+    assert (con["model"], con["notice"], sin["model"]) == ("con_caudales", None, "principal") and "caudales recientes de Brasil" in sin["notice"]
+    a, b = con["paths"]["normal"], sin["paths"]["normal"]
+    assert abs(a[7] - b[7]) > .001 and all(abs(a[d] - b[d]) < 1e-9 for d in (1, 2, 16, 30))  # solo cambia donde la prueba dio mejor
+    for k in W.CLAVE.values():
+        viejo = {**ser, k: {**ser[k], "points": ser[k]["points"][:-6]}}
+        assert cta({n: v for n, v in ser.items() if n != k})["model"] == cta(viejo)["model"] == "principal", k
+    subir = {**ser, "q_af_porto_primavera": {**ser["q_af_porto_primavera"], "points": [[t, v * (1.5 if t > "2026-12-20" else 1)] for t, v in ser["q_af_porto_primavera"]["points"]]}}
+    assert cta(subir)["paths"]["normal"][7] > a[7]  # más agua en camino: más alto
+    for i in ("corrientes", "paso_patria", "clorinda", "formosa"):  # con el río alto no mejoraban
+        assert "con_caudales" not in MODELO["rivers"][i]
+    ins = copy.deepcopy(INS)
+    ins["series"] = ser
+    c = ciudad(construir(ins, CAL, datetime.fromisoformat("2026-12-29T14:00:00-03:00")), "itati")
+    assert "Brasil" in " ".join(c["why"]["learning"]["steps"]) and "ons" in [k for _, k in c["why"]["learning"]["sources"]]
 
 
 def test_clorinda_con_el_rio_alto_usa_lo_que_aprendio_de_dias_altos():

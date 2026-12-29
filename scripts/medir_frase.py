@@ -51,7 +51,7 @@ def dichos(P, Y, t, d0, evac, ch):
 
 def medir(m, cuales):
     y, evac = C.H[m["propio"]], m["evac_m"]
-    dias = (C.matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1) & (y >= evac - 1)).values
+    dias = (C.completos(cuales) & (y >= evac - 1)).values
     P, Y, h0, t = M.caminos(m, cuales, dias), M.realidad(y, dias), y.values[dias], C.ANIO[dias]
     ch, d0, q = M.chances(P, Y, t, M.picos(P, Y, h0)[1], np.full(len(P), float(evac))), M.picos(P, Y, h0)[1], h0 >= evac  # se simula igual que en la página; se mide solo sobre la marca
     P, Y, t, ch, d0, dias = P[q], Y[q], t[q], ch[q], d0[q], np.flatnonzero(dias)[q]

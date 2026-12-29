@@ -61,6 +61,7 @@ Todo lo que baja de Brasil pasa por Itaipú. La página dice de qué río viene 
 3. **Porto Primavera ya trae el Paranaíba, el Grande y el Tietê.** Nunca se suman de nuevo: sería contar la misma agua dos veces.
 4. **Adelanta 7 días lo que soltaría Itaipú,** siempre con el margen al lado. No sabe si va a llover más ni qué harán con las compuertas.
 5. **En crecida, Itaipú casi no puede guardar agua:** lo que entra, sale en horas. Nunca decir que "la represa frena la crecida".
+6. **En Itatí esos ríos entran en la cuenta de 5 a 14 días,** porque bajaron el error en años que la cuenta no había visto. En Corrientes y Paso de la Patria no lo bajaron con el río alto, y no entran.
 
 Los números están en docs/METODO.md, "El Alto Paraná".
 
@@ -231,7 +232,7 @@ Seguridad y claridad para el vecino:
   "modelo": {
     "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
-    "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["parana_medio", "parana_alto"], "evac_m": 7.5},
+    "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["parana_medio", "parana_alto"], "evac_m": 7.5, "caudales": [5, 7, 10, 14]},
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
@@ -240,6 +241,7 @@ Seguridad y claridad para el vecino:
   "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60, 75, 90, 120],
   "suavizar_dias": [21, 30],
+  "atraso_caudales_dias": 2,
   "probado_desde_m_bajo_evacuacion": 3,
   "hueco_maximo_dias": 4,
   "salto_imposible_m": {"iguazu": 10, "otros": 1.5},
