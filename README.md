@@ -95,7 +95,7 @@ Son ventanas orientativas, no horas exactas.
 - **Van al Paraná (7):** Paranaíba, Grande, Tietê, Paranapanema, Ivaí y Piquirí, Iguazú, Misiones y este de Paraguay.
 - **Van al Paraguay (7):** Alto Paraguay y Pantanal; Apa, Aquidabán, Ypané y Jejuí; Chaco; centro de Paraguay (Manduvirá); Tebicuary; Pilcomayo; Bermejo.
 - De cada uno se mira la lluvia caída, la normal para la fecha y la prevista.
-- Hay caudal diario de cinco: Paranaíba, Grande, Tietê, Paranapanema e Iguazú.
+- Hay caudal diario de seis: Paranaíba, Grande, Tietê, Paranapanema, Iguazú (ONS) y Alto Paraguay (ANA, en Porto Murtinho).
 - **"Crece" o "afloja":** manda el caudal de la última semana, si está medido. Si no, se compara la lluvia de estos días y la prevista con la de antes (`aporte_afluente`).
 - Lo que hizo el río otras veces cuando llovió fuerte en un afluente es **lo que pasó**, no cuánta agua puso ese afluente. Casi siempre llovía en varios a la vez.
 

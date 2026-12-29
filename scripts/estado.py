@@ -426,6 +426,6 @@ def _embalse(fila, b, src, t, vierte=None):
     return [fila("q_in", "Entra al embalse (Q entrada)", b["q_in"], "m³/s", src, t, 0, None if b["q_in"] is not None else "Lo completa la próxima lectura automática."),
             fila("q_turb", "Pasa por las turbinas (Q turbinado)", b["q_turb"], "m³/s", src if b["q_turb"] is None else "estimacion", t, 0,
                  aviso if b["q_turb"] is None else "Salida total menos vertido."),
-            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", vierte or src, t, 0, aviso if b["q_spill"] is None else None),
+            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", src if b["q_spill"] is None else vierte or src, t, 0, aviso if b["q_spill"] is None else None),
             fila("q_out", "Sale en total", b["q_out"], "m³/s", src, t, 0),
             fila("dv", "Cambio de agua guardada (dV/dt = entrada − salida)", b["dv_dt"], "m³/s", "estimacion", t, 0)]

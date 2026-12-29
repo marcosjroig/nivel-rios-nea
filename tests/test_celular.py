@@ -34,8 +34,8 @@ def test_el_celular_se_detecta_solo_y_se_reacomoda_al_girar():
 
 def test_los_numeros_de_la_vista_corta_salen_de_reglas():
     v = est.REGLAS["vista"]
-    m = re.search(r"DIAS_PROMEDIO = (\d+), DIAS_CURVA = (\d+), LLUVIA_ALGO = (\d+), LLUVIA_MUCHA = (\d+)", JS)
-    assert [int(x) for x in m.groups()] == [v["dias_promedio"], v["dias_curva_celular"], v["lluvia_3_dias_mm"]["algo"], v["lluvia_3_dias_mm"]["mucha"]]
+    m = re.search(r"DIAS_PROMEDIO = (\d+), DIAS_CURVA = (\d+), LLUVIA_ALGO = (\d+), LLUVIA_MUCHA = (\d+), CAMBIO_CAUDAL = ([\d.]+)", JS)
+    assert [float(x) for x in m.groups()] == [v["dias_promedio"], v["dias_curva_celular"], v["lluvia_3_dias_mm"]["algo"], v["lluvia_3_dias_mm"]["mucha"], est.REGLAS["aporte_afluente"]["cambio_caudal"]]
 
 
 def test_cada_i_abre_un_texto_que_existe():
@@ -67,14 +67,28 @@ def test_lo_que_siempre_se_ve():
     v = JS[JS.index("function vista()"):JS.index("const HOJAS")]
     for x in ("senal()", '$("pagina").textContent', "No reemplaza los partes ni las alertas oficiales", "no medimos cuánto acierta", "Sin caudal medido", "matriz(c)"):
         assert x in v, x
-    assert HTML.index('id="pagina"') > HTML.index("<footer>") and "una(c)" in JS and '"sin %, por lo mismo"' in JS
+    assert HTML.index('id="pagina"') > HTML.index("<footer>")
 
 
 def test_las_tres_fechas_se_entienden_solas_y_ninguna_va_sin_rango():
     assert "Cuándo habrá bajado 1 metro" in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
     assert "${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}" in JS and 'class="flecha"' in JS  # 28-12-2026 → 04-01-2027
-    k = JS[JS.index("const cuando ="):JS.index("const hito =")]
-    assert "k.estimate" in k and "if (e?.from && e.to)" in k and "if (e?.date && e.from)" in k and "más de un mes" in k and 'esc(e.sure || "sin %")' in k
+    k = JS[JS.index("cuando = (k) =>"):JS.index("const hito =")]
+    assert "k.estimate" in k and k.index("if (!e?.from)") < k.index("if (!e.date)") < k.index("hacia el")  # sin rango no hay fecha
+    assert "después del ${fecha(e.from)}" in k and "o más tarde" in k and k.count("seg]") == 3 and "desde su punto más alto" in JS  # qué tan segura es, siempre
+
+
+def test_el_reparto_del_agua_dice_lo_mismo_que_la_tabla():
+    m = JS[JS.index("function matriz(c)"):JS.index("const HOJAS")]
+    corto, largo = JS[JS.index("function repartoCorto()"):JS.index("function repartoLargo()")], JS[JS.index("function repartoLargo()"):JS.index("function matriz(c)")]
+    assert "q = py ? null : x.main.flow_m3s" in m and "bal.paraguay.m3s" in m and "dudoso[x.mide || x.id]" in m  # nunca el caudal de Clorinda
+    assert 'c.id === "corrientes" ? repartoCorto() : ""' in m and "if (!b) return" in corto and "if (!b) return" in largo
+    assert "b.doubtful.map" in corto and "DEDUCIDO" in corto and "DEDUCIDO" in largo and 'DEDUCIDO = "deducido, no medido"' in JS and "casi nada" in largo
+
+
+def test_cada_i_empieza_con_una_frase():
+    imp = JS[JS.index("const IMPORTANTE"):JS.index("const HOJAS")]
+    assert all(f"{k}: \"" in imp for k in re.findall(r'data-hoja="(\w+)"', HTML)) and "cu.innerHTML = `<p class=\"imp\">" in JS
 
 
 def test_la_tabla_es_una_sola_y_va_de_mas_a_menos_agua():

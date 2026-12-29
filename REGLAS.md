@@ -5,7 +5,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ## 1. Qué se mira, en este orden
 1. **El río hoy:** altura en cada ciudad y cuánto cambió en 1, 3 y 7 días. Fuente: INA.
 2. **Lo que viene de arriba:** caudal de Yacyretá, Itaipú, Iguazú y Paraguay, y los días que tarda en llegar.
-3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS). Los afluentes del Paraguay no tienen escalas oficiales al día: ahí solo se usa la lluvia, y se dice.
+3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS), y el del Alto Paraguay en Porto Murtinho (ANA). Los demás afluentes del Paraguay no tienen caudal oficial al día: ahí solo se usa la lluvia, y se dice.
 4. **La historia:** 78 crecidas desde 1970 y la lluvia diaria desde 1981.
 5. **El Niño:** índice ONI de NOAA. Se compara la lluvia, la altura el mismo día del año y lo que hizo el río después, contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 6. **Noticias:** solo dan contexto o un dato que ninguna fuente oficial tiene. Nunca cambian un cálculo.
@@ -52,6 +52,25 @@ Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el ag
 7. **Hacen falta dos testigos.** Con uno solo no se sabe quién está mal, y no se le echa la culpa a nadie. Falsa alarma: 1 de cada 100 días. Un error chico, de 15 %, no se ve.
 8. **El dato que falta se deduce** con los ríos vecinos y lleva siempre "deducido, no medido" y su margen. Si no alcanza, se dice.
 9. No cambia el pronóstico de altura. Si la contraprueba falla, la página sigue sin ese bloque.
+
+### Dos fuentes del mismo dato
+1. **Manda la de siempre,** la que se probó con los otros años. La otra se baja igual, en cada vuelta, y se comparan los días que publicaron las dos.
+2. **La otra la reemplaza solo si se cumplen tres cosas** (`respaldo`): la de siempre está vieja, la otra trae un dato más nuevo, y venían coincidiendo (5 días o más, con 10 % o 10 cm de diferencia como mucho). Nunca se mezclan en una misma serie.
+3. **Queda anotado** en `fetch_log` cuánto se diferencian y cuál se usó. Hoy:
+
+| Dato | De siempre | La otra | Se diferencian |
+|---|---|---|---|
+| Lo que entra a Yacyretá | INA | Resumen diario de la EBY | 1 % |
+| Altura en Posadas | INA | Encarnación, enfrente (Armada y puertos de Paraguay, por la DMH) | 1 cm |
+| Caudal del Iguazú | INA, Andresito | ANA de Brasil, Cataratas | 17 %: solo se compara, no reemplaza |
+
+4. **Solo de la EBY** salen el agua que suelta el vertedero de Yacyretá y el nivel del lago. Lo que entra es el cálculo de la represa para ese día, no una medición.
+5. **Lo que no se puede leer solo no se usa.** Probado el 29/12/2026:
+   - Itaipú: el boletín es un PDF en `itaipudigital.sharepoint.com`, bloqueado en la red donde se probó. Sigue la ONS.
+   - Prefectura Naval Argentina: `contenidosweb.prefecturanaval.gob.ar/alturas` cortó la conexión.
+   - EBY argentina (`www.eby.org.ar`): certificado incompleto; no se saltea la seguridad.
+   - Armada de Paraguay (`www.armada.mil.py`): no respondió. Sus alturas ya llegan por la DMH.
+   - SGB de Brasil (`sace.sgb.gov.br`): bloqueado. INMET (`apitempo.inmet.gov.br`): respuesta vacía. SIMEPAR: pide comprobar que uno es una persona.
 
 ### Cuánto acierta: el porcentaje
 1. **"80 % seguro" quiere decir una sola cosa:** al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra. No es una opinión ni un puntaje.
@@ -146,15 +165,16 @@ Reglas de redacción:
 Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
 - **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora la altura y el mapa van a la izquierda, la curva y lo que viene a la derecha, y la lluvia abajo.
 - **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
-- **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
-- **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Si todavía no hay fecha, se dice "más de un mes" o "quizás en 30 días", con la chance para cada día que se pudo medir.
+- **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro desde su punto más alto (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
+- **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Qué tan segura es va siempre a la vista y tan legible como la fecha. Sin final: "o más tarde". Sin fecha: "después del…". Si no se probó: "todavía no se puede decir".
 - **Lo que viene de río arriba es una sola tabla,** con todos los ríos y las represas que llegan a esa ciudad, de más a menos agua (m³/s).
   - Rojo y "más": manda más agua. Verde y "menos": se está normalizando. Gris: igual o sin dato. El color va siempre con una flecha y una palabra.
   - Cada fila dice contra cuándo se compara: las represas y los puertos, contra el día anterior ("en 1 día"); los afluentes de Brasil, contra una semana antes ("en 7 días").
   - Los que no tienen caudal medido van al final, ordenados por cuánto llovió en 30 días contra lo normal. Nunca se les pone un caudal inventado. Una línea de la tabla lo dice.
   - El Iguazú va una sola vez, con lo que se mide en Andresito. Si falta, con Salto Caxias.
   - "Viejo (27/12)": el último dato que publicaron, con su fecha.
-- **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
+- **El reparto del agua** va arriba de esa tabla, solo en Corrientes y corto: cuánta pasa, cuánta viene del Paraná y cuánta del Paraguay, con su "más o menos". El Paraguay lleva en la tabla el mismo número que en el reparto. Un dato dudoso se dice a la vista y en su fila.
+- **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Empieza siempre con una frase corta, lo más importante. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
 - **Al pie, en una línea chica:** cuándo se actualizó la página y que no reemplaza las alertas oficiales.
 - **Los cm por día** son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Que es un promedio se dice al abrir la flechita. Si da 0, "casi quieto". Si faltan lecturas, se dice.
 - **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de "Punto más alto".
