@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # lo último, no lo que había cuando la corrida entró en la fila
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "datos: $(TZ=America/Argentina/Corrientes date '+%d/%m/%Y %H:%M')"
-          git pull --rebase
+          git pull --rebase -X theirs # si alguien subió algo mientras tanto, valen los datos recién bajados
           git push
       - name: Armar el sitio
         run: mkdir -p _site/data && cp web/* _site/ && cp data/estado_parana.json _site/data/
