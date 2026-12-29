@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import bajada
+import contraprueba
 import frase
 import cuenca as cu
 import motor as m
@@ -25,6 +26,8 @@ FUENTES = {
     "ons": ("ONS Brasil, datos abiertos de embalses", "api", "https://dados.ons.org.br/", "alta"),
     "prefectura": ("Prefectura Naval Argentina, altura de los ríos", "parte_oficial", "https://contenidosweb.prefecturanaval.gob.ar/alturas/", "alta"),
     "dmh": ("DMH Paraguay, altura del río medida", "api", "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php", "alta"),
+    "eby": ("Yacyretá (EBY), resumen diario de la represa", "parte_oficial", "https://www.eby.gov.py/category/nivelembalse/", "alta"),
+    "ana": ("ANA Brasil, caudales medidos por hora", "api", "https://www.snirh.gov.br/hidrotelemetria/", "alta"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
     "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "modelo", "https://power.larc.nasa.gov/", "media"),
@@ -35,8 +38,8 @@ FUENTES = {
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
-# Dónde mide la ONS cada afluente de Brasil (fuentes.ONS_AFLUENTES): no es el mismo punto que mide el INA
-MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias"}
+# Dónde se mide cada afluente (fuentes.ONS_AFLUENTES y ANA_ESTACIONES): no es el mismo punto que mide el INA
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho", "ivai_piquiri": "sus últimos puestos"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
@@ -79,6 +82,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     S, curva = ins["series"], m.CurvaHQ(cal["hq_corrientes"]["table"])
     lluvias = ins.get("rain", {})
     niv = (m.ultimo(S.get("h_corrientes")) or (None, None))[1]
+    qpy = contraprueba.serie_paraguay(S)  # con la altura de Formosa: la curva de Clorinda da de más con el río alto
     evac_py = [m.ultimo(S.get(k)) for k in ("h_formosa", "h_clorinda")]
     tapon = any(u and u[1] >= lim for u, lim in zip(evac_py, (8.3, 6.0)))
 
@@ -144,27 +148,30 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             if b["q_spill"]:
                 facil.append("Tiene el vertedero abierto: deja pasar agua que las turbinas no alcanzan a usar.")
             if d is not None:
-                facil.append(f"En tres días {'aumentó' if d > 0 else 'redujo'} la salida en {num(abs(d), 0)} m³/s. En Corrientes eso se nota entre 3 y 6 días después.")
+                facil.append(f"En tres días {'aumentó' if d > 0 else 'redujo'} la salida en {num(abs(d), 0)} m³/s. En Corrientes eso se nota entre {' y '.join(map(str, contraprueba.llegada('itaipu', 'corrientes', niv)))} días después.")
         elif nid == "yacyreta":
             t, qi = uq[0], m.valor_en(S.get("q_yacyreta_in"), uq[0], 1)
-            tec += _embalse(fila, m.balance_embalse(q_in=qi, q_out=q), "ina_a5", t)
+            tec += _embalse(fila, m.balance_embalse(q_in=qi, q_out=q, q_spill=m.valor_en(S.get("q_yacyreta_spill"), t, 1)), "ina_a5", t, "eby")
             bal = m.residuo(S.get("q_yacyreta_in"), [("Itaipú, salida", S.get("q_itaipu_out"), cal["travel_h"]["itaipu_yacyreta"]),
                             ("Iguazú en Andresito", S.get("q_andresito"), cal["travel_h"]["itaipu_yacyreta"])], cal["residual_std_m3s"]["yacyreta"])
             bal["meaning"] = "Agua que entra a Yacyretá y no viene ni de Itaipú ni del Iguazú: arroyos y lluvia de Misiones y Paraguay."
-            usa += ["q_yacyreta_in"]
+            lago = m.ultimo(S.get("h_lago_yacyreta"))
+            if lago:
+                tec.append(fila("lake", "Nivel del lago sobre el nivel del mar", lago[1], "m", "eby", lago[0]))
+            usa += [k for k in ("q_yacyreta_in", "q_yacyreta_spill", "h_lago_yacyreta") if k in S]
             d = m.delta(S[sq], 24)
             facil = [f"Yacyretá está largando {num(q, 0)} m³/s, unas {num(q / _p50(cal, sq), 1)} veces lo habitual."]
             if d is not None:
-                facil.append(f"Es {num(abs(d), 0)} m³/s {'más' if d > 0 else 'menos'} que el día anterior. En Corrientes se nota entre 3 y 4 días después.")
+                facil.append(f"Es {num(abs(d), 0)} m³/s {'más' if d > 0 else 'menos'} que el día anterior. En Corrientes se nota entre {' y '.join(map(str, contraprueba.llegada('yacyreta', 'corrientes', niv)))} días después.")
         elif nid == "confluencia":
             facil = ["Acá se juntan el Paraná y el Paraguay, un poco antes de Corrientes.",
                      "Cuando los dos vienen altos, el agua de uno frena a la del otro y el río tarda más en bajar."]
             if tapon:
                 facil.append("Hoy el Paraguay está muy crecido, así que ese freno está activo.")
-            usa = ["q_yacyreta_out", "q_clorinda"]
-            y, p = m.ultimo(S.get("q_yacyreta_out")), m.ultimo(S.get("q_clorinda"))
+            usa = ["q_yacyreta_out", "h_formosa"]
+            y, p = m.ultimo(S.get("q_yacyreta_out")), m.ultimo(qpy)
             tec = [fila("qp", "Llega por el Paraná (Yacyretá)", y and y[1], "m³/s", "ina_a5", y and y[0], 0),
-                   fila("qy", "Llega por el Paraguay (Clorinda)", p and p[1], "m³/s", "ina_a5", p and p[0], 0)]
+                   fila("qy", "Llega por el Paraguay", p and p[1], "m³/s", "estimacion", p and p[0], 0, "Calculado con la altura de Formosa.")]
         elif h is not None:
             facil = [f"El río está en {num(h)} m. {_movio(d24)}."]
             if ev is not None:
@@ -187,25 +194,26 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             q = curva.caudal(h)
             pend = curva.cm_por_1000(h)
             fuera = "" if curva.en_rango(h) else " Altura fuera de la curva: valor extrapolado."
-            tec += [fila("flow", "Caudal según la curva altura-caudal", round(q), "m³/s", "estimacion", t, 0, "Curva del INA." + fuera),
+            tec += [fila("flow", "Caudal según la curva altura-caudal", round(q), "m³/s", "estimacion", t, 0, "Hasta 6,5 m, curva del INA; más arriba, corregida con la suma de los ríos." + fuera),
                     fila("slope", "Suba por cada 1.000 m³/s más", round(pend, 1), "cm", "estimacion", t, 1),
                     fila("reflux", "Cota de reflujo, Mendoza y Costanera", COTA_REFLUJO, "m", "municipio", t)]
             std = next(b for lim, b in cal["residual_std_m3s"]["corrientes"] if h < lim)
             sq_ = {"points": [[a, curva.caudal(v)] for a, v in S[sh]["points"]]}
-            bal = m.residuo(sq_, [("Yacyretá, salida", S.get("q_yacyreta_out"), cal["travel_h"]["yacyreta"][0]),
-                                  ("Paraguay en Clorinda", S.get("q_clorinda"), 0)], std)
+            bal = m.residuo(sq_, [("Yacyretá, salida", S.get("q_yacyreta_out"), 24 * contraprueba.dia_fuerte(h)),
+                                  ("Paraguay, con la altura de Formosa", qpy, 0)], std)
             r = bal["residual_m3s"]
             bal["meaning"] = "Diferencia entre lo que pasa por Corrientes y lo que llega por los dos ríos. " + _leer_residuo(
                 r, std, cal["residual_mean_m3s"]["corrientes_sobre_6_5m"] if h >= 6.5 else 0)
-            usa += ["q_yacyreta_out", "q_clorinda"]
-            y1, y0 = m.valor_en(S.get("q_yacyreta_out"), t - timedelta(days=3)), m.valor_en(S.get("q_yacyreta_out"), t - timedelta(days=6))
-            dp = m.delta(S["q_clorinda"], 72) if S.get("q_clorinda") else None
+            usa += ["q_yacyreta_out", "h_formosa"]
+            pico = contraprueba.dia_fuerte(h)
+            y1, y0 = (m.valor_en(S.get("q_yacyreta_out"), t - timedelta(days=k)) for k in (pico, pico + 3))
+            dp = m.delta(qpy, 72)
             if None not in (y1, y0, dp):
                 dy = y1 - y0
                 if dy > 0 and dp > 0:
-                    facil.append("Empujan los dos ríos: " + ("más el Paraná, por el agua que largó Yacyretá hace unos 3 días." if dy >= dp else "más el Paraguay, que viene muy crecido."))
+                    facil.append("Empujan los dos ríos: " + (f"más el Paraná, por el agua que largó Yacyretá hace unos {pico} días." if dy >= dp else "más el Paraguay, que viene muy crecido."))
                 elif dy > 0:
-                    facil.append("Empuja sobre todo el Paraná, por el agua que largó Yacyretá hace unos 3 días.")
+                    facil.append(f"Empuja sobre todo el Paraná, por el agua que largó Yacyretá hace unos {pico} días.")
                 elif dp > 0:
                     facil.append("Empuja sobre todo el Paraguay; por el Paraná está llegando menos agua.")
                 else:
@@ -302,7 +310,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             parte, texto = viejo, "No tenemos un reporte nuevo del INA. El último que leímos ya es viejo."
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
-        ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": c["upstream"], "observed": obs,
+        ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": [_llegada(u, c["id"], niv) for u in c["upstream"]], "observed": obs,
                          "fall": baja, "own": {**propio, "kind": "estimacion", "confidence": "media"},
                          "record": {"level_m": rec, "already": bool(rec and obs and obs[-1]["level_m"] >= rec), "own_estimate_date": cruza,
                                     "own_estimate_range": [temprano, tarde] if cruza else None},
@@ -318,6 +326,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
                     "rain": porque.lluvias(c, matriz, base["rain_check"]), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
+    base["balance"] = contraprueba.seguro(S)
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
     usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}
@@ -371,7 +380,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     otro = "h_corrientes" if i in ("formosa", "clorinda", "asuncion") else "h_clorinda"
     uo, up = m.ultimo(S.get(otro)), m.ultimo(S.get("h_clorinda"))
     alto = i not in ("formosa", "clorinda", "asuncion") and bool(up and up[1] >= REGLAS["modelo"]["clorinda"]["evac_m"])
-    cert = Certeza(ref, s["model"], h0 if ref == i else m.ultimo(S["h_" + ref])[1], hoy, alto)
+    cert = Certeza(ref, s["model"], h0 if ref == i else m.ultimo(S["h_" + ref])[1], hoy, alto, s["strong_nino"])
     if ref != i:
         cert.motivo = "vecino"
     r = bajada.proyectar(hoy, h0, paths, cert, evac, pico_oficial)
@@ -393,6 +402,12 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}
 
 
+def _llegada(u, ciudad, h):
+    """Los días medidos según la altura del río; donde no se midieron, los de calibracion.json."""
+    d = contraprueba.llegada(u["node"], ciudad, h)
+    return {**u, "lag_h": [24 * x for x in d], "basis": "medido"} if d else u
+
+
 def _p50(cal, clave):
     return dict((p, v) for p, v in cal["quantiles"][clave])[50]
 
@@ -402,17 +417,17 @@ def _leer_residuo(r, std, media):
         return "Falta un dato para calcularla."
     if r < media - 2 * std:
         return ("Llega mucha más agua que la que mide la curva del puerto, más de lo habitual incluso en crecidas. "
-                "Puede estar extendida en los bañados o pasar fuera del cauce, y también puede fallar la curva de Clorinda. Este balance no cierra: tomarlo con cuidado.")
+                "Puede estar extendida en los bañados o pasar fuera del cauce, y también puede fallar alguna de las curvas de altura y caudal. Este balance no cierra: tomarlo con cuidado.")
     if r > media + 2 * std:
         return "Hay un aporte importante sin medir, probablemente lluvia local o arroyos."
     return "Está dentro de lo habitual para esta altura del río."
 
 
-def _embalse(fila, b, src, t):
+def _embalse(fila, b, src, t, vierte=None):
     aviso = "La fuente no lo publica por separado."
     return [fila("q_in", "Entra al embalse (Q entrada)", b["q_in"], "m³/s", src, t, 0, None if b["q_in"] is not None else "Lo completa la próxima lectura automática."),
             fila("q_turb", "Pasa por las turbinas (Q turbinado)", b["q_turb"], "m³/s", src if b["q_turb"] is None else "estimacion", t, 0,
                  aviso if b["q_turb"] is None else "Salida total menos vertido."),
-            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", src, t, 0, aviso if b["q_spill"] is None else None),
+            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", src if b["q_spill"] is None else vierte or src, t, 0, aviso if b["q_spill"] is None else None),
             fila("q_out", "Sale en total", b["q_out"], "m³/s", src, t, 0),
             fila("dv", "Cambio de agua guardada (dV/dt = entrada − salida)", b["dv_dt"], "m³/s", "estimacion", t, 0)]

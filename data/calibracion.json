@@ -220,81 +220,29 @@
     29040
    ],
    [
-    6.6,
-    29516
-   ],
-   [
-    6.67,
-    29876
-   ],
-   [
-    6.81,
-    30554
-   ],
-   [
-    6.89,
-    30945
-   ],
-   [
     7.0,
-    31462
+    34007
    ],
    [
-    7.07,
-    31809
+    7.5,
+    37907
    ],
    [
-    7.2,
-    32459
+    8.0,
+    42509
    ],
    [
-    7.27,
-    32812
+    8.5,
+    48067
    ],
    [
-    7.37,
-    33295
-   ],
-   [
-    7.51,
-    34038
-   ],
-   [
-    7.8,
-    35550
-   ],
-   [
-    7.97,
-    36453
-   ],
-   [
-    8.13,
-    37314
-   ],
-   [
-    8.27,
-    38075
+    9.0,
+    55648
    ]
   ],
-  "note": "Pares H-Q que publica el INA (2023-2026). Sobre 8,27 m se extrapola."
+  "note": "Hasta 6,5 m, pares H-Q que publica el INA (2023-2026). Más arriba, la suma de los ríos (scripts/medir_contraprueba.py): la curva publicada queda corta con el río crecido."
  },
  "travel_h": {
-  "yacyreta": [
-   72,
-   96
-  ],
-  "itaipu": [
-   72,
-   144
-  ],
-  "iguazu": [
-   72,
-   168
-  ],
-  "clorinda": [
-   0,
-   120
-  ],
   "itaipu_yacyreta": 24
  },
  "residual_std_m3s": {
@@ -302,24 +250,24 @@
   "corrientes": [
    [
     3,
-    878
+    776
    ],
    [
     5,
-    1225
+    1079
    ],
    [
     6.5,
-    2406
+    1941
    ],
    [
     99,
-    4241
+    2636
    ]
   ]
  },
  "residual_mean_m3s": {
-  "corrientes_sobre_6_5m": -2703
+  "corrientes_sobre_6_5m": -849
  },
  "quantiles": {
   "h_corrientes": [
@@ -1011,28 +959,13 @@
    "name": "Corrientes",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      72,
-      96
-     ],
-     "basis": "medido"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      72,
-      144
-     ],
-     "basis": "medido"
+     "node": "itaipu"
     },
     {
-     "node": "iguazu",
-     "lag_h": [
-      72,
-      168
-     ],
-     "basis": "medido"
+     "node": "iguazu"
     },
     {
      "node": "clorinda",
@@ -1065,20 +998,10 @@
    "name": "Paso de la Patria",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      72,
-      96
-     ],
-     "basis": "medido"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      96,
-      144
-     ],
-     "basis": "supuesto"
+     "node": "itaipu"
     },
     {
      "node": "clorinda",
@@ -1086,7 +1009,7 @@
       0,
       120
      ],
-     "basis": "supuesto"
+     "basis": "medido"
     }
    ],
    "max": null,
@@ -1108,28 +1031,13 @@
    "name": "Itatí",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      48,
-      72
-     ],
-     "basis": "supuesto"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      72,
-      120
-     ],
-     "basis": "supuesto"
+     "node": "itaipu"
     },
     {
-     "node": "iguazu",
-     "lag_h": [
-      72,
-      120
-     ],
-     "basis": "supuesto"
+     "node": "iguazu"
     }
    ],
    "max": null,

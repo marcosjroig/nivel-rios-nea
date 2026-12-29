@@ -199,9 +199,13 @@
           "sure",
           "when",
           "chance",
-          "chances"
+          "chances",
+          "estimate"
          ],
          "properties": {
+          "estimate": {
+           "$ref": "#/$defs/estimate"
+          },
           "pct": {
            "$ref": "#/$defs/pct"
           },
@@ -236,9 +240,13 @@
           "sure",
           "when",
           "chance",
-          "chances"
+          "chances",
+          "estimate"
          ],
          "properties": {
+          "estimate": {
+           "$ref": "#/$defs/estimate"
+          },
           "pct": {
            "$ref": "#/$defs/pct"
           },
@@ -406,7 +414,97 @@
       }
      }
     },
-   "tributaries": {
+    "balance": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "date",
+      "total",
+      "paraguay",
+      "parana",
+      "parts",
+      "change",
+      "closes",
+      "gap_m3s",
+      "doubtful",
+      "text",
+      "change_text",
+      "detail"
+     ],
+     "properties": {
+      "total": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s"
+       ]
+      },
+      "paraguay": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s",
+        "pct",
+        "pct_range"
+       ]
+      },
+      "parana": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s",
+        "pct",
+        "pct_range"
+       ]
+      },
+      "parts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "m3s",
+         "margin_m3s",
+         "days",
+         "deduced"
+        ]
+       }
+      },
+      "doubtful": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "date",
+         "reason",
+         "published_m3s",
+         "deduced_m3s",
+         "margin_m3s",
+         "text"
+        ],
+        "properties": {
+         "reason": {
+          "enum": [
+           "falta",
+           "absurdo",
+           "repetido",
+           "no_cierra"
+          ]
+         }
+        }
+       }
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    "tributaries": {
      "type": "array",
      "minItems": 10,
      "items": {
@@ -460,6 +558,44 @@
   }
  },
  "$defs": {
+  "estimate": {
+   "description": "Fecha estimada. date null: en 120 días la chance no llega a la mitad, y se dice 'después del' con from. to null: el rango termina más allá de esos 120 días. Todo null: el río está tan bajo que no se probó.",
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "date",
+    "from",
+    "to",
+    "sure"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "sure": {
+     "type": "string",
+     "minLength": 5
+    }
+   }
+  },
   "kind": {
    "enum": [
     "api",

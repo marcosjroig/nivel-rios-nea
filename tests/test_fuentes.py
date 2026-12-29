@@ -136,3 +136,78 @@ def test_corrida_completa_con_red_simulada(monkeypatch):
     e = construir(ins, cal, AHORA, "parcial", reg)
     fb.validar(e)
     assert e["headline"]["level_m"] == 8.0 and ins["meta"]["itati"]["evac_m"] == 7.0
+
+
+# ---------------------------------------------------------------- Yacyretá (EBY), ANA de Brasil y dos fuentes del mismo dato
+MUESTRA = {n: (RAIZ / "tests/muestras" / n).read_text("utf-8") for n in ("eby_lista.html", "eby_resumen.html", "ana_cataratas.xml")}
+
+
+def test_yacyreta_se_lee_de_su_propio_sitio():
+    dias = fu.parse_eby_lista(MUESTRA["eby_lista.html"])
+    assert max(dias) == "2026-12-29" and len(dias) == 9 and not any("alerta" in u for u in dias.values())
+    assert fu.parse_eby(MUESTRA["eby_resumen.html"], "2026-12-29") == {"q_yacyreta_in": 33400, "q_yacyreta_spill": 19500, "h_lago_yacyreta": 82.86}
+    with pytest.raises(ValueError):  # el resumen de otro día no se toma por el de hoy
+        fu.parse_eby(MUESTRA["eby_resumen.html"], "2026-12-28")
+    with pytest.raises(ValueError):
+        fu.parse_eby_lista("<html>error</html>")
+    loco = MUESTRA["eby_resumen.html"].replace("82.86", "8.286").replace("33.400", "3")
+    assert set(fu.parse_eby(loco, "2026-12-29")) <= {"q_yacyreta_spill", "h_lago_yacyreta"}
+
+
+def test_ana_promedia_dias_completos_y_descarta_hoy():
+    x = MUESTRA["ana_cataratas.xml"]
+    assert fu.parse_ana(x, 65992500, 50000, "2026-12-29") == [["2026-12-28", 1888]]  # el 27 está cortado y el 29 no terminó
+    for codigo, maximo in ((67100000, 50000), (65992500, 100)):
+        with pytest.raises(ValueError):
+            fu.parse_ana(x, codigo, maximo, "2026-12-29")
+
+
+def _dos(ultimo_ina, otra=1.0):
+    serie = lambda s, dias, k: {"unit": "m3/s", "source": s, "url": s, "captured_at": "2026-12-29", "points": [[f"2026-12-{d}", 30000 * k] for d in dias]}  # noqa: E731
+    return {"series": {"q_yacyreta_in": serie("ina_a5", range(15, ultimo_ina + 1), 1)}, "respaldos": {"q_yacyreta_in": serie("eby", range(15, 30), otra)}}
+
+
+@pytest.mark.parametrize("ultimo_ina,otra,queda", [(28, 1.02, "ina_a5"), (24, 1.02, "eby"), (24, 1.3, "ina_a5"), (17, 1.02, "ina_a5")],
+                         ids=["la de siempre está al día", "vieja y coincidían", "vieja pero no coincidían", "pocos días para comparar"])
+def test_cual_se_usa_cuando_hay_dos_fuentes(ultimo_ina, otra, queda):
+    ins = _dos(ultimo_ina, otra)
+    r = fb.elegir(ins, "q_yacyreta_in", AHORA)
+    assert r["used"] == queda == ins["series"]["q_yacyreta_in"]["source"] and r["days"] == ultimo_ina - 14
+    assert len({tuple(p) for p in ins["series"]["q_yacyreta_in"]["points"]}) == (15 if queda == "eby" else ultimo_ina - 14)  # nunca se mezclan
+
+
+def test_el_respaldo_sigue_mientras_la_de_siempre_no_vuelve():
+    ins = _dos(24)
+    fb.elegir(ins, "q_yacyreta_in", AHORA)
+    ins["respaldos"]["q_yacyreta_in"]["points"].append(["2026-12-30", 31000])
+    assert fb.elegir(ins, "q_yacyreta_in", AHORA)["used"] == "eby" and ins["series"]["q_yacyreta_in"]["points"][-1][1] == 31000
+
+
+CAB = "id_postofluv;nom_postofluviometrico;val_latitude;val_longitude;nom_rio;nom_bacia;din_medicao;val_vazaomedia;val_vazaomediaincr"
+
+
+def test_rios_entre_porto_primavera_e_itaipu():
+    """Formato y números reales del 27/12/2026. El archivo viene desordenado."""
+    f = [CAB, "64693000;NOVO PORTO TAQUARA;-23.1981;-53.3042;RIO IVAI  ;BACIA DO RIO PARANA ;2026-12-27;1714.26;0.0", "64693000;X;0;0;R;B;2026-12-26;1700;0", "64831000;X;0;0;R;B;2026-12-27;1137.4;0", "64831000;X;0;0;R;B;2026-12-25;;0", "1;X;0;0;R;B;2026-12-27;9;0"]
+    r = fu.parse_postos("\n".join(f))
+    assert r == {"q_ivai": [["2026-12-26", 1700], ["2026-12-27", 1714]], "q_piquiri": [["2026-12-27", 1137]], "q_af_ivai_piquiri": [["2026-12-27", 2851]]}
+    with pytest.raises(ValueError):
+        fu.parse_postos(CAB)
+
+
+def test_el_cambio_de_anio_no_corta_los_datos_de_brasil(monkeypatch):
+    from datetime import date
+    viejo, nuevo = f"{CAB}\n64693000;X;0;0;R;B;2026-12-31;100;0\n", f"{CAB}\n64693000;X;0;0;R;B;2027-01-01;110;0\n"
+    for hay, quedan in (({"2026": viejo}, 1), ({"2026": viejo, "2027": nuevo}, 2), ({"2027": nuevo}, 1)):
+        def bajar(url, hay=hay, **k):
+            y = url[-8:-4]
+            if y not in hay:
+                raise RuntimeError("404")
+            return hay[y].encode()
+        monkeypatch.setattr(fu, "bajar", bajar)
+        monkeypatch.setattr(fu, "_ons", {})
+        assert len(fu.parse_postos(fu._ons_anual(fu.POSTOS, date(2027, 1, 1))[1])["q_ivai"]) == quedan
+    with pytest.raises(RuntimeError):
+        monkeypatch.setattr(fu, "bajar", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("sin red")))
+        monkeypatch.setattr(fu, "_ons", {})
+        fu._ons_anual(fu.POSTOS, date(2027, 1, 1))

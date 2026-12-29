@@ -1,6 +1,7 @@
 """Conectores: cada función trae UNA fuente o falla con un error claro. Los parsers son puros."""
 from __future__ import annotations
 
+import html
 import json
 import re
 import time
@@ -147,6 +148,96 @@ def dmh(puerto, paginas=3):
     return {"unit": "m", "source": "dmh", "url": f"{DMH}{codigo}", "points": [list(x) for x in sorted(pts.items())]}
 
 
+# Un dato que ya tenemos, buscado en otro lado: serie -> (nombre para el registro, organismo). Cuándo reemplaza al nuestro: REGLAS.md, "Dos fuentes del mismo dato"
+RESPALDOS = {"q_yacyreta_in": ("Yacyretá, sitio de la represa", "EBY"), "h_posadas": ("Posadas, medido en Encarnación", "DMH"), "q_andresito": ("Iguazú, medido en las Cataratas", "ANA")}
+
+
+def encarnacion():
+    """La orilla paraguaya frente a Posadas: misma escala, la lee la Armada o la ANNP y la publica la DMH."""
+    pts = {}
+    for n in (1, 2):
+        pts.update(parse_dmh(bajar(f"{DMH}2000086297&page={n}").decode("utf-8", "replace"), "Encarnación", -2, 16))
+    return {"unit": "m", "source": "dmh", "url": f"{DMH}2000086297", "points": [list(x) for x in sorted(pts.items())]}
+
+
+EBY = "https://www.eby.gov.py/category/nivelembalse/"
+# Lo que publica la represa cada mañana: clave -> (unidad, mínimo y máximo creíbles)
+EBY_DATOS = {"q_yacyreta_in": ("m3/s", 2000, 90000), "q_yacyreta_spill": ("m3/s", 0, 90000), "h_lago_yacyreta": ("m", 74, 85)}
+
+
+def parse_eby_lista(pagina):
+    """{fecha: enlace} de los resúmenes diarios que muestra la página de Yacyretá."""
+    r = {f"{a}-{m}-{d}": u for u, d, m, a in re.findall(r'href="(https://www\.eby\.gov\.py/[^"/]*resumen-ejecutivo-n-\d+-(\d\d)-(\d\d)-(\d{4})[^"/]*/)"', pagina)}
+    if not r:
+        raise ValueError("Yacyretá no muestra resúmenes diarios")
+    return r
+
+
+def parse_eby(pagina, fecha):
+    """Un resumen diario: lo que entra a la represa (cálculo de la EBY para ese día), lo que sueltan los dos vertederos y el nivel del lago. {clave: valor}"""
+    t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", pagina))).split())
+    a, m, d = fecha.split("-")
+    if not re.search(rf"<title>[^<]*/{d}-{m}-{a}\b", pagina):  # solo el título: al costado la página nombra también otros días
+        raise ValueError(f"el resumen de Yacyretá no es el del {d}/{m}")
+
+    def uno(patron):
+        x = re.search(patron, t, re.I)
+        return float(x[1].replace(".", "").replace(",", ".")) if x else None
+
+    q = r"[^.]{0,60}?(\d{1,2}\.?\d{3}|\d{1,3}) ?m"
+    ppal, ana = uno(r"Brazo Principal:" + q), uno(r"Brazo Añ[aá] ?Cu[aá]:" + q)
+    lago = re.search(r"Nivel de Hoy[^=]{0,20}= ?(\d\d[.,]\d+)", t)
+    v = {"q_yacyreta_in": uno(r"pronosticado para la fecha de hoy es de" + q), "q_yacyreta_spill": None if ppal is None or ana is None else ppal + ana,
+         "h_lago_yacyreta": float(lago[1].replace(",", ".")) if lago else None}
+    v = {k: x for k, x in v.items() if x is not None and EBY_DATOS[k][1] <= x <= EBY_DATOS[k][2]}
+    if not v:
+        raise ValueError("el resumen de Yacyretá no trae datos que se entiendan")
+    return v
+
+
+def eby(ya=(), cuantos=10):
+    """Resúmenes que todavía no tenemos (siempre se relee el último, por si lo corrigen). {clave: serie}"""
+    lista = parse_eby_lista(bajar(EBY).decode("utf-8", "replace"))
+    dias, out, error = sorted(lista)[-cuantos:], {k: [] for k in EBY_DATOS}, None
+    for f in dias:
+        if f in ya and f != dias[-1]:
+            continue
+        try:
+            for k, v in parse_eby(bajar(lista[f]).decode("utf-8", "replace"), f).items():
+                out[k].append([f, v])
+        except (ValueError, RuntimeError) as e:  # un día que no se entiende no tapa a los demás
+            error = e
+    if not any(out.values()):
+        raise error
+    return {k: {"unit": EBY_DATOS[k][0], "source": "eby", "url": EBY, "points": v} for k, v in out.items() if v}
+
+
+ANA = "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos"
+# Estaciones de Brasil con caudal por hora: serie -> (código, máximo creíble en m³/s)
+ANA_ESTACIONES = {"q_af_pantanal": (67100000, 15000), "q_andresito": (65992500, 50000)}
+
+
+def parse_ana(xml, codigo, maximo, hoy, horas_minimas=18):
+    """Promedio por día del caudal (Vazao). Se descartan hoy, que está incompleto, y los días con pocas horas."""
+    dias = {}
+    for b in re.findall(r"(?s)<DadosHidrometereologicos\b.*?</DadosHidrometereologicos>", xml):
+        c = {k: v.strip() for k, v in re.findall(r"<(CodEstacao|DataHora|Vazao)>([^<]*)<", b)}
+        if c.get("CodEstacao") != str(codigo) or not c.get("Vazao") or not 0 < float(c["Vazao"]) <= maximo:
+            continue
+        dias.setdefault(c["DataHora"][:10], {}).setdefault(c["DataHora"][11:13], []).append(float(c["Vazao"]))
+    pts = [[d, round(sum(sum(v) / len(v) for v in h.values()) / len(h))] for d, h in sorted(dias.items()) if d < hoy and len(h) >= horas_minimas]
+    if not pts:
+        raise ValueError(f"la ANA no trae caudal de la estación {codigo}")
+    return pts
+
+
+def ana(clave, dias=20):
+    codigo, maximo = ANA_ESTACIONES[clave]
+    hoy = datetime.now(ART).date()
+    url = f"{ANA}?codEstacao={codigo}&dataInicio={hoy - timedelta(days=dias):%d/%m/%Y}&dataFim={hoy:%d/%m/%Y}"
+    return {"unit": "m3/s", "source": "ana", "url": url, "points": parse_ana(bajar(url, timeout=90).decode("utf-8", "replace"), codigo, maximo, hoy.isoformat())}
+
+
 def ina_reporte():
     return reporte_ina.leer(bajar(REPORTE).decode("utf-8", "replace"))
 
@@ -174,16 +265,62 @@ def parse_ons(texto, embalse="ITAIPU", ultimos=45):
     return {k: [list(x) for x in sorted(v.items())][-ultimos:] for k, v in out.items() if v}
 
 
-# Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná
-ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS"}
+# Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná.
+# Porto Primavera es del Paraná mismo, la última antes de Itaipú: ya trae adentro el Paranaíba, el Grande y el Tietê, y no se suma con ellos
+ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS", "porto_primavera": "PORTO PRIMAVERA"}
 _ons = {}
 
 
 def _ons_texto():
-    url = ONS.format(y=datetime.now(ART).year)
+    return _ons_anual(ONS, datetime.now(ART).date())
+
+
+def _ons_anual(plantilla, hoy):
+    """(dirección, texto) del archivo del año. Hasta febrero suma el del año anterior: el 1/1 el nuevo todavía no existe o trae un solo día."""
+    url, otra = (plantilla.format(y=hoy.year - n) for n in (0, 1))
     if url not in _ons:
-        _ons[url] = bajar(url, timeout=180).decode("utf-8", "replace")
+        partes, error = [], None
+        for u in ([otra, url] if hoy.month <= 2 else [url]):
+            try:
+                partes.append(bajar(u, timeout=180).decode("utf-8", "replace").lstrip("\ufeff").strip())
+            except RuntimeError as e:
+                error = e
+        if not partes:
+            raise error
+        cab = partes[0].split("\n", 1)[0].strip()
+        if any(p.split("\n", 1)[0].strip() != cab for p in partes):
+            partes = partes[-1:]  # cambió el formato de un año a otro: vale el último
+        _ons[url] = "\n".join([partes[0], *(p.split("\n", 1)[1] for p in partes[1:] if "\n" in p)])
     return url, _ons[url]
+
+
+POSTOS = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_{y}.csv"
+# Ríos medidos entre Porto Primavera e Itaipú: código -> serie
+ONS_POSTOS = {"64693000": "q_ivai", "64831000": "q_piquiri", "64617000": "q_ivinhema", "64715001": "q_amambai", "64725000": "q_iguatemi"}
+
+
+def parse_postos(texto, ultimos=45):
+    """Caudal medio por día de esos ríos, y la suma Ivaí + Piquirí los días en que están los dos. {serie: puntos}. El archivo no viene en orden."""
+    filas = texto.lstrip("\ufeff").splitlines()
+    cab = [c.strip().lower() for c in filas[0].split(";")]
+    c, f, q = (cab.index(x) for x in ("id_postofluv", "din_medicao", "val_vazaomedia"))
+    out = {}
+    for linea in filas[1:]:
+        p = linea.split(";")
+        k = ONS_POSTOS.get(p[c].strip())
+        if k and len(p) == len(cab) and p[q].strip() and 0 < float(p[q]) <= 20000:
+            out.setdefault(k, {})[p[f].strip()[:10]] = round(float(p[q]))
+    if not out:
+        raise ValueError("la ONS no trae los ríos entre Porto Primavera e Itaipú")
+    a, b = out.get("q_ivai", {}), out.get("q_piquiri", {})
+    if a.keys() & b.keys():
+        out["q_af_ivai_piquiri"] = {d: a[d] + b[d] for d in a.keys() & b.keys()}
+    return {k: [list(x) for x in sorted(v.items())][-ultimos:] for k, v in out.items()}
+
+
+def ons_postos():
+    url, txt = _ons_anual(POSTOS, datetime.now(ART).date())
+    return {k: {"unit": "m3/s", "points": v, "source": "ons", "url": url} for k, v in parse_postos(txt).items()}
 
 
 def ons_afluentes():

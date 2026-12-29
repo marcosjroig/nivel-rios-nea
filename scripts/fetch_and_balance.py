@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import fuentes as fu  # noqa: E402
 import servicios_lluvia  # noqa: E402
 from estado import construir  # noqa: E402
-from motor import ART, ultimo  # noqa: E402
+from motor import ART, ultimo, vencido  # noqa: E402
+from reglas import REGLAS  # noqa: E402
 from textos import CIUDADES  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -27,7 +28,7 @@ DATA = RAIZ / "data"
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
 NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte", "Lluvia NOAA", "Lluvia MET Noruega", "Lluvia SMN")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
-           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté",
+           "q_clorinda": "caudal del Paraguay", "q_af_pantanal": "caudal del Paraguay en Porto Murtinho (Brasil)", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté",
            "h_concepcion": "altura de Concepción (Paraguay)", "h_rosario": "altura de Rosario (Paraguay)", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
 
@@ -52,6 +53,26 @@ def unir(vieja, nueva):
     return {**nueva, "points": [list(x) for x in sorted(pts.items())][-60:]}
 
 
+def comparar(a, b, unidad):
+    """Diferencia media entre dos fuentes del mismo dato, en los días que publicaron las dos: % en caudales, metros en alturas."""
+    x, y = ({t[:10]: v for t, v in s["points"]} for s in (a, b))
+    d = [abs(x[t] - y[t]) / (abs(x[t]) or 1) * 100 if unidad == "m3/s" else abs(x[t] - y[t]) for t in x.keys() & y.keys()]
+    return {"days": len(d), "diff": round(sum(d) / len(d), 1 if unidad == "m3/s" else 2) if d else None, "unit": "%" if unidad == "m3/s" else "m"}
+
+
+def elegir(ins, k, ahora):
+    """Dos fuentes del mismo dato: manda la de siempre. La otra entra solo si la de siempre está vieja, la otra trae algo más nuevo y las dos venían coincidiendo."""
+    c, r, s = REGLAS["respaldo"], ins["respaldos"][k], ins["series"].get(k)
+    if s and s["source"] != r["source"]:
+        r["compare"] = comparar(s, r, r["unit"])
+    x = r.get("compare") or {"days": 0, "diff": None, "unit": "%"}
+    coincide = x["days"] >= c["dias_minimos"] and x["diff"] <= c["diferencia_pct" if x["unit"] == "%" else "diferencia_m"]
+    us, ur = ultimo(s), ultimo(r)
+    if coincide and ur and (not us or s["source"] == r["source"] or vencido(us[0], ahora, REGLAS["dato_viejo_horas"]) and ur[0] > us[0]):
+        ins["series"][k] = {x: r[x] for x in ("unit", "source", "url", "points", "captured_at")}
+    return {**x, "used": (ins["series"].get(k) or {}).get("source")}
+
+
 def actualizar(ins, cal, ahora):
     """Intenta cada fuente por separado. Devuelve el registro de lo que anduvo y lo que no."""
     reg, sello = [], ahora.isoformat(timespec="minutes")
@@ -60,7 +81,7 @@ def actualizar(ins, cal, ahora):
         return min((ultimo(ins["series"][k])[0].astimezone(ART).date().isoformat() for k in claves if ultimo(ins["series"].get(k))), default=None)
 
     def intentar(nombre, fn, ok, claves, org, que, ultima):
-        info = {"org": org, "what": que, "used": nombre not in NO_ENTRAN}
+        info = {"org": org, "what": que, "used": nombre not in NO_ENTRAN and not nombre.startswith("Respaldo")}
         try:
             ok(fn())
             reg.append({"name": nombre, "ok": True, "error": None, **info, "last": ultima()})
@@ -89,7 +110,26 @@ def actualizar(ins, cal, ahora):
         intentar(f"DMH {nombre}", lambda p=p: fu.dmh(p), serie("h_" + p), ["h_" + p], "DMH", NOMBRES["h_" + p], lambda p=p: ult("h_" + p))
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))
     intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal de los afluentes de Brasil",
-             lambda: ult(*(k for k in ins["series"] if k.startswith("q_af_"))))
+             lambda: ult(*("q_af_" + k for k in fu.ONS_AFLUENTES)))
+    intentar("ONS ríos hasta Itaipú", fu.ons_postos, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal del Ivaí y el Piquirí", lambda: ult("q_af_ivai_piquiri"))
+    intentar("ANA Porto Murtinho", lambda: fu.ana("q_af_pantanal"), serie("q_af_pantanal"), ["q_af_pantanal"], "ANA", NOMBRES["q_af_pantanal"], lambda: ult("q_af_pantanal"))
+    otras = ins.setdefault("respaldos", {})
+
+    def respaldo(k, r):
+        v = otras.get(k)
+        otras[k] = {**(v or {}), **unir(v if v and v["source"] == r["source"] else None, r), "captured_at": sello}
+
+    def de_yacyreta(r):
+        for k, v in r.items():
+            respaldo(k, v) if k in fu.RESPALDOS else serie(k)(v)
+
+    trae = {"q_yacyreta_in": (lambda: fu.eby({t for t, _ in otras.get("q_yacyreta_in", {}).get("points", [])}), de_yacyreta),
+            "h_posadas": (fu.encarnacion, lambda r: respaldo("h_posadas", r)), "q_andresito": (lambda: fu.ana("q_andresito"), lambda r: respaldo("q_andresito", r))}
+    for k, (nombre, org) in fu.RESPALDOS.items():
+        intentar(f"Respaldo {nombre}", *trae[k], [], org, NOMBRES[k], lambda k=k: (otras.get(k) or {}).get("points", [[None]])[-1][0])
+        if k in otras:
+            reg[-1]["compare"] = elegir(ins, k, ahora)
+
     def emitido(i):  # el pronóstico guardado trae 16 días desde que se emitió
         d = af["prevista"].get(i)
         return (date.fromisoformat(max(d)) - timedelta(days=15)).isoformat() if d else None
