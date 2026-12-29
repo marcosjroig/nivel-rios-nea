@@ -44,18 +44,25 @@ El resumen cambia según la situación. Se usa la primera que se cumpla:
 |---|---|
 | La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
 | Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." y "Seguiría bajando porque…" |
-| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos del nivel de evacuación." No se habla de cuándo sale. |
+| Está normal, a más de 1 m de evacuación | Si cambió menos de 5 cm en 7 días (`texto_bajando_m`): "El río está quieto y lejos del nivel de evacuación." Si subió más: "El río subió X cm en 7 días, pero está lejos del nivel de evacuación." No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" y "Debería frenar porque…" |
 
-- Después van los cm por día de cada tramo. El motivo de que baje más lento se dice **una sola vez**.
-- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
-- En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca.
+- "Seguiría bajando" solo se escribe si el río ya está bajando. Si está quieto: "Podría bajar un poco". Si no: "Debería frenar".
+- Después van los cm por día de cada tramo, con su principio y su fin: "entre tal y tal fecha bajaría unos X cm por día". El motivo de que baje más lento se dice **una sola vez**.
+- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; "como pronto tal fecha, y si llueve lo típico tardaría más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
+- En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca. La marca se midió en 5 días seguidos, así que se compara con los 5 días seguidos más lluviosos del pronóstico, no con los 7. Si el río ya sube, se dice "podría seguir subiendo", no "volver a subir".
+- **Cuándo está en su punto más alto y cuándo empieza a bajar** se lee siempre de la curva dibujada: el punto más alto es el tramo de meseta (a 10 cm o menos del máximo) y la bajada empieza el primer día de color bajada. Las tarjetas y los textos usan esas mismas fechas. Si el INA espera la bajada para más tarde, se dan las dos fechas y se dice cuál es de quién.
+- **La causa que se nombra tiene que ser un río que llega a esa ciudad.** A Itatí y a Posadas no les llega el Paraguay; a Formosa, Clorinda y Asunción no les llega el Paraná. Si no hay una causa medida, no se nombra ninguna.
+- **La lluvia que ya cayó:** "todavía no se ve en el río" solo si tarda 5 días o más en llegar. Si tarda menos, una parte ya puede haber llegado.
+- **El Niño:** los días sobre evacuación de un año pasado son la suma de seis meses, no una fecha de salida. Se aclara al lado, porque la cuenta de la ciudad estima la primera vez que bajaría de esa marca.
 
 Reglas de redacción:
 - Castellano simple. Nada de "residuo", "percentil", "aforo" ni "datum".
 - Todo número lleva unidad y con qué se compara.
 - Un cálculo propio se dice como estimación. Nunca "va a bajar", sino "bajaría".
-- Nunca se escribe una fecha exacta sin su rango. Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
+- Nunca se escribe una fecha exacta sin su rango: ni la del punto más alto, ni la del récord, ni la de bajar un metro. El récord se da desde el primer día en que la sombra lo toca; si el borde bajo no llega, se dice que puede no pasar.
+- Si no hay datos para un rango honesto, no se da la fecha. Por eso una segunda subida se avisa sin día.
+- Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
 - El texto no reemplaza a Defensa Civil ni dice que ya pasó el peligro.
 
 ## 4. Configuración (la lee el programa)

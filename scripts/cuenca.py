@@ -66,7 +66,7 @@ class Cuenca:
                     k = (sum(ya) / len(ya) + 0.5) / (a + 0.5) if ya else None  # 0,5 mm evita dividir por casi nada en seca
                     aporte = None if k is None else "más" if k >= c["crece"] else "menos" if k <= c["afloja"] else "igual"
                 out.append({"id": i, "name": s["name"], "river": rio, "area_km2": s["area_km2"], "last30": {k: r[k] for k in ("mm", "normal_mm", "ratio", "rank", "years")},
-                            "next7": p and {k: p[k] for k in ("mm", "normal_mm", "ratio")}, "flow_m3s": u and round(u[1]), "flow_d7_m3s": d7 and round(d7),
+                            "next7": p and {**{k: p[k] for k in ("mm", "normal_mm", "ratio")}, "max5_mm": max((round(sum(f[j:j + 5])) for j in range(len(f) - 4)), default=None)}, "flow_m3s": u and round(u[1]), "flow_d7_m3s": d7 and round(d7),
                             "flow_at": u and u[0].isoformat(timespec="minutes"), "contribution": aporte})
         return out
 
