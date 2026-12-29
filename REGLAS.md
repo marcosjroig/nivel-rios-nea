@@ -38,7 +38,9 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ### La contraprueba
 Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el agua? Sirve también para pescar un dato malo. Los números están en `data/contraprueba.json` y la medición en [docs/METODO.md](docs/METODO.md).
 1. **Cuánta agua pasa por Corrientes no se mide todos los días:** se calcula con la altura. La curva publicada se queda corta sobre 6,5 m; ahí usamos la suma de los ríos.
-2. **Se reparte** entre el Paraguay y el Paraná, y dentro del Paraná entre Itaipú, el Iguazú y el resto. Se usa el agua que salió de cada lugar hace los días que tarda en llegar, no la de hoy: con el río alto, 3 a 7 días desde Yacyretá y 4 a 8 desde Itaipú.
+2. **Se reparte** entre el Paraguay y el Paraná, y dentro del Paraná entre Itaipú, el Iguazú y el resto. Se usa el agua que salió de cada lugar hace los días que tarda en llegar, no la de hoy.
+   - **Con el río alto el agua tarda más.** Hasta Corrientes, con menos de 5,5 m (`high_from_m`): 2 a 5 días desde Yacyretá, 3 a 7 desde Itaipú y desde el Iguazú. Con 5,5 m o más: 3 a 7 desde Yacyretá, 4 a 8 desde Itaipú y desde el Iguazú.
+   - Esos días salen de un solo lugar (`travel` en `data/contraprueba.json`): la tabla, los textos y el reparto dicen siempre lo mismo. Nunca se escriben a mano en un texto. El pronóstico de altura no los usa.
 3. **Todo va con su margen:** 8 de cada 10 veces cayó ahí adentro. En crecida, el total ±5 %, el Paraná ±8 % y el Paraguay ±21 %. Si los ríos y la altura no cierran, el margen se abre y se dice.
 4. **El Paraguay se toma de Formosa,** no de Clorinda, que con el río alto da de más.
 5. **Quién lo hizo subir** se dice solo si en 7 días el agua cambió más de 5 % (`change_margin_rel`). Si no, "cambió poco".

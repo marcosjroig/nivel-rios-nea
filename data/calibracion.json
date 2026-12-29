@@ -243,22 +243,6 @@
   "note": "Hasta 6,5 m, pares H-Q que publica el INA (2023-2026). Más arriba, la suma de los ríos (scripts/medir_contraprueba.py): la curva publicada queda corta con el río crecido."
  },
  "travel_h": {
-  "yacyreta": [
-   72,
-   96
-  ],
-  "itaipu": [
-   72,
-   144
-  ],
-  "iguazu": [
-   72,
-   168
-  ],
-  "clorinda": [
-   0,
-   120
-  ],
   "itaipu_yacyreta": 24
  },
  "residual_std_m3s": {
@@ -266,24 +250,24 @@
   "corrientes": [
    [
     3,
-    878
+    776
    ],
    [
     5,
-    1225
+    1079
    ],
    [
     6.5,
-    2406
+    1941
    ],
    [
     99,
-    3537
+    2636
    ]
   ]
  },
  "residual_mean_m3s": {
-  "corrientes_sobre_6_5m": -955
+  "corrientes_sobre_6_5m": -849
  },
  "quantiles": {
   "h_corrientes": [
@@ -940,28 +924,13 @@
    "name": "Corrientes",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      72,
-      96
-     ],
-     "basis": "medido"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      72,
-      144
-     ],
-     "basis": "medido"
+     "node": "itaipu"
     },
     {
-     "node": "iguazu",
-     "lag_h": [
-      72,
-      168
-     ],
-     "basis": "medido"
+     "node": "iguazu"
     },
     {
      "node": "clorinda",
@@ -994,20 +963,10 @@
    "name": "Paso de la Patria",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      72,
-      96
-     ],
-     "basis": "medido"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      96,
-      144
-     ],
-     "basis": "medido"
+     "node": "itaipu"
     },
     {
      "node": "clorinda",
@@ -1037,28 +996,13 @@
    "name": "Itatí",
    "upstream": [
     {
-     "node": "yacyreta",
-     "lag_h": [
-      48,
-      72
-     ],
-     "basis": "medido"
+     "node": "yacyreta"
     },
     {
-     "node": "itaipu",
-     "lag_h": [
-      72,
-      120
-     ],
-     "basis": "medido"
+     "node": "itaipu"
     },
     {
-     "node": "iguazu",
-     "lag_h": [
-      72,
-      120
-     ],
-     "basis": "medido"
+     "node": "iguazu"
     }
    ],
    "max": null,

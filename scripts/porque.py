@@ -7,6 +7,7 @@ from __future__ import annotations
 
 
 import motor as m
+from contraprueba import llegada
 from reglas import REGLAS
 from certeza import de_cada_10
 from cuenca import PUERTOS
@@ -257,7 +258,7 @@ def curva(c, por_id, S, base):
         s = f"El río está cerca de su punto más alto{porq}."
     sigue = "Seguiría bajando" if bajando else "Podría bajar un poco" if " quieto " in s else "Debería frenar"
     if pa and dy is not None and dy < 0:
-        s += f" {sigue} porque {ty}, y esa agua es la que llega acá en unos {'2 a 3' if i == 'itati' else '3 a 4'} días."
+        s += f" {sigue} porque {ty}, y esa agua es la que llega acá en {' a '.join(map(str, llegada('yacyreta', i, (m.ultimo(S.get('h_corrientes')) or (0, None))[1])))} días."
     elif not pa and propio["next"] and propio["next"]["ratio"] is not None and propio["next"]["ratio"] <= REGLAS["lluvia_comparada"]["poca"]:
         s += f" {sigue} porque para los próximos días se espera menos lluvia que lo normal en sus afluentes."
     if t:
