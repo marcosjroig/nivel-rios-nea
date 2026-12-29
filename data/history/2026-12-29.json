@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2",
- "generated_at": "2026-12-29T10:36-03:00",
+ "generated_at": "2026-12-29T10:45-03:00",
  "mode": "inicial",
  "headline": {
   "station": "corrientes",
@@ -235,7 +235,8 @@
     "delta_24h_m": -1.2,
     "flow_m3s": 1371,
     "delta_24h_m3s": null,
-    "source": "api"
+    "source": "api",
+    "flow_trend": "baja"
    },
    "flow_ratio": 1.02,
    "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 bajó 120 cm: venía bajando muy rápido. En una semana bajó casi cuatro metros. El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: Itaipú suelta tanta agua que le tapa la salida al Iguazú y lo hace subir en la desembocadura.",
@@ -373,7 +374,7 @@
     },
     {
      "title": "Qué puede pasar",
-     "text": "Itaipú ya suelta menos agua que antes, así que lo esperable es que siga bajando o quede quieto.",
+     "text": "Itaipú ya suelta menos agua que el día anterior, así que lo esperable es que siga bajando o quede quieto.",
      "kind": "estimacion"
     },
     {
@@ -398,7 +399,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está dentro de lo habitual para este lugar. Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro. Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso cambia poco aunque el Paraná venga crecido.",
+   "easy_summary": "El lago está 38 cm por encima de su altura habitual (9,84 m). Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro. Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso no siempre sube y baja junto con el Paraná.",
    "technical": [
     {
      "key": "level",
@@ -489,18 +490,18 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está dentro de lo habitual para este lugar. Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro.",
+     "text": "El lago está 38 cm por encima de su altura habitual (9,84 m). Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro.",
      "kind": null
     },
     {
      "title": "Por qué",
-     "text": "Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso cambia poco aunque el Paraná venga crecido.",
+     "text": "Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso no siempre sube y baja junto con el Paraná.",
      "kind": null
     },
     {
      "title": "Qué puede pasar",
-     "text": "Acá no hace falta esperar una bajada: el lago está en su altura de siempre. Suele moverse unos 20 cm para arriba o para abajo en un mes.",
-     "kind": "estimacion"
+     "text": "Para Posadas no calculamos una crecida ni una bajada: la altura del lago la maneja la represa. Entre el 28/11 y el 28/12 se movió 63 cm: estuvo entre 9,74 y 10,37 m.",
+     "kind": null
     },
     {
      "title": "Qué hacer",
@@ -812,7 +813,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 6 cm: venía creciendo de a poco. En una semana subió 26 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 6 cm: venía creciendo de a poco. En una semana subió 26 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también creció (8 cm en un día), y al juntarse los ríos frena la salida del Paraná.",
    "technical": [
     {
      "key": "level",
@@ -920,7 +921,7 @@
     },
     {
      "title": "Por qué",
-     "text": "Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+     "text": "Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también creció (8 cm en un día), y al juntarse los ríos frena la salida del Paraná.",
      "kind": null
     },
     {
@@ -1251,7 +1252,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 12 cm: venía creciendo rápido. En una semana subió casi un metro y medio. El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y ahí sigue subiendo. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
+   "easy_summary": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 12 cm: venía creciendo rápido. En una semana subió casi un metro y medio. El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y en Clorinda el río subió en el último día medido. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
    "technical": [
     {
      "key": "level",
@@ -1371,7 +1372,7 @@
     },
     {
      "title": "Por qué",
-     "text": "El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y ahí sigue subiendo. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
+     "text": "El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y en Clorinda el río subió en el último día medido. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
      "kind": null
     },
     {
@@ -1496,7 +1497,7 @@
     "source": "api"
    },
    "flow_ratio": 2.3,
-   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio. En una semana subió 28 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio. En una semana subió 28 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también creció (8 cm en un día), y al juntarse los ríos frena la salida del Paraná.",
    "technical": [
     {
      "key": "level",
@@ -1694,7 +1695,7 @@
     },
     {
      "title": "Por qué",
-     "text": "Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+     "text": "Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también creció (8 cm en un día), y al juntarse los ríos frena la salida del Paraná.",
      "kind": null
     },
     {
@@ -1751,7 +1752,7 @@
     5,
     10
    ],
-   "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
+   "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
@@ -1796,7 +1797,7 @@
     10,
     20
    ],
-   "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
+   "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
@@ -1841,7 +1842,7 @@
     0,
     5
    ],
-   "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
+   "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
@@ -2610,12 +2611,12 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (74 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Lo que llega por el Paraná",
-      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s, aunque en los últimos 3 días bajó 3.800 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
       "kind": "mixto"
      },
      {
@@ -2645,8 +2646,8 @@
      }
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm); bajaron Yacyretá (−3.400 m³/s), Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). Son dos empujes contrarios: por eso en Corrientes el río cambia de a poco.",
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 7 a 10 días en llegar a Corrientes, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Corrientes no hace crecer el río: llena las calles y los desagües. Se esperan 58 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá); Paranaíba. Vienen aflojando: Tebicuary; Misiones y este de Paraguay; Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Paranapanema; Alto Paraguay y Pantanal; Grande; Tietê. Qué pasó en Corrientes otras veces, cuando en 5 días llovió muy fuerte en un afluente: Iguazú (unos 139 mm), el río subió unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), el río subió unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), el río subió unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Ivaí y Piquirí: 33 mm en 5 días. Es poco comparado con esas veces."
+    "rain": "De las cuencas que le mandan agua a Corrientes, donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 7 a 10 días en llegar a Corrientes, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. En la ciudad cayeron 51 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 58 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá); Paranaíba. En estos días vienen aflojando: Tebicuary; Misiones y este de Paraguay; Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Paranapanema; Alto Paraguay y Pantanal; Grande; Tietê. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 33 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez."
    }
   },
   {
@@ -3297,12 +3298,12 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (74 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Lo que llega por el Paraná",
-      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s, aunque en los últimos 3 días bajó 3.800 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
       "kind": "mixto"
      },
      {
@@ -3332,8 +3333,8 @@
      }
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm); bajaron Yacyretá (−3.400 m³/s) e Itaipú (−3.800 m³/s). Son dos empujes contrarios: por eso en Paso de la Patria el río cambia de a poco.",
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 7 días en llegar a Paso de la Patria: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Paso de la Patria no hace crecer el río: llena las calles y los desagües. Se esperan 45 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá); Paranaíba. Vienen aflojando: Tebicuary; Misiones y este de Paraguay; Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Paranapanema; Alto Paraguay y Pantanal; Grande; Tietê. Qué pasó en Corrientes otras veces, cuando en 5 días llovió muy fuerte en un afluente: Iguazú (unos 139 mm), el río subió unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), el río subió unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), el río subió unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Ivaí y Piquirí: 33 mm en 5 días. Es poco comparado con esas veces."
+    "rain": "De las cuencas que le mandan agua a Paso de la Patria, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 7 días en llegar a Paso de la Patria: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. En la ciudad cayeron 58 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 45 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá); Paranaíba. En estos días vienen aflojando: Tebicuary; Misiones y este de Paraguay; Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Paranapanema; Alto Paraguay y Pantanal; Grande; Tietê. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 33 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez."
    }
   },
   {
@@ -3912,7 +3913,7 @@
      },
      {
       "title": "Lo que llega por el Paraná",
-      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
+      "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s, aunque en los últimos 3 días bajó 3.800 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
       "kind": "mixto"
      },
      {
@@ -3937,14 +3938,14 @@
      }
     ],
     "upstream": "En los últimos 3 días bajaron Yacyretá (−3.400 m³/s), Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). Cuando esa agua llegue a Itatí, el río debería aflojar.",
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 5 días en llegar a Itatí: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Itatí no hace crecer el río: llena las calles y los desagües. Se esperan 41 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Paranaíba. Vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Paranapanema; Grande; Tietê. Qué pasó en Corrientes otras veces, cuando en 5 días llovió muy fuerte en un afluente: Iguazú (unos 139 mm), el río subió unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), el río subió unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), el río subió unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Ivaí y Piquirí: 33 mm en 5 días. Es poco comparado con esas veces."
+    "rain": "De las cuencas que le mandan agua a Itatí, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 3 a 5 días en llegar a Itatí: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. En la ciudad cayeron 56 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 41 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Paranapanema; Grande; Tietê. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 33 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez."
    }
   },
   {
    "id": "posadas",
    "name": "Posadas",
-   "intro": "Posadas está sobre el lago de Yacyretá. Su altura depende sobre todo de cómo maneja el agua la represa, no tanto de cuánto trae el río: por eso cambia poco aunque pase mucha agua.",
+   "intro": "Posadas está sobre el lago de Yacyretá. Su altura depende sobre todo de cómo maneja el agua la represa, no tanto de cuánto trae el río: por eso no siempre sube y baja junto con el Paraná.",
    "upstream": [
     {
      "node": "itaipu",
@@ -4091,7 +4092,11 @@
    ],
    "fall": {
     "stable": true,
-    "basis": "cambios de altura del lago desde 2015"
+    "basis": "cambios de altura del lago desde 2015",
+    "lake": {
+     "now": "El lago está 38 cm por encima de su altura habitual (9,84 m).",
+     "month": "Entre el 28/11 y el 28/12 se movió 63 cm: estuvo entre 9,74 y 10,37 m."
+    }
    },
    "own": {
     "points": [
@@ -4338,13 +4343,13 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "No se espera una subida ni una bajada grande. Posadas está sobre el lago de Yacyretá y la altura la maneja la represa: casi todo lo que entra, sale.",
-      "kind": "estimacion"
+      "text": "Para Posadas no calculamos una crecida ni una bajada: está sobre el lago de Yacyretá y la altura la maneja la represa. El lago está 38 cm por encima de su altura habitual (9,84 m). Entre el 28/11 y el 28/12 se movió 63 cm: estuvo entre 9,74 y 10,37 m.",
+      "kind": "api"
      }
     ],
-    "upstream": "En los últimos 3 días bajaron Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). En Posadas casi no se nota, porque la altura la maneja la represa Yacyretá.",
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 1 a 3 días en llegar a Posadas: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. La lluvia que cae en Posadas no hace crecer el río: llena las calles y los desagües. Se esperan 10 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. Vienen creciendo: Paranaíba. Vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Paranapanema; Grande; Tietê."
+    "upstream": "En los últimos 3 días bajaron Itaipú (−3.800 m³/s) y el Iguazú (−500 m³/s). En Posadas puede no notarse, porque la altura la maneja la represa Yacyretá.",
+    "rain": "De las cuencas que le mandan agua a Posadas, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 31 mm. Esa agua tarda 1 a 3 días en llegar a Posadas: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 19 mm. En la ciudad cayeron 40 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 10 mm en 3 días.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Paranapanema; Grande; Tietê."
    }
   },
   {
@@ -5601,8 +5606,8 @@
      }
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+22 cm). Cuando esa agua llegue a Formosa, el río debería seguir creciendo.",
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 2 a 7 días en llegar a Formosa: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Formosa no hace crecer el río: llena las calles y los desagües. Se esperan 17 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. Qué pasó en Clorinda otras veces, cuando en 5 días llovió muy fuerte en un afluente: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), el río subió unos 117 cm en unos 18 días; Chaco (unos 89 mm), el río subió unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), el río subió unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Chaco: 83 mm en 5 días. Es comparable a esas veces: el río podría seguir subiendo."
+    "rain": "En la Cuenca Río Paraguay (media y baja) llovieron 39 mm en los últimos 5 días. Esa agua tarda 2 a 7 días en llegar a Formosa: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 21 mm más. En la ciudad cayeron 44 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 17 mm en 3 días.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 83 mm en 5 días. Es comparable a la de otras veces que el río creció mucho: podría seguir subiendo. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez."
    }
   },
   {
@@ -7558,8 +7563,8 @@
      }
     ],
     "upstream": null,
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 1 a 5 días en llegar a Clorinda: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Clorinda no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. Qué pasó en Clorinda otras veces, cuando en 5 días llovió muy fuerte en un afluente: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), el río subió unos 117 cm en unos 18 días; Chaco (unos 89 mm), el río subió unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), el río subió unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Chaco: 83 mm en 5 días. Es comparable a esas veces: el río podría seguir subiendo."
+    "rain": "En la Cuenca Río Paraguay (media y baja) llovieron 39 mm en los últimos 5 días. Esa agua tarda 1 a 5 días en llegar a Clorinda: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 21 mm más. En la ciudad cayeron 33 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 83 mm en 5 días. Es comparable a la de otras veces que el río creció mucho: podría seguir subiendo. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez."
    }
   },
   {
@@ -8055,8 +8060,8 @@
      }
     ],
     "upstream": null,
-    "rain": "Donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 39 mm. Esa agua tarda 1 a 5 días en llegar a Asunción: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 21 mm. La lluvia que cae en Asunción no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. Vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). Vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. Qué pasó en Clorinda otras veces, cuando en 5 días llovió muy fuerte en un afluente: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), el río subió unos 117 cm en unos 18 días; Chaco (unos 89 mm), el río subió unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), el río subió unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez. Ahora, de esos, donde más lluvia se espera es en Chaco: 83 mm en 5 días. Es comparable a esas veces: el río podría seguir subiendo."
+    "rain": "En la Cuenca Río Paraguay (media y baja) llovieron 39 mm en los últimos 5 días. Esa agua tarda 1 a 5 días en llegar a Asunción: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 21 mm más. En la ciudad cayeron 31 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 38 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Pilcomayo (alto); Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Tebicuary; Apa, Aquidabán, Ypané y Jejuí; Alto Paraguay y Pantanal. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 83 mm en 5 días. Es comparable a la de otras veces que el río creció mucho: podría seguir subiendo. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 88 cm en unos 23 días. Casi siempre llovía en varios a la vez."
    }
   }
  ],
@@ -8175,7 +8180,8 @@
     "flow_m3s": 1437,
     "flow_d7_m3s": 266,
     "flow_at": "2026-12-27T00:00-03:00",
-    "contribution": "más"
+    "contribution": "más",
+    "flow_place": "São Simão"
    },
    {
     "id": "grande",
@@ -8198,7 +8204,8 @@
     "flow_m3s": 1707,
     "flow_d7_m3s": -711,
     "flow_at": "2026-12-27T00:00-03:00",
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": "Água Vermelha"
    },
    {
     "id": "tiete",
@@ -8221,7 +8228,8 @@
     "flow_m3s": 952,
     "flow_d7_m3s": -4055,
     "flow_at": "2026-12-27T00:00-03:00",
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": "Três Irmãos"
    },
    {
     "id": "paranapanema",
@@ -8244,7 +8252,8 @@
     "flow_m3s": 3174,
     "flow_d7_m3s": -406,
     "flow_at": "2026-12-27T00:00-03:00",
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": "Rosana"
    },
    {
     "id": "ivai_piquiri",
@@ -8267,7 +8276,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": null
    },
    {
     "id": "iguazu",
@@ -8290,7 +8300,8 @@
     "flow_m3s": 1448,
     "flow_d7_m3s": -2680,
     "flow_at": "2026-12-27T00:00-03:00",
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": "Salto Caxias"
    },
    {
     "id": "misiones",
@@ -8313,7 +8324,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": null
    },
    {
     "id": "pantanal",
@@ -8336,7 +8348,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": null
    },
    {
     "id": "norte_paraguay",
@@ -8359,7 +8372,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": null
    },
    {
     "id": "chaco",
@@ -8382,7 +8396,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "igual"
+    "contribution": "igual",
+    "flow_place": null
    },
    {
     "id": "asuncion_central",
@@ -8405,7 +8420,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "más"
+    "contribution": "más",
+    "flow_place": null
    },
    {
     "id": "tebicuary",
@@ -8428,7 +8444,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "menos"
+    "contribution": "menos",
+    "flow_place": null
    },
    {
     "id": "pilcomayo",
@@ -8451,7 +8468,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "más"
+    "contribution": "más",
+    "flow_place": null
    },
    {
     "id": "bermejo",
@@ -8474,7 +8492,8 @@
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
-    "contribution": "igual"
+    "contribution": "igual",
+    "flow_place": null
    }
   ],
   "nino": {
@@ -8561,7 +8580,7 @@
       },
       "level_m": 7.32,
       "d30_cm": -5,
-      "days_over": 44,
+      "days_over": 43,
       "max_after_m": 7.47,
       "days_to_minus_1m": 42,
       "days_to_evac": 5
@@ -8615,7 +8634,7 @@
       },
       "level_m": 7.35,
       "d30_cm": -3,
-      "days_over": 181,
+      "days_over": 180,
       "max_after_m": 8.98,
       "days_to_minus_1m": null,
       "days_to_evac": null
@@ -8681,7 +8700,7 @@
       },
       "level_m": 8.23,
       "d30_cm": -97,
-      "days_over": 158,
+      "days_over": 157,
       "max_after_m": 8.3,
       "days_to_minus_1m": 31,
       "days_to_evac": 129
@@ -8699,7 +8718,7 @@
       },
       "level_m": 7.27,
       "d30_cm": -282,
-      "days_over": 102,
+      "days_over": 101,
       "max_after_m": 7.6,
       "days_to_minus_1m": 19,
       "days_to_evac": 21
@@ -8735,7 +8754,7 @@
       },
       "level_m": 7.3,
       "d30_cm": -52,
-      "days_over": 181,
+      "days_over": 180,
       "max_after_m": 9.22,
       "days_to_minus_1m": null,
       "days_to_evac": null
@@ -8762,11 +8781,20 @@
   "news": [],
   "rain_at": "2026-12-29T10:09-03:00",
   "wide_days": 21,
-  "why_compare": {
-   "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 44 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
-   "clorinda": "El año más parecido es 2015. A esta fecha habían caído 673 mm en la cuenca media del Paraguay; ahora cayeron 730: 57 mm más. El río en Clorinda está 134 cm más alto que ese día. Aquella vez, 30 días después estaba 97 cm más bajo, y pasó 158 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Sin El Niño, a esta fecha el río está en promedio en 2,74 m y pasa 8 días sobre evacuación en los seis meses siguientes."
+  "rain_compared": {
+   "muchisima": 1.5,
+   "mucha": 1.15,
+   "poca": 0.85
   },
-  "why_dams": "Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (18.100 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
+  "why_days": {
+   "corrientes": null,
+   "clorinda": "Ojo: con más lluvia uno esperaría que con El Niño el río tarde más en bajar, pero en Clorinda pasó al revés: 34 días contra 48. No sabemos por qué, y no quiere decir que esta vez baje rápido."
+  },
+  "why_compare": {
+   "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 43 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
+   "clorinda": "El año más parecido es 2015. A esta fecha habían caído 673 mm en la cuenca media del Paraguay; ahora cayeron 730: 57 mm más. El río en Clorinda está 134 cm más alto que ese día. Aquella vez, 30 días después estaba 97 cm más bajo, y pasó 157 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Sin El Niño, a esta fecha el río está en promedio en 2,74 m y pasa 8 días sobre evacuación en los seis meses siguientes."
+  },
+  "why_dams": "Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s, aunque en los últimos 3 días bajó 3.800 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (18.100 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
  "fetch_log": [],

@@ -154,7 +154,7 @@ Itatí y Paso de la Patria usan las bajadas de Corrientes, y Asunción las de Pu
 3. `ΔQ = coeficiente × lluvia de 5 días × superficie ÷ duración`.
 4. `ΔQ` pasa a cm **solo** con la curva de Corrientes.
 
-Superficies, coeficientes y duración son supuestos de orden de magnitud (`calibracion.json`, sección `rain`). Parte de esa lluvia ya está en el río, por eso los cm no se suman entre cuencas. Con el Paraguay sobre evacuación se marca "alta incertidumbre, no lineal" por el efecto tapón.
+Superficies, coeficientes y duración son supuestos de orden de magnitud (`calibracion.json`, sección `rain`). Parte de esa lluvia ya está en el río, por eso los cm no se suman entre cuencas. Con el Paraguay sobre evacuación la página avisa "es un cálculo aproximado", por el efecto tapón.
 
 La lluvia local no se traduce a cm del río: afecta a los desagües.
 
