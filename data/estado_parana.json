@@ -1,13 +1,13 @@
 {
  "schema_version": "1.1",
- "generated_at": "2026-12-29T07:00-03:00",
- "mode": "inicial",
+ "generated_at": "2026-12-29T09:10-03:00",
+ "mode": "en_vivo",
  "headline": {
   "station": "corrientes",
   "level_m": 8.27,
   "delta_24h_m": 0.04,
   "channel_status": "evacuacion",
-  "drainage_status": "reflujo",
+  "drainage_status": "reflujo_con_lluvia",
   "observed_at": "2026-12-28T00:00-03:00",
   "ttl_h": 36
  },
@@ -100,14 +100,14 @@
     {
      "key": "q_in",
      "label": "Entra al embalse (Q entrada)",
-     "value": null,
+     "value": 27103,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ons",
      "kind": "api",
      "at": "2026-12-27T00:00-03:00",
-     "confidence": "sin_dato",
-     "note": "Lo completa la próxima lectura automática."
+     "confidence": "alta",
+     "note": null
     },
     {
      "key": "q_turb",
@@ -148,13 +148,13 @@
     {
      "key": "dv",
      "label": "Cambio de agua guardada (dV/dt = entrada − salida)",
-     "value": null,
+     "value": -1536,
      "unit": "m³/s",
      "decimals": 0,
      "source": "estimacion",
      "kind": "estimacion",
      "at": "2026-12-27T00:00-03:00",
-     "confidence": "sin_dato",
+     "confidence": "media",
      "note": null
     }
    ],
@@ -174,8 +174,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 48.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 57.2,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -186,8 +186,20 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 48.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 57.2,
+     "confidence": "alta",
+     "stale": true,
+     "notes": null
+    },
+    {
+     "mode": "api",
+     "source_name": "ONS Brasil, datos abiertos de embalses",
+     "url": "https://dados.ons.org.br/",
+     "data": "q_itaipu_in",
+     "observed_at": "2026-12-27T00:00-03:00",
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 57.2,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -223,10 +235,10 @@
     "delta_24h_m": -1.2,
     "flow_m3s": 1371,
     "delta_24h_m3s": null,
-    "source": "parte_oficial"
+    "source": "api"
    },
    "flow_ratio": 1.02,
-   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido. El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: Itaipú suelta tanta agua que le tapa la salida al Iguazú y lo hace subir en la desembocadura.",
+   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido. En una semana bajó casi cuatro metros. El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: Itaipú suelta tanta agua que le tapa la salida al Iguazú y lo hace subir en la desembocadura.",
    "technical": [
     {
      "key": "level",
@@ -234,8 +246,8 @@
      "value": 29.2,
      "unit": "m",
      "decimals": 2,
-     "source": "ina_reporte",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -246,8 +258,8 @@
      "value": -1.2,
      "unit": "m",
      "decimals": 2,
-     "source": "ina_reporte",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -255,19 +267,19 @@
     {
      "key": "d72",
      "label": "Cambio en 72 h",
-     "value": null,
+     "value": -2.35,
      "unit": "m",
      "decimals": 2,
-     "source": "ina_reporte",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
-     "confidence": "sin_dato",
+     "confidence": "alta",
      "note": null
     },
     {
      "key": "alert",
      "label": "Nivel de alerta",
-     "value": 25.0,
+     "value": 25,
      "unit": "m",
      "decimals": 2,
      "source": "ina_reporte",
@@ -279,7 +291,7 @@
     {
      "key": "evac",
      "label": "Nivel de evacuación",
-     "value": 28.0,
+     "value": 28,
      "unit": "m",
      "decimals": 2,
      "source": "ina_reporte",
@@ -303,7 +315,7 @@
     {
      "key": "flow",
      "label": "Caudal del Iguazú en Andresito",
-     "value": 1371,
+     "value": 1370.85,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -324,13 +336,13 @@
    },
    "provenance": [
     {
-     "mode": "parte_oficial",
-     "source_name": "INA, reporte diario",
-     "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
+     "mode": "api",
+     "source_name": "INA, API de series (a5)",
+     "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-28T12:00-03:00",
-     "publication_lag_h": 12.0,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -341,8 +353,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -351,7 +363,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido.",
+     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido. En una semana bajó casi cuatro metros.",
      "kind": null
     },
     {
@@ -467,8 +479,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -508,7 +520,7 @@
     "level_m": null,
     "delta_24h_m": null,
     "flow_m3s": 34200,
-    "delta_24h_m3s": -2300,
+    "delta_24h_m3s": -2300.0,
     "source": "api"
    },
    "flow_ratio": 2.74,
@@ -517,7 +529,7 @@
     {
      "key": "q_in",
      "label": "Entra al embalse (Q entrada)",
-     "value": 34200,
+     "value": 34200.0,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -553,7 +565,7 @@
     {
      "key": "q_out",
      "label": "Sale en total",
-     "value": 34200,
+     "value": 34200.0,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -565,7 +577,7 @@
     {
      "key": "dv",
      "label": "Cambio de agua guardada (dV/dt = entrada − salida)",
-     "value": 0,
+     "value": 0.0,
      "unit": "m³/s",
      "decimals": 0,
      "source": "estimacion",
@@ -605,8 +617,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -617,8 +629,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -654,7 +666,7 @@
     "delta_24h_m": 0.04,
     "flow_m3s": null,
     "delta_24h_m3s": null,
-    "source": "parte_oficial"
+    "source": "api"
    },
    "flow_ratio": null,
    "easy_summary": "El río está muy alto: un metro y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 4 cm: sigue creciendo muy despacio. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más.",
@@ -665,8 +677,8 @@
      "value": 8.98,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -677,8 +689,8 @@
      "value": 0.04,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -686,13 +698,13 @@
     {
      "key": "d72",
      "label": "Cambio en 72 h",
-     "value": null,
+     "value": 0.15,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
-     "confidence": "sin_dato",
+     "confidence": "alta",
      "note": null
     },
     {
@@ -722,14 +734,14 @@
     {
      "key": "datum",
      "label": "Cero de la escala sobre el nivel del mar",
-     "value": null,
+     "value": 45.66,
      "unit": "m",
      "decimals": 2,
      "source": "ina_a5",
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
-     "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "confidence": "alta",
+     "note": null
     }
    ],
    "hydrology_balance": {
@@ -745,13 +757,13 @@
    },
    "provenance": [
     {
-     "mode": "parte_oficial",
-     "source_name": "Prefectura Naval Argentina, altura de los ríos",
-     "url": "https://contenidosweb.prefecturanaval.gob.ar/alturas/",
+     "mode": "api",
+     "source_name": "INA, API de series (a5)",
+     "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-28T06:54-03:00",
-     "publication_lag_h": 6.9,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -797,10 +809,10 @@
     "delta_24h_m": 0.06,
     "flow_m3s": null,
     "delta_24h_m3s": null,
-    "source": "parte_oficial"
+    "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco. En una semana subió 26 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
    "technical": [
     {
      "key": "level",
@@ -808,8 +820,8 @@
      "value": 8.84,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -820,8 +832,8 @@
      "value": 0.06,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "alta",
      "note": null
@@ -829,13 +841,13 @@
     {
      "key": "d72",
      "label": "Cambio en 72 h",
-     "value": null,
+     "value": 0.15,
      "unit": "m",
      "decimals": 2,
-     "source": "prefectura",
-     "kind": "parte_oficial",
+     "source": "ina_a5",
+     "kind": "api",
      "at": "2026-12-28T00:00-03:00",
-     "confidence": "sin_dato",
+     "confidence": "alta",
      "note": null
     },
     {
@@ -853,7 +865,7 @@
     {
      "key": "evac",
      "label": "Nivel de evacuación",
-     "value": 7.0,
+     "value": 7,
      "unit": "m",
      "decimals": 2,
      "source": "ina_reporte",
@@ -888,13 +900,13 @@
    },
    "provenance": [
     {
-     "mode": "parte_oficial",
-     "source_name": "Prefectura Naval Argentina, altura de los ríos",
-     "url": "https://contenidosweb.prefecturanaval.gob.ar/alturas/",
+     "mode": "api",
+     "source_name": "INA, API de series (a5)",
+     "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-28T06:54-03:00",
-     "publication_lag_h": 6.9,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -903,7 +915,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco.",
+     "text": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco. En una semana subió 26 cm.",
      "kind": null
     },
     {
@@ -1151,7 +1163,7 @@
     {
      "key": "flow",
      "label": "Caudal del Paraguay",
-     "value": 13496,
+     "value": 13495.6,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -1177,8 +1189,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1189,8 +1201,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1344,8 +1356,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1399,7 +1411,7 @@
     {
      "key": "qp",
      "label": "Llega por el Paraná (Yacyretá)",
-     "value": 34200,
+     "value": 34200.0,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -1411,7 +1423,7 @@
     {
      "key": "qy",
      "label": "Llega por el Paraguay (Clorinda)",
-     "value": 13496,
+     "value": 13495.6,
      "unit": "m³/s",
      "decimals": 0,
      "source": "ina_a5",
@@ -1437,8 +1449,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1449,8 +1461,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1637,8 +1649,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1649,8 +1661,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1661,15 +1673,15 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T00:39-03:00",
-     "publication_lag_h": 24.6,
+     "captured_at": "2026-12-29T09:10-03:00",
+     "publication_lag_h": 33.2,
      "confidence": "alta",
      "stale": false,
      "notes": null
     }
    ],
    "drainage": {
-    "status": "reflujo",
+    "status": "reflujo_con_lluvia",
     "reflux_level_m": 7.92,
     "place": "Mendoza y Costanera",
     "source": "municipio"
@@ -1731,27 +1743,27 @@
     ]
    },
    "local": false,
-   "last5_mm": 120,
-   "prob_today": 65,
-   "next3_mm": null,
+   "last5_mm": 22,
+   "prob_today": 76,
+   "next3_mm": 15,
    "trend": "se mantiene",
    "impact_cm": [
-    40,
-    90
+    5,
+    10
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "muestra",
-   "confidence": "baja",
-   "at": "2026-12-28T16:30-03:00",
-   "api_mm": 96,
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 43,
    "stale": false,
    "impact_dq_m3s": [
-    2280,
-    5000
+    306,
+    671
    ],
    "runoff": [
-    0.21,
-    0.45
+    0.15,
+    0.33
    ]
   },
   {
@@ -1776,27 +1788,27 @@
     ]
    },
    "local": false,
-   "last5_mm": 35,
-   "prob_today": 25,
-   "next3_mm": null,
-   "trend": "afloja",
+   "last5_mm": 31,
+   "prob_today": 76,
+   "next3_mm": 19,
+   "trend": "se mantiene",
    "impact_cm": [
     10,
     20
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "muestra",
-   "confidence": "baja",
-   "at": "2026-12-28T16:30-03:00",
-   "api_mm": 28,
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 51,
    "stale": false,
    "impact_dq_m3s": [
-    509,
-    978
+    453,
+    1058
    ],
    "runoff": [
     0.15,
-    0.29
+    0.35
    ]
   },
   {
@@ -1821,27 +1833,27 @@
     ]
    },
    "local": false,
-   "last5_mm": 185,
-   "prob_today": 55,
-   "next3_mm": null,
+   "last5_mm": 39,
+   "prob_today": 61,
+   "next3_mm": 21,
    "trend": "se mantiene",
    "impact_cm": [
-    20,
-    40
+    0,
+    5
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "muestra",
-   "confidence": "baja",
-   "at": "2026-12-28T16:30-03:00",
-   "api_mm": 148,
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 57,
    "stale": false,
    "impact_dq_m3s": [
-    1102,
-    2141
+    122,
+    286
    ],
    "runoff": [
-    0.13,
-    0.25
+    0.07,
+    0.16
    ]
   },
   {
@@ -1854,16 +1866,16 @@
     ]
    },
    "local": true,
-   "last5_mm": 40,
-   "prob_today": 40,
-   "next3_mm": null,
-   "trend": "afloja",
+   "last5_mm": 51,
+   "prob_today": 100,
+   "next3_mm": 58,
+   "trend": "aumenta",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "muestra",
-   "confidence": "baja",
-   "at": "2026-12-28T16:30-03:00",
-   "api_mm": 32,
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 64,
    "stale": false
   },
   {
@@ -1876,15 +1888,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 40,
+   "prob_today": 100,
+   "next3_mm": 10,
+   "trend": "afloja",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 50,
+   "stale": false
   },
   {
    "id": "local_itati",
@@ -1896,15 +1910,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 56,
+   "prob_today": 94,
+   "next3_mm": 41,
+   "trend": "se mantiene",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 73,
+   "stale": false
   },
   {
    "id": "local_paso_patria",
@@ -1916,15 +1932,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 58,
+   "prob_today": 94,
+   "next3_mm": 45,
+   "trend": "se mantiene",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 67,
+   "stale": false
   },
   {
    "id": "local_formosa",
@@ -1936,15 +1954,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 44,
+   "prob_today": 71,
+   "next3_mm": 17,
+   "trend": "se mantiene",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 59,
+   "stale": false
   },
   {
    "id": "local_clorinda",
@@ -1956,15 +1976,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 33,
+   "prob_today": 63,
+   "next3_mm": 38,
+   "trend": "aumenta",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 44,
+   "stale": false
   },
   {
    "id": "local_asuncion",
@@ -1976,15 +1998,17 @@
     ]
    },
    "local": true,
-   "last5_mm": null,
-   "prob_today": null,
-   "next3_mm": null,
-   "trend": null,
+   "last5_mm": 31,
+   "prob_today": 63,
+   "next3_mm": 38,
+   "trend": "aumenta",
    "impact_cm": null,
-   "impact_note": null,
-   "kind": "sin_dato",
-   "confidence": "sin_dato",
-   "at": null
+   "impact_note": "No sube el río: carga los desagües",
+   "kind": "api",
+   "confidence": "media",
+   "at": "2026-12-29T09:10-03:00",
+   "api_mm": 42,
+   "stale": false
   }
  ],
  "cities": [
@@ -2426,8 +2450,6 @@
    },
    "ina": {
     "issued_at": "2026-12-22T00:00-03:00",
-    "source": "ina_prono",
-    "captured_at": "2026-12-29T00:39-03:00",
     "points": [
      {
       "date": "2026-12-29",
@@ -2441,7 +2463,10 @@
       "level_m": 7.82,
       "high_m": 8.4
      }
-    ]
+    ],
+    "source": "ina_prono",
+    "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
+    "captured_at": "2026-12-29T09:10-03:00"
    },
    "outlook": {
     "text": "El INA espera que el río oscile cerca del pico o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
@@ -2497,6 +2522,114 @@
     }
    ],
    "observed": [
+    {
+     "date": "2026-11-29",
+     "level_m": 6.09
+    },
+    {
+     "date": "2026-11-30",
+     "level_m": 6.27
+    },
+    {
+     "date": "2026-12-01",
+     "level_m": 6.37
+    },
+    {
+     "date": "2026-12-02",
+     "level_m": 6.45
+    },
+    {
+     "date": "2026-12-03",
+     "level_m": 6.5
+    },
+    {
+     "date": "2026-12-04",
+     "level_m": 6.52
+    },
+    {
+     "date": "2026-12-05",
+     "level_m": 6.49
+    },
+    {
+     "date": "2026-12-06",
+     "level_m": 6.41
+    },
+    {
+     "date": "2026-12-07",
+     "level_m": 6.35
+    },
+    {
+     "date": "2026-12-08",
+     "level_m": 6.25
+    },
+    {
+     "date": "2026-12-09",
+     "level_m": 6.17
+    },
+    {
+     "date": "2026-12-10",
+     "level_m": 6.14
+    },
+    {
+     "date": "2026-12-11",
+     "level_m": 6.15
+    },
+    {
+     "date": "2026-12-12",
+     "level_m": 6.22
+    },
+    {
+     "date": "2026-12-13",
+     "level_m": 6.3
+    },
+    {
+     "date": "2026-12-14",
+     "level_m": 6.5
+    },
+    {
+     "date": "2026-12-15",
+     "level_m": 6.92
+    },
+    {
+     "date": "2026-12-16",
+     "level_m": 7.21
+    },
+    {
+     "date": "2026-12-17",
+     "level_m": 7.55
+    },
+    {
+     "date": "2026-12-18",
+     "level_m": 7.94
+    },
+    {
+     "date": "2026-12-19",
+     "level_m": 8.27
+    },
+    {
+     "date": "2026-12-20",
+     "level_m": 8.49
+    },
+    {
+     "date": "2026-12-21",
+     "level_m": 8.58
+    },
+    {
+     "date": "2026-12-22",
+     "level_m": 8.63
+    },
+    {
+     "date": "2026-12-23",
+     "level_m": 8.67
+    },
+    {
+     "date": "2026-12-24",
+     "level_m": 8.66
+    },
+    {
+     "date": "2026-12-25",
+     "level_m": 8.69
+    },
     {
      "date": "2026-12-26",
      "level_m": 8.71
@@ -2833,7 +2966,7 @@
    "references": [
     {
      "label": "Evacuación",
-     "level_m": 7.0,
+     "level_m": 7,
      "source": "ina_reporte"
     }
    ]
@@ -2869,6 +3002,114 @@
     }
    ],
    "observed": [
+    {
+     "date": "2026-11-29",
+     "level_m": 6.38
+    },
+    {
+     "date": "2026-11-30",
+     "level_m": 6.6
+    },
+    {
+     "date": "2026-12-01",
+     "level_m": 6.58
+    },
+    {
+     "date": "2026-12-02",
+     "level_m": 6.58
+    },
+    {
+     "date": "2026-12-03",
+     "level_m": 6.78
+    },
+    {
+     "date": "2026-12-04",
+     "level_m": 6.84
+    },
+    {
+     "date": "2026-12-05",
+     "level_m": 6.81
+    },
+    {
+     "date": "2026-12-06",
+     "level_m": 6.69
+    },
+    {
+     "date": "2026-12-07",
+     "level_m": 6.48
+    },
+    {
+     "date": "2026-12-08",
+     "level_m": 6.22
+    },
+    {
+     "date": "2026-12-09",
+     "level_m": 6.2
+    },
+    {
+     "date": "2026-12-10",
+     "level_m": 6.18
+    },
+    {
+     "date": "2026-12-11",
+     "level_m": 6.18
+    },
+    {
+     "date": "2026-12-12",
+     "level_m": 6.34
+    },
+    {
+     "date": "2026-12-13",
+     "level_m": 6.44
+    },
+    {
+     "date": "2026-12-14",
+     "level_m": 6.52
+    },
+    {
+     "date": "2026-12-15",
+     "level_m": 7.08
+    },
+    {
+     "date": "2026-12-16",
+     "level_m": 7.44
+    },
+    {
+     "date": "2026-12-17",
+     "level_m": 7.9
+    },
+    {
+     "date": "2026-12-18",
+     "level_m": 8.4
+    },
+    {
+     "date": "2026-12-19",
+     "level_m": 8.8
+    },
+    {
+     "date": "2026-12-20",
+     "level_m": 8.91
+    },
+    {
+     "date": "2026-12-21",
+     "level_m": 8.93
+    },
+    {
+     "date": "2026-12-22",
+     "level_m": 8.98
+    },
+    {
+     "date": "2026-12-23",
+     "level_m": 8.96
+    },
+    {
+     "date": "2026-12-24",
+     "level_m": 8.86
+    },
+    {
+     "date": "2026-12-25",
+     "level_m": 8.83
+    },
     {
      "date": "2026-12-26",
      "level_m": 8.81
@@ -6019,5 +6260,121 @@
    "references": []
   }
  ],
- "fetch_log": []
+ "fetch_log": [
+  {
+   "name": "INA h_corrientes",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_formosa",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_posadas",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_yacyreta_out",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_yacyreta_in",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_andresito",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_itati",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_paso_patria",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "ONS Itaipú",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA pronóstico",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia alto_parana",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia paraguay",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_posadas",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_itati",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_paso_patria",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_formosa",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_asuncion",
+   "ok": true,
+   "error": null
+  }
+ ]
 }
