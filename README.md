@@ -151,7 +151,7 @@ Se usa la primera situación que se cumpla:
 |---|---|
 | La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
 | Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." |
-| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos del nivel de evacuación." No se habla de cuándo sale. |
+| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos del nivel de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" |
 
 Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
@@ -160,6 +160,10 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
 - Todo número lleva unidad y con qué se compara.
 - "Bajaría", nunca "va a bajar".
+- Ninguna fecha va sola: lleva su rango. Si no hay datos para un rango honesto, no se da la fecha.
+- Las tarjetas, la curva y los textos empiezan a bajar el mismo día: el primero que la curva pinta como bajada. Si el INA espera otra fecha, se dan las dos.
+- La causa que se nombra es siempre un río que llega a esa ciudad.
+- La lluvia prevista se compara con la de otras veces en la misma cantidad de días: 5 con 5.
 - Si el rango es ancho (`rango_ancho_dias`), va primero el rango y después la fecha más probable.
 - El motivo de que baje más lento se dice una sola vez.
 - Se escribe "Río Paraguay, en Clorinda" cuando es agua que viene de arriba, no "Clorinda" a secas.
@@ -309,7 +313,7 @@ Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En C
 - Que el programa lea `dato_viejo_horas` de `REGLAS.md`. Hoy las 36 horas están fijas en `scripts/estado.py`, así que cambiarlo en `REGLAS.md` no alcanza.
 - `grupo_que_explica` está en `REGLAS.md`, pero el programa todavía no lo usa.
 - La tabla de afluentes tiene fijos en `web/app.js` los límites de "más" y "menos que lo normal". Tendrían que salir de `lluvia_comparada`.
-- Repasar los textos que no cumplen la sección 4: algunos dicen "va a", o dan una fecha sin su rango.
+- La tabla y la lista de afluentes muestran en Formosa, Clorinda y Asunción todos los del Paraguay, también el Tebicuary, que desemboca unos 45 km más abajo de Formosa. Falta decidir cuáles mostrar en cada ciudad.
 
 **Más adelante**
 - Ampliar aguas abajo (Goya, Santa Fe, Rosario).

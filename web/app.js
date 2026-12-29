@@ -257,15 +257,17 @@
       tip.style.left = `${Math.min(Math.max(0, px + 12), W - tip.offsetWidth)}px`; tip.style.top = `${H - m.b - tip.offsetHeight - 60}px`;
     };
     svg.onpointerleave = () => { $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); };
-    const rec = f.record;
-    $("lectura").innerHTML = (rec.already ? `<span class="avisorec" style="display:block"><strong>Ya superó el máximo de 1983 (${num(rec.level_m)} m).</strong></span>` : rec.own_estimate_date ? `<span class="avisorec" style="display:block"><strong>Nuestra cuenta pasa el récord de 1983 (${num(rec.level_m)} m) hacia el ${dia(rec.own_estimate_date)}.</strong> Es una estimación, no una alerta oficial: seguí a Defensa Civil.</span>` : "")
+    const rec = f.record, [r0, r1] = rec.own_estimate_range || [];
+    const cruce = !r0 ? "en los próximos días" : r1 && r1 !== r0 ? `entre el ${dia(r0)} y el ${dia(r1)}` : r1 ? "en los próximos días" : `desde el ${dia(r0)}, aunque también puede no llegar`;
+    $("lectura").innerHTML = (rec.already ? `<span class="avisorec" style="display:block"><strong>Ya superó el máximo de 1983 (${num(rec.level_m)} m).</strong></span>` : rec.own_estimate_date ? `<span class="avisorec" style="display:block"><strong>El río podría pasar el récord de 1983 (${num(rec.level_m)} m) ${cruce}.</strong> Es una estimación, no una alerta oficial: seguí a Defensa Civil.</span>` : "")
       + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">${hora(f.outlook.at)}</span><br>` : "")
       + (caida || !f.fall ? "" : `El lago está en su altura de siempre. Suele moverse unos 20 cm para arriba o para abajo en un mes. ${badge("estimacion")}`)
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
     const cuando = (k) => (k.mid && k.late && T(k.late) - T(k.mid) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, `no es seguro; con lluvia típica, hacia el ${dia(k.mid)}`] : k.mid && k.late ? [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]
-      : k.mid ? ["sin fecha segura", `quizás el ${dia(k.mid)}; con mucha lluvia, más de 4 meses`] : ["faltan meses", k.early ? `como pronto, el ${dia(k.early)}` : ""]);
+      : k.mid ? ["sin fecha segura", `como pronto, el ${dia(k.early)}; con lluvia típica, hacia el ${dia(k.mid)}; con mucha lluvia, más de 4 meses`] : ["faltan meses", k.early ? `como pronto, el ${dia(k.early)}` : "más de 4 meses"]);
     const hito = (t, v, n) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span></div>`;
-    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", caida.peak.from === caida.peak.to ? `hacia el ${dia(caida.peak.to)}` : `${dia(caida.peak.from)} al ${dia(caida.peak.to)}`, `unos ${num(caida.peak.level_m)} m`)
+    const pk = caida?.peak;
+    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${dia(pk.from)} al ${dia(pk.to)}`, pk.falling ? "" : `unos ${num(pk.level_m)} m${pk.falls && pk.falls[0] < pk.falls[1] ? `; bajaría desde el ${dia(pk.falls[0])}, o desde el ${dia(pk.falls[1])} según el INA` : ""}`)
       + hito("Baja un metro", ...cuando(caida.minus_1m))
       + (caida.below_evac ? hito("Sale de evacuación", ...cuando(caida.below_evac)) : "");
     const [res, ...det] = f.why.curve;

@@ -9,7 +9,7 @@ import bajada
 import cuenca as cu
 import motor as m
 import porque
-from textos import explicar
+from textos import explicar, punto_alto, ya_baja
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
 TTL_H = 36  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
@@ -282,10 +282,11 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), base["nino"]["active"], lluvia_rio, base["compare"])
         texto = (out or {}).get("cities", {}).get(c["id"])
         rec = c["max"][1] if c["max"] else None
-        cruza = next((p["date"] for p in propio["points"] if rec and p["level_m"] >= rec), None)
+        cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": c["upstream"], "observed": obs,
                          "fall": baja, "own": {**propio, "kind": "estimacion", "confidence": "media"},
-                         "record": {"level_m": rec, "already": bool(rec and obs and obs[-1]["level_m"] >= rec), "own_estimate_date": cruza},
+                         "record": {"level_m": rec, "already": bool(rec and obs and obs[-1]["level_m"] >= rec), "own_estimate_date": cruza,
+                                    "own_estimate_range": [temprano, tarde] if cruza else None},
                          "ina": ins.get("forecast_ina") if c["id"] == "corrientes" else None,
                          "outlook": {"text": texto, "at": out["at"], "source": out["source"]} if texto else None, "references": ref})
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
@@ -335,6 +336,8 @@ def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino, lluvia_rio=Non
     r = bajada.proyectar(hoy, h0, pts, bajada.juntar(crecidas, f["events"]), evac, f["usual_m"], pico_oficial, nino=nino, lluvia=sendas,
                          rio="paraguay" if paraguay else "parana", pisos=pisos,
                          margen_cm={int(k): v["margin"] for k, v in cu.leer("prueba_diaria.json")["rivers"][ref]["now"]["cm"].items()})
+    alto = r["peak"]["level_m"]
+    r["peak"] = punto_alto(r["points"], hoy.isoformat(), h0, alto, pico_oficial, f["like"] or c["id"], ya_baja(S["h_" + c["id"]], alto - h0))
     return {"points": r.pop("points"), "missing": []}, {**r, "stable": False, "basis": f["basis"], "borrowed": bool(f["like"])}
 
 

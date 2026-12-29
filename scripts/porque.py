@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import motor as m
 from reglas import REGLAS
-from textos import CIUDADES, fecha, miles
+from textos import CIUDADES, entre, fecha, miles, plazo
 
 G = REGLAS["nombres_grupos"]
 PARANA = ("corrientes", "paso_patria", "itati", "posadas")
@@ -51,13 +51,13 @@ def tramos(puntos, pico):
     """Velocidad de bajada por tramos desde el pico, en cm por día. Junta los que van casi igual."""
     if not puntos:
         return []
-    k0 = max((i for i, p in enumerate(puntos) if p["phase"] != "bajada" and p["date"] <= puntos[min(30, len(puntos) - 1)]["date"] or p["date"] <= pico), default=-1)
+    k0 = max((i for i, p in enumerate(puntos) if p["date"] <= pico), default=-1)
     out, i = [], max(0, k0)
     for largo in (7, 14, 21):
         j = min(i + largo, len(puntos) - 1)
         if j - i < 4:
             break
-        x = {"from": puntos[i]["date"], "to": puntos[j]["date"], "days": j - i, "cm_day": (puntos[j]["level_m"] - puntos[i]["level_m"]) * 100 / (j - i)}
+        x = {"from": puntos[i + 1 if out or k0 >= 0 else i]["date"], "to": puntos[j]["date"], "days": j - i, "cm_day": (puntos[j]["level_m"] - puntos[i]["level_m"]) * 100 / (j - i)}
         if out and abs(out[-1]["cm_day"] - x["cm_day"]) < 2.5:
             y = out[-1]
             n = y["days"] + x["days"]
@@ -85,17 +85,7 @@ def _cambio_q(serie, nombre, dias=7):
     return d, f"{nombre} suelta {'más' if d > 0 else 'menos'} agua que hace {dias} días: pasó de {miles(antes)} a {miles(u[1])} m³/s"
 
 
-def salida(f):
-    """Cuándo saldría de evacuación (o bajaría un metro), siempre con su rango."""
-    k, que = (f["below_evac"], "Volvería a estar bajo el nivel de evacuación") if f["below_evac"] else (f["minus_1m"], "Habría bajado un metro")
-    if not k["early"]:
-        return " Por lo que vemos, seguiría sobre el nivel de evacuación por más de cuatro meses." if f["below_evac"] else ""
-    if not k["late"]:
-        return f" {que}, como pronto, hacia el {fecha(k['early'])}; si llueve mucho puede tardar más de cuatro meses."
-    return f" {que} entre el {fecha(k['early'])} y el {fecha(k['late'])}. Lo que decide es cuánto llueva."
-
-
-def impacto(c, base, imp):
+def impacto(c, base, imp, sube=False):
     """Qué hizo el río otras veces cuando llovió muy fuerte en los afluentes que más pesan, y cuánta lluvia se espera ahí."""
     if c["id"] == "posadas":
         return ""
@@ -107,11 +97,11 @@ def impacto(c, base, imp):
     t = sorted(t, key=lambda a: -x[a["id"]]["cm"])[:REGLAS["impacto_afluente"]["cuantos"]]
     s = f" Qué pasó en {CIUDADES[rio]} otras veces, cuando en 5 días llovió muy fuerte en un afluente: " + "; ".join(
         f"{a['name']} (unos {x[a['id']]['mm5']} mm), el río subió unos {x[a['id']]['cm']} cm en unos {x[a['id']]['days']} días" for a in t) + ". Casi siempre llovía en varios a la vez."
-    con = [a for a in t if a["next7"]]
+    con = [a for a in t if a["next7"] and a["next7"]["max5_mm"] is not None]  # la marca se midió en 5 días: se compara con 5
     if con:
-        m7 = max(con, key=lambda a: a["next7"]["mm"] / x[a["id"]]["mm5"])
-        n, tope = m7["next7"]["mm"], x[m7["id"]]["mm5"]
-        s += (f" Ahora, de esos, donde más lluvia se espera es en {m7['name']}: {n} mm en 7 días. " + ("Es comparable a esas veces: el río podría volver a subir." if n >= 0.8 * tope else "Alcanza para que baje más despacio." if n >= 0.4 * tope else "Es poco comparado con esas veces."))
+        m7 = max(con, key=lambda a: a["next7"]["max5_mm"] / x[a["id"]]["mm5"])
+        n, tope = m7["next7"]["max5_mm"], x[m7["id"]]["mm5"]
+        s += (f" Ahora, de esos, donde más lluvia se espera es en {m7['name']}: {n} mm en 5 días. " + (f"Es comparable a esas veces: el río podría {'seguir subiendo' if sube else 'volver a subir'}." if n >= 0.8 * tope else f"Alcanza para que {'siga subiendo o tarde más en bajar' if sube else 'baje más despacio'}." if n >= 0.4 * tope else "Es poco comparado con esas veces."))
     return s
 
 
@@ -123,7 +113,7 @@ def curva(c, por_id, S, base, modelo, prueba):
     B = lambda t, x, k="estimacion": {"title": t, "text": " ".join(x.split()), "kind": k}  # noqa: E731
     if f.get("stable"):
         return [B("En resumen", "No se espera una subida ni una bajada grande. Posadas está sobre el lago de Yacyretá y la altura la maneja la represa: casi todo lo que entra, sale.")]
-    pa = i in PARANA
+    pa, llega = i in PARANA, {u["node"] for u in c["upstream"]}  # solo se nombra como causa un río que llega a esta ciudad
     g, h0 = base["groups"], c["observed"][-1]["level_m"]
     d7 = m.delta(S.get("h_" + i), 168)
     dpy = m.delta(S.get("h_clorinda"), 168) if S.get("h_clorinda") else None
@@ -134,14 +124,14 @@ def curva(c, por_id, S, base, modelo, prueba):
 
     # ---- resumen: qué pasa, por qué frena, cómo baja
     sube_por = []
-    if pa and (dpy or 0) > 0.05:
+    if pa and "clorinda" in llega and (dpy or 0) > 0.05:
         sube_por.append("el Paraguay sigue creciendo")
-    if pa and (dy or 0) > 0:
+    if "yacyreta" in llega and (dy or 0) > 0:
         sube_por.append("Yacyretá está soltando más agua")
     if not pa and propio["ratio"] and propio["ratio"] >= REGLAS["lluvia_comparada"]["mucha"]:
-        sube_por.append(f"sus afluentes juntaron {propio['mm']} mm de lluvia desde el {fecha(propio['from'])}, contra {propio['normal_mm']} normales")
+        sube_por.append(f"en la cuenca media del Paraguay llovieron {propio['mm']} mm desde el {fecha(propio['from'])}, contra {propio['normal_mm']} normales")
     porq = f", porque {lista(sube_por)}" if sube_por else ""
-    bajando = (d7 or 0) <= -REGLAS["texto_bajando_m"] and falta < 0.03
+    bajando = f["peak"]["falling"]
     evac = base["compare"]["corrientes" if pa else "clorinda"]["evac_m"]
     tranquilo = por_id[i]["status"] == "normal" and m.ultimo(S["h_corrientes" if pa else "h_clorinda"])[1] < evac - 1
     if falta >= 0.03:
@@ -149,21 +139,23 @@ def curva(c, por_id, S, base, modelo, prueba):
     elif bajando:
         s = f"El río ya está bajando: {cm(d7)} en 7 días."
     elif tranquilo:
-        s = "El río está quieto y lejos del nivel de evacuación."
+        quieto = d7 is not None and abs(d7) < REGLAS["texto_bajando_m"]
+        s = "El río está quieto y lejos del nivel de evacuación." if quieto else f"El río subió {cm(d7)} en 7 días, pero está lejos del nivel de evacuación." if d7 is not None else "El río está lejos del nivel de evacuación."
     else:
         s = f"El río está cerca de su punto más alto{porq}."
+    sigue = "Seguiría bajando" if bajando else "Podría bajar un poco" if " quieto " in s else "Debería frenar"
     if pa and dy is not None and dy < 0:
-        s += f" {'Seguiría bajando' if bajando or tranquilo else 'Debería frenar'} porque {ty}, y esa agua es la que llega acá en unos {'2 a 3' if i == 'itati' else '3 a 4'} días."
+        s += f" {sigue} porque {ty}, y esa agua es la que llega acá en unos {'2 a 3' if i == 'itati' else '3 a 4'} días."
     elif not pa and propio["next"] and propio["next"]["ratio"] is not None and propio["next"]["ratio"] <= REGLAS["lluvia_comparada"]["poca"]:
-        s += f" {'Seguiría bajando' if bajando or tranquilo else 'Debería frenar'} porque para los próximos días se espera menos lluvia que lo normal en sus afluentes."
+        s += f" {sigue} porque para los próximos días se espera menos lluvia que lo normal en sus afluentes."
     if t:
-        s += f" Desde el {fecha(t[0]['from'])} {_vel(t[0])}."
+        s += f" E{entre(t[0]['from'], t[0]['to'])[1:]} {_vel(t[0])}."
         dicho = False  # el motivo se dice una sola vez
         for ant, x in zip(t, t[1:]):
-            lento = [] if dicho else [x for x, si in (("el Paraguay sigue muy alto y se vacía despacio", py_alto and i != "itati"), ("en un año de El Niño suele seguir lloviendo", base["nino"]["active"])) if si]
-            s += f" Desde el {fecha(x['from'])} {_vel(x)}" + (", porque " + ", y además ".join(lento) if lento and x["cm_day"] > ant["cm_day"] else "") + "."
+            lento = [] if dicho else [x for x, si in (("el Paraguay sigue muy alto y se vacía despacio", py_alto and (not pa or "clorinda" in llega)), ("en un año de El Niño suele seguir lloviendo", base["nino"]["active"])) if si]
+            s += f" E{entre(x['from'], x['to'])[1:]} {_vel(x)}" + (", porque " + ", y además ".join(lento) if lento and x["cm_day"] > ant["cm_day"] else "") + "."
             dicho = dicho or bool(lento) and x["cm_day"] > ant["cm_day"]
-    s += "" if tranquilo else salida(f)
+    s += "" if tranquilo else plazo(f["below_evac"] or f["minus_1m"], bool(f["below_evac"]))
     out = [B("En resumen", s)]
 
     # ---- detalle
@@ -182,11 +174,11 @@ def curva(c, por_id, S, base, modelo, prueba):
         out.append(B("Lo que falta caer", p))
     esc = f["minus_1m"]["scenarios"]
     if f["rain_weight"]:
-        x = [f"{n}, {'el ' + fecha(esc[k]) if esc[k] else 'no se ve una fecha'}" for k, n in (("poca", "con poca lluvia"), ("normal", "con la lluvia típica de El Niño"), ("mucha", "con mucha lluvia"))]
+        x = [f"{n}, {'hacia el ' + fecha(esc[k]) if esc[k] else 'no se ve una fecha'}" for k, n in (("poca", "con poca lluvia"), ("normal", "con la lluvia típica de El Niño"), ("mucha", "con mucha lluvia"))]
         s = "El primer metro lo bajaría así: " + "; ".join(x) + "."
         be = f["below_evac"]
         if be and be["back_above"]:
-            s += f" Ojo: con mucha lluvia el río podría volver a pasar el nivel de evacuación hacia el {fecha(be['back_above'])}."
+            s += " Ojo: con mucha lluvia el río podría volver a pasar el nivel de evacuación después de bajar."
         out.append(B("Qué puede cambiar la fecha", s))
     rio = "corrientes" if pa else "clorinda"
     n = base["nino"]["days_1m"]
@@ -239,7 +231,7 @@ def lluvias(c, filas):
     if lejos:
         x = max(lejos, key=lambda r: r["last5_mm"])
         a, b = x["lag_by_city"][c["id"]]
-        s = f"Donde más llovió en los últimos 5 días fue: {x['name']}, {round(x['last5_mm'])} mm. Esa agua tarda {round(a / 24)} a {round(b / 24)} días en llegar a {c['name']}, así que lo que cayó recién todavía no se ve en el río."
+        s = f"Donde más llovió en los últimos 5 días fue: {x['name']}, {round(x['last5_mm'])} mm. Esa agua tarda {round(a / 24)} a {round(b / 24)} días en llegar a {c['name']}" + (", así que lo que cayó recién todavía no se ve en el río." if a >= 5 * 24 else ": una parte ya puede haber llegado y otra todavía viene en camino.")
         y = [r for r in lejos if r["next3_mm"] is not None]
         if y:
             z = max(y, key=lambda r: r["next3_mm"])
@@ -287,7 +279,10 @@ def afluentes(c, base, imp):
         xs = [x["name"] for x in sorted(t, key=lambda x: -(x["next7"] or {"mm": 0})["mm"]) if x["contribution"] == k]
         if xs:
             s.append(f"{frase}: {'; '.join(xs)}.")
-    return " ".join(s) + impacto(c, base, imp)
+    f, o = c["fall"], c["observed"]
+    d7 = m.delta({"points": [[p["date"], p["level_m"]] for p in o]}, 168) if o else None
+    sube = bool(f and not f["stable"] and not f["peak"]["falling"] and ((d7 or 0) >= REGLAS["texto_bajando_m"] or f["peak"]["level_m"] - o[-1]["level_m"] >= 0.03))
+    return " ".join(s) + impacto(c, base, imp, sube)
 
 
 def nino(n):
@@ -316,9 +311,11 @@ def comparacion(x, rio):
         s.append(f"El año más parecido es {p['year']}. A esta fecha habían caído {p['rain'][g]} mm en {G[g].split(' (')[0]}; ahora cayeron {a['rain'][g]}" + (f": {abs(d)} mm {'más' if d > 0 else 'menos'}." if abs(d) >= 5 else ", casi lo mismo."))
         s.append(f"El río en {c} está {cm(dh)} más {'alto' if dh > 0 else 'bajo'} que ese día.")
         if p["d30_cm"] is not None:
-            s.append(f"Aquella vez, 30 días después estaba {cm(p['d30_cm'] / 100)} más {'alto' if p['d30_cm'] > 0 else 'bajo'}, y pasó {p['days_over']} de los 180 días siguientes sobre evacuación.")
+            s.append(f"Aquella vez, 30 días después estaba {cm(p['d30_cm'] / 100)} más {'alto' if p['d30_cm'] > 0 else 'bajo'}, y pasó {p['days_over']} de los 180 días siguientes sobre evacuación" + (", sumando las veces que bajó de esa marca y la volvió a pasar." if p["days_to_evac"] and p["days_over"] > p["days_to_evac"] else "."))
         if d >= 0 and dh > 0.1:
-            s.append("Ahora hay más agua que entonces: lo prudente es esperar que tarde por lo menos eso.")
+            s.append("Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más.")
+        if p["d30_cm"] is not None:
+            s.append("Esto no es otra fecha de salida: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla.")
     q = x["slope"]
     if q["corr"] >= 0.5:
         s.append(f"Mirando {q['years']} años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos {q['cm_per_100mm']} cm más alto a esta fecha.")
