@@ -1,7 +1,7 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-29T19:15-03:00",
- "mode": "inicial",
+ "generated_at": "2026-12-29T19:19-03:00",
+ "mode": "en_vivo",
  "headline": {
   "station": "corrientes",
   "level_m": 8.27,
@@ -186,8 +186,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -198,8 +198,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -210,8 +210,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -354,8 +354,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -366,8 +366,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -492,8 +492,8 @@
      "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
      "data": "h_posadas",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -642,8 +642,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -654,8 +654,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -666,8 +666,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "q_yacyreta_spill",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -678,8 +678,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "h_lago_yacyreta",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -811,8 +811,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -954,8 +954,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1073,8 +1073,8 @@
      "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
      "data": "h_asuncion",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 19.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 19.3,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1238,8 +1238,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1250,8 +1250,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1405,8 +1405,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1498,8 +1498,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1510,8 +1510,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1698,8 +1698,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1710,8 +1710,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1722,8 +1722,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T19:09-03:00",
-     "publication_lag_h": 43.1,
+     "captured_at": "2026-12-29T19:19-03:00",
+     "publication_lag_h": 43.3,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1803,7 +1803,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 43,
    "stale": false,
    "next3_low_mm": 15,
@@ -1855,7 +1855,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 51,
    "stale": false,
    "next3_low_mm": 14,
@@ -1895,7 +1895,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 57,
    "stale": false,
    "next3_low_mm": 20,
@@ -1932,22 +1932,35 @@
     ]
    },
    "local": false,
-   "last5_mm": null,
-   "prob_today": null,
+   "last5_mm": 16,
+   "prob_today": 46,
    "next3_mm": 19,
-   "trend": null,
-   "impact_cm": null,
-   "impact_note": null,
+   "trend": "se mantiene",
+   "impact_cm": [
+    0,
+    0
+   ],
+   "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": null,
+   "at": "2026-12-29T19:19-03:00",
+   "api_mm": 39,
+   "stale": false,
    "next3_low_mm": 16,
    "next3_high_mm": 22,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 19 mm en 3 días. Los servicios dan entre 16 y 22 mm. Chance de 15 mm o más: 45 %."
+   "next3_text": "Unos 19 mm en 3 días. Los servicios dan entre 16 y 22 mm. Chance de 15 mm o más: 45 %.",
+   "impact_dq_m3s": [
+    37,
+    87
+   ],
+   "runoff": [
+    0.06,
+    0.13
+   ]
   },
   {
    "id": "local",
@@ -1967,7 +1980,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 64,
    "stale": false,
    "next3_low_mm": 15,
@@ -1996,7 +2009,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 50,
    "stale": false,
    "next3_low_mm": 9,
@@ -2025,7 +2038,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 73,
    "stale": false,
    "next3_low_mm": 18,
@@ -2054,7 +2067,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 67,
    "stale": false,
    "next3_low_mm": 17,
@@ -2083,7 +2096,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 59,
    "stale": false,
    "next3_low_mm": 8,
@@ -2112,7 +2125,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 44,
    "stale": false,
    "next3_low_mm": 18,
@@ -2141,7 +2154,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T19:09-03:00",
+   "at": "2026-12-29T19:19-03:00",
    "api_mm": 42,
    "stale": false,
    "next3_low_mm": 18,
@@ -2999,7 +3012,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2026-12-29T19:09-03:00"
+    "captured_at": "2026-12-29T19:19-03:00"
    },
    "emergency": {
     "country": "Argentina",
@@ -6199,7 +6212,7 @@
      }
     ],
     "upstream": "En los últimos 3 días crecieron el Paraguay en Clorinda (+22 cm) y el Paraguay en Asunción (+20 cm). Cuando esa agua llegue a Formosa, el río debería seguir creciendo.",
-    "rain": "En la ciudad cayeron 44 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 39 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 8 y 50 mm para esos 3 días.",
+    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 16 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Formosa: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 19 mm más. En la ciudad cayeron 44 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 39 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 8 y 50 mm para esos 3 días.",
     "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 704 mm desde el 1 de octubre. Lo normal son 427. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Chaco; Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 65 mm en 5 días. Alcanza para que siga subiendo o tarde más en bajar. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 1.854 días de 15 temporadas desde 2006, con el río en Formosa a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 8 cm en promedio; en esta crecida, por 24 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
@@ -7060,7 +7073,7 @@
      }
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Asunción (+20 cm). Cuando esa agua llegue a Clorinda, el río debería seguir creciendo.",
-    "rain": "En la ciudad cayeron 33 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 27 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 16 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Clorinda: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 19 mm más. En la ciudad cayeron 33 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 27 mm en 3 días, y con el río alto esa agua sale más despacio.",
     "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 704 mm desde el 1 de octubre. Lo normal son 427. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Chaco; Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 65 mm en 5 días. Alcanza para que siga subiendo o tarde más en bajar. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.124 días de 38 temporadas desde 1981, con el río en Clorinda a menos de 1,5 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 7 cm en promedio; en esta crecida, por 34 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
@@ -7814,7 +7827,7 @@
      }
     ],
     "upstream": null,
-    "rain": "En la ciudad cayeron 31 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 29 mm en 3 días, y con el río alto esa agua sale más despacio.",
+    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 16 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Asunción: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 19 mm más. En la ciudad cayeron 31 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 29 mm en 3 días, y con el río alto esa agua sale más despacio.",
     "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 704 mm desde el 1 de octubre. Lo normal son 427. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia parecida a la normal. En estos días vienen creciendo: Centro de Paraguay (Manduvirá). En estos días vienen aflojando: Chaco; Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 65 mm en 5 días. Alcanza para que siga subiendo o tarde más en bajar. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.124 días de 38 temporadas desde 1981, con el río en Clorinda a menos de 1,5 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 7 cm en promedio; en esta crecida, por 34 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
@@ -8666,7 +8679,7 @@
    }
   },
   "news": [],
-  "rain_at": "2026-12-29T19:09-03:00",
+  "rain_at": "2026-12-29T19:19-03:00",
   "rain_doubt": [
    {
     "name": "Centro de Paraguay (Manduvirá)",
@@ -8821,6 +8834,7 @@
     "paraguay_norte": {
      "3": {
       "mm": {
+       "open_meteo": 21,
        "noaa": 16,
        "noruega": 22
       },
@@ -9952,6 +9966,475 @@
   "why_dams": "Itaipú suelta menos agua que hace 7 días: pasó de 30.500 a 26.400 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.100 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (15.200 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema, Ivaí y Piquirí e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
- "fetch_log": [],
+ "fetch_log": [
+  {
+   "name": "INA h_corrientes",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Corrientes",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA h_formosa",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Formosa",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA h_clorinda",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Clorinda",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA h_posadas",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Posadas",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA h_itaibate",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Itá Ibaté",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_yacyreta_out",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "lo que sale de Yacyretá",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_yacyreta_in",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "lo que entra a Yacyretá",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_andresito",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "caudal del Iguazú",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_clorinda",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "caudal del Paraguay",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA h_itati",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Itatí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_paso_patria",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Paso de la Patria",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_iguazu",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Puerto Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "DMH Asunción",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Asunción",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "DMH Concepción",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Concepción (Paraguay)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "DMH Rosario",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Rosario (Paraguay)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "ONS Itaipú",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal de Itaipú",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ONS afluentes",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal de los afluentes de Brasil",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ONS ríos hasta Itaipú",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal del Ivaí y el Piquirí",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ANA Porto Murtinho",
+   "ok": true,
+   "error": null,
+   "org": "ANA",
+   "what": "caudal del Paraguay en Porto Murtinho (Brasil)",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "Respaldo Yacyretá, sitio de la represa",
+   "ok": true,
+   "error": null,
+   "org": "EBY",
+   "what": "lo que entra a Yacyretá",
+   "used": false,
+   "last": "2026-12-29",
+   "compare": {
+    "days": 8,
+    "diff": 1.2,
+    "unit": "%",
+    "used": "eby"
+   }
+  },
+  {
+   "name": "Respaldo Posadas, medido en Encarnación",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Posadas",
+   "used": false,
+   "last": "2026-12-29",
+   "compare": {
+    "days": 29,
+    "diff": 0.01,
+    "unit": "m",
+    "used": "dmh"
+   }
+  },
+  {
+   "name": "Respaldo Iguazú, medido en las Cataratas",
+   "ok": true,
+   "error": null,
+   "org": "ANA",
+   "what": "caudal del Iguazú",
+   "used": false,
+   "last": "2026-12-28",
+   "compare": {
+    "days": 20,
+    "diff": 16.5,
+    "unit": "%",
+    "used": "ina_a5"
+   }
+  },
+  {
+   "name": "Pronóstico de lluvia paranaiba",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Paranaíba",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia grande",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Grande",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia tiete",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Tietê",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia paranapanema",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Paranapanema",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia ivai_piquiri",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Ivaí y Piquirí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia iguazu",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia misiones",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Misiones y este de Paraguay",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia pantanal",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Alto Paraguay y Pantanal",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia norte_paraguay",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Apa, Aquidabán, Ypané y Jejuí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia chaco",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Chaco",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia asuncion_central",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Centro de Paraguay (Manduvirá)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia tebicuary",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Tebicuary",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia pilcomayo",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Pilcomayo (alto)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia bermejo",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Bermejo",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Noticias",
+   "ok": false,
+   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests",
+   "org": "GDELT",
+   "what": "noticias",
+   "used": false,
+   "last": null
+  },
+  {
+   "name": "INA reporte",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "reporte diario: qué espera el INA",
+   "used": false,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA pronóstico",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "pronóstico oficial de Corrientes",
+   "used": false,
+   "last": "2026-12-22"
+  },
+  {
+   "name": "Lluvia alto_parana",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Alto Paraná (Brasil/Misiones)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia iguazu",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia paraguay",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Paraguay (media y baja)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia paraguay_norte",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Paraguay (de Asunción para arriba)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Corrientes / Región",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_posadas",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Posadas",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_itati",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Itatí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_paso_patria",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Paso de la Patria",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_formosa",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Formosa",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_clorinda",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Clorinda",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_asuncion",
+   "ok": true,
+   "error": null,
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Asunción",
+   "used": true,
+   "last": "2026-12-29"
+  }
+ ],
  "fetch_warning": null
 }
