@@ -24,8 +24,15 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
 8. **La prueba se hace parado en cada día de río alto,** sin saber si ese día era el pico, sin conocer la lluvia que venía y sin mirar esa temporada ni las vecinas. Cada temporada pesa igual.
 9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación. El texto dice "en los años que probamos", nunca "nunca se midió": Formosa ya estuvo más alta en 1983, antes de la serie que usamos.
-10. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
-11. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
+10. **La cuenta que aprende sola** (la computadora mira años pasados y ajusta el peso de cada dato):
+    - Aprende de días a menos de `probado_desde_m_bajo_evacuacion` metros de la marca de evacuación. Si la ciudad tiene `aprende_rio_alto_m`, con el río más alto que ese corte usa otra, aprendida solo de días así. Hoy, solo Clorinda (y Asunción, que la copia): en las demás esa idea erró más.
+    - **Una cuenta más complicada se pone solo si gana** en temporadas que no vio, en todos los plazos o sin empeorar ninguno, y si la mejora es más grande que lo que cambia de una temporada a otra. Lo que tenga para elegir (cuánto frenar, desde qué altura aprender) se elige sin mirar la temporada que se prueba.
+    - No se reentrena sola. Se rehace una vez por año, después de la crecida, o si cambia una fuente. Se corre todo junto: cuenta, prueba y porcentajes.
+    - La página tiene que dar lo mismo que el entrenamiento: hay una prueba que lo revisa.
+    - Se explica siempre qué miró, cómo se probó, cuánto erró y de dónde sale cada dato. No se le dice "inteligencia" ni se promete de más.
+    - Un dato nuevo entra solo si es gratis, si ya está publicado el día que se usa y si baja el error.
+11. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
+12. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 
 ### Cuánto acierta: el porcentaje
 1. **"80 % seguro" quiere decir una sola cosa:** al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra. No es una opinión ni un puntaje.

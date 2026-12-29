@@ -107,7 +107,10 @@ Son ventanas orientativas, no horas exactas.
 - **Una por ciudad:** Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa.
 - **Qué mira:** cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia de los afluentes (caída y por caer), la época del año y El Niño.
 - **De qué aprende:** de lo que pasó en los días de río alto desde 1981 (Formosa, desde 2006).
-- **Clorinda, con el río alto,** usa una cuenta que aprendió solo de días así (`aprende_rio_alto_m`): erró menos.
+- **Cómo aprende:** la computadora mira qué pasó después de cada uno de esos días y ajusta cuánto pesa cada dato. Después se prueba en temporadas que no vio.
+- **Clorinda con el río alto** (a menos de 1,5 m de la marca, o más alto): usa solo lo aprendido en días así, 5.124 días de 38 temporadas. En la prueba erró menos: 33 → 31 cm a 16 días. En las demás ciudades esa idea erró más y no se usa.
+- **Cuentas más complicadas:** se probaron árboles, vecinos parecidos y una red chica. Ninguna ganó en forma pareja, así que no están. Los números están en [docs/METODO.md](docs/METODO.md#la-parte-que-aprende-sola).
+- **Cuándo se rehace:** una vez por año, después de la crecida. No se reentrena sola.
 - **Si un puerto vecino no contesta,** entra una cuenta de respaldo con su propio error medido.
 - **Lluvia más rara que `tope_dato_raro`:** cuenta como ese tope. A lo que ya subió el río no se le pone tope.
 
@@ -231,6 +234,8 @@ python scripts/calibrar_lluvia.py   # ajusta las cuentas; escribe data/modelo_ll
 python scripts/medir_certeza.py     # mide errores, porcentajes y chances; escribe data/certeza.json
 python scripts/medir_frase.py       # mide si se cumple la frase de cada ciudad; escribe data/frase.json
 python scripts/comparar_cuentas.py  # compara la cuenta con sus variantes; no escribe nada
+pip install scikit-learn lightgbm
+python scripts/aprendizaje_banco.py # compara cuentas más complicadas; escribe data/aprendizaje_banco.json
 ```
 
 ### En línea, gratis
@@ -259,6 +264,8 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
 | `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
 | `data/certeza.json` | Cuánto erró y cuánto acertó la cuenta, con días y temporadas |
+| `data/aprendizaje_banco.json` | Cuánto erró cada cuenta que se probó, con días y temporadas |
+| `data/aprendizaje_prevista.json` | La lluvia que se preveía en 606 días de río alto (NOAA GEFS), solo para probar |
 | `data/frase.json` | Cuántas veces se cumplió la frase de cada ciudad |
 | `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
@@ -274,6 +281,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `scripts/porque.py`, `textos.py` | "Por qué decimos esto" y "Resumen de situación" |
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
+| `scripts/aprendizaje_banco.py`, `aprendizaje_prevista.py` | Prueban otras cuentas y bajan pronósticos viejos de lluvia |
 | `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `medir_frase.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
 | `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
 | **Página y pruebas** | |
@@ -338,7 +346,8 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 **Datos**
 - Lectura automática de Asunción.
 - Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
-- Lluvia oficial de pluviómetros (SMN, INA, DMH) para controlar la de satélite.
+- Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de satélite. Los de la NOAA casi se cortan en agosto de 2025.
+- **Alturas del Paraguay más arriba:** Concepción (DMH) y Porto Murtinho o Ladário (ANA). Es lo que más falta para Clorinda, Formosa y Asunción: hoy no hay ninguna escala río arriba de Pilcomayo.
 - Turbinado y vertido de Yacyretá por separado.
 - Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.
 - Noticias: GDELT rechaza consultas seguidas. Consultarlo menos o usar otra fuente gratuita.
