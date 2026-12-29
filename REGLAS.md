@@ -41,6 +41,7 @@ Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el ag
 2. **Se reparte** entre el Paraguay y el Paraná, y dentro del Paraná entre Itaipú, el Iguazú y el resto. Se usa el agua que salió de cada lugar hace los días que tarda en llegar, no la de hoy.
    - **Con el río alto el agua tarda más.** Hasta Corrientes, con menos de 5,5 m (`high_from_m`): 2 a 5 días desde Yacyretá, 3 a 7 desde Itaipú y desde el Iguazú. Con 5,5 m o más: 3 a 7 desde Yacyretá, 4 a 8 desde Itaipú y desde el Iguazú.
    - Esos días salen de un solo lugar (`travel` en `data/contraprueba.json`): la tabla, los textos y el reparto dicen siempre lo mismo. Nunca se escriben a mano en un texto. El pronóstico de altura no los usa.
+   - **La lluvia no es el agua de la represa.** El tiempo de cada región se cuenta desde que llueve, y sale del mismo lugar (`rain`). La lluvia del Iguazú tarda 5 a 9 días en verse en Corrientes: más que el agua que ya pasó por sus represas. "Alto Paraná" incluye Misiones, que está más abajo que Itaipú: por eso esa lluvia puede llegar antes (1 a 8 días) que el agua de Itaipú (4 a 8). La del Paraguay se reparte en dos semanas.
 3. **Todo va con su margen:** 8 de cada 10 veces cayó ahí adentro. En crecida, el total ±5 %, el Paraná ±8 % y el Paraguay ±21 %. Si los ríos y la altura no cierran, el margen se abre y se dice.
 4. **El Paraguay se toma de Formosa,** no de Clorinda, que con el río alto da de más.
 5. **Quién lo hizo subir** se dice solo si en 7 días el agua cambió más de 5 % (`change_margin_rel`). Si no, "cambió poco".
@@ -175,7 +176,7 @@ Reglas de redacción:
 - **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
 Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
-- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora la altura y el mapa van a la izquierda, la curva y lo que viene a la derecha, y la lluvia abajo.
+- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora van a la izquierda la altura, el mapa y la lluvia; a la derecha, la curva y lo que viene.
 - **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
 - **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro desde su punto más alto (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
 - **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Qué tan segura es va siempre a la vista y tan legible como la fecha. Sin final: "o más tarde". Sin fecha: "después del…". Si no se probó: "todavía no se puede decir".

@@ -152,3 +152,19 @@ def test_el_corte_del_rio_alto():
         for r in ("low", "high"):
             k = [int(j) for j in CONF["travel"][q][r]]
             assert CONF["travel"]["days"]["corrientes"][q][r] == [min(k), max(k)]
+
+
+def test_la_lluvia_del_iguazu_no_llega_antes_que_su_agua():
+    for c in ("corrientes", "paso_patria", "itati"):
+        for h in (4, 8):
+            ll, agua = cp.llegada_lluvia("iguazu", c, h, CONF), cp.llegada("iguazu", c, h, CONF)
+            assert ll[0] >= agua[0] and ll[1] >= agua[1]
+    e = _estado(8.27)
+    fila = next(r for r in e["rain_matrix"] if r["id"] == "iguazu")
+    assert fila["lag_by_city"]["corrientes"] == [24 * x for x in CONF["travel"]["rain"]["iguazu"]["corrientes"]["high"]]
+
+
+def test_record_en_cualquier_puerto_con_maximo_conocido():
+    nodos = {n["id"]: n for n in _estado(9.10)["nodes"]}
+    assert nodos["corrientes"]["status"] == "record"
+    assert next(n for n in _estado(8.27)["nodes"] if n["id"] == "corrientes")["status"] == "evacuacion"
