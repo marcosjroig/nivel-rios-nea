@@ -47,7 +47,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
 ### La frase de cada ciudad
-Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
+En computadora va debajo de las tres fechas; en celular, en la "i" de la curva (en Posadas, que no tiene fechas, a la vista). Es lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
 1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
 2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
 
@@ -94,7 +94,6 @@ Reglas de redacción:
 - Un cálculo propio se dice como estimación. Nunca "va a bajar", sino "bajaría".
 - Nunca se escribe una fecha exacta sin su rango: ni la del punto más alto, ni la del récord, ni la de bajar un metro. El récord se da desde el primer día en que la sombra lo toca; si el borde bajo no llega, se dice que puede no pasar.
 - Si no hay datos para un rango honesto, no se da la fecha. Por eso una segunda subida se avisa sin día.
-- Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
 - El texto no reemplaza a Defensa Civil ni dice que ya pasó el peligro.
 - **Todo "sube" o "baja" dice en cuánto tiempo.** De una represa se dice "suelta menos agua que el día anterior"; "que ayer", solo si la lectura es de hoy. Si suelta lo mismo que hace 7 días pero en 3 días cambió 3 % o más, se dicen las dos cosas.
 - **Primero la lluvia que viene ahora, después lo que pasó otras veces,** aclarando "en otras crecidas, no en esta".
@@ -109,27 +108,39 @@ Reglas de redacción:
 - **"Sobre la marca de evacuación"** va entero en los carteles y en la leyenda. Solo en las etiquetas del mapa se acorta a "Sobre evacuación", porque el texto entero pisa el dibujo.
 - **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
-Lo que se ve primero (vista corta):
-- **Los cm por día** del recuadro grande son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Al lado se dice "promedio de 3 días". Si da 0, "casi quieto". Si faltan lecturas, se dice.
-- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de la tarjeta "Punto más alto".
+Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
+- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora la altura y el mapa van a la izquierda, la curva y lo que viene a la derecha, y la lluvia abajo.
+- **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
+- **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
+- **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Si todavía no hay fecha, se dice "más de un mes" o "quizás en 30 días", con la chance para cada día que se pudo medir.
+- **Lo que viene de río arriba es una sola tabla,** con todos los ríos y las represas que llegan a esa ciudad, de más a menos agua (m³/s).
+  - Rojo y "más": manda más agua. Verde y "menos": se está normalizando. Gris: igual o sin dato. El color va siempre con una flecha y una palabra.
+  - Cada fila dice contra cuándo se compara: las represas y los puertos, contra el día anterior ("en 1 día"); los afluentes de Brasil, contra una semana antes ("en 7 días").
+  - Los que no tienen caudal medido van al final, ordenados por cuánto llovió en 30 días contra lo normal. Nunca se les pone un caudal inventado. Una línea de la tabla lo dice.
+  - El Iguazú va una sola vez, con lo que se mide en Andresito. Si falta, con Salto Caxias.
+  - "Viejo (27/12)": el último dato que publicaron, con su fecha.
+- **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
+- **Al pie, en una línea chica:** cuándo se actualizó la página y que no reemplaza las alertas oficiales.
+- **Los cm por día** son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Que es un promedio se dice al abrir la flechita. Si da 0, "casi quieto". Si faltan lecturas, se dice.
+- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de "Punto más alto".
   - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
   - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
 - **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
-- **Afluentes:** "más agua", "menos agua" o "igual" es lo mismo que "crece", "afloja" o "igual" de la tabla. Se dice cuántos tienen caudal medido y cuáles salen de la lluvia.
-- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en "Ver los números". El promedio y la altura habitual, en celular y en computadora, también.
+- **Afluentes:** "más", "menos" o "igual" es lo mismo que "crece", "afloja" o "igual" de la explicación.
+- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en la "i" de la curva. El promedio y la altura habitual, en celular y en computadora, también.
 
 Seguridad y claridad para el vecino:
-- **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.
+- **Qué hacer y a quién llamar va adentro de la flechita del cuadro de la altura,** y arriba de todo mientras no hay datos: "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). Que la página no reemplaza a los organismos oficiales se dice siempre, al pie.
 - **De dónde salen los teléfonos** (revisados el 29/12/2026). Un teléfono solo se cambia o se agrega con una fuente oficial:
   - Argentina, 103, Defensa Civil: [ENACOM, números especiales](https://www.enacom.gob.ar/numeros-especiales_p811), [Corrientes](https://seguridad.corrientes.gob.ar/home/direccion-de-defensa-civil), [Formosa](https://www.formosa.gob.ar/defensacivil) y [Misiones](http://www.proteccioncivil.misiones.gob.ar/index.php/telefonos-para-emergencias/).
   - Paraguay, 911, número único de emergencias en todo el país: [Ley 4739](https://www.bacn.gov.py/leyes-paraguayas/3143/crea-el-sistema-911-de-atencion-despacho-y-seguimiento-de-comunicaciones-de-emergencias).
-- **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y en la tarjeta va la altura de esa ciudad: "Baja de la marca de evacuación (7 m)".
+- **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y al lado va la altura de esa ciudad: "Cuándo habrá bajado de la marca de evacuación (7 m)".
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Satélite y modelos" (la lluvia), "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
-- **Cuándo se midió va al lado de la altura:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El título dice "hoy" solo si la lectura es de hoy.
-- **Cuándo se actualizó la página** va al lado de cuándo se midió: son dos cosas distintas.
-- **Junto a la altura del cartel de arriba** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
+- **Cuándo se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." Si el dato es viejo, eso se ve sin abrir nada.
+- **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
+- **Al lado de cuándo se midió** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
 - **Ningún dato que cambia se carga a mano.** Todo se busca solo cada 3 horas, también lo que dice el INA y la altura de Asunción. Si una fuente falla, queda el último dato con su fecha.
 - **"El INA espera que…" sale del reporte diario del INA** (`scripts/reporte_ina.py`), con reglas fijas:
     - Usa solo las frases sobre los próximos días y solo las del tramo de esa ciudad.
@@ -138,14 +149,14 @@ Seguridad y claridad para el vecino:
     - La fecha del pico oficial sale solo si el reporte la dice, o si dice "cerca del pico durante N días y después baja".
     - Lleva la fecha y el enlace al reporte. A los 4 días sin uno nuevo, se avisa que es viejo. No cambia nuestra cuenta.
 - **Las pruebas nunca leen los datos del día.** Usan datos guardados en `tests/`. Si no, un dato nuevo frenaría la página.
-- **El récord se avisa en "Hoy",** además de en "Qué pasará". Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
+- **El récord se avisa adentro del cuadro de la altura,** en la "i" de la curva y en el mapa. Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
 - **La etiqueta de cada altura sale del origen de ese dato,** en la curva, su leyenda y su tabla: "Medido (INA)" o "Medido (DMH Paraguay)". Nunca se escribe fija.
-- **"Ver los números"** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
+- **La tabla de números de la curva** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
 - **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
 - **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.
-- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa y en "Lo que viene de río arriba". Ningún otro texto lo tapa.
-- **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes.
-- **En la lista de fuentes** van solo las que se usan en ese momento.
+- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa. En la tabla de lo que viene, "viejo (27/12)". Ningún otro texto lo tapa.
+- **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en la "i" de la curva.
+- **En cada lista de fuentes** van solo las de esa parte que se usan en ese momento.
 
 ## 4. Configuración (la lee el programa)
 ```json

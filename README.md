@@ -127,7 +127,7 @@ Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y l
 3. Se ve siempre en las tarjetas. Si no se pudo medir, dice "sin %" y por qué.
 4. La chance de una fecha ("4 de cada 10") se muestra solo si en otros años lo que dijo se pareció a lo que pasó.
 5. Ninguna fecha estimada va sola: lleva su rango. Si el final no entra en 30 días, no hay fecha.
-6. Debajo de las tarjetas va una frase por ciudad: lo más útil que se cumplió 8 de cada 10 veces o más. Si ninguna llega, se dice que es poco segura.
+6. Hay una frase por ciudad (en computadora, debajo de las fechas; en celular, en la "i" de la curva): lo más útil que se cumplió 8 de cada 10 veces o más. Si ninguna llega, se dice que es poco segura.
 
 El detalle está en [REGLAS.md, sección 2](REGLAS.md#2-cómo-se-calcula).
 
@@ -180,15 +180,15 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 
 ## 5. Reglas de diseño
 - **No se cambian** el dibujo ni los colores de la gráfica del río y del mapa animado. A la gráfica solo se le puede sacar información, nunca cambiarle los trazos. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
-- **Computadora y celular usan los mismos cuadros** (pedido por el dueño el 29/12/2026). En computadora van en dos columnas: a la izquierda la altura y el mapa; a la derecha la curva con sus tres fechas y lo que viene de río arriba; abajo, la lluvia. La altura, la curva y las fechas se ven sin deslizar en 1280x800. El recuadro de la marca de evacuación es verde. Los textos y las tablas van en ventanas centradas.
+- **Cinco partes, en este orden y nada más** (pedido por el dueño el 29/12/2026): 1. altura; 2. mapa del río; 3. curva con sus tres datos; 4. "Lo que viene de río arriba", una sola tabla; 5. lluvia de 3 días. Qué va en cada una: `REGLAS.md`, sección 3.
+- **En computadora** van en dos columnas: a la izquierda la altura y el mapa, que acompaña al deslizar; a la derecha la curva y lo que viene; abajo, la lluvia.
 - **El color dice algo:** rojo, sobre la marca o sube; verde, baja; naranja, meseta y dato viejo; azul, lo que se toca. Siempre con una flecha o una palabra. Lo que sobra o falta de lluvia no va en rojo ni en verde.
-- **La vista de celular es otra, pedida por el dueño el 29/12/2026:** primero el dato, el texto detrás de botones. "Entre cantidad preferimos claridad."
-  1. Ciudad. 2. Recuadro grande con la altura, la flecha y los cm por día; es rojo solo si el río está sobre la marca. 3. Qué hacer, el teléfono y que la página no ordena evacuar. 4. La curva, con sus fechas y su % o "sin %". 5. Lo que viene de río arriba y los afluentes. 6. La lluvia prevista. 7. El mapa. 8. El resto, en botones.
-  - Se detecta sola (`cel` en `app.js`): celular parado, acostado y tableta parada. Una tableta acostada ve la versión de computadora. Al girar se reacomoda sin recargar.
-  - Las secciones se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
-  - **Nada se borra:** lo que se saca de la vista (`guardado`) está en una ventana (`HOJAS`). No se repite: es el mismo cuadro, prestado.
-  - Nunca se esconde: el % de acierto, el rango de fechas, cuándo se midió, "Dato viejo", el récord, una fuente que falló, el teléfono y que la página no ordena evacuar.
-  - Tiene que entrar en 320, 360, 390 y 430 px, y acostado, también con la letra un 30 % más grande.
+- **En celular** va todo en una columna. A 390x780 el cuadro de la altura, cerrado, ocupa menos de un tercio de la pantalla y el mapa empieza en la primera pantalla.
+  - Se detecta solo (`cel` en `app.js`): celular parado, acostado y tableta parada. Una tableta acostada ve la versión de computadora. Al girar se reacomoda sin recargar.
+  - Las partes se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
+  - Tiene que entrar en 320, 390 y 430 px, y acostado.
+- **Nada se borra:** los textos y las tablas largas están en `#guardado` y se abren con la "i" de cada parte (`HOJAS`), una sola por parte. No se repiten: es el mismo cuadro, prestado. De dónde sale cada parte está en `FUENTES`; una fuente nueva se agrega ahí.
+- **Siempre a la vista:** el % de acierto o "sin %", el rango de fechas, "Dato viejo" y una fuente que falló y entra en la cuenta. Adentro de la flechita: cuándo se midió, el récord, el teléfono y que la página no ordena evacuar.
 - **Rojo solo para problemas.** Las flechas de agua son celestes.
 - El agua animada va siempre aguas abajo. Nunca se da vuelta una flecha para mostrar que el río sube.
 - Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
@@ -204,7 +204,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 - **Si una tabla no entra,** un aviso dice que sigue hacia el costado. En celular cada fila de una tabla ancha se lee como una ficha.
 - **Para tocar con el dedo:** botones de 44 px de alto y enlaces de 24 como mínimo. El mapa queda como está.
 - **Si la señal es mala:** la letra de internet no frena la página. Se muestra enseguida la última copia guardada, con su fecha, y a los 20 segundos se deja de esperar. Si no hay copia, se dice "Revisá la señal", con un botón para reintentar y los teléfonos de emergencias.
-- El título de la pestaña nombra la ciudad, y la dirección la guarda. No hay menú: cada texto tiene su botón.
+- El título de la pestaña nombra la ciudad, y la dirección la guarda. No hay menú.
 
 ## 6. Reglas para cambiar algo
 1. **Leer antes** este archivo, `REGLAS.md` y `docs/METODO.md`.

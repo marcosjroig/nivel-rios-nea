@@ -10,20 +10,20 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import estado as est  # noqa: E402
 
 HTML, JS, CSS = ((RAIZ / "web" / f).read_text("utf-8") for f in ("index.html", "app.js", "estilo.css"))
-LEEME, REGLAS_TXT = ((RAIZ / f).read_text("utf-8") for f in ("README.md", "REGLAS.md"))
 
 
-def test_en_computadora_estan_todos_los_cuadros():
-    titulos = re.findall(r"<section[^>]*>\s*<div class=\"ch\"><h2[^>]*>([^<]+)", HTML)
-    assert titulos == ["Mapa del río", "Los afluentes", "Represas y caudales", "De dónde sale cada dato", "Hoy", "Lo que viene de río arriba",
-                       "Lluvias y tiempo de llegada", "Qué pasará", "El Niño y las crecidas pasadas", "En las noticias"]
-
-
-def test_en_celular_hoy_y_que_pasara_se_mueven_de_verdad():
-    assert 'izq.prepend($("ahora"), $("pronostico"), $("cviene"), $("clluvias"))' in JS
-    assert HTML.index('id="curva"') < HTML.index('id="hitos"') < HTML.index('id="frase"')
+def test_las_cinco_partes_en_el_orden_pedido():
+    """Altura, mapa, curva con sus tres datos, lo que viene y lluvia. Nada más (pedidos 1 a 13 del dueño, 29/12/2026)."""
+    cuerpo = HTML[HTML.index("<main>"):HTML.index("</main>")]
+    assert [a or b for a, b in re.findall(r'<section (?:class="[^"]*" id="(\w+)"|id="(\w+)")', cuerpo)] == ["ahora", "ruta", "pronostico", "cviene", "clluvias"]
+    assert cuerpo.index('id="curva"') < cuerpo.index('id="hitos"') < cuerpo.index('id="frase"')
+    assert 'izq.append($("ahora"), $("ruta"), $("pronostico"), $("cviene"), $("clluvias"))' in JS  # se mueven de verdad
     assert not re.search(r"[;{]order:", CSS), "con CSS el teclado y el lector de pantalla quedarían en otro orden"
-    assert "pedida por el dueño el 29/12/2026" in LEEME
+
+
+def test_lo_que_el_dueno_pidio_sacar_no_vuelve():
+    for x in ("Para leer más", "Llamar al", "Qué hacer", "Baja un metro", "Ríos que van al", "ríos`"):
+        assert x not in HTML + JS, x
 
 
 def test_el_celular_se_detecta_solo_y_se_reacomoda_al_girar():
@@ -38,29 +38,51 @@ def test_los_numeros_de_la_vista_corta_salen_de_reglas():
     assert [int(x) for x in m.groups()] == [v["dias_promedio"], v["dias_curva_celular"], v["lluvia_3_dias_mm"]["algo"], v["lluvia_3_dias_mm"]["mucha"]]
 
 
-def test_cada_boton_abre_un_texto_que_existe():
+def test_cada_i_abre_un_texto_que_existe():
+    """Un solo detalle escondido por parte: de dónde sale el dato y, abajo, la explicación. Lo que se guarda no se pierde."""
     hojas = re.search(r"const HOJAS = \{(.*?)\};", JS, re.S)[1]
-    claves = set(re.findall(r"(\w+): \[", hojas))
-    pedidas = set(re.findall(r'abre\("(\w+)"', JS))
-    assert claves == pedidas  # ni un botón sin texto ni un texto sin botón
-    for ids in re.findall(r"\w+: \[\"[^\"]+\"((?:, \"\w+\")*)\]", hojas):
-        for x in re.findall(r'"(\w+)"', ids):
-            assert f'id="{x}"' in HTML, x
+    claves = re.findall(r"(\w+): \[", hojas)
+    assert sorted(claves) == sorted(re.findall(r'class="inf" data-hoja="(\w+)"', HTML)) == ["curva", "lluvia", "mapa", "rio"]
+    guardado = set(re.findall(r'"(\w+)"', re.sub(r': \["[^"]+"', "", hojas)))
+    assert guardado == {"frase", "lectura", "porque", "gnumeros", "gnino", "gnoti", "viene", "gafl", "grep", "glluvia"}
+    assert all(f'id="{x}"' in HTML for x in guardado) and 'curva($("curva2"), $("cinfo2"), true)' in JS  # la gráfica con todo
 
 
-def test_lo_que_se_guarda_tiene_su_boton():
-    """Nada se borra: cada cuadro largo que se saca de la vista está adentro de una ventana."""
-    hojas = re.search(r"const HOJAS = \{(.*?)\};", JS, re.S)[1]
-    for x in ("lectura", "porque", "gnumeros", "viene", "gafl", "grep", "glluvia", "gnino", "gnoti", "tfue"):
-        assert f'"{x}"' in hojas
-    assert 'id="gnumeros"' in HTML and 'curva($("curva2"), $("cinfo2"), true)' in JS  # la gráfica con todo
+def test_ninguna_fuente_queda_sin_nombrar():
+    f = re.search(r"const FUENTES = \{(.*?)\};", JS, re.S)[1]
+    assert set(est.FUENTES) - {"noticia"} <= set(re.findall(r'"(\w+)"', f))
 
 
-def test_lo_que_nunca_se_esconde_en_el_celular():
+def test_el_cuadro_rojo_es_corto_y_se_abre_con_la_flechita():
     v = JS[JS.index("function vista()"):JS.index("const HOJAS")]
-    for x in ("te avisa o ves que el agua se acerca, salí.", "Esta página no ordena evacuar.", 'href="tel:${esc(em.phone)}"', "medido(p)", "tendencia(c.observed)", "Dato viejo", "avisoRecord(c, n)", "fr.sure", "senal()", "según la lluvia", "no medimos cuánto acierta"):
+    arriba, adentro = v[v.index("<details"):v.index("</summary>")], v[v.index("</summary>"):v.index("</details>")]
+    assert "Altura del río" in arriba and "Dato viejo" in arriba and "porDia(r)" in arriba and 'class="abrir"' in arriba
+    assert not re.search(r"medido\(|sobre\(|DREN|Defensa|te avisa", arriba)
+    for x in ("te avisa o ves que el agua se acerca, salí.", "Esta página no ordena evacuar.", 'href="tel:${esc(em.phone)}"', "medido(p)", "tendencia(c.observed)", "sobre(c, n.main.level_m)", "DREN[dr]", "${rec}", "son el promedio de"):
+        assert x in adentro, x
+    assert 'altoDe === c.id && !!$("alto").querySelector("details")?.open' in v  # un dato nuevo no lo cierra
+
+
+def test_lo_que_siempre_se_ve():
+    v = JS[JS.index("function vista()"):JS.index("const HOJAS")]
+    for x in ("senal()", '$("pagina").textContent', "No reemplaza los partes ni las alertas oficiales", "no medimos cuánto acierta", "Sin caudal medido", "matriz(c)"):
         assert x in v, x
-    assert "una(c)" in JS and '"sin %, por lo mismo"' in JS
+    assert HTML.index('id="pagina"') > HTML.index("<footer>") and "una(c)" in JS and '"sin %, por lo mismo"' in JS
+
+
+def test_las_tres_fechas_se_entienden_solas_y_ninguna_va_sin_rango():
+    assert "Cuándo habrá bajado 1 metro" in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
+    assert "${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}" in JS and 'class="flecha"' in JS  # 28-12-2026 → 04-01-2027
+    k = JS[JS.index("const cuando ="):JS.index("const hito =")]
+    assert "k.estimate" in k and "if (e?.from && e.to)" in k and "if (e?.date && e.from)" in k and "más de un mes" in k and 'esc(e.sure || "sin %")' in k
+
+
+def test_la_tabla_es_una_sola_y_va_de_mas_a_menos_agua():
+    m = JS[JS.index("function matriz(c)"):JS.index("const HOJAS")]
+    assert HTML.count('id="matriz"') == 1 and ".sort((a, b) => (b.q ?? -1) - (a.q ?? -1))" in m
+    assert 'x.id !== "iguazu" || !ids.includes("iguazu")' in m  # el Iguazú una sola vez
+    assert '"en 1 día"' in m and '"en 7 días"' in m and "viejo (" in m
+    assert all(f"#matriz .{x}" in CSS for x in ("más td", "menos td"))
 
 
 def test_las_dos_barras_son_verdad_en_las_siete_ciudades():
@@ -82,8 +104,8 @@ def test_las_dos_barras_son_verdad_en_las_siete_ciudades():
 
 
 def test_el_verde_es_solo_para_la_marca_de_evacuacion():
-    assert "#hitos div:last-child" not in CSS and "#hitos .marca-ev{background:#dff2e6}" in CSS
-    assert re.search(r"caida\.below_evac\.sure, ' class=\"marca-ev\"'\)", JS) and JS.count("marca-ev") == 1
+    assert  "#hitos .marca-ev{background:#dff2e6}" in CSS
+    assert "...cuando(caida.below_evac), ' class=" in JS and JS.count("marca-ev") == 1
 
 
 def test_un_dato_nuevo_no_cierra_lo_que_se_esta_leyendo():
@@ -97,12 +119,9 @@ def test_las_ventanas_se_cierran_de_cuatro_maneras():
     assert "focus({ preventScroll: true })" in JS
 
 
-def test_en_computadora_la_altura_y_la_curva_van_arriba():
-    """El menú ya no está: lo que abría son botones, y test_cada_boton_abre_un_texto_que_existe los revisa."""
+def test_en_computadora_la_distribucion_es_la_de_siempre():
     assert "<nav" not in HTML
-    assert 'izq.prepend($("ahora"), $("ruta"), $("cmas")); der.prepend($("pronostico"), $("cviene")); der.after($("clluvias"))' in JS
-    for x in ("afluentes", "represas", "elnino", "fuentes"):
-        assert re.search(rf'class="card guardado" id="{x}"', HTML) and f'abre("{x}"' in JS
+    assert 'izq.append($("ahora"), $("ruta")); der.append($("pronostico"), $("cviene")); der.after($("clluvias"))' in JS
 
 
 def test_la_letra_de_internet_no_frena_la_pagina():

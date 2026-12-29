@@ -59,7 +59,7 @@ def test_no_se_dice_sale_de_evacuacion():
     t = textos(REAL)
     assert not re.search(r"(sale|salida|saldría) de evacuación|nivel de evacuación", t, re.I)
     assert "Bajaría de la marca de evacuación" in t
-    assert "Sale de evacuación" not in JS and "Baja de la marca de evacuación (" in JS
+    assert "Sale de evacuación" not in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
 
 
 def test_los_cambios_llevan_las_fechas_de_las_lecturas():
