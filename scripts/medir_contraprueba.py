@@ -149,6 +149,36 @@ def viajes(b, q, iguazu="iguazu"):
     return out
 
 
+def viajes_lluvia():
+    """Cuántos días después de llover se mueve el río: cambio diario de altura contra la lluvia de cada uno de los 15 días anteriores (1981 en adelante).
+    Cuentan los días con un tercio o más del efecto del día más fuerte. Si la región junta varias cuencas, va del primero al último."""
+    import calibrar_lluvia as C
+    REG = {"alto_parana": ["misiones"], "iguazu": ["iguazu"], "paraguay": ["norte_paraguay", "asuncion_central", "tebicuary"]}
+    VAN = {"corrientes": ["ivai_piquiri", "iguazu", "misiones", "norte_paraguay", "asuncion_central", "tebicuary"], "paso_patria": ["ivai_piquiri", "iguazu", "misiones"],
+           "itati": ["ivai_piquiri", "iguazu", "misiones"], "clorinda": ["norte_paraguay", "asuncion_central", "chaco"], "formosa": ["norte_paraguay", "asuncion_central", "chaco"]}
+    n, hc, out = 16, C.H["corrientes"].values, {r: {} for r in REG}
+    for c, gs in VAN.items():
+        y = C.H[c].values
+        dy = np.r_[np.nan, np.diff(y)]
+        X = np.column_stack([np.r_[np.full(k, np.nan), C.LLUVIA[g].values[:len(y) - k]] for g in gs for k in range(n)] + [y, np.ones(len(y))])
+        for nivel, s in (("low", hc < CORTE), ("high", hc >= CORTE)):
+            ok = s & np.isfinite(X).all(1) & np.isfinite(dy)
+            mu, sd = X[ok].mean(0), X[ok].std(0) + 1e-9
+            mu[-1], sd[-1] = 0, 1
+            Z, P = (X[ok] - mu) / sd, 300 * np.eye(X.shape[1])
+            P[-1, -1] = 0
+            for i in range(len(gs) * n - 1):  # días vecinos, efecto parecido
+                if (i + 1) % n:
+                    P[i:i + 2, i:i + 2] += 600 * np.array([[1, -1], [-1, 1]])
+            b = (np.linalg.solve(Z.T @ Z + P, Z.T @ dy[ok]) / sd)[:-2].reshape(len(gs), n)
+            for r, de in REG.items():
+                k = [d for g, w in zip(gs, b) if g in de for d in range(n) if w[d] >= w.max() / 3]
+                if k:
+                    out[r].setdefault(c, {})[nivel] = [max(1, min(k)), max(k)]
+    out["paraguay"]["asuncion"] = out["paraguay"]["clorinda"]  # está enfrente
+    return out
+
+
 def main():
     carpeta = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
     dias, X = datos(carpeta)
@@ -164,6 +194,8 @@ def main():
     for c, v in conf["travel"]["days"].items():
         pm("días hasta", c, v)
     pm("control, el Iguazú medido en Andresito hasta corrientes", rango(viajes(b, qi, "andresito"))["andresito"])
+    conf["travel"]["rain"] = viajes_lluvia()
+    pm("días desde la lluvia", conf["travel"]["rain"])
     llega = lambda k: np.where(h >= CORTE, sum(w * corr(X[k], j) for j, w in conf["travel"][k]["high"].items()), sum(w * corr(X[k], j) for j, w in conf["travel"][k]["low"].items()))  # noqa: E731
     for k in ("yacyreta", "itaipu", "iguazu"):
         pm("viaje", k, conf["travel"][k])

@@ -151,6 +151,114 @@
      ]
     }
    }
+  },
+  "rain": {
+   "alto_parana": {
+    "corrientes": {
+     "low": [
+      1,
+      6
+     ],
+     "high": [
+      1,
+      8
+     ]
+    },
+    "paso_patria": {
+     "low": [
+      1,
+      5
+     ],
+     "high": [
+      1,
+      7
+     ]
+    },
+    "itati": {
+     "low": [
+      1,
+      5
+     ],
+     "high": [
+      2,
+      6
+     ]
+    }
+   },
+   "iguazu": {
+    "corrientes": {
+     "low": [
+      5,
+      8
+     ],
+     "high": [
+      5,
+      9
+     ]
+    },
+    "paso_patria": {
+     "low": [
+      5,
+      8
+     ],
+     "high": [
+      5,
+      9
+     ]
+    },
+    "itati": {
+     "low": [
+      4,
+      8
+     ],
+     "high": [
+      4,
+      8
+     ]
+    }
+   },
+   "paraguay": {
+    "corrientes": {
+     "low": [
+      1,
+      14
+     ],
+     "high": [
+      1,
+      15
+     ]
+    },
+    "clorinda": {
+     "low": [
+      1,
+      14
+     ],
+     "high": [
+      1,
+      15
+     ]
+    },
+    "formosa": {
+     "low": [
+      1,
+      15
+     ],
+     "high": [
+      1,
+      15
+     ]
+    },
+    "asuncion": {
+     "low": [
+      1,
+      14
+     ],
+     "high": [
+      1,
+      15
+     ]
+    }
+   }
   }
  },
  "paraguay": {
