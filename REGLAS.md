@@ -116,7 +116,7 @@ Lo que se ve primero (vista corta):
   - Posadas no lleva barras: la altura la maneja la represa.
 - **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
 - **Afluentes:** "más agua", "menos agua" o "igual" es lo mismo que "crece", "afloja" o "igual" de la tabla. Se dice cuántos tienen caudal medido y cuáles salen de la lluvia.
-- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA, el promedio y el mes entero están en "Ver los números".
+- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en "Ver los números". El promedio y la altura habitual, en celular y en computadora, también.
 
 Seguridad y claridad para el vecino:
 - **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.

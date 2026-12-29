@@ -13,7 +13,7 @@ HTML, JS, CSS = ((RAIZ / "web" / f).read_text("utf-8") for f in ("index.html", "
 LEEME, REGLAS_TXT = ((RAIZ / f).read_text("utf-8") for f in ("README.md", "REGLAS.md"))
 
 
-def test_en_computadora_el_orden_no_cambia():
+def test_en_computadora_estan_todos_los_cuadros():
     titulos = re.findall(r"<section[^>]*>\s*<div class=\"ch\"><h2[^>]*>([^<]+)", HTML)
     assert titulos == ["Mapa del río", "Los afluentes", "Represas y caudales", "De dónde sale cada dato", "Hoy", "Lo que viene de río arriba",
                        "Lluvias y tiempo de llegada", "Qué pasará", "El Niño y las crecidas pasadas", "En las noticias"]
@@ -89,9 +89,12 @@ def test_las_ventanas_se_cierran_de_cuatro_maneras():
     assert "focus({ preventScroll: true })" in JS
 
 
-def test_cada_enlace_del_menu_lleva_a_una_seccion():
-    menu = re.findall(r'href="#(\w+)"', re.search(r"<nav.*?</nav>", HTML, re.S)[0])
-    assert menu[0] == "ahora" and all(f'id="{x}"' in HTML for x in menu)
+def test_en_computadora_la_altura_y_la_curva_van_arriba():
+    """El menú ya no está: lo que abría son botones, y test_cada_boton_abre_un_texto_que_existe los revisa."""
+    assert "<nav" not in HTML
+    assert 'izq.prepend($("ahora"), $("ruta"), $("cmas")); der.prepend($("pronostico"), $("cviene")); der.after($("clluvias"))' in JS
+    for x in ("afluentes", "represas", "elnino", "fuentes"):
+        assert re.search(rf'class="card guardado" id="{x}"', HTML) and f'abre("{x}"' in JS
 
 
 def test_la_letra_de_internet_no_frena_la_pagina():

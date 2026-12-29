@@ -11,7 +11,6 @@
   const aLas = (s) => hora(s).replace(" ", " a las ");
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
   const horas = (s) => (Date.now() - +new Date(s)) / 36e5;
-  const hace = (s) => { const h = horas(s); return h < 1 ? "hace menos de 1 h" : h < 48 ? `hace ${Math.round(h)} h` : `hace ${Math.round(h / 24)} días`; };
   const KIND = { api: "Medido", modelo: "Satélite y modelos", mixto: "Medido; lluvia por satélite", parte_oficial: "Dicho por el INA", noticia: "Dicho por la prensa", estimacion: "Cálculo nuestro", muestra: "Muestra", sin_dato: "Sin dato" };
   const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre la marca de evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
   const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Puede salir agua por las alcantarillas", reflujo_con_lluvia: "Puede salir agua por las alcantarillas, más si llueve", sin_dato: "Desagües: sin dato" };
@@ -223,10 +222,9 @@
     const modo = senal(), deHoy = p?.observed_at.slice(0, 10) === hoyAR();
     document.title = `${c.name} · Nivel de los Ríos NEA`;
     $("titulo").textContent = `Cómo viene el río en ${c.name}`;
-    $("thoy").textContent = deHoy ? `${c.name} hoy` : `${c.name}: última altura medida`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = cel.matches ? "Lluvia prevista, próximos 3 días" : `Lluvias que llegan a ${c.name}`; $("tcur").textContent = `Qué pasará en ${c.name}`;
+    $("thoy").textContent = deHoy ? `${c.name} hoy` : `${c.name}: última altura medida`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = "Lluvia prevista, próximos 3 días"; $("tcur").textContent = `Qué pasará en ${c.name}`;
     $("ciudades").innerHTML = E.cities.map((x) => `<button type="button" id="c-${x.id}" data-ciudad="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.name)}</button>`).join("");
-    $("chips").innerHTML = `<span class="chip ${est}">${n.status === "sin_umbral" ? `${num(n.main.level_m)} m` : `${esc(ESTADO[n.status])} (${num(n.main.level_m)} m)`}</span>
-      ${tendencia(c.observed) ? `<span class="chip">${tendencia(c.observed)}</span>` : ""}<span class="chip ${viejo(n) ? "ambar" : ""}">Última lectura ${esc(p ? hace(p.observed_at) : "sin dato")}</span>${modo ? `<span class="chip ambar">${esc(modo)}</span>` : ""}${copia === "fallo" ? REINTENTAR : ""}`;
+    $("chips").innerHTML = modo ? `<span class="chip ambar">${esc(modo)}</span>${copia === "fallo" ? REINTENTAR : ""}` : ""; // la altura, el cambio y la fecha están en el recuadro grande
     const dr = n.drainage?.status;
     $("hoy").innerHTML = `<div class="hoy"><div class="gran">${num(n.main.level_m)} m</div><div class="chips"><span class="chip ${est}">Río: ${esc(ESTADO[n.status].toLowerCase())}</span>${dr ? `<span class="chip ${/reflujo/.test(dr) ? "rojo" : dr === "atencion" ? "ambar" : ""}">${esc(DREN[dr])}</span>` : ""}</div></div>${p ? `<p><strong>${medido(p)}</strong> <span class="mu">Página actualizada el ${aLas(E.generated_at)}.</span></p>` : ""}${avisoRecord(c, n).replace("display:block", "display:block;margin:10px 0 0")}
       ${n.easy.slice(0, 2).map((x) => `<p>${esc(x.text)}</p>`).join("")}<p><button type="button" class="mas" data-ver="${n.id}">Ver qué puede pasar y qué hacer</button></p><p class="nota">${badge(n.main.source)} ${dr ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
@@ -266,11 +264,11 @@
     return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : baja && { date: baja, t: `Bajaría desde el ${dia(baja)}`, corto: `Bajaría: ${dia(baja)}` },
       menos && menos > u.date && { date: menos, t: `1 metro menos: como pronto ${dia(menos)}`, corto: `1 m menos: como pronto ${dia(menos)}`, menos: true }].filter((x) => x && T(x.date) <= fin);
   }
-  /** La gráfica del río. todo: con los rombos del INA, todas las líneas de referencia y todos los días medidos. */
-  function curva(svg = $("curva"), tip = $("cinfo"), todo = !cel.matches) {
+  /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
+  function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {
     const f = C(), W = svg.clientWidth || 600;
     tip.hidden = true; // un cartelito abierto quedaría con los números de antes
-    const obs = todo ? f.observed : f.observed.slice(-DIAS_CURVA), own = f.own.points, inaTodo = f.ina?.points || [], ina = todo ? inaTodo : [];
+    const corta = !todo && cel.matches, obs = corta ? f.observed.slice(-DIAS_CURVA) : f.observed, own = f.own.points, inaTodo = f.ina?.points || [], ina = corta ? [] : inaTodo;
     const refs = todo ? f.references : f.references.filter((r) => /^(Evacuación|Máximo)/.test(r.label));
     const ba = barras(f, Math.max(0, ...own.map((p) => T(p.date)))), alto = 16 + 21 * ba.length, H = 304 + alto, m = { l: 40, r: 14, t: alto, b: 30 };
     svg.style.height = `${H}px`;
@@ -303,7 +301,7 @@
     // Cada barra lleva su cartel en la franja de arriba, uno por renglón: no pisan el dibujo ni se pisan entre ellos
     ba.forEach((b, i) => { const x = X(b.date), y = 14 + 21 * (ba.length - 1 - i);
       s += `<path class="barra${b.menos ? " dos" : ""}" d="M${x} ${b.menos ? y + 6 : y - 12}V${H - m.b}"/><text class="barrat${b.menos ? " dos" : ""}" x="${b.menos ? x : x - 7}" y="${y}" text-anchor="${b.menos ? "middle" : "end"}">${b.t}</text>`; });
-    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${todo ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
+    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${!corta ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
     svg.innerHTML = s;
     // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se acorta
     for (const t of /** @type {any} */ (svg.querySelectorAll(".barrat"))) {
@@ -326,7 +324,7 @@
     const lugar = ([lado, dy]) => {
       cartel.setAttribute("text-anchor", lado); cartel.setAttribute("x", X(u.date) + (lado === "end" ? -8 : 8)); cartel.setAttribute("y", Y(u.level_m) + dy);
       const b = cartel.getBBox();
-      return (b.x >= m.l && b.x + b.width <= W && b.y >= 0 && b.y + b.height <= H - m.b ? 0 : 100) + [...otros, ...puntos, ...rayas, ...trazo].filter((o) => choca(b, o)).length;
+      return (b.x >= m.l && b.x + b.width <= W && b.y >= 0 && b.y + b.height <= H - m.b ? 0 : 100) + 9 * otros.filter((o) => choca(b, o)).length + [...puntos, ...rayas, ...trazo].filter((o) => choca(b, o)).length;
     };
     lugar([["end", -12], ...[-12, -20, -28, -36, -44, -52, 22, 40, 58].map((v) => ["start", v])].map((l) => ({ l, n: lugar(l) })).reduce((a, b) => (b.n < a.n ? b : a)).l);
     const medida = origen(nodo(f.id));
@@ -369,7 +367,7 @@
     const [res, ...det] = f.why.curve;
     $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
     // En orden de fecha. Los días que calcula el INA llevan también el nuestro, para poder compararlos.
-    const tabla = todo ? todos : [...todos, ...inaTodo.map((p) => ({ ...p, q: "Pronóstico del INA" }))], delIna = new Set(inaTodo.map((p) => p.date)), filas = tabla.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const tabla = !corta ? todos : [...todos, ...inaTodo.map((p) => ({ ...p, q: "Pronóstico del INA" }))], delIna = new Set(inaTodo.map((p) => p.date)), filas = tabla.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     $("tcurva").innerHTML = `<thead><tr><th>Fecha</th><th>Altura</th><th>De dónde sale</th></tr></thead><tbody>${filas.map((p) => `<tr><td>${dia(p.date)}</td><td>${txt(p)}</td><td>${esc(p.q)}</td></tr>`).join("")}</tbody>`;
   }
 
@@ -455,12 +453,13 @@
       const con = xs.filter((x) => x.flow_m3s != null).length;
       return `<h4>Ríos que van al ${t} (${xs.length})</h4><ul class="van">${Q.map(([q, a, cl, w]) => { const y = xs.filter((x) => x.contribution === q); return y.length ? `<li><b class="${cl}">${a} ${w}: ${y.length}</b><span>${y.map((x) => esc(x.name.split(" (")[0])).join(" · ")}</span></li>` : ""; }).join("")}</ul><p class="nota">${con === xs.length ? "Caudal medido, contra una semana antes." : con ? `${con} con caudal medido; el resto, según la lluvia.` : "Según la lluvia: su caudal no se publica al día."}</p>`; }).join("");
     $("agua1").innerHTML = (rios ? `<p class="mu">Comparado con el día anterior</p><div class="rios">${rios}</div>` : "") + van + (af.length ? `<div class="bt">${abre("afluentes", `Ver los ${af.length} ríos`)}${abre("viene", "Ver por qué")}${abre("represas", "Ver las represas")}</div>` : "");
+    if (!cel.matches) (new Set(af.map((x) => x.river)).size > 1 ? izq : der).append($("cmas")); // en computadora, al lado más corto
     // Lluvia prevista
     const LL = E.rain_matrix.filter((x) => x.next3_mm != null), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
     const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${suya(x) ? "yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
-    const lista = (t, xs) => (xs.length ? `<h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul>` : "");
+    const lista = (t, xs) => (xs.length ? `<div><h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
     $("notabarras").textContent = barras(c, Infinity).length ? "Las barras verdes son fechas estimadas: abajo está cuánto puede tardar cada una." : "";
-    $("lluvia1").innerHTML = (LL.length ? lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p><div class="bt">${abre("lluvias", "Cuánto subiría el río")}</div>`;
+    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p><div class="bt">${abre("lluvias", "Cuánto subiría el río")}</div>`;
     $("mas1").innerHTML = abre("elnino", "El Niño y otras crecidas") + (E.basin.news.length ? abre("noticias", "Noticias") : "") + abre("fuentes", "De dónde sale cada dato");
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
   }
@@ -576,8 +575,8 @@
   });
 
   const M = $("mapa"), de = (e) => e.target.closest?.(".nodo")?.getAttribute("data-id");
-  M.addEventListener("click", (e) => { const id = de(e); if (!id) return; if (cel.matches) { volverA = `#mapa [data-id="${id}"]`; mini(id); } else abrir(id, "mapa"); });
-  M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(id, "mapa"); } });
+  M.addEventListener("click", (e) => { const id = de(e); if (!id) return; volverA = `#mapa [data-id="${id}"]`; mini(id); });
+  M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); volverA = `#mapa [data-id="${id}"]`; mini(id); } });
   M.addEventListener("pointermove", (e) => {
     const n = e.pointerType !== "touch" && E?.nodes.find((x) => x.id === de(e)), t = $("tip");
     t.hidden = !n; if (!n) return;
@@ -594,21 +593,13 @@
     pintar(); if (foco) $(`c-${id}`)?.focus({ preventScroll: true });
   }
   $("ciudades").addEventListener("click", (e) => { const id = e.target.dataset.ciudad; if (id) { history.replaceState(null, "", `#${id}`); elegir(id, true); } });
-  // El menú lleva a la sección sin borrar la ciudad de la dirección
-  document.querySelector("nav").addEventListener("click", (e) => {
-    const s = $(/** @type {any} */ (e.target).hash?.slice(1));
-    if (!s || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); history.replaceState(history.state, "", `#${ciudad}`);
-    s.tabIndex = -1; s.focus({ preventScroll: true }); s.scrollIntoView();
-  });
   // En celular, "Hoy" y "Qué pasará" van primero (README, sección 5). Se mueven de verdad, no con CSS,
   // para que el lector de pantalla y el teclado sigan el mismo orden que se ve.
   const [izq, der] = document.querySelectorAll("main>.col");
   const ordenar = () => {
-    const enlace = (h) => /** @type {any} */ (document.querySelector(`nav a[href="#${h}"]`));
     document.body.classList.toggle("movil", cel.matches);
-    if (cel.matches) { izq.prepend($("ahora"), $("pronostico"), $("cviene"), $("clluvias")); enlace("ruta").before(enlace("pronostico")); }
-    else { der.prepend($("ahora"), $("cviene"), $("clluvias")); $("elnino").before($("pronostico")); enlace("ruta").after(enlace("pronostico")); }
+    if (cel.matches) { izq.prepend($("ahora"), $("pronostico"), $("cviene"), $("clluvias")); izq.parentElement.append($("cmas")); }
+    else { izq.prepend($("ahora"), $("ruta"), $("cmas")); der.prepend($("pronostico"), $("cviene")); der.after($("clluvias")); }
   };
   cel.onchange = () => { ordenar(); if (E && !abierta()) pintar(); }; ordenar(); // al girar el teléfono no se recarga: sigue la misma ciudad y la ventana abierta
   // Las tablas anchas avisan que siguen al costado, solo cuando no entran
