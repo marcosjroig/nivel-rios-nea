@@ -174,6 +174,7 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 
 ## 5. Reglas de diseño
 - **No se cambian** la gráfica, el mapa animado, los colores ni el orden de la página. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
+- **Única excepción de orden, aprobada por el dueño el 29/12/2026:** en celular, "Hoy" y "Qué pasará" van primero, antes del mapa, los afluentes, las represas y las fuentes. En computadora el orden no cambia. Las secciones se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
 - **Rojo solo para problemas.** Las flechas de agua son celestes.
 - El agua animada va siempre aguas abajo. Nunca se da vuelta una flecha para mostrar que el río sube.
 - Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
@@ -182,6 +183,13 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - La curva tiene que mostrar cuándo baja, no solo la subida.
 - Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.
+- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no va debajo del dedo ni fuera de la pantalla. Deslizar hacia arriba mueve la página.
+- **Los carteles de la curva** no se cortan ni se pisan. Si uno no entra, se mueve el texto, nunca el dibujo.
+- **El panel:** la X se ve siempre; el botón Atrás del teléfono lo cierra; al cerrar se vuelve al botón de donde se abrió, sin mover la página. En celular la animación se detiene mientras el panel tapa el mapa.
+- **Si una tabla no entra,** un aviso dice que sigue hacia el costado.
+- **Para tocar con el dedo:** botones de 44 px de alto y enlaces de 24 como mínimo. El mapa queda como está.
+- **Si la señal es mala:** la letra de internet no frena la página. Se muestra enseguida la última copia guardada, con su fecha, y a los 20 segundos se deja de esperar. Si no hay copia, se dice "Revisá la señal", con un botón para reintentar y los teléfonos de emergencias.
+- El menú no borra la ciudad de la dirección, y el título de la pestaña la nombra.
 
 ## 6. Reglas para cambiar algo
 1. **Leer antes** este archivo, `REGLAS.md` y `docs/METODO.md`.
