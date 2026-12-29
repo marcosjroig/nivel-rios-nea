@@ -29,6 +29,8 @@ class Cuenca:
             med = af["medida"].get(i) or {(ini + timedelta(days=k)).isoformat(): v for k, v in enumerate(self.hist["rain"][i]) if v is not None and k > len(self.hist["rain"][i]) - 140}
             self.pasado[i], self.futuro[i] = W.serie_afluente(med, af["prevista"].get(i), hoy)
         self.oni = leer("oni.json")["oni"]
+        # Para sumar lo que cayó: un día sin dato cuenta como un día típico, nunca como 0 mm
+        self.lleno = {i: [self.tipica(i, hoy - timedelta(days=len(v) - 1 - k)) if x is None else x for k, x in enumerate(v)] for i, v in self.pasado.items()}
 
     # -------------------------------------------------- tabla de afluentes
     def comparar(self, serie, historia, desde, hasta):
@@ -40,7 +42,7 @@ class Cuenca:
         desde = date(self.hoy.year if (self.hoy.month, self.hoy.day) >= (mes, dia) else self.hoy.year - 1, mes, dia)
         n = min(125, (self.hoy - desde).days + 1)
         desde = self.hoy - timedelta(days=n - 1)
-        r = self.comparar(sum(W.media_areal(self.pasado, self.areas, g)[-n:]), W.media_areal(self.hist["rain"], self.areas, g), desde, self.hoy)
+        r = self.comparar(sum(W.media_areal(self.lleno, self.areas, g)[-n:]), W.media_areal(self.hist["rain"], self.areas, g), desde, self.hoy)
         f = W.media_areal(self.futuro, self.areas, g)[:7] if all(self.futuro[i] for i in W.GRUPOS[g]) else []
         d = self.comparar(sum(f), W.media_areal(self.hist["rain"], self.areas, g), self.hoy + timedelta(days=1), self.hoy + timedelta(days=len(f))) if f else None
         return {"from": desde.isoformat(), **r, "next": d and {"mm": d["mm"], "normal_mm": d["normal_mm"], "ratio": d["ratio"], "days": len(f)}}
@@ -50,7 +52,7 @@ class Cuenca:
         for rio, subs in self.sub.items():
             for s in subs:
                 i = s["id"]
-                r = self.comparar(sum(x or 0 for x in self.pasado[i][-30:]), self.hist["rain"][i], self.hoy - timedelta(days=29), self.hoy)
+                r = self.comparar(sum(self.lleno[i][-30:]), self.hist["rain"][i], self.hoy - timedelta(days=29), self.hoy)
                 f = self.futuro[i][:7]
                 p = self.comparar(sum(f), self.hist["rain"][i], self.hoy + timedelta(days=1), self.hoy + timedelta(days=len(f))) if f else None
                 q = self.S.get("q_af_" + i)
@@ -114,7 +116,7 @@ class Cuenca:
                           "days_over": sum(x >= evac for x in sig), "max_after_m": max(sig),
                           "days_to_minus_1m": baja1, "days_to_evac": fuera})
         ahora = {"year": self.hoy.year, "oni": self.oni[-1][2], "level_m": (m.ultimo(self.S.get("h_" + rio)) or (0, None))[1],
-                 "rain": {g: round(sum(W.media_areal(self.pasado, self.areas, g)[-n:])) for g in gr}}
+                 "rain": {g: round(sum(W.media_areal(self.lleno, self.areas, g)[-n:])) for g in gr}}
         fuertes = sorted((f for f in filas if (f["oni"] or 0) >= REGLAS["el_nino"]["fuerte_oni"]), key=lambda f: -f["year"])
         sin = [f for f in filas if f["oni"] is not None and f["oni"] < REGLAS["el_nino"]["umbral_oni"]]
         prom = lambda xs: sum(xs) / len(xs) if xs else None  # noqa: E731

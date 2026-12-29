@@ -212,7 +212,9 @@ def parse_lluvia(js):
 
     def media(campo, i):
         v = [x["daily"][campo][i] for x in js if x["daily"][campo][i] is not None]
-        return sum(v) / len(v) if v else 0.0
+        if not v:
+            raise ValueError("Open-Meteo no trae la lluvia de algún día")  # un día sin dato no es un día seco
+        return sum(v) / len(v)
 
     mm = [media("precipitation_sum", i) for i in range(n)]
     hoy = n - 4

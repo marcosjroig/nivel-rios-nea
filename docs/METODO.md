@@ -30,7 +30,7 @@ Correlación de los cambios diarios de caudal, 2000 a 2026, contra Corrientes:
 | Iguazú (Andresito) | 3 a 5 días | 3 a 7 días (los picos de 2014 y 2023 tardaron 6 a 7) |
 | Paraguay (Clorinda) | sin pico claro, respuesta difusa | hasta 5 días |
 
-La ventana de 7 a 10 días para la lluvia de la cuenca del Paraguay es un **supuesto**, no sale de esta calibración.
+Esos son los viajes del agua por el río. Los de la lluvia son más largos y se midieron aparte: ver "Control de la lluvia".
 
 ## Curva altura-caudal de Corrientes
 Pares que publica el INA, 2023 a 2026. A 8,27 m, cada 1.000 m³/s más suben unos 18 cm. Por encima de 8,27 m se extrapola. No incluye histéresis.
@@ -279,7 +279,7 @@ La DMH de Paraguay publica una altura por día. Se bajaron Concepción, Rosario 
 - Corrientes tiene 37 días sin lectura desde 1981 (26 en enero de 2010); Clorinda, 319; Formosa, 99 desde 2006. Los huecos largos no se completan.
 - Había saltos de 1 m de un solo día en Clorinda (2002, 2006, 2008) y Formosa (2008, 2009, 2012): errores de carga, ya borrados.
 - La lluvia de la NASA en Paraguay, comparada con ERA5, sube desde 2001 por cambios de satélite. No se corrigió: ninguna de las dos es la verdad.
-- Los 236 mm del 19/12/2026 en el centro de Paraguay parecen exagerados: cuatro pronósticos de la NOAA daban entre 38 y 85. Llovió fuerte, pero no hay un pluviómetro publicado para saber cuánto.
+- Los 236 mm del 19/12/2026 en el centro de Paraguay son un error de lugar y de cantidad: los pluviómetros de la DMH dan unos 70 mm entre el 18 y el 19 ahí, y 106 el 19 más al norte, donde la NASA puso 4. Sumada toda la cuenca, coinciden (ver "Control de la lluvia").
 
 ### Cuándo rehacerla
 Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar_historia.py`, `bajar_alturas.py`, `calibrar_lluvia.py`, `medir_certeza.py`, y las pruebas. No lo hace el programa solo: un dato malo podría torcer la cuenta sin que nadie lo vea.
@@ -291,6 +291,122 @@ Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar
 - Acercarla a lo típico a medida que pasan los días no bajó el error. Se deja como viene.
 - **Dato dudoso.** El 19/12/2026, en el centro de Paraguay, la NASA marca 236 mm y Open-Meteo 29. Cambiar uno por otro mueve Corrientes 2 cm o menos, Clorinda 4 o menos y Formosa 8 a 30 días. Se deja el de siempre y se avisa.
 - La lluvia de la NASA en el alto Pilcomayo cae de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite. No se comparan esos años con los de ahora.
+
+## Control de la lluvia (29/12/2026)
+### ¿De verdad llovió 1,7 veces lo normal en Paraguay?
+Sí. Lluvia del 1/10 al 26/12/2026, en mm:
+
+| Cuenca | Pluviómetros DMH | MERGE (Brasil) | NASA | Normal (NASA) |
+|---|---|---|---|---|
+| Norte de Paraguay | 1.112 | 939 | 711 | 475 |
+| Chaco | 649 | 539 | 622 | 378 |
+| Centro (Manduvirá) | 704 | 708 | 969 | 504 |
+| Tebicuary | 927 | 617 | 926 | 496 |
+| Grupo `paraguay_arriba` | 772 | 660 | 688 | 427 |
+
+- La DMH publica sus estaciones automáticas por día. Se usaron las que midieron toda la temporada, sin las que marcan casi cero al lado de vecinas mojadas. El Chaco tiene pocas.
+- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA marca en promedio 15 % menos que el pluviómetro. Con eso corregido, esta temporada fue 1,68 veces lo normal en los pluviómetros y 1,63 en la NASA; en las cinco de Asunción para arriba, 1,86 y 1,51.
+- **Día por día la NASA no es confiable** (correlación 0,5 con el pluviómetro). A 3 días, 0,77; por mes, 0,87.
+- Los datos de la NASA de diciembre salen de otro producto (GEOS-IT) hasta que publica el definitivo (MERRA-2). Se corrigen solos: se vuelven a bajar los últimos 135 días.
+- Sin negativos, sin días repetidos y sin huecos: solo faltan los dos últimos días, que es el atraso normal.
+- Usar los pluviómetros o MERGE en vez de la NASA movería hoy Corrientes 7 cm o menos y Clorinda 10 o menos a 30 días.
+
+### ¿Cuánto acierta la lluvia prevista?
+Error medio en mm contra lo que cayó, según la NASA. NOAA: 1.053 corridas de 2021 a 2026. Europeo: 516, de 2024 a 2026. El renglón "normal" es suponer lo típico del mes. Promedio de los 14 afluentes, mismos días para los tres servicios:
+
+| Días | NOAA | Europeo | Promedio de los dos | Correlación del promedio |
+|---|---|---|---|---|
+| 1 a 3 | 6,5 | 7,0 | **5,9** | 0,75 |
+| 4 a 7 | 10,2 | 10,9 | **9,5** | 0,67 |
+
+Contra lo normal del mes, solo la NOAA, todos sus días: 1 a 3, 6,1 contra 9,4; 4 a 7, 9,8 contra 11,5; **8 a 15, 21,7 contra 18,0: ahí es peor que lo normal**. Correlación 0,64, 0,51 y 0,24. El detalle de cada zona queda en `data/prob_lluvia.json` (`medido`). Donde menos acierta es en el alto Pilcomayo y el Bermejo; donde más, en Misiones e Iguazú.
+
+**Open-Meteo, el que muestra la página, no se pudo medir:** el 29/12 rechazó los pedidos por exceso (429). Se midieron los modelos que él mismo junta. Desde ahora se guarda una foto por día.
+
+### La chance de lluvia
+`scripts/medir_lluvia.py`. Una sola receta para todas las zonas: milímetros previstos y frecuencia histórica de la época. Cada temporada se prueba con la receta de las otras. Brier: más bajo es mejor.
+
+| Qué | Brier, historia sola | NOAA | Europeo | Promedio | Dijo y pasó (promedio) |
+|---|---|---|---|---|---|
+| 15 mm o más en 3 días | 0,181 | 0,107 | 0,100 | **0,095** | 3-2, 21-24, 49-48, 78-77, 96-93 |
+| 50 mm o más en 3 días | 0,038 | 0,030 | 0,030 | **0,030** | 1-1, 19-21, 48-46, 76-64 |
+| 15 mm o más en 7 días | 0,211 | 0,147 | 0,132 | **0,127** | 4-4, 21-24, 50-50, 79-77, 96-96 |
+| 50 mm o más en 7 días | 0,128 | 0,095 | 0,092 | **0,089** | 3-3, 20-20, 48-47, 77-74, 94-91 |
+
+- El Brier de la NOAA está medido con más temporadas: contra su propia historia (0,174; 0,036; 0,205; 0,121).
+- Prueba aparte: la receta aprendida con la NOAA hasta febrero de 2024, usada en el promedio desde entonces, da 0,095 a 3 días. No depende de haber mirado esos años.
+- "50 mm en 3 días" no se muestra donde casi nunca pasa y no le ganó a la historia (Pantanal, Paranaíba, Grande y otras).
+- Son cuatro temporadas del modelo europeo. "Llovió" es el promedio de la zona según la NASA: en un barrio puede llover más.
+- **¿Sirve que los servicios coincidan?** Poco. Entre NOAA y europeo, cuando coinciden aciertan poca, algo o mucha 85 % de las veces, y cuando no, 55 %. Pero si se espera lluvia, da casi igual: 54 y 51 %. Por eso la seguridad se dice con la chance y la diferencia solo se cuenta.
+
+### Qué lluvia suponer después del día 16
+Error de la altura a 30 días, en cm, sin mirar la temporada ni las vecinas (ni siquiera para la lluvia típica):
+
+| Qué se supone | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
+|---|---|---|---|---|---|
+| **Lo normal con o sin El Niño (la de hoy)** | 67,2 | 73,2 | 77,7 | 44,9 | 50,3 |
+| Lo normal de todos los años | 68,1 | 73,8 | 78,4 | 45,7 | 50,5 |
+| Los El Niño fuertes (1,4 o más) | 69,4 | 76,1 | 82,0 | 44,7 | 49,9 |
+| Mitad fuertes, mitad normal | 67,5 | 73,5 | 78,2 | 44,9 | 50,1 |
+| Estirar la racha de los últimos 60 días | 67,8 | 74,8 | 79,3 | 45,4 | 49,6 |
+| Saber la lluvia | 43,1 | 49,1 | 53,2 | 36,8 | 38,7 |
+
+- **Nada le gana de forma pareja: se deja la de hoy.** Copiar los El Niño fuertes fue mucho peor en 2023/24 (131 contra 76 cm en Corrientes).
+- Con pronósticos guardados para los días 1 a 15, el orden no cambia: Corrientes 53,2 la de hoy, 52,7 con lo normal, 57,0 con los fuertes.
+- Acercar la prevista a lo típico con el peso medido (0,66 el día 1, 0,27 el 8, 0,05 el 15) baja el error en Itatí (62 a 57 cm a 16 días) y lo sube en Corrientes (40 a 44) y Paso de la Patria (46 a 50). No se puso.
+- **Corrección:** la prueba publicada usa una lluvia típica que incluye la temporada examinada. Sacándola, el error a 30 días sube entre 0,3 y 1,7 cm. Es chico, pero la próxima medición tiene que hacerlo así.
+
+### Cuánto tarda la lluvia en verse en el río
+Respuesta del cambio diario del río a la lluvia de cada día anterior, 1981-2026; en Formosa desde 2006. Días en que ya llegó 10, 50 y 90 % de la suba:
+
+| Lluvia en | Llega a | 10 / 50 / 90 % | La página decía |
+|---|---|---|---|
+| Paraguay, de Asunción para arriba | Asunción | 1 / 6 / 12 | 1 a 5 |
+| | Clorinda | 1 / 7 / 13 | 1 a 5 |
+| | Formosa | 3 / 9 / 15 | 2 a 7 |
+| Paraguay, media y baja | Corrientes | 1 / 5 / 9 | 7 a 10 (supuesto) |
+| Iguazú | Corrientes | 5 / 7 / 9 | 3 a 7 |
+| | Paso de la Patria, Itatí | 4 / 6 / 9 y 8 | 3 a 7 y 3 a 5 |
+| Misiones y este de Paraguay | Corrientes | 1 / 4 / 7 | 3 a 6 |
+
+Separando 1981-2003 y 2004-2026 cambia 2 días o menos, salvo el comienzo en algún caso. En Posadas la altura la maneja la represa: el valor es orientativo.
+
+### Las cuentas que usan lluvia, rehechas aparte
+Con los datos del 29/12 y otro programa: lluvia de la temporada y de 7 días de los seis grupos, normales, puestos, lluvia de los 14 afluentes, humedad previa, m³/s por lluvia, y altura de Corrientes y Clorinda a 3, 7, 14, 16 y 30 días. **Todo dio igual** (a 30 días hasta 5 cm de diferencia, que es el suavizado de la curva). Se encontró y corrigió:
+- la zona "Río Paraguay" de Formosa, Clorinda y Asunción tenía un punto en el Tebicuary y otro al lado de Formosa: ahora hay una zona propia, `paraguay_norte`;
+- los tiempos de llegada de la tabla de arriba;
+- un día sin dato contaba como 0 mm en la lluvia de 3 y 5 días y en las sumas de la temporada.
+
+Si no cayera una gota en 16 días, a 30 días Corrientes estaría 105 cm más abajo que con la prevista. Usar la NOAA en vez de Open-Meteo los primeros 7 días la baja 12 cm; usar MET Noruega la sube 4.
+
+### Las fuentes, una por una
+| Fuente | Qué da | ¿Confiable? |
+|---|---|---|
+| Open-Meteo, prevista | mm por punto, 16 días. La que usa la página | **Con reparos:** sin medir. El 29/12 daba 70 mm a 3 días en Corrientes; MET Noruega 63, SMN 26 y NOAA 15. Limita los pedidos |
+| Open-Meteo, últimos 5 días | Lluvia pasada de un modelo | **Con reparos:** en Asunción, del 15 al 28/12, 67 mm; tres pluviómetros, 146 |
+| Open-Meteo, probabilidad de hoy | % por punto | **Con reparos:** no hay cómo probarla todavía |
+| NASA POWER | Lluvia diaria desde 1981. Atraso de 2 a 3 días | **Sí** para cuencas y semanas; **no** para un día y un lugar |
+| NOAA GFS (NOMADS) | mm, 16 días, recorte de 2 kB | **Sí** a 7 días |
+| MET Noruega | mm por punto, unos 9 días | **Sí** a 7 días. Pide identificarse con un contacto: hoy responde sin él, puede dejar de hacerlo |
+| SMN, pronóstico de 5 días | mm cada 3 horas en estaciones | **Con reparos:** es oficial y anda, pero no guarda los viejos y no se puede medir |
+| ONI (NOAA) | Índice de El Niño | **Sí,** con unos 50 días de atraso que la prueba respeta |
+| DMH Paraguay, estaciones automáticas | mm medidos por día | **Sí para controlar,** quitando estaciones trabadas. No separa "no llovió" de "no midió" |
+| CPTEC MERGE (Brasil) | Satélite más pluviómetros, mapa diario | **Sí para controlar.** Exige una librería pesada |
+
+Direcciones:
+- NOAA: `nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p50.pl` (GRIB2 simple; se lee en Python puro).
+- MET Noruega: `api.met.no/weatherapi/locationforecast/2.0/compact?lat=&lon=` (JSON; hasta 20 pedidos por segundo).
+- SMN: `ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d` (texto en ZIP).
+- DMH: `www.meteorologia.gov.py/precipitacion-automatica/data.php?fecha=AAAA-MM-DD` (JSON).
+- MERGE: `ftp.cptec.inpe.br/modelos/tempo/MERGE/GPM/DAILY/AAAA/MM/` (GRIB2).
+- Las muestras para las pruebas están en `tests/lluvia/`.
+
+Miradas y no usadas:
+- **INMET y CPTEC (previsión por ciudad) y DMH (pronóstico):** solo texto o un ícono, sin milímetros.
+- **ECMWF directo y WRF del SMN en Amazon:** archivos que exigen librerías pesadas. El europeo ya llega por MET Noruega.
+- **SIMEPAR:** no permite lectura automática (403). Hay que pedirles los datos. Las estaciones del instituto del agua de Paraná (IAT, 342 activas o no en la lista) sí salen por la ANA: `telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=&dataInicio=&dataFim=`.
+- **GruMA (UFSM):** certificado autofirmado y sin datos para leer; habría que escribirles.
+- **`ws.smn.gob.ar`** contestó 503 y **`www.smn.gob.ar`** 403.
 
 ## Lo que se probó y no se puso
 `python scripts/comparar_cuentas.py` repite las que se pueden cambiar con un parámetro (menos de un minuto). Las demás se probaron una vez, al hacer la cuenta.

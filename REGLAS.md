@@ -46,6 +46,19 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
+### La lluvia: cuánto creerle
+- **La que ya cayó** sale del satélite (NASA). Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
+- **La prevista** es buena a 3 días, regular a 7 y mala después del día 8: ahí erra más que suponer lo normal. Se usa igual en la cuenta del río hasta el día 16, porque probada con crecidas viejas ayuda más de lo que molesta.
+- **La comparamos con otros servicios** (`scripts/servicios_lluvia.py`): la NOAA de Estados Unidos, MET Noruega (que usa el modelo europeo) y el SMN argentino. Si no dicen lo mismo, se dice entre cuánto y cuánto. Coinciden si todos dan poca, algo o mucha, o si se llevan 15 mm o menos.
+- **La chance de lluvia** ("algo", "mucha", con los cortes de `lluvia_3_dias_mm`) sale del promedio de la NOAA y MET Noruega, a 3 y 7 días desde mañana. Se muestra solo donde acertó más que mirar cuántas veces llovió en esa época del año. Va de 5 en 5, entre 5 y 95: "5 %" quiere decir 5 o menos.
+- **No entra en la cuenta de la altura.** Es para leer mejor la lluvia, no para mover el río.
+- **Después del día 16** se supone lo que llueve normalmente en ese mes, con o sin El Niño según cómo estemos. Copiar la lluvia de los El Niño más fuertes erró más: no se usa.
+- **Un día sin dato no es un día seco.** Se completa con lo normal, o no se da el número.
+- **A cada ciudad, solo la lluvia que le llega.** La del Tebicuary entra al río más abajo de Formosa: no cuenta para Asunción, Clorinda ni Formosa.
+- **Cuánto tarda la lluvia en verse en el río** está medido con lluvias desde 1981: el primer día es cuando ya llegó una décima parte de la suba, y el último, cuando ya llegaron nueve.
+- **Todos los días se guarda lo que cada servicio preveía** (`data/lluvia_prevista_guardada.json`). Así vamos a poder medir a Open-Meteo, que es el que muestra la página y todavía no pudimos probar.
+- Si un servicio falla, se sigue con los otros y queda anotado en Fuentes.
+
 ### La frase de cada ciudad
 Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
 1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
@@ -193,18 +206,19 @@ Seguridad y claridad para el vecino:
 ```
 
 ## 5. Límites que hay que decir siempre
-- La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
+- La lluvia prevista acierta bien 3 días, regular hasta el 7, poco hasta el 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
 - En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 4 de cada 10 veces en Clorinda y 1 de cada 10 en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
-- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
+- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. La NASA marca en promedio 15 % menos que los pluviómetros de Paraguay.
 
 ## 6. Para cambiar algo
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
 3. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-4. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+4. `python scripts/medir_lluvia.py`, si cambian las zonas o los cortes de lluvia.
+5. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

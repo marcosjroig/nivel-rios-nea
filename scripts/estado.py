@@ -10,6 +10,7 @@ import frase
 import cuenca as cu
 import motor as m
 import porque
+import servicios_lluvia
 from certeza import MEDIDA, Certeza, redondo
 from reglas import REGLAS
 from textos import CIUDADES, aviso_fallas, explicar, lago, punto_alto, ya_baja
@@ -276,6 +277,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
+    base["rain_check"] = servicios_lluvia.revisar(ins, ahora)
     for t in base["tributaries"]:
         t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
@@ -314,7 +316,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     imp = cu.leer("impacto_afluentes.json")
     for c in ciudades:
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
-                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
+                    "rain": porque.lluvias(c, matriz, base["rain_check"]), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}

@@ -734,15 +734,15 @@
     ],
     "lag_by_city": {
      "corrientes": [
-      72,
-      144
+      24,
+      168
      ],
      "paso_patria": [
-      72,
+      24,
       144
      ],
      "itati": [
-      48,
+      24,
       120
      ],
      "posadas": [
@@ -781,20 +781,20 @@
     ],
     "lag_by_city": {
      "corrientes": [
-      72,
-      168
+      120,
+      216
      ],
      "paso_patria": [
-      72,
-      168
+      96,
+      216
      ],
      "itati": [
-      72,
-      120
+      96,
+      192
      ],
      "posadas": [
       24,
-      72
+      96
      ]
     }
    },
@@ -828,20 +828,55 @@
     ],
     "lag_by_city": {
      "corrientes": [
-      168,
-      240
+      24,
+      216
+     ]
+    }
+   },
+   {
+    "id": "paraguay_norte",
+    "name": "Cuenca Río Paraguay (de Asunción para arriba)",
+    "area_km2": 90000,
+    "runoff": [
+     0.05,
+     0.25
+    ],
+    "api_sat_mm": 180,
+    "base_days": 25,
+    "points": [
+     [
+      -22.3,
+      -56.8
      ],
+     [
+      -23.3,
+      -56.4
+     ],
+     [
+      -24.1,
+      -56.2
+     ],
+     [
+      -24.9,
+      -56.8
+     ],
+     [
+      -25.4,
+      -57.2
+     ]
+    ],
+    "lag_by_city": {
      "formosa": [
-      48,
-      168
+      72,
+      360
      ],
      "clorinda": [
       24,
-      120
+      312
      ],
      "asuncion": [
       24,
-      120
+      288
      ]
     }
    },
