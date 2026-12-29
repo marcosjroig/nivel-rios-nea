@@ -16,9 +16,9 @@
 | Tramo | Entradas | Margen (1 desvío histórico) |
 |---|---|---|
 | Entrada a Yacyretá | Itaipú y Andresito, 24 h antes | ±1.200 m³/s |
-| Corrientes | Yacyretá 72 h antes y Paraguay en Clorinda | ±880 a ±4.240 m³/s según la altura |
+| Corrientes | Yacyretá 72 h antes y Paraguay en Clorinda | ±880 a ±3.540 m³/s según la altura |
 
-**Límite conocido.** El 28/12/2026 el balance de Corrientes da −13.000 m³/s. Sobre 6,50 m el promedio histórico es −2.700 con desvío 4.240, así que esta diferencia es excepcional. Causas posibles: agua extendida en los bañados, flujo por fuera del cauce, o la curva de Clorinda, que salta de 6.946 a 9.312 m³/s entre el 14 y el 15/12 con solo 33 cm de suba. La página avisa que no cierra.
+**Por qué no cerraba.** Hasta el 29/12/2026 este balance daba −13.000 m³/s. Ninguno de los dos caudales estaba medido: el de Corrientes y el de Clorinda salen de una curva altura-caudal, y las dos fallan con el río tan alto. La explicación y la corrección están en "La contraprueba". Con la curva corregida, este balance simple da −5.600; el resto es la curva de Clorinda. El reparto de la página no usa Clorinda, sino Formosa, y cierra.
 
 ## Tiempos de viaje
 Correlación de los cambios diarios de caudal, 2000 a 2026, contra Corrientes:
@@ -33,7 +33,107 @@ Correlación de los cambios diarios de caudal, 2000 a 2026, contra Corrientes:
 La ventana de 7 a 10 días para la lluvia de la cuenca del Paraguay es un **supuesto**, no sale de esta calibración.
 
 ## Curva altura-caudal de Corrientes
-Pares que publica el INA, 2023 a 2026. A 8,27 m, cada 1.000 m³/s más suben unos 18 cm. Por encima de 8,27 m se extrapola. No incluye histéresis.
+Hasta 6,5 m, los pares que publica el INA (2023 a 2026). Más arriba, la suma de los ríos que llegan (ver "La contraprueba"). A 8,27 m, cada 1.000 m³/s más suben unos 9 cm; con la curva publicada daban 18, el doble. No entra en el pronóstico de altura: solo cambia el caudal que se muestra y los "cm que podría subir por la lluvia".
+
+## La contraprueba
+`scripts/contraprueba.py` hace la cuenta; `scripts/medir_contraprueba.py` la ajusta, la mide y escribe `data/contraprueba.json` (medio minuto). Todo error es de temporadas que la cuenta no vio, sin las dos vecinas. Los tiempos de viaje y los cortes de alarma sí se midieron con todos los años juntos.
+
+### Los 9.600 m³/s que sobraban
+| Dato del 28/12/2026 | ¿Medido? | Qué se encontró |
+|---|---|---|
+| Yacyretá, 34.200 | Sí, por la represa | **No hay motivo para dudar.** Escondiéndola, los vecinos dan 34.300 ± 2.600; del 24 al 27/12 también coinciden. La EBY había previsto 36.000 de entrada para el 27/12 y el INA cargó 36.100, pero es el mismo origen: no cuenta como prueba aparte. Además, a Corrientes no llega el agua de hoy sino la de 3 a 7 días antes: unos 37.100 |
+| Corrientes, 38.075 | No: sale de la altura | **Corta.** Pasa en todas las crecidas de más de 7 m. Lo más probable es que no cuente el agua que corre por el valle, fuera del cauce; no encontramos un documento que lo diga |
+| Paraguay en Clorinda, 13.496 | No: sale de la altura | **Probablemente alta.** La curva salta de 6.946 a 9.312 en un día, con 33 cm de suba. A la misma fecha Formosa, más abajo, da unos 9.400 |
+
+**Prueba de la curva de Corrientes.** Suma de los ríos (Yacyretá, o Posadas antes de la represa, más el Paraguay) menos el caudal según la altura, en m³/s:
+
+| Altura | Días (temporadas) | Curva publicada: error medio | La nuestra, sin ver esa temporada |
+|---|---|---|---|
+| 5 m (medio metro arriba y abajo) | 2.455 (44) | 1.481 | 1.364 |
+| 6 m (medio metro arriba y abajo) | 1.304 (38) | 1.329 | 1.172 |
+| 7 m (medio metro arriba y abajo) | 521 (21) | 2.059 | 1.590 |
+| 8 m (medio metro arriba y abajo) | 198 (7) | 3.395 | 1.880 |
+| 9 m (medio metro arriba y abajo) | 39 (3) | 8.293 | 2.733 |
+
+La suma de los ríos es también lo que se usó para ajustar la nuestra (en otras temporadas); lo único de afuera es un dato publicado. El 23/6/1983, con 8,97 m, un trabajo del CONICET da 58.000 m³/s (lo leímos en un buscador, no en el original). La curva publicada da 45.450; la nuestra, sin ver 1983, 53.200; la suma de los ríos, 56.100.
+
+Con la misma altura, un río que sube lleva más agua que uno que baja: a 7 m, unos 3.800 m³/s más por cada metro subido en 3 días. Está en la cuenta.
+
+**El 28/12, con cuentas que no vieron esta crecida:** por la altura, 45.500; por los ríos, 37.100 + 8.500 = 45.600. Cierra. Que dé casi exacto es en parte suerte: el margen es de ±2.300.
+
+### Cuánto pone cada río
+- **Paraguay** = 1,06 × caudal de Formosa + 432 − 578 por cada metro de Corrientes sobre 5 m. El último término es el freno (remanso) del Paraná. Lo que se suma después de Formosa son el Tebicuary y el Bermejo.
+- **Paraná** = lo que soltó Yacyretá, con el viaje medido.
+- Las tres medidas (altura, Paraná y Paraguay) no cierran nunca exactas. La diferencia se reparte según cuánto suele errar cada una.
+- **Margen.** Se comparó con los caudales que Recursos Hídricos calcula en Itatí y Puerto Bermejo. La página no los lee, porque llegan con meses de atraso; Puerto Bermejo sí se usó, junto con el balance, para ajustar el Paraguay. En temporadas no vistas, 77 a 81 % quedó adentro:
+
+| Con Corrientes sobre 5,5 m | Margen (8 de cada 10) | Error medio | Días |
+|---|---|---|---|
+| Total | ±5,0 % | — | 633 |
+| Paraná | ±7,9 % | 1.310 m³/s | 965 |
+| Paraguay | ±21 % | 890 m³/s | 644 |
+
+Sobre 7 m el Paraná da 1.800 m³/s más que Itatí en promedio. No sabemos cuál de los dos se corre: el margen lo cubre.
+
+**Días de viaje medidos hasta Corrientes** (cambios diarios de caudal; cada día pesa lo que se midió):
+
+| Desde | Río bajo (menos de 5,5 m) | Río alto |
+|---|---|---|
+| Yacyretá | 2 a 5, sobre todo 3 | 3 a 7, sobre todo 4 |
+| Itaipú | 3 a 8, sobre todo 3 a 5 | 4 a 8, sobre todo 5 a 7 |
+| Iguazú (Salto Caxias) | 3 a 8, sobre todo 5 | 4 a 8, sobre todo 5 y 6 |
+| Paraguay | difuso | difuso, 0 a 5 |
+
+**El cambio en 7 días.** Por la altura y por los ríos da distinto en 5,2 % del caudal o menos, 8 de cada 10 veces. Si el cambio total es menor, no se dice quién lo causó.
+
+### Deducir un dato que falta
+Se esconde todo lo que publicó la represa y se compara. Error medio en m³/s:
+
+| Yacyretá escondida | Más de 20.000 m³/s (710 días) | Más de 28.000 (131) | Esta crecida (88) |
+|---|---|---|---|
+| Itaipú, Iguazú y alturas de Itá Ibaté e Itatí hasta 2 días después | 660 (2,6 %) | 1.073 | 1.176 |
+| Lo mismo, con las alturas del día | 1.147 (4,7 %) | 1.547 | 1.519 |
+| Solo Corrientes menos el Paraguay, al revés | 1.260 (5,0 %) | 2.003 | 1.274 |
+| Solo Itaipú e Iguazú | 1.797 (7,4 %) | 2.125 | 1.924 |
+| Repetir el dato de ayer | 998 | 1.411 | 1.027 |
+| Repetir el de hace 3 días | 2.657 | 3.893 | 2.547 |
+| Repetir el de hace 7 días | 4.711 | 7.421 | 4.920 |
+
+| Itaipú escondida | Más de 18.000 m³/s (347 días) | Más de 24.000 (33) | Esta crecida (88) |
+|---|---|---|---|
+| Altura de Puerto Iguazú, Iguazú y Yacyretá después | 1.039 (5,0 %) | 1.040 | 1.092 |
+| Solo Puerto Iguazú e Iguazú | 1.143 | 1.215 | 1.059 |
+| Repetir el dato de ayer / de hace 3 / de hace 7 días | 790 / 1.765 / 3.204 | 855 / 2.096 / 5.079 | 1.151 / 2.105 / 3.513 |
+
+- **Si falta un solo día, repetir el de ayer yerra parecido o menos.** Deducir gana cuando el dato falta varios días o está mal hace rato.
+- Con Yacyretá escondida en toda la crecida, el Paraná del reparto erra 623 m³/s con Corrientes sobre 5,5 m (580 días) y 878 sobre 7 m (105 días): 2,5 y 2,7 %.
+
+### Dudar de lo publicado
+"No cierra" exige que **dos testigos que no comparten datos** digan lo mismo: para Yacyretá, lo que largaron Itaipú y el Iguazú, y las alturas de Itá Ibaté e Itatí. Cada corte es la diferencia que un testigo solo supera 1 de cada 20 días.
+
+| | Yacyretá | Itaipú |
+|---|---|---|
+| Cortes de los dos testigos | 20 % y 21 % | 19 % y 24 % |
+| Falsas alarmas, todos los días | 1,1 % | 1,1 % |
+| Falsas alarmas en crecida | 1,2 % | 0,3 % |
+| En esta crecida, desde octubre | 1 de 88 | 1 de 87 |
+| Ve un dato con una cifra de menos | 100 % | 100 % |
+| Ve un 30 % de menos, en crecida | 78 % | 69 % |
+| Ve un 30 % de más, en crecida | 82 % | 85 % |
+| Ve un 15 % de menos, en crecida | 3 % | 3 % |
+| Ve un número congelado hace 5 días, si ya está más de 20 % corrido | 80 % | 84 % |
+
+- Un error de 15 % no se ve: bajar el corte traería muchas falsas alarmas.
+- Yacyretá repite el mismo número 3 días seguidos en 2,7 % de los días con el río quieto de verdad. Por eso repetir solo no alcanza: además tienen que haberse movido los vecinos (12 a 14 %).
+- **Al Iguazú le falta un segundo testigo.** La altura de Puerto Iguazú sigue más a Itaipú. Solo se avisa si falta o es imposible, y se deduce con Andresito (error de 15 %).
+- El Paraguay no se vigila: si falta Formosa se usa Clorinda, con el margen 1,5 veces más ancho (ese 1,5 es un supuesto).
+- Yacyretá no publicó 32 de los 678 días con Corrientes sobre 5,5 m desde 2000. Itaipú, 1.
+
+### Revisión de las cuentas viejas
+- **Afluentes.** El Tebicuary y el Bermejo ya no figuran en Formosa, Clorinda ni Asunción: desembocan más abajo. Los datos lo confirman, porque el Paraguay en su desembocadura lleva más agua que en Formosa.
+- **Queda uno por corregir:** la región de lluvia "Cuenca Río Paraguay" (`calibracion.json`) tiene un punto en el Tebicuary (26,6° S) y se muestra también en esas tres ciudades. Es solo la lluvia de 3 días; no entra en el pronóstico.
+- **Viajes que eran supuestos y se midieron:** a Itatí, 2 a 3 días desde Yacyretá, 3 a 4 desde Itaipú y 4 a 5 desde el Iguazú; a Paso de la Patria, 3 a 4 y 4 a 5. Coinciden con los que se usaban.
+- **Con el río alto tardan más** que lo que dice la página (3 a 4 desde Yacyretá, 3 a 6 desde Itaipú): el pico es de 4 a 5 y de 5, y sigue llegando hasta el día 7 u 8.
 
 ## La cuenta del pronóstico
 Una por ciudad, en `scripts/lluvia.py`. Se ajusta con `scripts/calibrar_lluvia.py` y queda en `data/modelo_lluvia.json`.
@@ -315,7 +415,7 @@ Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar
 - **Escalas viejas:** la diferencia media entre puertos vecinos cambia entre −0,29 y +0,34 m a lo largo de los años, sin escalones. No hay señal de que se haya movido un cero, pero no lo confirmó ningún organismo.
 - Hay lecturas en 86 a 100 % de los días de cada lustro. En Itá Ibaté, 73 % entre 2015 y 2019.
 - El INA publicó el 29/12/2026 la lectura del 28: el atraso que supone la prueba es el real.
-- La curva altura-caudal y los márgenes del balance (`calibracion.json`) se ajustaron antes y no tienen un script que los repita. No entran en el pronóstico de altura.
+- La curva altura-caudal hasta 6,5 m y los márgenes del balance simple (`calibracion.json`) se ajustaron antes y no tienen un script que los repita. Más arriba salen de `medir_contraprueba.py`. No entran en el pronóstico de altura.
 
 ## Otras ciudades
 **Posadas.** Sin pronóstico propio: está sobre el lago de Yacyretá y su altura no muestra relación con el caudal de Itaipú (correlación menor a 0,06). Se muestra la altura de hoy, con un margen de 21 cm a 7 días y 33 a 30, que es cuánto se movió el lago otras veces. En los últimos 60 días acertó 52 a 64 %: se muestra ese número.

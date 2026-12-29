@@ -320,6 +320,96 @@
     "why_compare"
    ],
    "properties": {
+    "balance": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "date",
+      "total",
+      "paraguay",
+      "parana",
+      "parts",
+      "change",
+      "closes",
+      "gap_m3s",
+      "doubtful",
+      "text",
+      "change_text",
+      "detail"
+     ],
+     "properties": {
+      "total": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s"
+       ]
+      },
+      "paraguay": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s",
+        "pct",
+        "pct_range"
+       ]
+      },
+      "parana": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s",
+        "pct",
+        "pct_range"
+       ]
+      },
+      "parts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "m3s",
+         "margin_m3s",
+         "days",
+         "deduced"
+        ]
+       }
+      },
+      "doubtful": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "date",
+         "reason",
+         "published_m3s",
+         "deduced_m3s",
+         "margin_m3s",
+         "text"
+        ],
+        "properties": {
+         "reason": {
+          "enum": [
+           "falta",
+           "absurdo",
+           "repetido",
+           "no_cierra"
+          ]
+         }
+        }
+       }
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
     "tributaries": {
      "type": "array",
      "minItems": 10,

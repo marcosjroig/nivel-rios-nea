@@ -35,6 +35,22 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 11. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
 12. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 
+### La contraprueba
+Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el agua? Sirve también para pescar un dato malo. Los números están en `data/contraprueba.json` y la medición en [docs/METODO.md](docs/METODO.md).
+1. **Cuánta agua pasa por Corrientes no se mide todos los días:** se calcula con la altura. La curva publicada se queda corta sobre 6,5 m; ahí usamos la suma de los ríos.
+2. **Se reparte** entre el Paraguay y el Paraná, y dentro del Paraná entre Itaipú, el Iguazú y el resto. Se usa el agua que salió de cada lugar hace los días que tarda en llegar, no la de hoy: con el río alto, 3 a 7 días desde Yacyretá y 4 a 8 desde Itaipú.
+3. **Todo va con su margen:** 8 de cada 10 veces cayó ahí adentro. En crecida, el total ±5 %, el Paraná ±8 % y el Paraguay ±21 %. Si los ríos y la altura no cierran, el margen se abre y se dice.
+4. **El Paraguay se toma de Formosa,** no de Clorinda, que con el río alto da de más.
+5. **Quién lo hizo subir** se dice solo si en 7 días el agua cambió más de 5 % (`change_margin_rel`). Si no, "cambió poco".
+6. **Un dato es "dudoso"** por uno de cuatro motivos:
+   - **Falta.** Itaipú y el Iguazú publican un día más tarde: eso no es faltar.
+   - **Es imposible** para ese río.
+   - **No cierra:** se aparta 20 % o más de lo que dicen dos testigos distintos, uno de río arriba y otro de río abajo, los dos para el mismo lado.
+   - **Está repetido:** el mismo número 3 días o más, mientras los vecinos se movieron 12 a 14 %.
+7. **Hacen falta dos testigos.** Con uno solo no se sabe quién está mal, y no se le echa la culpa a nadie. Falsa alarma: 1 de cada 100 días. Un error chico, de 15 %, no se ve.
+8. **El dato que falta se deduce** con los ríos vecinos y lleva siempre "deducido, no medido" y su margen. Si no alcanza, se dice.
+9. No cambia el pronóstico de altura. Si la contraprueba falla, la página sigue sin ese bloque.
+
 ### Cuánto acierta: el porcentaje
 1. **"80 % seguro" quiere decir una sola cosa:** al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra. No es una opinión ni un puntaje.
 2. **Se muestra el número más bajo** entre tres: todos los años, los días con el Paraguay alto y esta crecida. Así es verdad también ahora.
@@ -215,7 +231,8 @@ Seguridad y claridad para el vecino:
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
-3. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-4. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+3. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
+4. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+5. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.
