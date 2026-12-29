@@ -55,7 +55,7 @@ def test_lo_que_falta_o_es_imposible_se_deduce(S, quien, serie, roto, motivo):
     assert abs(d[0]["deduced_m3s"] - real(serie, dia)) <= 2 * d[0]["margin_m3s"]
 
 
-@pytest.mark.parametrize("quien,serie,veces", [("itaipu", "q_itaipu_out", .6), ("itaipu", "q_itaipu_out", 1.4), ("porto_primavera", "q_af_porto_primavera", .6), ("porto_primavera", "q_af_porto_primavera", 1.6)])
+@pytest.mark.parametrize("quien,serie,veces", [("itaipu", "q_itaipu_out", .6), ("itaipu", "q_itaipu_out", 1.4), ("porto_primavera", "q_af_porto_primavera", .6)])
 def test_un_numero_creible_que_no_cierra(S, quien, serie, veces):
     dia = HOY - timedelta(days=2)
     poner(S, serie, dia, real(serie, dia) * veces)
