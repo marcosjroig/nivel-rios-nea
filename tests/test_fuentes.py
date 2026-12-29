@@ -181,3 +181,33 @@ def test_el_respaldo_sigue_mientras_la_de_siempre_no_vuelve():
     fb.elegir(ins, "q_yacyreta_in", AHORA)
     ins["respaldos"]["q_yacyreta_in"]["points"].append(["2026-12-30", 31000])
     assert fb.elegir(ins, "q_yacyreta_in", AHORA)["used"] == "eby" and ins["series"]["q_yacyreta_in"]["points"][-1][1] == 31000
+
+
+CAB = "id_postofluv;nom_postofluviometrico;val_latitude;val_longitude;nom_rio;nom_bacia;din_medicao;val_vazaomedia;val_vazaomediaincr"
+
+
+def test_rios_entre_porto_primavera_e_itaipu():
+    """Formato y números reales del 27/12/2026. El archivo viene desordenado."""
+    f = [CAB, "64693000;NOVO PORTO TAQUARA;-23.1981;-53.3042;RIO IVAI  ;BACIA DO RIO PARANA ;2026-12-27;1714.26;0.0", "64693000;X;0;0;R;B;2026-12-26;1700;0", "64831000;X;0;0;R;B;2026-12-27;1137.4;0", "64831000;X;0;0;R;B;2026-12-25;;0", "1;X;0;0;R;B;2026-12-27;9;0"]
+    r = fu.parse_postos("\n".join(f))
+    assert r == {"q_ivai": [["2026-12-26", 1700], ["2026-12-27", 1714]], "q_piquiri": [["2026-12-27", 1137]], "q_af_ivai_piquiri": [["2026-12-27", 2851]]}
+    with pytest.raises(ValueError):
+        fu.parse_postos(CAB)
+
+
+def test_el_cambio_de_anio_no_corta_los_datos_de_brasil(monkeypatch):
+    from datetime import date
+    viejo, nuevo = f"{CAB}\n64693000;X;0;0;R;B;2026-12-31;100;0\n", f"{CAB}\n64693000;X;0;0;R;B;2027-01-01;110;0\n"
+    for hay, quedan in (({"2026": viejo}, 1), ({"2026": viejo, "2027": nuevo}, 2), ({"2027": nuevo}, 1)):
+        def bajar(url, hay=hay, **k):
+            y = url[-8:-4]
+            if y not in hay:
+                raise RuntimeError("404")
+            return hay[y].encode()
+        monkeypatch.setattr(fu, "bajar", bajar)
+        monkeypatch.setattr(fu, "_ons", {})
+        assert len(fu.parse_postos(fu._ons_anual(fu.POSTOS, date(2027, 1, 1))[1])["q_ivai"]) == quedan
+    with pytest.raises(RuntimeError):
+        monkeypatch.setattr(fu, "bajar", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("sin red")))
+        monkeypatch.setattr(fu, "_ons", {})
+        fu._ons_anual(fu.POSTOS, date(2027, 1, 1))

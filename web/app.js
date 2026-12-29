@@ -16,7 +16,7 @@
   const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre la marca de evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
   const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Puede salir agua por las alcantarillas", reflujo_con_lluvia: "Puede salir agua por las alcantarillas, más si llueve", sin_dato: "Desagües: sin dato" };
   const TEND = { sube: "▲", baja: "▼", estable: "＝" };
-  const QUIEN = { noaa: "Dicho por la NOAA", municipio: "Dicho por el Municipio", prefectura: "Dicho por Prefectura" };
+  const QUIEN = { noaa: "Dicho por la NOAA", municipio: "Dicho por el Municipio", prefectura: "Dicho por Prefectura", eby: "Dicho por Yacyretá" };
   const badge = (k, fuente = "") => `<span class="b ${esc(k)}">${esc(QUIEN[fuente] || KIND[k] || k)}</span>`;
   // Se vuelve a mirar en el navegador: una página abierta puede quedar vieja
   const viejo = (n) => n.stale || horas(n.provenance[0]?.observed_at) > E.headline.ttl_h;
@@ -466,7 +466,7 @@
     if (ig.main.flow_m3s != null && af.some((x) => x.id === "iguazu") && !ids.includes("iguazu")) ids.push("iguazu"); // el Iguazú va una sola vez
     const VA = { sube: ["más", "▲", "más"], baja: ["menos", "▼", "menos"], estable: ["igual", "＝", "igual"] }, DE = { más: "sube", menos: "baja", igual: "estable" };
     const vieja = (at) => (at && horas(at) > E.headline.ttl_h ? ` <small class="vj">viejo (${dia(at)})</small>` : "");
-    const bal = E.basin.balance, dudoso = Object.fromEntries((bal?.doubtful || []).map((d) => [d.id, d.reason === "falta" ? `falta el del ${dia(d.date)}` : "dudoso"]));
+    const bal = E.basin.balance, dudoso = Object.fromEntries((bal?.doubtful || []).map((d) => [d.id, d.reason === "falta" ? `falta ${dia(d.date)}` : "dudoso"]));
     const nodos = ids.map((id) => { const x = nodo(id), py = id === "clorinda", q = py ? null : x.main.flow_m3s, igu = id === "iguazu", dam = x.type === "dam";
       // El caudal del Paraguay es el mismo del reparto: el que se publica para Clorinda da de más con el río alto (REGLAS.md, "La contraprueba")
       if (py && bal && ["corrientes", "paso_patria"].includes(c.id)) {

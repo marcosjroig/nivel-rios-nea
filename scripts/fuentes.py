@@ -265,16 +265,62 @@ def parse_ons(texto, embalse="ITAIPU", ultimos=45):
     return {k: [list(x) for x in sorted(v.items())][-ultimos:] for k, v in out.items() if v}
 
 
-# Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná
-ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS"}
+# Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná.
+# Porto Primavera es del Paraná mismo, la última antes de Itaipú: ya trae adentro el Paranaíba, el Grande y el Tietê, y no se suma con ellos
+ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS", "porto_primavera": "PORTO PRIMAVERA"}
 _ons = {}
 
 
 def _ons_texto():
-    url = ONS.format(y=datetime.now(ART).year)
+    return _ons_anual(ONS, datetime.now(ART).date())
+
+
+def _ons_anual(plantilla, hoy):
+    """(dirección, texto) del archivo del año. Hasta febrero suma el del año anterior: el 1/1 el nuevo todavía no existe o trae un solo día."""
+    url, otra = (plantilla.format(y=hoy.year - n) for n in (0, 1))
     if url not in _ons:
-        _ons[url] = bajar(url, timeout=180).decode("utf-8", "replace")
+        partes, error = [], None
+        for u in ([otra, url] if hoy.month <= 2 else [url]):
+            try:
+                partes.append(bajar(u, timeout=180).decode("utf-8", "replace").lstrip("\ufeff").strip())
+            except RuntimeError as e:
+                error = e
+        if not partes:
+            raise error
+        cab = partes[0].split("\n", 1)[0].strip()
+        if any(p.split("\n", 1)[0].strip() != cab for p in partes):
+            partes = partes[-1:]  # cambió el formato de un año a otro: vale el último
+        _ons[url] = "\n".join([partes[0], *(p.split("\n", 1)[1] for p in partes[1:] if "\n" in p)])
     return url, _ons[url]
+
+
+POSTOS = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_{y}.csv"
+# Ríos medidos entre Porto Primavera e Itaipú: código -> serie
+ONS_POSTOS = {"64693000": "q_ivai", "64831000": "q_piquiri", "64617000": "q_ivinhema", "64715001": "q_amambai", "64725000": "q_iguatemi"}
+
+
+def parse_postos(texto, ultimos=45):
+    """Caudal medio por día de esos ríos, y la suma Ivaí + Piquirí los días en que están los dos. {serie: puntos}. El archivo no viene en orden."""
+    filas = texto.lstrip("\ufeff").splitlines()
+    cab = [c.strip().lower() for c in filas[0].split(";")]
+    c, f, q = (cab.index(x) for x in ("id_postofluv", "din_medicao", "val_vazaomedia"))
+    out = {}
+    for linea in filas[1:]:
+        p = linea.split(";")
+        k = ONS_POSTOS.get(p[c].strip())
+        if k and len(p) == len(cab) and p[q].strip() and 0 < float(p[q]) <= 20000:
+            out.setdefault(k, {})[p[f].strip()[:10]] = round(float(p[q]))
+    if not out:
+        raise ValueError("la ONS no trae los ríos entre Porto Primavera e Itaipú")
+    a, b = out.get("q_ivai", {}), out.get("q_piquiri", {})
+    if a.keys() & b.keys():
+        out["q_af_ivai_piquiri"] = {d: a[d] + b[d] for d in a.keys() & b.keys()}
+    return {k: [list(x) for x in sorted(v.items())][-ultimos:] for k, v in out.items()}
+
+
+def ons_postos():
+    url, txt = _ons_anual(POSTOS, datetime.now(ART).date())
+    return {k: {"unit": "m3/s", "points": v, "source": "ons", "url": url} for k, v in parse_postos(txt).items()}
 
 
 def ons_afluentes():

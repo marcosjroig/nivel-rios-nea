@@ -38,7 +38,7 @@ FUENTES = {
 }
 
 # Dónde se mide cada afluente (fuentes.ONS_AFLUENTES y ANA_ESTACIONES): no es el mismo punto que mide el INA
-MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho"}
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho", "ivai_piquiri": "sus últimos puestos"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 

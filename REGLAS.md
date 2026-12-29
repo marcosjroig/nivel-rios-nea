@@ -5,7 +5,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ## 1. Qué se mira, en este orden
 1. **El río hoy:** altura en cada ciudad y cuánto cambió en 1, 3 y 7 días. Fuente: INA.
 2. **Lo que viene de arriba:** caudal de Yacyretá, Itaipú, Iguazú y Paraguay, y los días que tarda en llegar.
-3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS), y el del Alto Paraguay en Porto Murtinho (ANA). Los demás afluentes del Paraguay no tienen caudal oficial al día: ahí solo se usa la lluvia, y se dice.
+3. **El afluente del afluente:** 14 cuencas (`data/subcuencas.json`). De cada una: lluvia que cayó, lluvia normal para la fecha y lluvia prevista. Del lado de Brasil también el caudal diario de los ríos (ONS), con el Ivaí y el Piquirí medidos en sus últimos puestos, y el del Alto Paraguay en Porto Murtinho (ANA). Los demás afluentes del Paraguay no tienen caudal oficial al día: ahí solo se usa la lluvia, y se dice.
 4. **La historia:** 78 crecidas desde 1970 y la lluvia diaria desde 1981.
 5. **El Niño:** índice ONI de NOAA. Se compara la lluvia, la altura el mismo día del año y lo que hizo el río después, contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 6. **Noticias:** solo dan contexto o un dato que ninguna fuente oficial tiene. Nunca cambian un cálculo.

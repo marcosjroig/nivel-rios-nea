@@ -110,6 +110,7 @@ def actualizar(ins, cal, ahora):
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))
     intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal de los afluentes de Brasil",
              lambda: ult(*("q_af_" + k for k in fu.ONS_AFLUENTES)))
+    intentar("ONS ríos hasta Itaipú", fu.ons_postos, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal del Ivaí y el Piquirí", lambda: ult("q_af_ivai_piquiri"))
     intentar("ANA Porto Murtinho", lambda: fu.ana("q_af_pantanal"), serie("q_af_pantanal"), ["q_af_pantanal"], "ANA", NOMBRES["q_af_pantanal"], lambda: ult("q_af_pantanal"))
     otras = ins.setdefault("respaldos", {})
 
