@@ -3,7 +3,7 @@
   "h_corrientes": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26261&timestart=2026-11-14&timeend=2026-12-31",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/19?timestart=2026-11-14&timeend=2026-12-31",
    "points": [
     [
      "2026-11-14",
@@ -184,14 +184,18 @@
     [
      "2026-12-28",
      8.27
+    ],
+    [
+     "2026-12-29",
+     8.31
     ]
    ],
-   "captured_at": "2026-12-29T19:09-03:00"
+   "captured_at": "2026-12-29T19:40-03:00"
   },
   "h_formosa": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26299&timestart=2026-11-14&timeend=2026-12-31",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/57?timestart=2026-11-14&timeend=2026-12-31",
    "points": [
     [
      "2026-11-14",
@@ -294,6 +298,10 @@
      6.33
     ],
     [
+     "2026-12-08T12:00-03:00",
+     6.33
+    ],
+    [
      "2026-12-09",
      6.46
     ],
@@ -372,14 +380,18 @@
     [
      "2026-12-28",
      10.4
+    ],
+    [
+     "2026-12-29",
+     10.55
     ]
    ],
-   "captured_at": "2026-12-29T19:09-03:00"
+   "captured_at": "2026-12-29T19:40-03:00"
   },
   "h_clorinda": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26297&timestart=2026-11-14&timeend=2026-12-31",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/55?timestart=2026-11-14&timeend=2026-12-31",
    "points": [
     [
      "2026-11-14",
@@ -479,7 +491,11 @@
     ],
     [
      "2026-12-08",
-     6.06
+     6.05
+    ],
+    [
+     "2026-12-08T12:00-03:00",
+     6.07
     ],
     [
      "2026-12-09",
@@ -560,15 +576,71 @@
     [
      "2026-12-28",
      9.57
+    ],
+    [
+     "2026-12-29",
+     9.64
     ]
    ],
-   "captured_at": "2026-12-29T19:09-03:00"
+   "captured_at": "2026-12-29T19:40-03:00"
   },
   "h_posadas": {
    "unit": "m",
-   "source": "dmh",
-   "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086297",
+   "source": "ina_a5",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/14?timestart=2026-11-14&timeend=2026-12-31",
    "points": [
+    [
+     "2026-11-14",
+     10.13
+    ],
+    [
+     "2026-11-15",
+     10.21
+    ],
+    [
+     "2026-11-16",
+     10.22
+    ],
+    [
+     "2026-11-17",
+     10.24
+    ],
+    [
+     "2026-11-18",
+     10.24
+    ],
+    [
+     "2026-11-19",
+     10.22
+    ],
+    [
+     "2026-11-20",
+     10.24
+    ],
+    [
+     "2026-11-21",
+     10.22
+    ],
+    [
+     "2026-11-22",
+     10.2
+    ],
+    [
+     "2026-11-23",
+     10.2
+    ],
+    [
+     "2026-11-24",
+     10.3
+    ],
+    [
+     "2026-11-25",
+     10.37
+    ],
+    [
+     "2026-11-26",
+     10.45
+    ],
     [
      "2026-11-27",
      10.33
@@ -598,8 +670,20 @@
      10.28
     ],
     [
+     "2026-12-04",
+     10.21
+    ],
+    [
      "2026-12-05",
      10.2
+    ],
+    [
+     "2026-12-06",
+     10.23
+    ],
+    [
+     "2026-12-07",
+     10.25
     ],
     [
      "2026-12-08",
@@ -627,7 +711,7 @@
     ],
     [
      "2026-12-14",
-     9.86
+     9.88
     ],
     [
      "2026-12-15",
@@ -647,11 +731,11 @@
     ],
     [
      "2026-12-19",
-     9.8
+     9.74
     ],
     [
      "2026-12-20",
-     9.74
+     9.76
     ],
     [
      "2026-12-21",
@@ -671,11 +755,11 @@
     ],
     [
      "2026-12-25",
-     10.26
+     10.29
     ],
     [
      "2026-12-26",
-     10.28
+     10.25
     ],
     [
      "2026-12-27",
@@ -690,7 +774,7 @@
      10.22
     ]
    ],
-   "captured_at": "2026-12-29T19:09-03:00"
+   "captured_at": "2026-12-29T19:40-03:00"
   },
   "q_yacyreta_out": {
    "unit": "m3/s",
@@ -3579,7 +3663,7 @@
   "h_itaibate": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26258&timestart=2026-11-14&timeend=2026-12-31",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/16?timestart=2026-11-14&timeend=2026-12-31",
    "points": [
     [
      "2026-11-14",
@@ -3760,9 +3844,13 @@
     [
      "2026-12-28",
      7.02
+    ],
+    [
+     "2026-12-29",
+     7.02
     ]
    ],
-   "captured_at": "2026-12-29T19:09-03:00"
+   "captured_at": "2026-12-29T19:40-03:00"
   },
   "h_concepcion": {
    "unit": "m",

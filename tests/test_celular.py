@@ -162,3 +162,9 @@ def test_el_origen_de_cada_altura_sale_del_dato():
 
 def test_las_tablas_anchas_avisan_que_siguen():
     assert HTML.count('<div class="scroll"') == len(re.findall(r'nota sigue"[^>]*>[^<]+</p><div class="scroll"', HTML)) == 5
+
+
+def test_la_lluvia_dice_poca_media_o_fuerte_con_su_color():
+    assert '"fuerte" : v >= LLUVIA_ALGO ? "media" : "poca"' in JS and "Algo:" not in JS and '"algo"' not in JS
+    css = (RAIZ / "web/estilo.css").read_text("utf-8")
+    assert all(f".llu .{c} u{{background:" in css for c in ("poca", "media", "fuerte"))

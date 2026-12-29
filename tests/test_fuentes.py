@@ -123,7 +123,7 @@ def test_corrida_completa_con_red_simulada(monkeypatch):
         elif "/obs/puntual/series?" in url:
             r = {"features": [{"properties": {"nombre": "Puerto Iguazú", "id": 9, "proc_id": 1}}]}
         elif "/obs/puntual/series/" in url:
-            n = {"17": "Itatí", "18": "Paso de la Patria", "9": "Puerto Iguazú"}[url.split("/series/")[1].split("?")[0]]
+            n = {"17": "Itatí", "18": "Paso de la Patria", "9": "Puerto Iguazú", "19": "Corrientes", "57": "Puerto Formosa", "55": "Puerto Pilcomayo", "14": "Posadas", "16": "Itá Ibaté"}[url.split("/series/")[1].split("?")[0]]
             r = {"estacion": {"nombre": n, "nivel_alerta": 6.5, "nivel_evacuacion": 7.0, "cero_ign": 40.0},
                  "observaciones": [{"timestart": "2026-12-29T03:00:00.000Z", "valor": 9.0}]}
         else:
@@ -135,7 +135,17 @@ def test_corrida_completa_con_red_simulada(monkeypatch):
     assert all(r["ok"] for r in reg if r["name"].startswith("INA ") and r["name"] not in ("INA pronóstico", "INA reporte")), reg
     e = construir(ins, cal, AHORA, "parcial", reg)
     fb.validar(e)
-    assert e["headline"]["level_m"] == 8.0 and ins["meta"]["itati"]["evac_m"] == 7.0
+    assert e["headline"]["level_m"] == 9.0 and ins["meta"]["itati"]["evac_m"] == 7.0  # 9 es la escala; 8, la media diaria
+
+
+def test_si_la_escala_no_responde_queda_la_media_diaria(monkeypatch):
+    def falla(k):
+        raise RuntimeError("sin respuesta")
+    monkeypatch.setattr(fu, "ina_estacion", falla)
+    monkeypatch.setattr(fu, "ina_diaria", lambda k: {"points": [["2026-12-28", 8.27]]})
+    assert fu.ina_altura("h_corrientes")["points"][-1][1] == 8.27
+    with pytest.raises(RuntimeError):
+        fu.ina_altura("h_itati")  # no tiene media diaria
 
 
 # ---------------------------------------------------------------- Yacyretá (EBY), ANA de Brasil y dos fuentes del mismo dato

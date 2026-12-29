@@ -100,13 +100,14 @@ def actualizar(ins, cal, ahora):
             ins["series"][k] = {**unir(v if v and v["source"] == r["source"] else None, r), "captured_at": sello}
         return f
 
-    for k in fu.INA_DIARIAS:
-        intentar(f"INA {k}", lambda k=k: fu.ina_diaria(k), serie(k), [k], "INA", NOMBRES[k], lambda k=k: ult(k))
     for k in fu.INA_ESTACIONES:
         def ok(r, k=k):
             serie(k)(r)
-            ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
-        intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
+            if k in ("h_itati", "h_paso_patria", "h_iguazu"):  # las otras marcas están en calibracion.json
+                ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
+        intentar(f"INA {k}", lambda k=k: fu.ina_altura(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
+    for k in [k for k in fu.INA_DIARIAS if k not in fu.INA_ESTACIONES]:
+        intentar(f"INA {k}", lambda k=k: fu.ina_diaria(k), serie(k), [k], "INA", NOMBRES[k], lambda k=k: ult(k))
     for p, (_, nombre, *_) in fu.DMH_PUERTOS.items():
         intentar(f"DMH {nombre}", lambda p=p: fu.dmh(p), serie("h_" + p), ["h_" + p], "DMH", NOMBRES["h_" + p], lambda p=p: ult("h_" + p))
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))

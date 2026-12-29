@@ -419,7 +419,7 @@
   const marca = (c) => c.references.find((r) => r.label === "Evacuación");
   const sobre = (c, v) => { const e = marca(c); return !e || v == null ? "" : `<strong>${num(Math.abs(v - e.level_m))} m por ${v >= e.level_m ? "encima" : "debajo"}</strong> de la marca de evacuación <span class="nw">(${e.level_m.toLocaleString("es-AR")} m)</span>`; };
   let altoDe = "";
-  const cuantaLluvia = (v) => (v >= LLUVIA_MUCHA ? "mucha" : v >= LLUVIA_ALGO ? "algo" : "poca");
+  const cuantaLluvia = (v) => (v >= LLUVIA_MUCHA ? "fuerte" : v >= LLUVIA_ALGO ? "media" : "poca");
 
   function vista() {
     const c = C(), n = nodo(c.id), p = n.provenance[0], r = ritmo(c.observed), [f] = rumbo(r?.cm), modo = senal(), em = c.emergency, dr = n.drainage?.status;
@@ -435,15 +435,16 @@
       <p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar. En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.</p>
       <p><small>${esc(origen(n))}.</small></p></details>`;
     const fr = c.fall?.phrase;
+    $("ojo").textContent = c.fall?.over?.text || "";
     $("frase").innerHTML = fr ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span> ${badge("estimacion")}${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
     matriz(c);
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
     // Lluvia prevista
     const norte = E.rain_matrix.some((x) => x.id === "paraguay_norte" && x.lag_by_city[c.id]); // una sola fila "Río Paraguay": la que le llega a esta ciudad
     const LL = E.rain_matrix.filter((x) => x.next3_mm != null && x.id !== (norte ? "paraguay" : "paraguay_norte")), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", paraguay_norte: "Río Paraguay", local: "Corrientes" };
-    const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${suya(x) ? "yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
+    const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${cuantaLluvia(x.next3_mm)}${suya(x) ? " yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
     const lista = (t, xs) => (xs.length ? `<div><h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
-    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + LL.filter((x) => suya(x) && x.next3_text).map((x) => `<p class="lseg"><strong>${esc(c.name)}:</strong> ${esc(x.next3_text)}</p>`).join("") + (E.basin.rain_used?.text ? `<p class="nota">${esc(E.basin.rain_used.text)}</p>` : "") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Es lo que prevén los servicios del tiempo, no lluvia medida.</p>`;
+    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + LL.filter((x) => suya(x) && x.next3_text).map((x) => `<p class="lseg"><strong>${esc(c.name)}:</strong> ${esc(x.next3_text)}</p>`).join("") + (E.basin.rain_used?.text ? `<p class="nota">${esc(E.basin.rain_used.text)}</p>` : "") + `<p class="nota"><b class="ll poca">Poca</b> menos de ${LLUVIA_ALGO} mm · <b class="ll media">Media</b> de ${LLUVIA_ALGO} a ${LLUVIA_MUCHA - 1} mm · <b class="ll fuerte">Fuerte</b> ${LLUVIA_MUCHA} mm o más. Es la suma de los 3 días que prevén los servicios del tiempo, no lluvia medida.</p>`;
   }
 
   // La contraprueba (scripts/contraprueba.py): de dónde viene el agua que pasa por Corrientes. Lo deducido se dice siempre.

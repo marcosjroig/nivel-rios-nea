@@ -38,7 +38,7 @@ main{max-width:1440px;margin:auto;padding:16px 24px;display:grid;gap:18px;grid-t
 .ic{width:24px;height:22px;vertical-align:-5px}.hoyt{font-weight:700;fill:var(--ink)!important;paint-order:stroke;stroke:#fff;stroke-width:4px}
 .tuya rect{fill:var(--navy)}.tuya text{fill:#fff;font-size:14px;font-weight:600}.anillo{fill:none;stroke:var(--navy);stroke-width:3.5}
 .avisorec{background:#fde3e1;border-radius:6px;padding:10px 12px;margin-bottom:10px}
-.nota{font-size:14px;color:var(--mu);margin-top:8px}.lseg{font-size:15px;margin-top:10px}
+.nota{font-size:14px;color:var(--mu);margin-top:8px}#ojo:empty{display:none}#ojo{margin:10px 0;padding:8px 12px;border-left:4px solid #d98a00;background:#fff6e5;border-radius:4px}.lseg{font-size:15px;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f8;font-weight:600}
 .scroll{overflow-x:auto}#lluvia{min-width:600px}#matriz{table-layout:fixed}#trep{min-width:540px}
 .b{display:inline-block;flex:none;padding:1px 7px;border-radius:4px;font-size:14px;font-weight:600;background:#e3eaf2;color:#24384c;white-space:nowrap}
@@ -104,7 +104,7 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 #pronostico .curva{margin-top:0}.movil .i{width:14px}.movil .i.d{width:10px}.movil #hitos{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0 0}
 .movil #hitos div{background:none;border-radius:0;border-top:1px solid var(--line);padding:9px 0;font-size:16px}.movil #hitos strong{font-size:21px}#hitos b{font-weight:600;color:var(--ink)}.movil #hitos .mu{font-size:15px}.movil #hitos b{font-size:16px}.movil #hitos .marca-ev{background:#dff2e6;border:0;border-radius:8px;padding:10px}.chance{display:block;white-space:nowrap;font-size:13.5px}.movil .chance{font-size:15px}
 .dos h4{font-size:16px;margin:16px 0 4px}
-.llu li{display:grid;grid-template-columns:minmax(0,8.4em) 1fr 3.7em 3.2em;gap:8px;align-items:center;min-height:30px}.llu i{height:12px;border-radius:6px;background:#e3eaf2}.llu u{display:block;height:100%;border-radius:6px;background:#4a90c8}.llu b{text-align:right;white-space:nowrap}.llu em{font-style:normal;color:var(--mu)}.llu .yo span{font-weight:700}
+.llu li{display:grid;grid-template-columns:minmax(0,8.4em) 1fr 3.7em 3.2em;gap:8px;align-items:center;min-height:30px}.llu i{height:12px;border-radius:6px;background:#e3eaf2}.llu u{display:block;height:100%;border-radius:6px;background:#4a90c8}.llu b{text-align:right;white-space:nowrap}.llu em{font-style:normal;color:var(--mu)}.llu .yo span{font-weight:700}.llu .poca u{background:#1b7f47}.llu .media u{background:#e07b00}.llu .fuerte u{background:#9b1111}.llu em{font-weight:700}.llu .poca em,.ll.poca{color:#146238}.llu .media em,.ll.media{color:#a34a00}.llu .fuerte em,.ll.fuerte{color:#9b1111}
 .dos{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.dos h4{margin-top:0}.movil .dos>div+div{margin-top:16px}
 /* computadora: a la izquierda la altura, el mapa y la lluvia; a la derecha la curva con sus fechas y lo que viene */
 @media(min-width:601px){body:not(.movil) main{gap:16px;padding-top:12px;align-items:stretch}body:not(.movil) .col{display:flex;flex-direction:column;gap:16px}body:not(.movil) .fle strong{max-width:none}

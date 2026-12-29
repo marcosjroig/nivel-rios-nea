@@ -31,6 +31,9 @@ INA_DIARIAS = {
 }
 # Escalas que se leen por estación. El id se confirma contra el nombre en cada corrida.
 INA_ESTACIONES = {
+    # Escalas de Prefectura Naval: la misma lectura que la media diaria, pero sale el mismo día y no al siguiente
+    "h_corrientes": ("Corrientes", 19, -2, 12), "h_formosa": ("Puerto Formosa", 57, -3, 14), "h_clorinda": ("Puerto Pilcomayo", 55, -3, 13),
+    "h_posadas": ("Posadas", 14, -2, 16), "h_itaibate": ("Itá Ibaté", 16, -2, 13),
     "h_itati": ("Itatí", 17, -2, 13), "h_paso_patria": ("Paso de la Patria", 18, -2, 13),
     "h_iguazu": ("Puerto Iguazú", None, 0, 50),
 }
@@ -105,7 +108,17 @@ def buscar_serie(nombre):
     raise ValueError(f"no hay serie de altura para '{nombre}'")
 
 
-def ina_estacion(clave, dias=30):
+def ina_altura(clave):
+    """La escala; si no responde, la media diaria del mismo puerto, que llega un día después."""
+    try:
+        return ina_estacion(clave)
+    except Exception:
+        if clave not in INA_DIARIAS:
+            raise
+        return ina_diaria(clave)
+
+
+def ina_estacion(clave, dias=45):
     nombre, sid, lo, hi = INA_ESTACIONES[clave]
     for intento in (sid, None):
         try:

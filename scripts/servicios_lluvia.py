@@ -223,7 +223,7 @@ def en_palabras(x, dias, corte):
         t += f" Los servicios dan entre {x['low_mm']} y {x['high_mm']} mm." if x["high_mm"] > x["low_mm"] else " Todos los servicios dan lo mismo."
     k, u = ("much_pct", corte["mucha"]) if x["much_pct"] is not None and (x["much_pct"] >= 20 or x["best_mm"] >= corte["mucha"]) else ("some_pct", corte["algo"])
     if x[k] is not None:
-        t += f" Chance de {u} mm o más: {x[k]} %" + (" o menos." if x[k] == 5 else " o más." if x[k] == 95 else ".")
+        t += f" Chance de {'lluvia fuerte (' if k == 'much_pct' else ''}{u} mm o más{')' if k == 'much_pct' else ''}: {x[k]} %" + (" o menos." if x[k] == 5 else " o más." if x[k] == 95 else ".")
     return t
 
 

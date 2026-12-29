@@ -166,13 +166,37 @@ class Cuenca:
             self._tipica[i, dia.month] = sum(v) / len(v)
         return self._tipica[i, dia.month]
 
-    def sendas(self, ciudad):
+    def repaso(self, ciudad):
+        """Cuántos cm de más (+) o de menos (-) dijo la cuenta a 7 días, para hoy, ayer y anteayer. Se rehace con lo que se sabía del río y la lluvia que de verdad cayó."""
+        out = []
+        for k in range(3):
+            s = self.sendas(ciudad, 7 + k)
+            real = s and self.alturas(ciudad, s["from"] + timedelta(days=7))
+            if not real or len(s["paths"]["normal"]) < 8:
+                return None
+            out.append(round((s["paths"]["normal"][7] - real[-1]) * 100))
+        return out
+
+    def baja_de_verdad(self, puerto):
+        """Está más abajo que su máximo de los últimos 7 días por lo menos 'baja_arriba_cm', y ayer no subió."""
+        u = m.ultimo(self.S.get("h_" + puerto))
+        h = u and self.alturas(puerto, u[0].astimezone(m.ART).date())
+        return bool(h and (self.hoy - u[0].astimezone(m.ART).date()).days <= 2 and max(h[-7:]) - h[-1] >= REGLAS["aviso_de_mas"]["baja_arriba_cm"] / 100 - 1e-9 and h[-1] < h[-2])
+
+    def aviso_de_mas(self, ciudad):
+        """La frase para cuando la cuenta viene diciendo de más y río arriba ya baja. None si no se cumplen las dos cosas."""
+        r = self.repaso(ciudad) if REGLAS["modelo"][ciudad].get("paraguay") and self.baja_de_verdad("concepcion") else None
+        if not r or min(r) <= 0 or sum(r) / len(r) < REGLAS["aviso_de_mas"]["cm"]:
+            return None
+        return {"cm": r, "text": f"Ojo: esta cuenta puede decir de más. En los últimos 3 días se pasó entre {min(r)} y {max(r)} cm a 7 días, y más arriba, en Concepción, el río ya baja."}
+
+    def sendas(self, ciudad, atras=0):
         """Altura por día para {poca, normal, mucha} lluvia, o None si faltan datos del propio puerto.
         Si falta un puerto de río arriba se usa la cuenta de respaldo (su propia altura y la lluvia de cada afluente), y se dice."""
         u, conf = m.ultimo(self.S.get("h_" + ciudad)), REGLAS["modelo"][ciudad]
         if not u:
             return None
-        hoy, nino = u[0].astimezone(m.ART).date(), self.oni[-1][2] >= REGLAS["el_nino"]["umbral_oni"]
+        hoy, nino = u[0].astimezone(m.ART).date() - timedelta(days=atras), self.oni[-1][2] >= REGLAS["el_nino"]["umbral_oni"]
         for cual, _ in W.opciones(conf):
             mod = self.modelo["rivers"][ciudad][cual]
             puertos = sorted({p for c in mod["features"] if c[0] in "dnx" and ":" in c for p in c.split(":")[1:] if not p.isdigit()})
@@ -204,7 +228,8 @@ class Cuenca:
                     aviso.append(self.af["aviso"])
                 elif any(len(v) < 7 for v in viene.values()):
                     aviso.append("Falta el pronóstico de lluvia: usamos la lluvia típica del mes.")
-                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "learned": mod["learned"], "notice": " ".join(aviso) or None, "from": hoy, "strong_nino": self.oni[-1][2] >= REGLAS["el_nino"]["fuerte_oni"]}
+                desde = u[1] if not atras else self.alturas(ciudad, hoy)[-1]
+                return {"paths": {n: [v[atraso + d] - v[atraso] + desde for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "learned": mod["learned"], "notice": " ".join(aviso) or None, "from": hoy, "strong_nino": self.oni[-1][2] >= REGLAS["el_nino"]["fuerte_oni"]}
         return None
 
     def lluvia_dudosa(self):

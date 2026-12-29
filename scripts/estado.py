@@ -290,6 +290,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     lluvia_cuenta, base_lluvia = servicios_lluvia.para_la_cuenta(ins, ahora)
     cuenca = cu.Cuenca({**ins, "lluvia_afluentes": {**lluvia_cuenta, "aviso": base_lluvia["text"]}}, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
     sendas = {r: cuenca.sendas(r) for r in REGLAS["modelo"]}
+    demas = {r: cuenca.aviso_de_mas(r) for r in REGLAS["modelo"]}
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
@@ -311,6 +312,10 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         elif serie in cal["quantiles"]:
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
         propio, baja = _proyeccion(c, S, sendas, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), _p50(cal, serie) if serie in cal["quantiles"] else None)
+        if baja and not baja.get("stable"):
+            baja["over"] = demas.get(c["id"] if c["id"] in REGLAS["modelo"] else c["fall"]["like"])
+            if baja["over"] and c["id"] not in REGLAS["modelo"]:  # la medida es del vecino: se dice
+                baja["over"] = {**baja["over"], "text": baja["over"]["text"].replace("se pasó", f"se pasó, en {CIUDADES[c['fall']['like']]},")}
         pais = PAIS.get(c["id"], "Argentina")
         texto = (out or {}).get("cities", {}).get(c["id"])
         parte = out

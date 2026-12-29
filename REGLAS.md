@@ -103,7 +103,7 @@ Los números están en docs/METODO.md, "El Alto Paraná".
 - Todos se comparan en los mismos días (los 3 o 7 que siguen a hoy, de medianoche a medianoche de Argentina), las mismas zonas y en mm. Del SMN hay solo la estación de la ciudad.
 - Coinciden si todos dan poca, algo o mucha, o si se llevan 15 mm o menos.
 - **En la sección de lluvia,** debajo de las barras, una frase para la ciudad elegida: cuánto, entre cuánto y cuánto dan los servicios, y la chance. Hay una sola fila "Río Paraguay": la que le llega a esa ciudad.
-- **La chance de lluvia** ("algo", "mucha", con los cortes de `lluvia_3_dias_mm`) sale del promedio de la NOAA y MET Noruega, a 3 y 7 días desde mañana. Se muestra solo donde acertó más que mirar cuántas veces llovió en esa época del año. Va de 5 en 5, entre 5 y 95: "5 %" quiere decir 5 o menos.
+- **La chance de lluvia** ("media", "fuerte", con los cortes de `lluvia_3_dias_mm`) sale del promedio de la NOAA y MET Noruega, a 3 y 7 días desde mañana. Se muestra solo donde acertó más que mirar cuántas veces llovió en esa época del año. Va de 5 en 5, entre 5 y 95: "5 %" quiere decir 5 o menos.
 - **La cuenta de la altura sigue con Open-Meteo.** Se probó cambiar de servicio: mueve menos de 2 cm el error a 7 días y ninguno gana en todas las ciudades y plazos. No se cambia.
 - **Si Open-Meteo no responde:** vale su dato de hoy o de ayer. Si es más viejo, los primeros 7 días salen del promedio de la NOAA y MET Noruega, y después va la lluvia típica del mes. La página lo dice. Si rechaza por exceso de pedidos, no se le insiste en esa vuelta.
 - **Después del día 16** se supone lo que llueve normalmente en ese mes, con o sin El Niño según cómo estemos. Copiar la lluvia de los El Niño más fuertes erró más: no se usa.
@@ -211,7 +211,7 @@ Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computa
   - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
   - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
-- **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
+- **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" (verde) si son menos de 15 mm, "media" (naranja) de 15 a 49 y "fuerte" (rojo oscuro) desde 50. Nunca se escribe "algo": no se entiende. Es una ayuda para leer los milímetros, no una alerta.
 - **Afluentes:** "más", "menos" o "igual" es lo mismo que "crece", "afloja" o "igual" de la explicación.
 - **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA y el mes entero están en la "i" de la curva. El promedio y la altura habitual, en celular y en computadora, también.
 
@@ -226,6 +226,8 @@ Seguridad y claridad para el vecino:
 - **Cuándo se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." Si el dato es viejo, eso se ve sin abrir nada.
 - **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
 - **Al lado de cuándo se midió** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
+- **Las alturas de los puertos argentinos son las de Prefectura Naval,** que publica el INA el mismo día. Si esa lista no responde, va la media diaria del INA, que es la misma lectura pero llega un día después.
+- **Si la cuenta viene diciendo de más, se avisa.** Cada vez se repasa qué habría dicho hace 7, 8 y 9 días, con la lluvia que de verdad cayó. En Formosa, Clorinda y Asunción, si las tres veces dijo de más, en promedio `aviso_de_mas.cm` cm o más, **y** en Concepción el río ya bajó `baja_arriba_cm` cm o más desde su máximo de la semana y sigue bajando, sale la frase "Ojo: esta cuenta puede decir de más". Se va sola cuando deja de cumplirse. No cambia la curva.
 - **Ningún dato que cambia se carga a mano.** Todo se busca solo cada 3 horas, también lo que dice el INA y la altura de Asunción. Si una fuente falla, queda el último dato con su fecha.
 - **"El INA espera que…" sale del reporte diario del INA** (`scripts/reporte_ina.py`), con reglas fijas:
     - Usa solo las frases sobre los próximos días y solo las del tramo de esa ciudad.
@@ -279,6 +281,7 @@ Seguridad y claridad para el vecino:
   "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
+  "aviso_de_mas": {"cm": 20, "baja_arriba_cm": 10},
   "respaldo": {"dias_minimos": 5, "diferencia_pct": 10, "diferencia_m": 0.1},
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
   "nombres_grupos": {
