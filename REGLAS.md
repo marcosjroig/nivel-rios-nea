@@ -10,21 +10,32 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 5. **El Niño:** índice ONI de NOAA. Se compara la lluvia, la altura el mismo día del año y lo que hizo el río después, contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 6. **Noticias:** solo dan contexto o un dato que ninguna fuente oficial tiene. Nunca cambian un cálculo.
 
-## 2. Cómo se calcula cuándo baja
-1. **Días 1 a 7:** dos cuentas. Una usa los cambios de caudal río arriba, corridos por el tiempo de viaje. La otra usa la lluvia caída y la prevista. Hasta el día 3 pesan igual; al día 7 vale solo la segunda (`corto_plazo`). Formosa todavía usa solo la primera.
-2. **Desde el día 8** se combinan dos cuentas:
-   - **Historia:** cómo bajaron las crecidas parecidas. Las de El Niño cuentan triple en un año de El Niño.
-   - **Lluvia y afluentes:** qué pasó otras veces con esta altura, esta lluvia, este El Niño y la lluvia que falta caer. En Corrientes es el promedio de dos: una mira la lluvia de **cada uno de los 14 afluentes**; la otra, la lluvia por grupos más el **caudal de Itaipú y del Iguazú**. Si la ONS no manda el caudal, queda la primera sola.
-   - **Dato nunca visto:** si un dato es más raro que `tope_dato_raro` (en desvíos), cuenta como ese tope. La cuenta no puede saber qué pasa con algo que nunca vio.
-3. **Cuánto pesa cada una:** en Corrientes, hasta el día 14 manda la lluvia y los afluentes; después entra la historia de a poco, hasta 35 % desde el día 30. La cuenta usa también la altura del Paraguay. En el Paraguay, si la crecida es grande manda la lluvia; si es chica, la historia. Sale de la prueba con crecidas pasadas.
-4. **La lluvia que falta caer:** los primeros días, el pronóstico. Después, tres escenarios sobre lo típico de El Niño en ese mes: poca, normal y mucha. "Poca" y "mucha" son los bordes entre los que cayeron 6 de cada 10 períodos de El Niño desde 1981.
-5. **El rango de fechas nunca puede ser más angosto que el error medido** (`margen_minimo_dias`).
-6. **En un año de El Niño, el final del rango tampoco puede ser antes de lo que tardaron 8 de cada 10 crecidas con El Niño** (`borde_lento_nino`), ni antes de lo que tardó el más rápido de los El Niño fuertes que a esta fecha ya tenían el río sobre evacuación.
-7. **No se da una fecha a más de `horizonte_maximo_dias`.** Si el rango se pasa, se dice que puede tardar más de cuatro meses.
-8. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
-9. **La sombra de la curva** nunca es más angosta que el error medido con otros años (`data/prueba_diaria.json`): ahí adentro cayó el río 8 de cada 10 veces.
-10. **La prueba se hace parado en cada día de río alto**, sin saber si ese día era el pico. Comparar desde el pico hace creer que la bajada ya empezó.
+## 2. Cómo se calcula
+1. **Hasta dónde se habla.** Lo pidió el dueño de la página y manda sobre lo demás:
+   - **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y en qué parte de los casos acertó. La lluvia prevista llega hasta el día 16, pero acierta bien solo la primera semana.
+   - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro, y la chance de que casi no baje si se pudo medir.
+   - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
+2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
+3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. **Posadas** no lleva pronóstico: la altura la maneja la represa.
+4. **Respaldo:** si a un puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
+5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
+6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
+7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
+8. **La prueba se hace parado en cada día de río alto,** sin saber si ese día era el pico, sin conocer la lluvia que venía y sin mirar esa temporada ni las vecinas. Cada temporada pesa igual.
+9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación.
+10. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
 11. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
+
+### Cuánto acierta: el porcentaje
+1. **"80 % seguro" quiere decir una sola cosa:** al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra. No es una opinión ni un puntaje.
+2. **Se muestra el número más bajo** entre tres: todos los años, los días con el Paraguay alto y esta crecida. Así es verdad también ahora.
+3. Se redondea para abajo, de `redondeo_pct` en `redondeo_pct`. Nunca se muestra más de `maximo_pct` %.
+4. **Se ve siempre,** sin tocar nada, en las tarjetas, también en el celular. Si no se pudo medir, la tarjeta dice "sin %" y por qué.
+5. Tres casos: una **medición** no lleva porcentaje; un **cálculo probado** lo lleva; un **cálculo que no se pudo probar** lo dice, sin inventar un número.
+6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen de esta crecida entra en la cuenta.
+7. **La chance de una fecha** ("4 de cada 10") sale de cuánto erró la cuenta en ese mismo plazo. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
+8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
+9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
@@ -34,9 +45,10 @@ Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice.
 3. **Por qué, dos pasos arriba.** "El Paraguay crece porque en su cuenca media llovieron X mm desde el 1 de octubre; lo normal son Y."
 4. **Qué viene.** Lluvia prevista para 7 días, contra lo normal.
 5. **A qué velocidad.** "Entre tal y tal fecha bajaría unos X cm por día."
-6. **Qué puede cambiarlo.** Fecha con poca lluvia, normal y mucha.
-7. **Qué dice la historia.** Con El Niño y sin El Niño, con la cantidad de casos.
-8. **Cuánto le creemos.** El error medido en crecidas pasadas.
+6. **Lo que puede pasar entre el día 17 y el 30.** Con poca lluvia, normal y mucha, y qué hicieron los otros El Niño fuertes.
+7. **Qué chance hay para cada fecha,** si se pudo medir.
+8. **Qué dice la historia.** Con El Niño y sin El Niño, con la cantidad de casos.
+9. **Cuánto creerle.** Qué quiere decir el porcentaje, cuánto acertó en cada tramo y cuánto erró en esta crecida.
 
 El resumen cambia según la situación. Se usa la primera que se cumpla:
 
@@ -49,7 +61,9 @@ El resumen cambia según la situación. Se usa la primera que se cumpla:
 
 - "Seguiría bajando" solo se escribe si el río ya está bajando. Si está quieto: "Podría bajar un poco". Si no: "Debería frenar".
 - Después van los cm por día de cada tramo, con su principio y su fin: "entre tal y tal fecha bajaría unos X cm por día". El motivo de que baje más lento se dice **una sola vez**.
-- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; "como pronto tal fecha, y si llueve lo típico tardaría más de cuatro meses"; o "seguiría sobre la marca de evacuación por más de cuatro meses".
+- El ritmo por día se dice solo dentro de los 16 días de pronóstico.
+- Cierra con una de tres frases: "entre tal y tal fecha"; "como pronto, hacia tal fecha", con la chance a 30 días; o "probablemente siga sobre la marca de evacuación por más de un mes", con la chance de que baje antes.
+- **No se llama bajada a un tramo que sube,** y la primera fecha del rango es la misma en la tarjeta y en la explicación.
 - En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca. La marca se midió en 5 días seguidos, así que se compara con los 5 días seguidos más lluviosos del pronóstico, no con los 7. Si el río ya sube, se dice "podría seguir subiendo", no "volver a subir".
 - **Cuándo está en su punto más alto y cuándo empieza a bajar** se lee siempre de la curva dibujada: el punto más alto es el tramo de meseta (a 10 cm o menos del máximo) y la bajada empieza el primer día de color bajada. Las tarjetas y los textos usan esas mismas fechas. Si el INA espera la bajada para más tarde, se dan las dos fechas y se dice cuál es de quién.
 - **La causa que se nombra tiene que ser un río que llega a esa ciudad.** A Itatí y a Posadas no les llega el Paraguay; a Formosa, Clorinda y Asunción no les llega el Paraná. Si no hay una causa medida, no se nombra ninguna.
@@ -108,7 +122,7 @@ Seguridad y claridad para el vecino:
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
-  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
+  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "fechas_de_la_chance": [16, 30, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60],
   "suavizar_dias": [21, 30],
   "probado_desde_m_bajo_evacuacion": 3,
@@ -141,10 +155,17 @@ Seguridad y claridad para el vecino:
 ```
 
 ## 5. Límites que hay que decir siempre
-- La lluvia de más de dos semanas no se puede pronosticar: por eso hay tres escenarios.
-- En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m y la cuenta daba semanas.
+- La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
+- En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
+- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda. Por eso ahí no hay porcentaje para las fechas.
+- Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
 
 ## 6. Para cambiar algo
-Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, correr también `python scripts/calibrar_lluvia.py` y `python scripts/backtest_diario.py`, y mirar si el error baja. Si no baja, no se pone.
+Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
+1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
+2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
+3. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+
+Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

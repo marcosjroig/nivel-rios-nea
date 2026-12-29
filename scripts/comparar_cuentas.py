@@ -52,7 +52,7 @@ def main():
             W.sin_tope, REGLAS["suavizar_dias"], C.tipica = op.get("libre", LIBRE), op.get("suaves", suaves), op.get("lluvia", tipica)
             fila(nombre, M.caminos(v, W.nombres(v, op.get("respaldo", False)), d))
         W.sin_tope, REGLAS["suavizar_dias"], C.tipica = LIBRE, suaves, tipica
-        fila("suponer que el río no se mueve", np.repeat(h, 120, 1))
+        fila("suponer que el río no se mueve", np.repeat(h, Y.shape[1], 1))
 
 
 if __name__ == "__main__":

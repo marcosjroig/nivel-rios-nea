@@ -318,7 +318,7 @@
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
     const pronto = (k) => (k.early ? `como pronto, el ${dia(k.early)}` : "");
-    const cuando = (k) => (k.when === "no" ? ["más de un mes", pronto(k)] : k.when === "quizas" ? ["puede ser este mes", `${pronto(k)}; también puede tardar más de un mes`]
+    const cuando = (k) => (k.when === "no" ? ["más de un mes", pronto(k)] : k.when === "quizas" ? ["quizás en 30 días", `${pronto(k)}; también puede tardar más`]
       : T(k.late) - T(k.early) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, ""] : [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]);
     const hito = (t, v, n, c) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(c)}</b></div>`;
     const pk = caida?.peak;

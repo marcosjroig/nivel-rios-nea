@@ -159,8 +159,12 @@ def puede_pasar(c, otros, rio, nino):
     x = c["fall"]["month"]
     s = "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. "
     casos = {q: metros(x[q]) for q in ("poca", "normal", "mucha")}
-    if len(set(casos.values())) == 1:
+    if casos["poca"] == casos["normal"] == casos["mucha"]:
         s += f"Al día 30 el río estaría cerca de {casos['normal']} m, llueva poco, lo normal o mucho: la diferencia se notaría recién después. "
+    elif casos["normal"] == casos["mucha"]:
+        s += f"Al día 30, si llueve poco, el río estaría cerca de {casos['poca']} m; si llueve lo normal o mucho, cerca de {casos['normal']} m. "
+    elif casos["normal"] == casos["poca"]:
+        s += f"Al día 30, si llueve poco o lo normal, el río estaría cerca de {casos['normal']} m; si llueve mucho, cerca de {casos['mucha']} m. "
     else:
         s += f"Al día 30, si llueve poco, el río estaría cerca de {casos['poca']} m; si llueve lo normal, cerca de {casos['normal']} m; si llueve mucho, cerca de {casos['mucha']} m. "
     s += f"Por lo que la cuenta suele errar, puede ser desde {metros(x['low_m'])} hasta {metros(x['high_m'])} m. "

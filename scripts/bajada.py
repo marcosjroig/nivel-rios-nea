@@ -82,7 +82,7 @@ def proyectar(hoy: date, h0, sendas, cert, evac, pico_oficial=None):
         va = cert.se_puede(clave)
         n = decimos(ch[min(tope, len(ch) - 1)][0]) if va else None
         k = {"early": dia(a) if a <= tope else None, "mid": dia(esc["normal"]), "late": dia(z) if z <= tope else None, "scenarios": {q: dia(d) for q, d in esc.items()}, "chance": n,
-             "chances": [{"date": dia(d), "of_10": decimos(ch[d][0])} for d in CERTEZA["dias_de_la_chance"] if d >= 14 and d < len(ch)] if va else []}
+             "chances": [{"date": dia(d), "of_10": decimos(ch[d][0])} for d in CERTEZA["fechas_de_la_chance"] if d < len(ch)] if va else []}
         # rango: se cierra dentro de los 30 días. quizas: puede ser este mes. no: lo más probable es que lleve más de un mes
         k["when"] = "rango" if k["late"] else "quizas" if k["early"] and (n >= 5 if n is not None else bool(k["mid"])) else "no"
         k["pct"], k["sure"] = cert.fecha(clave, k)

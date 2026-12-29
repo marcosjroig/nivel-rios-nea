@@ -38,7 +38,7 @@ def test_mas_lluvia_nunca_adelanta_la_fecha():
         if c["fall"]["stable"]:
             continue
         e = c["fall"]["minus_1m"]["scenarios"]
-        assert e["poca"] <= e["normal"] <= (e["mucha"] or "9999")
+        assert (e["poca"] or "9999") <= (e["normal"] or "9999") <= (e["mucha"] or "9999")
 
 
 def test_toda_tabla_y_grafica_explica_por_que():

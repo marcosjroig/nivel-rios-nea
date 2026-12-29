@@ -120,13 +120,12 @@ def plazo(k, evac):
     que = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro"
     if k["when"] == "rango":
         return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva."
-    if k["when"] == "no" and evac:
-        s = " Lo más probable es que siga sobre la marca de evacuación por más de un mes" if k["chance"] is not None else " Por lo que vemos, seguiría sobre la marca de evacuación por más de un mes"
-    elif k["when"] == "no":
-        s = " Bajar un metro llevaría más de un mes"
-    else:
-        s = f" {que}, como pronto, hacia el {fecha(k['early'])}, y puede tardar más de un mes"
-    return s + (f". La chance de que pase dentro de los próximos 30 días es de {de_cada_10(k['chance'])}." if k["chance"] is not None else ".")
+    n = k["chance"]
+    if k["when"] == "no":
+        s = " Probablemente siga sobre la marca de evacuación por más de un mes" if evac else " Bajar un metro llevaría más de un mes"
+        return s + (f": la chance de que baje antes es de {de_cada_10(n)}." if n is not None else ".")
+    s = f" {que}, como pronto, hacia el {fecha(k['early'])}"
+    return s + (f". La chance de que pase en los próximos 30 días es de {de_cada_10(n)}." if n is not None else ", y puede tardar más de un mes.")
 
 
 def cuando_baja(b, evac, hoy):

@@ -16,7 +16,7 @@ SIN = {"alto": "sin %: nunca se midió un río tan alto acá", "bajo": "sin %: c
 
 
 def redondo(pct):
-    return max(R["redondeo_pct"], min(R["maximo_pct"], R["redondeo_pct"] * round(pct / R["redondeo_pct"])))
+    return max(R["redondeo_pct"], min(R["maximo_pct"], R["redondeo_pct"] * int(pct // R["redondeo_pct"])))
 
 
 def parte(tabla, x):
@@ -115,8 +115,8 @@ class Certeza:
     def fecha(self, clave, k):
         """Lo que se dice al lado de una fecha."""
         if self.motivo:
-            return None, self.sin()
+            return None, SIN[self.motivo]
         if k["late"]:
             p = self.pct(clave, "between")
             return p, f"{p} % seguro" if p else "sin %: pasó muy pocas veces para medirlo"
-        return None, f"de acá a 30 días: {de_cada_10(k['chance'])}" if k["chance"] is not None else "sin %: pasó muy pocas veces para medirlo"
+        return None, f"chance en 30 días: {de_cada_10(k['chance'])}" if k["chance"] is not None else "sin %: pasó muy pocas veces para medirlo"
