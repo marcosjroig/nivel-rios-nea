@@ -174,8 +174,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 59.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 60.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -186,8 +186,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 59.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 60.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -198,8 +198,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 59.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 60.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -342,8 +342,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 11.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 11.9,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -354,8 +354,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -480,8 +480,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -618,8 +618,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -630,8 +630,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -763,8 +763,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 11.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 11.9,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -906,8 +906,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 11.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 11.9,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1190,8 +1190,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1202,8 +1202,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1357,8 +1357,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1450,8 +1450,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1462,8 +1462,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1650,8 +1650,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1662,8 +1662,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1674,8 +1674,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T11:50-03:00",
-     "publication_lag_h": 35.8,
+     "captured_at": "2026-12-29T11:57-03:00",
+     "publication_lag_h": 36.0,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1755,7 +1755,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 43,
    "stale": false,
    "impact_dq_m3s": [
@@ -1800,7 +1800,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 51,
    "stale": false,
    "impact_dq_m3s": [
@@ -1845,7 +1845,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 57,
    "stale": false,
    "impact_dq_m3s": [
@@ -1875,7 +1875,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 64,
    "stale": false
   },
@@ -1897,7 +1897,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 50,
    "stale": false
   },
@@ -1919,7 +1919,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 73,
    "stale": false
   },
@@ -1941,7 +1941,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 67,
    "stale": false
   },
@@ -1963,7 +1963,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 59,
    "stale": false
   },
@@ -1985,7 +1985,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 44,
    "stale": false
   },
@@ -2007,7 +2007,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2026-12-29T11:50-03:00",
+   "at": "2026-12-29T11:57-03:00",
    "api_mm": 42,
    "stale": false
   }
@@ -2824,7 +2824,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2026-12-29T11:50-03:00"
+    "captured_at": "2026-12-29T11:57-03:00"
    },
    "emergency": {
     "country": "Argentina",
@@ -8312,7 +8312,7 @@
    }
   },
   "news": [],
-  "rain_at": "2026-12-29T11:50-03:00",
+  "rain_at": "2026-12-29T11:57-03:00",
   "rain_doubt": [
    {
     "name": "Centro de Paraguay (Manduvirá)",
