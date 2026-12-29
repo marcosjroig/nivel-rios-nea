@@ -312,6 +312,7 @@
     svg.onpointerleave = (e) => { if (e.pointerType === "touch") return; // al levantar el dedo, el valor queda
        $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); };
     $("lectura").innerHTML = avisoRecord(f, nodo(f.id))
+      + (f.fall?.phrase ? `<strong>${esc(f.fall.phrase.text)}</strong> ${esc(f.fall.phrase.sure)} ${badge("estimacion")}<br>` : "")
       + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">${hora(f.outlook.at)}</span><br>` : "")
       + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar el ${dia(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")

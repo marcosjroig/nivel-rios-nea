@@ -1,6 +1,6 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-29T11:25-03:00",
+ "generated_at": "2026-12-29T11:32-03:00",
  "mode": "inicial",
  "headline": {
   "station": "corrientes",
@@ -2504,6 +2504,13 @@
       }
      }
     },
+    "phrase": {
+     "kind": "sigue_sobre_la_marca",
+     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero.",
+     "of_10": 9,
+     "until": "2027-01-11",
+     "sure": "Frases como esta se cumplieron 9 de cada 10 veces."
+    },
     "stable": false,
     "basis": "crecidas del Paraná medidas en Corrientes desde 1970",
     "borrowed": false
@@ -3371,6 +3378,13 @@
       }
      }
     },
+    "phrase": {
+     "kind": "sigue_sobre_la_marca",
+     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 13 de enero.",
+     "of_10": 9,
+     "until": "2027-01-13",
+     "sure": "Frases como esta se cumplieron 9 de cada 10 veces."
+    },
     "stable": false,
     "basis": "crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial",
     "borrowed": false
@@ -4209,6 +4223,13 @@
       }
      }
     },
+    "phrase": {
+     "kind": "altura_a_7_dias",
+     "text": "El 4 de enero estaría entre 7,8 y 9,0 m.",
+     "of_10": 8,
+     "until": "2027-01-04",
+     "sure": "Acertó 8 de cada 10 veces."
+    },
     "stable": false,
     "basis": "crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial",
     "borrowed": false
@@ -4708,6 +4729,13 @@
    ],
    "fall": {
     "stable": true,
+    "phrase": {
+     "kind": "altura_a_7_dias",
+     "text": "El 4 de enero estaría entre 10,0 y 10,5 m.",
+     "of_10": 6,
+     "until": "2027-01-04",
+     "sure": "Es poco segura: acertó 6 de cada 10 veces."
+    },
     "basis": "cambios de altura del lago desde 2015",
     "lake": {
      "now": "El lago está 38 cm por encima de su altura habitual (9,84 m).",
@@ -5387,6 +5415,13 @@
       "this_flood": null
      },
      "like_1983": null
+    },
+    "phrase": {
+     "kind": "sigue_sobre_la_marca",
+     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 27 de enero.",
+     "of_10": 8,
+     "until": "2027-01-27",
+     "sure": "Frases como esta se cumplieron 8 de cada 10 veces, pero se probó en solo 4 temporadas."
     },
     "stable": false,
     "basis": "crecidas del Paraguay medidas en Formosa y Puerto Pilcomayo desde 1970",
@@ -6173,6 +6208,13 @@
       }
      }
     },
+    "phrase": {
+     "kind": "sigue_sobre_la_marca",
+     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 27 de enero.",
+     "of_10": 8,
+     "until": "2027-01-27",
+     "sure": "Frases como esta se cumplieron 8 de cada 10 veces."
+    },
     "stable": false,
     "basis": "crecidas del Paraguay medidas en Puerto Pilcomayo desde 1970",
     "borrowed": false
@@ -6754,6 +6796,13 @@
       }
      },
      "like_1983": null
+    },
+    "phrase": {
+     "kind": "altura_a_7_dias",
+     "text": "El 3 de enero estaría entre 9,3 y 10,4 m.",
+     "of_10": null,
+     "until": "2027-01-03",
+     "sure": "No pudimos medir cuánto acierta."
     },
     "stable": false,
     "basis": "crecidas del Paraguay medidas en Puerto Pilcomayo, que está enfrente, desde 1970",

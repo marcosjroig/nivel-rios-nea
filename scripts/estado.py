@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import bajada
+import frase
 import cuenca as cu
 import motor as m
 import porque
@@ -343,7 +344,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
         for d, p in enumerate(pts, 1):
             k = str(next(k for k in ks if k >= d))
             p["pct"] = redondo(min(x["levels"][k]["pct"], x["this_flood"][k]["pct"]))
-        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "basis": f["basis"], "lake": lago(S["h_" + i], habitual), "certainty": {"measured": True, "days": x["days"], "seasons": x["seasons"]}}
+        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "phrase": frase.elegir(hoy, h0, None, pts, None, None), "basis": f["basis"], "lake": lago(S["h_" + i], habitual), "certainty": {"measured": True, "days": x["days"], "seasons": x["seasons"]}}
     ref = i if i in REGLAS["modelo"] else f["like"]
     s = sendas.get(ref)
     if not s:
@@ -377,6 +378,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
                       "blocks": {k: v for k in cert.s["certainty"]["blocks"] if (v := cert.pct("blocks", k))}, "chance": cert.chance["below_evac" if r["below_evac"] else "minus_1m"],
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
     pts = r.pop("points")
+    r["phrase"] = frase.elegir(hoy, h0, evac, pts, r["below_evac"], frase.MEDIDA[ref][s["model"]] if ref == i else None)
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}
 
 
