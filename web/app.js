@@ -28,7 +28,7 @@
 
   const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
   // Números de la vista corta. Son los de "vista" en REGLAS.md; una prueba revisa que sean los mismos.
-  const DIAS_PROMEDIO = 3, DIAS_CURVA = 21, LLUVIA_ALGO = 15, LLUVIA_MUCHA = 50;
+  const DIAS_PROMEDIO = 3, DIAS_CURVA = 21, LLUVIA_ALGO = 15, LLUVIA_MUCHA = 50, CAMBIO_CAUDAL = 0.1;
   // Celular parado, acostado y tableta parada. Se detecta solo y se reacomoda al girar.
   const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)");
 
@@ -341,16 +341,15 @@
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
-    // Cuándo: la fecha estimada con su rango; si todavía no hay, lo que se sabe hoy. Nunca una fecha sola (REGLAS.md, sección 3)
-    const chances = (k) => (k.chances?.length ? `Chance de que ya haya bajado:${k.chances.map((x) => `<span class="chance">${fecha(x.date)}: ${x.of_10 ? `${x.of_10} de cada 10` : "casi ninguna"}</span>`).join("")}` : esc(k.sure));
-    const cuando = (k) => { const e = k.estimate || (k.mid && k.late ? { date: k.mid, from: k.early, to: k.late, sure: k.sure } : null), pronto = k.early ? `Como pronto, el ${fecha(k.early)}` : "";
-      if (e?.from && e.to) return [e.date ? `hacia el ${fecha(e.date)}` : `${fecha(e.from)} <span class="nw">${FLE}${fecha(e.to)}</span>`, e.date ? `Entre el ${fecha(e.from)} y el ${fecha(e.to)}` : "", esc(e.sure || "sin %")];
-      if (e?.date && e.from) return [`hacia el ${fecha(e.date)}`, `Desde el ${fecha(e.from)}; también puede tardar mucho más`, esc(e.sure || "sin %")];
-      return [k.when === "quizas" ? "quizás en 30 días" : "más de un mes", pronto, e?.sure ? esc(e.sure) : chances(k)]; };
+    // Cuándo: la fecha estimada con su rango (scripts/fechas.py). Nunca una fecha sola (REGLAS.md, sección 3)
+    const cuando = (k) => { const e = k.estimate, seg = esc(e?.sure || k.sure || "sin %");
+      if (!e?.from) return ["todavía no se puede decir", "", seg];
+      if (!e.date) return [`después del ${fecha(e.from)}`, "", seg];
+      return [`hacia el ${fecha(e.date)}`, e.to ? `Entre el ${fecha(e.from)} y el ${fecha(e.to)}` : `Como pronto el ${fecha(e.from)}; puede tardar más de cuatro meses`, seg]; };
     const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong>${n ? `<span class="mu">${n}</span>` : ""}<b>${una(c)}</b></div>`;
     const pk = caida?.peak, dicho = new Set(), una = (t) => { const k = t.split(". ")[0], ya = cel.matches && dicho.has(k); dicho.add(k); return ya && t.startsWith("sin %:") ? "sin %, por lo mismo" : t; }; // en celular la misma razón no se repite en cada fila
     $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m`, esc(pk.sure))
-      + hito(`Cuándo habrá bajado 1 metro <span class="nw">(a ${num(pk.level_m - 1)} m)</span>`, ...cuando(caida.minus_1m))
+      + hito(`Cuándo habrá bajado 1 metro desde su punto más alto <span class="nw">(a ${num(pk.level_m - 1)} m)</span>`, ...cuando(caida.minus_1m))
       + (caida.below_evac ? hito(`Cuándo habrá bajado de la marca de evacuación <span class="nw">(${evac.level_m.toLocaleString("es-AR")} m)</span>`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
     const [res, ...det] = f.why.curve;
     const leyendo = !!$("porque").querySelector("details[open]"); // si llegan datos nuevos, no se le cierra al vecino lo que está leyendo
@@ -399,8 +398,8 @@
     $("pqrep").innerHTML = caja(E.basin.why_dams);
   }
   /** De dónde sale cada parte: qué fuentes entran en cada una. Una prueba revisa que no falte ninguna. */
-  const FUENTES = { altura: ["ina_a5", "dmh", "municipio", "prefectura"], mapa: ["ina_a5", "dmh", "ons"], curva: ["ina_a5", "dmh", "ina_prono", "ina_reporte", "open_meteo", "nasa_power", "noaa", "gdelt", "estimacion", "muestra"],
-    rio: ["ina_a5", "dmh", "ons", "open_meteo", "nasa_power", "estimacion", "muestra"], lluvia: ["open_meteo", "muestra"] };
+  const FUENTES = { altura: ["ina_a5", "dmh", "municipio", "prefectura"], mapa: ["ina_a5", "dmh", "ons", "eby"], curva: ["ina_a5", "dmh", "ina_prono", "ina_reporte", "open_meteo", "nasa_power", "noaa", "gdelt", "estimacion", "muestra"],
+    rio: ["ina_a5", "dmh", "ons", "eby", "ana", "open_meteo", "nasa_power", "estimacion", "muestra"], lluvia: ["open_meteo", "muestra"] };
   function fuentesDe(k) {
     const fallas = E.fetch_log.filter((r) => !r.ok && (r.used || k === "curva")); // las que no entran en ninguna cuenta (noticias) se dicen una sola vez
     return FUENTES[k].filter((x) => E.sources[x]).map((x) => { const s = E.sources[x]; return `<div class="dato"><div><span>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</span>${badge(s.kind, x)}</div></div>`; }).join("")
@@ -446,36 +445,59 @@
     $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p>`;
   }
 
+  // La contraprueba (scripts/contraprueba.py): de dónde viene el agua que pasa por Corrientes. Lo deducido se dice siempre.
+  const DEDUCIDO = "deducido, no medido", masMenos = (x) => `${num(x.m3s, 0)}</strong> <small>(${num(x.margin_m3s, 0)} más o menos)</small>`;
+  function repartoCorto() {
+    const b = E.basin.balance; if (!b) return "";
+    return `<p>Por Corrientes pasan unos <strong>${num(b.total.m3s, 0)} m³/s</strong> <small>(${num(b.total.margin_m3s, 0)} más o menos)</small></p>
+      <div class="partes" aria-hidden="true"><i style="width:${b.parana.pct}%"></i><i style="width:${b.paraguay.pct}%"></i></div>
+      <ul><li><i></i><span>Del Paraná de río arriba: <strong>${masMenos(b.parana)}</span></li><li><i></i><span>Del Paraguay: <strong>${masMenos(b.paraguay)}${b.parts.find((p) => p.id === "paraguay")?.deduced ? ` <small>${DEDUCIDO}</small>` : ""}</span></li></ul>
+      ${b.doubtful.map((d) => `<p class="duda">${esc(d.text)}</p>`).join("")}`;
+  }
+  function repartoLargo() {
+    const b = E.basin.balance; if (!b) return "";
+    return `<h3>De dónde viene el agua que pasa por Corrientes</h3><p>${esc(b.text)}</p>${b.change_text ? `<p>${esc(b.change_text)}</p>` : ""}
+      <ul class="origen">${b.parts.map((p) => `<li>${esc(p.name)}: <strong>${p.m3s <= 0 ? "casi nada</strong>" : masMenos(p)}${p.deduced ? `, ${DEDUCIDO}` : ""}. Tarda de ${p.days[0]} a ${p.days[1]} días.</li>`).join("")}</ul><p class="nota">${esc(b.detail)}</p>`;
+  }
+
   /** Todos los ríos y las represas que llegan a la ciudad, de más a menos agua (REGLAS.md, sección 3). Los que no tienen caudal medido, al final y por su lluvia. */
   function matriz(c) {
     const af = E.basin.tributaries.filter((x) => x.reaches.includes(c.id)), viaje = Object.fromEntries(c.upstream.map((u) => [u.node, u.lag_h])), ig = nodo("iguazu"), ids = c.upstream.map((u) => u.node);
     if (ig.main.flow_m3s != null && af.some((x) => x.id === "iguazu") && !ids.includes("iguazu")) ids.push("iguazu"); // el Iguazú va una sola vez
     const VA = { sube: ["más", "▲", "más"], baja: ["menos", "▼", "menos"], estable: ["igual", "＝", "igual"] }, DE = { más: "sube", menos: "baja", igual: "estable" };
     const vieja = (at) => (at && horas(at) > E.headline.ttl_h ? ` <small class="vj">viejo (${dia(at)})</small>` : "");
-    const nodos = ids.map((id) => { const x = nodo(id), q = x.main.flow_m3s, igu = id === "iguazu", dam = x.type === "dam";
-      return { id, q, nombre: igu ? "Iguazú, en Andresito" : dam ? x.name : `Paraguay, en ${x.name.split(" (")[0]}`, va: igu && q != null ? x.main.flow_trend : x.trend, plazo: "en 1 día",
+    const bal = E.basin.balance, dudoso = Object.fromEntries((bal?.doubtful || []).map((d) => [d.id, d.reason === "falta" ? `falta el del ${dia(d.date)}` : "dudoso"]));
+    const nodos = ids.map((id) => { const x = nodo(id), py = id === "clorinda", q = py ? null : x.main.flow_m3s, igu = id === "iguazu", dam = x.type === "dam";
+      // El caudal del Paraguay es el mismo del reparto: el que se publica para Clorinda da de más con el río alto (REGLAS.md, "La contraprueba")
+      if (py && bal && ["corrientes", "paso_patria"].includes(c.id)) {
+        const m = bal.paraguay.m3s, d = bal.change?.parts.find((p) => p.id === "paraguay")?.m3s;
+        return { id: "formosa", mide: "paraguay", q: m, nombre: "Paraguay", lugar: "calculado con la altura de Formosa", llega: viaje.clorinda, va: d == null ? null : Math.abs(d) <= CAMBIO_CAUDAL * (m - d) ? "estable" : d > 0 ? "sube" : "baja", plazo: "en 7 días", cuanta: num(m, 0), at: bal.date };
+      }
+      return { id, q, llega: viaje[id], nombre: igu ? "Iguazú, en Andresito" : dam ? x.name : `Paraguay, en ${x.name.split(" (")[0]}`, va: igu && q != null ? x.main.flow_trend : x.trend, plazo: "en 1 día",
         cuanta: q != null ? num(q, 0) : x.main.level_m == null ? "sin dato" : `<small>altura: ${num(x.main.level_m)} m</small>`, at: x.provenance.find((p) => p.data[0] === (q != null ? "q" : "h"))?.observed_at }; });
     const rios = af.filter((x) => x.id !== "iguazu" || !ids.includes("iguazu")).map((x) => ({ q: x.flow_m3s, nombre: x.flow_m3s == null ? x.name : `${x.name}, en ${x.flow_place}`, va: DE[x.contribution], plazo: x.flow_m3s == null ? "" : "en 7 días",
       cuanta: x.flow_m3s != null ? num(x.flow_m3s, 0) : x.last30 ? `${num(x.last30.ratio, 1)} veces` : "sin dato", at: x.flow_at, llovio: x.last30?.ratio ?? -1 }));
     const fila = (x) => { const [k, s, t] = VA[x.va] || ["nada", "", "sin dato"], [a, b] = x.nombre.split(", en ");
-      const nom = `<strong>${esc(a)}</strong>${b ? ` <small>en ${esc(b)}</small>` : ""}${viaje[x.id] ? ` <small>llega ${ventana(viaje[x.id])}</small>` : ""}`;
-      return `<tr class="${k}"><td>${x.id ? `<button type="button" data-mini="${x.id}">${nom}</button>` : nom}</td><td>${x.cuanta}${vieja(x.at)}</td><td><b>${s} ${t}</b>${x.va && x.plazo ? ` <small>${x.plazo}</small>` : ""}</td></tr>`; };
+      const nom = `<strong>${esc(a)}</strong>${b || x.lugar ? ` <small>${x.lugar || `en ${esc(b)}`}</small>` : ""}${x.llega ? ` <small>llega ${ventana(x.llega)}</small>` : ""}`;
+      return `<tr class="${k}"><td>${x.id ? `<button type="button" data-mini="${x.id}">${nom}</button>` : nom}</td><td>${x.cuanta}${vieja(x.at)}${dudoso[x.mide || x.id] ? ` <small class="vj">${dudoso[x.mide || x.id]}</small>` : ""}</td><td><b>${s} ${t}</b>${x.va && x.plazo ? ` <small>${x.plazo}</small>` : ""}</td></tr>`; };
     const todos = [...nodos, ...rios], sin = todos.filter((x) => x.q == null && !x.id).sort((a, b) => b.llovio - a.llovio);
-    $("matriz").innerHTML = `<thead><tr><th>Río o represa</th><th>Agua (m³/s)</th><th>Cómo viene</th></tr></thead><tbody>${todos.filter((x) => !sin.includes(x)).sort((a, b) => (b.q ?? -1) - (a.q ?? -1)).map(fila).join("")}${sin.length ? `<tr class="corte"><th colspan="3">Sin caudal medido: según la lluvia de 30 días, comparada con lo normal</th></tr>${sin.map(fila).join("")}` : ""}</tbody>`;
+    $("matriz").innerHTML = `<thead><tr><th>Río o represa</th><th>Agua (m³/s)</th><th>Cómo viene</th></tr></thead><tbody>${todos.filter((x) => !sin.includes(x)).sort((a, b) => (b.q ?? -1) - (a.q ?? -1)).map(fila).join("")}${sin.length ? `<tr class="corte"><th colspan="3">Sin caudal medido: según la lluvia de 30 días, comparada con lo normal</th></tr>${cel.matches ? sin.map(fila).join("") : `<tr class="varios"><td colspan="3"><ul>${sin.map((x) => { const [k, s, t] = VA[x.va] || ["nada", "", "sin dato"]; return `<li class="${k}"><strong>${esc(x.nombre)}</strong><span>${x.cuanta}</span><b>${s} ${t}</b></li>`; }).join("")}</ul></td></tr>`}` : ""}</tbody>`;
     $("notamatriz").innerHTML = `<b class="mas-c">Rojo ▲</b> manda más agua · <b class="menos-c">Verde ▼</b> se está normalizando · <b>Gris</b> igual o sin dato. “Viejo”: el último dato que publicaron${nodos.some((x) => x.q == null) ? ". Cada ciudad mide desde su propio cero" : ""}`;
-    const re = E.basin.balance?.[c.id]?.text || (c.id === "corrientes" && E.basin.balance?.text) || ""; $("reparto").textContent = re; $("reparto").hidden = !re;
+    const re = c.id === "corrientes" ? repartoCorto() : ""; $("reparto").innerHTML = re; $("reparto").hidden = !re;
   }
 
   // Ventanas. Suman un paso al historial, como el panel: el botón Atrás las cierra. El texto es el mismo cuadro de la computadora, prestado: nada está dos veces.
   // La "i" de cada parte abre de dónde sale el dato (FUENTES) y, abajo, la explicación.
-  const HOJAS = { mapa: ["De dónde sale el mapa"], curva: ["De dónde salen la curva y las fechas", "frase", "lectura", "porque", "gnumeros", "gnino", "gnoti"], rio: ["De dónde sale lo que viene", "viene", "gafl", "grep"], lluvia: ["De dónde sale la lluvia, y cuánto subiría el río", "glluvia"] };
+  const IMPORTANTE = { mapa: "Las alturas se miden una vez por día: ahora el río puede estar distinto.", curva: "La línea de los días que vienen es un cálculo nuestro, no una medición: cuanto más lejos, menos acierta.",
+    rio: "El agua que hoy sueltan las represas tarda varios días en llegar: todavía no se ve en tu ciudad.", lluvia: "La lluvia prevista acierta bien la primera semana; después, poco." };
+  const HOJAS = { mapa: ["Sobre el mapa"], curva: ["Sobre la curva y las fechas", "frase", "lectura", "porque", "gnumeros", "gnino", "gnoti"], rio: ["Sobre lo que viene de río arriba", "viene", "gafl", "grep"], lluvia: ["Sobre la lluvia, y cuánto subiría el río", "glluvia"] };
   let devolver = [], despues = null;
   const abierta = () => $("hoja").open || $("mini").open;
   function mostrar(d) { $("tip").hidden = true; history.pushState({ panel: 1 }, ""); document.documentElement.classList.add("con-panel"); d.showModal(); d.scrollTop = 0; }
   function hoja(k) {
     const c = C(), cu = $("hcuerpo"), [t, ...ids] = HOJAS[k];
     $("htit").textContent = t; $("hoja").classList.toggle("ancha", k !== "mapa");
-    cu.innerHTML = fuentesDe(k);
+    cu.innerHTML = `<p class="imp"><strong>${IMPORTANTE[k]}</strong></p>${k === "mapa" ? `<ul class="ley">${$("leymapa").innerHTML}</ul>` : ""}${k === "rio" && c.id === "corrientes" ? repartoLargo() : ""}<details${k === "mapa" ? " open" : ""}><summary>De dónde salen los datos</summary>${fuentesDe(k)}</details>`;
     if (k === "curva" && c.outlook) cu.insertAdjacentHTML("beforeend", `<h3>Qué dice el INA</h3><p>${esc(c.outlook.text)}</p><p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}. <a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a>${c.ina ? `. Las alturas que calcula el INA, publicadas el ${dia(c.ina.issued_at)}, están en los números de la curva` : ""}</p>`);
     for (const id of ids) {
       if (id === "gnumeros") cu.insertAdjacentHTML("beforeend", `<h3>La curva completa</h3><div class="curva"><svg id="curva2" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo2" class="tip" hidden></div></div><ul class="ley" id="ley2"></ul>`);

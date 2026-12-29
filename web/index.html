@@ -28,9 +28,9 @@
   <section id="ruta" class="card mapa">
     <div class="ch"><h2>Mapa del río</h2><span><button id="pausa" type="button" aria-pressed="false">Pausar animación</button><button type="button" class="inf" data-hoja="mapa" aria-label="De dónde salen los datos del mapa"></button></span></div>
     <div class="maparea"><svg id="base" viewBox="0 0 760 960" aria-hidden="true"></svg><canvas id="agua" aria-hidden="true"></canvas><svg id="mapa" viewBox="0 0 760 960" role="group" aria-label="Esquema de la cuenca: el agua baja por el Paraná y el Paraguay hasta Corrientes"></svg></div>
-    <ul class="ley">
-      <li><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Subió en un día</li><li><b class="tv">▼</b>Bajó en un día</li>
-      <li><i class="halo-l"></i>Sobre la marca de evacuación</li><li><i class="des-l"></i>Agua fuera del cauce</li><li class="mu">Tocá un punto para ver el detalle</li><li class="mu">Cada ciudad mide desde su propio cero: los metros de una no se comparan con los de otra</li>
+    <ul class="ley" id="leymapa">
+      <li class="mas"><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Subió en un día</li><li><b class="tv">▼</b>Bajó en un día</li>
+      <li><i class="halo-l"></i>Sobre la marca de evacuación</li><li class="mas"><i class="des-l"></i>Agua fuera del cauce</li><li class="mu">Tocá un punto para ver el detalle</li><li class="mu mas">Cada ciudad mide desde su propio cero: los metros de una no se comparan con los de otra</li>
     </ul>
   </section>
   <section class="card" id="pronostico">
@@ -41,7 +41,7 @@
   </section>
   <section class="card" id="cviene">
     <div class="ch"><h2>Lo que viene de río arriba</h2><button type="button" class="inf" data-hoja="rio" aria-label="De dónde salen los datos de río arriba"></button></div>
-    <div class="cb"><p id="reparto"></p><table id="matriz"></table><p class="nota" id="notamatriz"></p></div>
+    <div class="cb"><div id="reparto" hidden></div><table id="matriz"></table><p class="nota" id="notamatriz"></p></div>
   </section>
   <section class="card" id="clluvias">
     <div class="ch"><h2>Lluvia prevista, próximos 3 días</h2><button type="button" class="inf" data-hoja="lluvia" aria-label="De dónde sale la lluvia prevista"></button></div>
