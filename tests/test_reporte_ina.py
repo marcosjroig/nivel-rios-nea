@@ -112,6 +112,6 @@ def test_asuncion_sale_de_la_fuente_oficial_de_paraguay():
 def test_ningun_dato_de_la_pagina_se_carga_a_mano():
     """Regla del dueño (29/12/2026): todo lo que cambia se busca solo cada 3 horas."""
     fu_itaipu = {"q_itaipu_out", "q_itaipu_in", "q_itaipu_turb", "q_itaipu_spill"}  # fuentes.ons_itaipu
-    solas = set(fu.INA_DIARIAS) | set(fu.INA_ESTACIONES) | {"h_asuncion", *fu_itaipu}
+    solas = set(fu.INA_DIARIAS) | set(fu.INA_ESTACIONES) | {"h_asuncion", *fu_itaipu, "q_yacyreta_spill", "h_lago_yacyreta"}
     assert {k for k in INS["series"] if not k.startswith("q_af_")} <= solas
-    assert {s["source"] for s in INS["series"].values()} <= {"ina_a5", "ons", "dmh"}
+    assert {s["source"] for s in INS["series"].values()} <= {"ina_a5", "ons", "dmh", "eby", "ana"}

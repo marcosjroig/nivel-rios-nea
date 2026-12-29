@@ -1,6 +1,7 @@
 """Conectores: cada función trae UNA fuente o falla con un error claro. Los parsers son puros."""
 from __future__ import annotations
 
+import html
 import json
 import re
 import time
@@ -145,6 +146,96 @@ def dmh(puerto, paginas=3):
     for n in range(1, paginas + 1):
         pts.update(parse_dmh(bajar(f"{DMH}{codigo}&page={n}").decode("utf-8", "replace"), nombre, lo, hi))
     return {"unit": "m", "source": "dmh", "url": f"{DMH}{codigo}", "points": [list(x) for x in sorted(pts.items())]}
+
+
+# Un dato que ya tenemos, buscado en otro lado: serie -> (nombre para el registro, organismo). Cuándo reemplaza al nuestro: REGLAS.md, "Dos fuentes del mismo dato"
+RESPALDOS = {"q_yacyreta_in": ("Yacyretá, sitio de la represa", "EBY"), "h_posadas": ("Posadas, medido en Encarnación", "DMH"), "q_andresito": ("Iguazú, medido en las Cataratas", "ANA")}
+
+
+def encarnacion():
+    """La orilla paraguaya frente a Posadas: misma escala, la lee la Armada o la ANNP y la publica la DMH."""
+    pts = {}
+    for n in (1, 2):
+        pts.update(parse_dmh(bajar(f"{DMH}2000086297&page={n}").decode("utf-8", "replace"), "Encarnación", -2, 16))
+    return {"unit": "m", "source": "dmh", "url": f"{DMH}2000086297", "points": [list(x) for x in sorted(pts.items())]}
+
+
+EBY = "https://www.eby.gov.py/category/nivelembalse/"
+# Lo que publica la represa cada mañana: clave -> (unidad, mínimo y máximo creíbles)
+EBY_DATOS = {"q_yacyreta_in": ("m3/s", 2000, 90000), "q_yacyreta_spill": ("m3/s", 0, 90000), "h_lago_yacyreta": ("m", 74, 85)}
+
+
+def parse_eby_lista(pagina):
+    """{fecha: enlace} de los resúmenes diarios que muestra la página de Yacyretá."""
+    r = {f"{a}-{m}-{d}": u for u, d, m, a in re.findall(r'href="(https://www\.eby\.gov\.py/[^"/]*resumen-ejecutivo-n-\d+-(\d\d)-(\d\d)-(\d{4})[^"/]*/)"', pagina)}
+    if not r:
+        raise ValueError("Yacyretá no muestra resúmenes diarios")
+    return r
+
+
+def parse_eby(pagina, fecha):
+    """Un resumen diario: lo que entra a la represa (cálculo de la EBY para ese día), lo que sueltan los dos vertederos y el nivel del lago. {clave: valor}"""
+    t = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", pagina))).split())
+    a, m, d = fecha.split("-")
+    if not re.search(rf"<title>[^<]*/{d}-{m}-{a}\b", pagina):  # solo el título: al costado la página nombra también otros días
+        raise ValueError(f"el resumen de Yacyretá no es el del {d}/{m}")
+
+    def uno(patron):
+        x = re.search(patron, t, re.I)
+        return float(x[1].replace(".", "").replace(",", ".")) if x else None
+
+    q = r"[^.]{0,60}?(\d{1,2}\.?\d{3}|\d{1,3}) ?m"
+    ppal, ana = uno(r"Brazo Principal:" + q), uno(r"Brazo Añ[aá] ?Cu[aá]:" + q)
+    lago = re.search(r"Nivel de Hoy[^=]{0,20}= ?(\d\d[.,]\d+)", t)
+    v = {"q_yacyreta_in": uno(r"pronosticado para la fecha de hoy es de" + q), "q_yacyreta_spill": None if ppal is None or ana is None else ppal + ana,
+         "h_lago_yacyreta": float(lago[1].replace(",", ".")) if lago else None}
+    v = {k: x for k, x in v.items() if x is not None and EBY_DATOS[k][1] <= x <= EBY_DATOS[k][2]}
+    if not v:
+        raise ValueError("el resumen de Yacyretá no trae datos que se entiendan")
+    return v
+
+
+def eby(ya=(), cuantos=10):
+    """Resúmenes que todavía no tenemos (siempre se relee el último, por si lo corrigen). {clave: serie}"""
+    lista = parse_eby_lista(bajar(EBY).decode("utf-8", "replace"))
+    dias, out, error = sorted(lista)[-cuantos:], {k: [] for k in EBY_DATOS}, None
+    for f in dias:
+        if f in ya and f != dias[-1]:
+            continue
+        try:
+            for k, v in parse_eby(bajar(lista[f]).decode("utf-8", "replace"), f).items():
+                out[k].append([f, v])
+        except (ValueError, RuntimeError) as e:  # un día que no se entiende no tapa a los demás
+            error = e
+    if not any(out.values()):
+        raise error
+    return {k: {"unit": EBY_DATOS[k][0], "source": "eby", "url": EBY, "points": v} for k, v in out.items() if v}
+
+
+ANA = "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos"
+# Estaciones de Brasil con caudal por hora: serie -> (código, máximo creíble en m³/s)
+ANA_ESTACIONES = {"q_af_pantanal": (67100000, 15000), "q_andresito": (65992500, 50000)}
+
+
+def parse_ana(xml, codigo, maximo, hoy, horas_minimas=18):
+    """Promedio por día del caudal (Vazao). Se descartan hoy, que está incompleto, y los días con pocas horas."""
+    dias = {}
+    for b in re.findall(r"(?s)<DadosHidrometereologicos\b.*?</DadosHidrometereologicos>", xml):
+        c = {k: v.strip() for k, v in re.findall(r"<(CodEstacao|DataHora|Vazao)>([^<]*)<", b)}
+        if c.get("CodEstacao") != str(codigo) or not c.get("Vazao") or not 0 < float(c["Vazao"]) <= maximo:
+            continue
+        dias.setdefault(c["DataHora"][:10], {}).setdefault(c["DataHora"][11:13], []).append(float(c["Vazao"]))
+    pts = [[d, round(sum(sum(v) / len(v) for v in h.values()) / len(h))] for d, h in sorted(dias.items()) if d < hoy and len(h) >= horas_minimas]
+    if not pts:
+        raise ValueError(f"la ANA no trae caudal de la estación {codigo}")
+    return pts
+
+
+def ana(clave, dias=20):
+    codigo, maximo = ANA_ESTACIONES[clave]
+    hoy = datetime.now(ART).date()
+    url = f"{ANA}?codEstacao={codigo}&dataInicio={hoy - timedelta(days=dias):%d/%m/%Y}&dataFim={hoy:%d/%m/%Y}"
+    return {"unit": "m3/s", "source": "ana", "url": url, "points": parse_ana(bajar(url, timeout=90).decode("utf-8", "replace"), codigo, maximo, hoy.isoformat())}
 
 
 def ina_reporte():

@@ -69,7 +69,7 @@ def _hacer(estado, arg=True):
     return "No hay nada urgente que hacer. Mirá cómo viene el agua de río arriba, que es lo que avisa con días de anticipación."
 
 
-ORGANISMOS = {"INA": "el INA", "ONS": "la ONS de Brasil", "NASA": "la NASA", "Open-Meteo": "Open-Meteo"}
+ORGANISMOS = {"INA": "el INA", "ONS": "la ONS de Brasil", "ANA": "la ANA de Brasil", "DMH": "la DMH de Paraguay", "NASA": "la NASA", "Open-Meteo": "Open-Meteo"}
 
 
 def aviso_fallas(registro):

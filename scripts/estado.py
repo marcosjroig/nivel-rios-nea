@@ -25,6 +25,8 @@ FUENTES = {
     "ons": ("ONS Brasil, datos abiertos de embalses", "api", "https://dados.ons.org.br/", "alta"),
     "prefectura": ("Prefectura Naval Argentina, altura de los ríos", "parte_oficial", "https://contenidosweb.prefecturanaval.gob.ar/alturas/", "alta"),
     "dmh": ("DMH Paraguay, altura del río medida", "api", "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php", "alta"),
+    "eby": ("Yacyretá (EBY), resumen diario de la represa", "parte_oficial", "https://www.eby.gov.py/category/nivelembalse/", "alta"),
+    "ana": ("ANA Brasil, caudales medidos por hora", "api", "https://www.snirh.gov.br/hidrotelemetria/", "alta"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
     "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "modelo", "https://power.larc.nasa.gov/", "media"),
@@ -35,8 +37,8 @@ FUENTES = {
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
-# Dónde mide la ONS cada afluente de Brasil (fuentes.ONS_AFLUENTES): no es el mismo punto que mide el INA
-MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias"}
+# Dónde se mide cada afluente (fuentes.ONS_AFLUENTES y ANA_ESTACIONES): no es el mismo punto que mide el INA
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
@@ -147,11 +149,14 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                 facil.append(f"En tres días {'aumentó' if d > 0 else 'redujo'} la salida en {num(abs(d), 0)} m³/s. En Corrientes eso se nota entre 3 y 6 días después.")
         elif nid == "yacyreta":
             t, qi = uq[0], m.valor_en(S.get("q_yacyreta_in"), uq[0], 1)
-            tec += _embalse(fila, m.balance_embalse(q_in=qi, q_out=q), "ina_a5", t)
+            tec += _embalse(fila, m.balance_embalse(q_in=qi, q_out=q, q_spill=m.valor_en(S.get("q_yacyreta_spill"), t, 1)), "ina_a5", t, "eby")
             bal = m.residuo(S.get("q_yacyreta_in"), [("Itaipú, salida", S.get("q_itaipu_out"), cal["travel_h"]["itaipu_yacyreta"]),
                             ("Iguazú en Andresito", S.get("q_andresito"), cal["travel_h"]["itaipu_yacyreta"])], cal["residual_std_m3s"]["yacyreta"])
             bal["meaning"] = "Agua que entra a Yacyretá y no viene ni de Itaipú ni del Iguazú: arroyos y lluvia de Misiones y Paraguay."
-            usa += ["q_yacyreta_in"]
+            lago = m.ultimo(S.get("h_lago_yacyreta"))
+            if lago:
+                tec.append(fila("lake", "Nivel del lago sobre el nivel del mar", lago[1], "m", "eby", lago[0]))
+            usa += [k for k in ("q_yacyreta_in", "q_yacyreta_spill", "h_lago_yacyreta") if k in S]
             d = m.delta(S[sq], 24)
             facil = [f"Yacyretá está largando {num(q, 0)} m³/s, unas {num(q / _p50(cal, sq), 1)} veces lo habitual."]
             if d is not None:
@@ -408,11 +413,11 @@ def _leer_residuo(r, std, media):
     return "Está dentro de lo habitual para esta altura del río."
 
 
-def _embalse(fila, b, src, t):
+def _embalse(fila, b, src, t, vierte=None):
     aviso = "La fuente no lo publica por separado."
     return [fila("q_in", "Entra al embalse (Q entrada)", b["q_in"], "m³/s", src, t, 0, None if b["q_in"] is not None else "Lo completa la próxima lectura automática."),
             fila("q_turb", "Pasa por las turbinas (Q turbinado)", b["q_turb"], "m³/s", src if b["q_turb"] is None else "estimacion", t, 0,
                  aviso if b["q_turb"] is None else "Salida total menos vertido."),
-            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", src, t, 0, aviso if b["q_spill"] is None else None),
+            fila("q_spill", "Pasa por el vertedero (Q vertido)", b["q_spill"], "m³/s", vierte or src, t, 0, aviso if b["q_spill"] is None else None),
             fila("q_out", "Sale en total", b["q_out"], "m³/s", src, t, 0),
             fila("dv", "Cambio de agua guardada (dV/dt = entrada − salida)", b["dv_dt"], "m³/s", "estimacion", t, 0)]

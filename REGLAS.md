@@ -208,6 +208,7 @@ Seguridad y claridad para el vecino:
   "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
+  "respaldo": {"dias_minimos": 5, "diferencia_pct": 10, "diferencia_m": 0.1},
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
   "nombres_grupos": {
     "paraguay_medio": "la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco)",
