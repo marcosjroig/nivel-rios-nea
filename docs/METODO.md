@@ -41,9 +41,9 @@ Hasta 6,5 m, los pares que publica el INA (2023 a 2026). Más arriba, la suma de
 ### Los 9.600 m³/s que sobraban
 | Dato del 28/12/2026 | ¿Medido? | Qué se encontró |
 |---|---|---|
-| Yacyretá, 34.200 | Sí, por la represa | **Está bien.** La EBY publicó aparte 36.000 de entrada para el 27/12 (el INA, 36.100). Además, a Corrientes no llega el agua de hoy sino la de 3 a 7 días antes: unos 37.100 |
-| Corrientes, 38.075 | No: sale de la altura | **Corta.** Sobre 7 m el agua corre también por el valle y la curva publicada no la cuenta |
-| Paraguay en Clorinda, 13.496 | No: sale de la altura | **Alta.** La curva salta de 6.946 a 9.312 en un día, con 33 cm de suba. A la misma fecha Formosa, más abajo, da unos 9.400 |
+| Yacyretá, 34.200 | Sí, por la represa | **No hay motivo para dudar.** Escondiéndola, los vecinos dan 34.300 ± 2.600; del 24 al 27/12 también coinciden. La EBY había previsto 36.000 de entrada para el 27/12 y el INA cargó 36.100, pero es el mismo origen: no cuenta como prueba aparte. Además, a Corrientes no llega el agua de hoy sino la de 3 a 7 días antes: unos 37.100 |
+| Corrientes, 38.075 | No: sale de la altura | **Corta.** Pasa en todas las crecidas de más de 7 m. Lo más probable es que no cuente el agua que corre por el valle, fuera del cauce; no encontramos un documento que lo diga |
+| Paraguay en Clorinda, 13.496 | No: sale de la altura | **Probablemente alta.** La curva salta de 6.946 a 9.312 en un día, con 33 cm de suba. A la misma fecha Formosa, más abajo, da unos 9.400 |
 
 **Prueba de la curva de Corrientes.** Suma de los ríos (Yacyretá, o Posadas antes de la represa, más el Paraguay) menos el caudal según la altura, en m³/s:
 
