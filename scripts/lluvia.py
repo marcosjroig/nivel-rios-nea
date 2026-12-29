@@ -34,6 +34,20 @@ def rasgos(niveles, lluvias, oni, mediana, otro=None, mediana_otro=0.0):
     return x
 
 
+def rasgos_afluentes(x, por_afluente):
+    """Cambia la lluvia por grupo por la de cada afluente. x: salida de rasgos()."""
+    out = {k: v for k, v in x.items() if not any(k.startswith(g + "_") for g in GRUPOS)}
+    for i, s in por_afluente.items():
+        for a, b in VENTANAS[:5]:
+            out[f"{i}_{a}_{b}"] = acumulado(s, a, b)
+    return out
+
+
+def rasgos_caudal(nombre, serie, mediana):
+    """serie: caudal diario en miles de m³/s, 8 valores, el último es el más nuevo que se conoce (el de ayer)."""
+    return {f"q_{nombre}_n": serie[-1] - mediana, f"q_{nombre}_d2": serie[-1] - serie[-3], f"q_{nombre}_d7": serie[-3] - serie[-8]}
+
+
 def futura(prevista, clima_mes, hoy: date, k, factor):
     """mm esperados en los próximos k días: primero el pronóstico, después lo típico de un año de El Niño por 'factor'."""
     t = 0.0
@@ -42,13 +56,15 @@ def futura(prevista, clima_mes, hoy: date, k, factor):
     return t
 
 
-def trayectoria(h0, x, modelo, fut):
-    """Altura para cada día 0..120. fut(grupo, k) -> mm esperados."""
+def trayectoria(h0, x, modelo, fut, tope=None):
+    """Altura para cada día 0..120. fut(grupo, k) -> mm esperados.
+    tope: un dato más raro que 'tope' desvíos cuenta como 'tope'. La cuenta no puede saber qué pasa con algo que nunca vio."""
     pts = [(0, h0)]
     for k, m in ((int(k), m) for k, m in modelo["horizons"].items()):
         v = 0.0
         for c, b, mu, sd in zip(modelo["features"], m["coef"], m["mean"], m["sd"]):
-            v += b * ((fut(c[4:], k) if c.startswith("fut_") else x[c]) - mu) / sd
+            z = ((fut(c[4:], k) if c.startswith("fut_") else x[c]) - mu) / sd
+            v += b * (z if tope is None or c == "cst" else max(-tope, min(tope, z)))
         pts.append((k, h0 + v))
     pts.sort()
     out, j = [], 0

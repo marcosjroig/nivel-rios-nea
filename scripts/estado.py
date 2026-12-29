@@ -264,6 +264,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     ult = m.ultimo(S.get("h_corrientes"))
     cuenca = cu.Cuenca(ins, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
     lluvia_rio = {r: cuenca.sendas(r, S.get("h_" + r)) for r in ("corrientes", "clorinda")}
+    cortos.update({r: cu.sumar_lluvia(cortos[r], s) for r, s in lluvia_rio.items()})
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "wide_days": cu.REGLAS["rango_ancho_dias"]}
@@ -290,9 +291,10 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
         n["easy_summary"] = " ".join(x["text"] for x in n["easy"][:2])
+    prueba, imp = cu.leer("prueba_diaria.json"), cu.leer("impacto_afluentes.json")
     for c in ciudades:
-        c["why"] = {"curve": porque.curva(c, por_id, S, base, cuenca.modelo), "upstream": porque.rio_arriba(c, por_id, S),
-                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base)}
+        c["why"] = {"curve": porque.curva(c, por_id, S, base, cuenca.modelo, prueba), "upstream": porque.rio_arriba(c, por_id, S),
+                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     cor = nodos[-1]
@@ -331,7 +333,8 @@ def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino, lluvia_rio=Non
     altos = [x for x in comparado[ref]["strong"] if x["level_m"] >= limite] if nino and comparado else []
     pisos = {k: min(181 if x[q] is None else x[q] for x in altos) for k, q in (("minus_1m", "days_to_minus_1m"), ("evac", "days_to_evac"))} if altos else None
     r = bajada.proyectar(hoy, h0, pts, bajada.juntar(crecidas, f["events"]), evac, f["usual_m"], pico_oficial, nino=nino, lluvia=sendas,
-                         rio="paraguay" if paraguay else "parana", pisos=pisos)
+                         rio="paraguay" if paraguay else "parana", pisos=pisos,
+                         margen_cm={int(k): v["margin"] for k, v in cu.leer("prueba_diaria.json")["rivers"][ref]["now"]["cm"].items()})
     return {"points": r.pop("points"), "missing": []}, {**r, "stable": False, "basis": f["basis"], "borrowed": bool(f["like"])}
 
 

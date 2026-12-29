@@ -1,0 +1,249 @@
+{
+ "nota": "Generado por scripts/impacto_afluentes.py",
+ "rain": {
+  "corrientes": {
+   "paranaiba": {
+    "mm5": 100,
+    "cases": 41,
+    "cm": 60,
+    "days": 32,
+    "rose_pct": 66
+   },
+   "grande": {
+    "mm5": 114,
+    "cases": 41,
+    "cm": 64,
+    "days": 34,
+    "rose_pct": 76
+   },
+   "tiete": {
+    "mm5": 103,
+    "cases": 45,
+    "cm": 65,
+    "days": 28,
+    "rose_pct": 60
+   },
+   "paranapanema": {
+    "mm5": 108,
+    "cases": 53,
+    "cm": 97,
+    "days": 11,
+    "rose_pct": 77
+   },
+   "ivai_piquiri": {
+    "mm5": 126,
+    "cases": 54,
+    "cm": 131,
+    "days": 11,
+    "rose_pct": 91
+   },
+   "iguazu": {
+    "mm5": 139,
+    "cases": 46,
+    "cm": 135,
+    "days": 9,
+    "rose_pct": 98
+   },
+   "misiones": {
+    "mm5": 131,
+    "cases": 55,
+    "cm": 114,
+    "days": 8,
+    "rose_pct": 87
+   },
+   "pantanal": {
+    "mm5": 77,
+    "cases": 45,
+    "cm": 14,
+    "days": 38,
+    "rose_pct": 51
+   },
+   "norte_paraguay": {
+    "mm5": 110,
+    "cases": 54,
+    "cm": 62,
+    "days": 19,
+    "rose_pct": 70
+   },
+   "chaco": {
+    "mm5": 89,
+    "cases": 59,
+    "cm": 41,
+    "days": 12,
+    "rose_pct": 61
+   },
+   "asuncion_central": {
+    "mm5": 131,
+    "cases": 53,
+    "cm": 70,
+    "days": 9,
+    "rose_pct": 79
+   },
+   "tebicuary": {
+    "mm5": 129,
+    "cases": 51,
+    "cm": 79,
+    "days": 7,
+    "rose_pct": 80
+   },
+   "pilcomayo": {
+    "mm5": 80,
+    "cases": 50,
+    "cm": 20,
+    "days": 38,
+    "rose_pct": 52
+   },
+   "bermejo": {
+    "mm5": 93,
+    "cases": 46,
+    "cm": 36,
+    "days": 37,
+    "rose_pct": 57
+   }
+  },
+  "clorinda": {
+   "paranaiba": {
+    "mm5": 100,
+    "cases": 40,
+    "cm": 11,
+    "days": 39,
+    "rose_pct": 52
+   },
+   "grande": {
+    "mm5": 114,
+    "cases": 40,
+    "cm": 11,
+    "days": 27,
+    "rose_pct": 52
+   },
+   "tiete": {
+    "mm5": 103,
+    "cases": 45,
+    "cm": 23,
+    "days": 20,
+    "rose_pct": 60
+   },
+   "paranapanema": {
+    "mm5": 108,
+    "cases": 51,
+    "cm": 25,
+    "days": 34,
+    "rose_pct": 61
+   },
+   "ivai_piquiri": {
+    "mm5": 126,
+    "cases": 53,
+    "cm": 52,
+    "days": 25,
+    "rose_pct": 68
+   },
+   "iguazu": {
+    "mm5": 139,
+    "cases": 46,
+    "cm": 28,
+    "days": 12,
+    "rose_pct": 61
+   },
+   "misiones": {
+    "mm5": 131,
+    "cases": 53,
+    "cm": 45,
+    "days": 23,
+    "rose_pct": 70
+   },
+   "pantanal": {
+    "mm5": 77,
+    "cases": 45,
+    "cm": 34,
+    "days": 28,
+    "rose_pct": 62
+   },
+   "norte_paraguay": {
+    "mm5": 110,
+    "cases": 52,
+    "cm": 117,
+    "days": 18,
+    "rose_pct": 90
+   },
+   "chaco": {
+    "mm5": 89,
+    "cases": 57,
+    "cm": 91,
+    "days": 32,
+    "rose_pct": 74
+   },
+   "asuncion_central": {
+    "mm5": 131,
+    "cases": 52,
+    "cm": 88,
+    "days": 23,
+    "rose_pct": 79
+   },
+   "tebicuary": {
+    "mm5": 129,
+    "cases": 48,
+    "cm": 68,
+    "days": 18,
+    "rose_pct": 77
+   },
+   "pilcomayo": {
+    "mm5": 80,
+    "cases": 49,
+    "cm": 28,
+    "days": 33,
+    "rose_pct": 55
+   },
+   "bermejo": {
+    "mm5": 93,
+    "cases": 47,
+    "cm": 6,
+    "days": 14,
+    "rose_pct": 43
+   }
+  }
+ },
+ "flow": {
+  "itaipu": {
+   "up_m3s": 4900.0,
+   "cases": 54,
+   "cm": 116,
+   "days": 6,
+   "rose_pct": 93
+  },
+  "paranaiba": {
+   "up_m3s": 1800.0,
+   "cases": 50,
+   "cm": 22,
+   "days": 17,
+   "rose_pct": 58
+  },
+  "grande": {
+   "up_m3s": 1500.0,
+   "cases": 84,
+   "cm": 20,
+   "days": 17,
+   "rose_pct": 54
+  },
+  "tiete": {
+   "up_m3s": 1100.0,
+   "cases": 85,
+   "cm": 23,
+   "days": 14,
+   "rose_pct": 55
+  },
+  "paranapanema": {
+   "up_m3s": 2300.0,
+   "cases": 41,
+   "cm": 72,
+   "days": 16,
+   "rose_pct": 73
+  },
+  "iguazu": {
+   "up_m3s": 3700.0,
+   "cases": 50,
+   "cm": 102,
+   "days": 9,
+   "rose_pct": 88
+  }
+ }
+}

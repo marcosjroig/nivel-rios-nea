@@ -19,6 +19,7 @@ jobs:
           python-version: "3.12"
       - run: python scripts/listar_estaciones.py
       - run: python scripts/bajar_historia.py
+      - run: python scripts/bajar_caudales.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

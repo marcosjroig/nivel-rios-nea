@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import lluvia as W
@@ -13,6 +13,8 @@ D = Path(__file__).resolve().parent.parent / "data"
 leer = lambda n: json.loads((D / n).read_text("utf-8"))  # noqa: E731
 TRIM = {"DJF": "diciembre-febrero", "JFM": "enero-marzo", "FMA": "febrero-abril", "MAM": "marzo-mayo", "AMJ": "abril-junio", "MJJ": "mayo-julio", "JJA": "junio-agosto",
         "JAS": "julio-septiembre", "ASO": "agosto-octubre", "SON": "septiembre-noviembre", "OND": "octubre-diciembre", "NDJ": "noviembre-enero"}
+
+CAUDALES = {"itaipu": "q_itaipu_out", "iguazu": "q_af_iguazu"}  # las dos represas que más mueven a Corrientes
 
 
 class Cuenca:
@@ -147,10 +149,50 @@ class Cuenca:
             return None
         x = W.rasgos(niv, gr, min(self.oni[-1][2], self.modelo["oni_max"]), mod["median_m"], otro, mod.get("other_median_m") or 0.0)
         prev = {g: (W.media_areal({i: self.futuro[i][:min(len(self.futuro[j]) for j in W.GRUPOS[g])] for i in W.GRUPOS[g]}, self.areas, g) if all(self.futuro[i] for i in W.GRUPOS[g]) else []) for g in gr}
+        rx = [(x, mod)]
+        if mod.get("models"):  # Corrientes: lluvia de cada afluente por un lado, caudales de las represas por otro
+            rx, ms = [], mod["models"]
+            if all(None not in self.pasado[i][-60:] for i in self.areas):
+                rx.append((W.rasgos_afluentes(x, self.pasado), ms["afluentes"]))
+            q = {k: self._caudal(v) for k, v in CAUDALES.items()}
+            if None not in q.values():
+                y = dict(x)
+                for k, s in q.items():
+                    y.update(W.rasgos_caudal(k, s, ms["caudales"]["flow_median"][k]))
+                rx.append((y, ms["caudales"]))
+            rx = rx or [(x, mod)]
         fac = {"poca": self.modelo["scenario_factors"]["seco"], "normal": 1.0, "mucha": self.modelo["scenario_factors"]["lluvioso"]}
-        return {n: W.trayectoria(u[1], x, mod, lambda g, k, f=f: W.futura(prev[g], self.modelo["climate_nino_mm_day"][g], self.hoy, k, f)) for n, f in fac.items()}
+        out, tope = {}, REGLAS["tope_dato_raro"][rio]
+        for n, f in fac.items():
+            ts = [W.trayectoria(u[1], a, b, lambda g, k, f=f: W.futura(prev[g], self.modelo["climate_nino_mm_day"][g], self.hoy, k, f), tope) for a, b in rx]
+            out[n] = [sum(v) / len(v) for v in zip(*ts)]
+        return out
+
+    def _caudal(self, clave):
+        """8 días de caudal en miles de m³/s, hasta ayer o hasta 3 días antes si la fuente se atrasó. None si falta."""
+        for atraso in (1, 2, 3, 4):
+            s = [m.valor_en(self.S.get(clave), datetime.combine(self.hoy - timedelta(days=atraso + k), time(), m.ART), 13) for k in range(7, -1, -1)] if self.S.get(clave) else [None]
+            if None not in s:
+                return [v / 1000 for v in s]
+        return None
+
+
+def sumar_lluvia(corto, senda):
+    """Días 1 a 7: mezcla la cuenta de caudales con la de lluvia y afluentes, que pesa más cada día. El margen no se achica."""
+    c = REGLAS["corto_plazo"]
+    if not senda or not corto["points"]:
+        return corto
+    pts = []
+    for k, p in enumerate(corto["points"], 1):
+        w = c["peso_dia_3"] + (c["peso_dia_7"] - c["peso_dia_3"]) * min(1, max(0, (k - 3) / 4))
+        d = w * (senda["normal"][k] - p["level_m"])
+        pts.append({**p, **{q: round(p[q] + d, 2) for q in ("level_m", "low_m", "high_m")}})
+    return {**corto, "points": m.fases(senda["normal"][0], pts)}
 
 
 def peso_lluvia(rio, exceso):
     p = REGLAS["peso_lluvia"][rio]
-    return p["fijo"] if "fijo" in p else min(1.0, max(0.0, (exceso - p["desde_exceso_m"]) / (p["hasta_exceso_m"] - p["desde_exceso_m"])))
+    if "historia_maxima" in p:  # la historia recién ayuda cuando se acaba lo que se puede prever
+        a, b = p["historia_desde_dia"], p["historia_hasta_dia"]
+        return lambda d: 1 - p["historia_maxima"] * min(1.0, max(0.0, (d - a) / (b - a)))
+    return min(1.0, max(0.0, (exceso - p["desde_exceso_m"]) / (p["hasta_exceso_m"] - p["desde_exceso_m"])))

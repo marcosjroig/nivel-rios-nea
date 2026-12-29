@@ -65,8 +65,18 @@ def frenar(niveles, tope=10):
     return out
 
 
-def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=None, max_dias=240, nino=False, lluvia=None, rio="parana", pisos=None):
-    """corto: 7 puntos {level_m, low_m, high_m}. lluvia: {"paths": {poca, normal, mucha}, "peso": w} con alturas por día desde hoy.
+def _entre(tabla, d):
+    """Valor para el día d entre los días medidos."""
+    ks = sorted(tabla)
+    if d <= ks[0] or d >= ks[-1]:
+        return tabla[ks[0] if d <= ks[0] else ks[-1]]
+    a, b = max(k for k in ks if k <= d), min(k for k in ks if k > d)
+    return tabla[a] + (tabla[b] - tabla[a]) * (d - a) / (b - a)
+
+
+def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=None, max_dias=240, nino=False, lluvia=None, rio="parana", pisos=None, margen_cm=None):
+    """corto: 7 puntos {level_m, low_m, high_m}. lluvia: {"paths": {poca, normal, mucha}, "peso": w} con alturas por día desde hoy; w puede cambiar con los días.
+    margen_cm: {día: cm}, error medido con crecidas pasadas (data/prueba_diaria.json). La sombra nunca es más angosta.
     pisos: días mínimos del borde lento según los El Niño fuertes parecidos.
     Devuelve la curva y las fechas clave. Reglas en REGLAS.md, sección 2."""
     niveles = [h0] + [p["level_m"] for p in corto]
@@ -79,7 +89,7 @@ def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=No
     ev = [e for e in parecidas(eventos, h_pico) if e["cm"][d0] is not None]
     pesados = [escalar(e, h_pico, habitual) if habitual else e["cm"] for e in con_peso(ev, nino)]
     curvas = [[None if x is None else niveles[base] + (x - cm[d0]) / 100 for x in cm[d0:]] for cm in pesados]
-    w = lluvia["peso"] if lluvia else 0.0
+    peso = (lluvia["peso"] if callable(lluvia["peso"]) else lambda d: lluvia["peso"]) if lluvia else lambda d: 0.0
     sendas = {"poca": list(niveles), "normal": list(niveles), "mucha": list(niveles)}
     for d in range(base + 1, max_dias + 1):
         vs = [c[d - base] for c in curvas if d - base < len(c) and c[d - base] is not None]
@@ -87,7 +97,7 @@ def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=No
             break
         for nombre, q in (("poca", 0.2), ("normal", 0.5), ("mucha", 0.8)):
             hist = cuantil(vs, q)
-            v = hist
+            v, w = hist, peso(d)
             if w:
                 p = lluvia["paths"][nombre]
                 k = min(d, len(p) - 1)
@@ -99,8 +109,10 @@ def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=No
     for d in range(1, len(medio)):
         v = medio[d]
         s7 = semi[min(d, n) - 1] if d <= base else semi[-1]
+        minimo = _entre(margen_cm, d) / 100 if margen_cm and d > n else 0.0
         lo = s7 if d <= base else (s7 ** 2 + (v - min(sendas["poca"][d], v)) ** 2) ** 0.5
         hi = s7 if d <= base else (s7 ** 2 + (max(sendas["mucha"][d], v) - v) ** 2) ** 0.5
+        lo, hi = max(lo, minimo), max(hi, minimo)
         fase = "subida" if d < d_pico and h_pico - v > 0.10 else "meseta" if h_pico - v <= 0.10 else "bajada"
         puntos.append({"date": (hoy + timedelta(days=d)).isoformat(), "level_m": round(v, 2), "low_m": round(v - lo, 2),
                        "high_m": round(v + hi, 2), "phase": fase})
@@ -132,7 +144,7 @@ def proyectar(hoy: date, h0, corto, eventos, evac, habitual=0.0, pico_oficial=No
     r = {"points": puntos,
          "peak": {"from": dia(min(dias)), "to": dia(max(dias)), "level_m": round(h_pico, 2)},
          "minus_1m": cruce(h_pico - 1.0, (pisos or {}).get("minus_1m")), "below_evac": cruce(evac, (pisos or {}).get("evac")) if evac and h_pico > evac else None,
-         "cases": len(ev), "rebound_cases": sum(hubo_repunte(e["cm"]) for e in ev), "rain_weight": round(w, 2),
+         "cases": len(ev), "rebound_cases": sum(hubo_repunte(e["cm"]) for e in ev), "rain_weight": round(peso(30), 2),
          "examples": [{"year": e["peak_date"][:4], "days_1m": d} for e in sorted(ev, key=lambda e: abs(e["peak_m"] - h_pico))
                       if (d := dias_hasta(e["cm"], -100)) != NUNCA][:3]}
     clave = r["below_evac"] or r["minus_1m"]

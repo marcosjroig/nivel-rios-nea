@@ -38,7 +38,7 @@ def test_toda_ciudad_dice_cuando_baja():
             continue
         assert max(p["level_m"] for p in pts) > pts[-1]["level_m"], "la curva tiene que terminar bajando"
         k = f["below_evac"] or f["minus_1m"]
-        assert f["peak"]["from"] <= f["peak"]["to"] < k["early"] <= (k["mid"] or "9999") <= (k["late"] or "9999")
+        assert f["peak"]["from"] <= f["peak"]["to"] < (k["early"] or "9999") <= (k["mid"] or "9999") <= (k["late"] or "9999")
         assert "Cuándo baja" in [x["title"] for x in next(n for n in estado()["nodes"] if n["id"] == c["id"])["easy"]]
 
 

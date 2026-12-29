@@ -37,6 +37,8 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 | `scripts/motor.py` | Cálculos puros, sin red |
 | `REGLAS.md` | **Reglas de cálculo y de texto. El programa lee su configuración de acá** |
 | `scripts/reglas.py`, `cuenca.py`, `lluvia.py` | Reglas, afluentes, El Niño y efecto de la lluvia |
+| `scripts/backtest_diario.py` | Prueba la estimación en cada día de río alto de otros años. Escribe `data/prueba_diaria.json` |
+| `scripts/bajar_caudales.py`, `impacto_afluentes.py` | Caudales oficiales de Brasil desde 2000 y qué hace el río cuando llueve en cada afluente |
 | `scripts/porque.py` | Los textos "Por qué decimos esto" |
 | `scripts/bajada.py` | Cuándo baja, según las crecidas pasadas. Se prueba con `scripts/backtest.py` |
 | `scripts/textos.py` | Explicaciones en palabras comunes |

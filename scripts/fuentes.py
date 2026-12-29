@@ -125,7 +125,7 @@ def ina_pronostico():
     return parse_pronostico(json.loads(bajar(WFS)))
 
 
-def parse_ons(texto, embalse="ITAIPU"):
+def parse_ons(texto, embalse="ITAIPU", ultimos=45):
     filas = texto.lstrip("\ufeff").splitlines()
     cab = [c.strip().lower() for c in filas[0].split(";")]
     campos = {"q_itaipu_in": "val_vazaoafluente", "q_itaipu_out": "val_vazaodefluente",
@@ -141,7 +141,7 @@ def parse_ons(texto, embalse="ITAIPU"):
                 out[k][p[ifec][:10]] = round(float(p[cab.index(c)].replace(",", ".")))
     if not out["q_itaipu_out"]:
         raise ValueError(f"la ONS no trae datos de {embalse}")
-    return {k: [list(x) for x in sorted(v.items())][-45:] for k, v in out.items() if v}
+    return {k: [list(x) for x in sorted(v.items())][-ultimos:] for k, v in out.items() if v}
 
 
 # Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná

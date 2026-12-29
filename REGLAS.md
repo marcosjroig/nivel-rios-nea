@@ -11,17 +11,20 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 6. **Noticias:** solo dan contexto o un dato que ninguna fuente oficial tiene. Nunca cambian un cálculo.
 
 ## 2. Cómo se calcula cuándo baja
-1. **Días 1 a 7:** cambios de caudal río arriba, corridos por el tiempo de viaje.
+1. **Días 1 a 7:** dos cuentas. Una usa los cambios de caudal río arriba, corridos por el tiempo de viaje. La otra usa la lluvia caída y la prevista. Hasta el día 3 pesan igual; al día 7 vale solo la segunda (`corto_plazo`). Formosa todavía usa solo la primera.
 2. **Desde el día 8** se combinan dos cuentas:
    - **Historia:** cómo bajaron las crecidas parecidas. Las de El Niño cuentan triple en un año de El Niño.
-   - **Lluvia y afluentes:** qué pasó otras veces con esta altura, esta lluvia acumulada en cada grupo de afluentes, este El Niño y la lluvia que falta caer.
-3. **Cuánto pesa cada una:** en Corrientes, mitad y mitad, y la cuenta usa también la altura del Paraguay. En el Paraguay, si la crecida es grande manda la lluvia; si es chica, la historia. Sale de la prueba con crecidas pasadas.
+   - **Lluvia y afluentes:** qué pasó otras veces con esta altura, esta lluvia, este El Niño y la lluvia que falta caer. En Corrientes es el promedio de dos: una mira la lluvia de **cada uno de los 14 afluentes**; la otra, la lluvia por grupos más el **caudal de Itaipú y del Iguazú**. Si la ONS no manda el caudal, queda la primera sola.
+   - **Dato nunca visto:** si un dato es más raro que `tope_dato_raro` (en desvíos), cuenta como ese tope. La cuenta no puede saber qué pasa con algo que nunca vio.
+3. **Cuánto pesa cada una:** en Corrientes, hasta el día 14 manda la lluvia y los afluentes; después entra la historia de a poco, hasta 35 % desde el día 30. La cuenta usa también la altura del Paraguay. En el Paraguay, si la crecida es grande manda la lluvia; si es chica, la historia. Sale de la prueba con crecidas pasadas.
 4. **La lluvia que falta caer:** los primeros días, el pronóstico. Después, tres escenarios sobre lo típico de El Niño en ese mes: poca, normal y mucha. "Poca" y "mucha" son los bordes entre los que cayeron 6 de cada 10 períodos de El Niño desde 1981.
 5. **El rango de fechas nunca puede ser más angosto que el error medido** (`margen_minimo_dias`).
 6. **En un año de El Niño, el final del rango tampoco puede ser antes de lo que tardaron 8 de cada 10 crecidas con El Niño** (`borde_lento_nino`), ni antes de lo que tardó el más rápido de los El Niño fuertes que a esta fecha ya tenían el río sobre evacuación.
 7. **No se da una fecha a más de `horizonte_maximo_dias`.** Si el rango se pasa, se dice que puede tardar más de cuatro meses.
 8. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
-9. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
+9. **La sombra de la curva** nunca es más angosta que el error medido con otros años (`data/prueba_diaria.json`): ahí adentro cayó el río 8 de cada 10 veces.
+10. **La prueba se hace parado en cada día de río alto**, sin saber si ese día era el pico. Comparar desde el pico hace creer que la bajada ya empezó.
+11. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
@@ -35,6 +38,19 @@ Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice.
 7. **Qué dice la historia.** Con El Niño y sin El Niño, con la cantidad de casos.
 8. **Cuánto le creemos.** El error medido en crecidas pasadas.
 
+El resumen cambia según la situación. Se usa la primera que se cumpla:
+
+| Situación | Cómo empieza |
+|---|---|
+| La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
+| Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." y "Seguiría bajando porque…" |
+| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos del nivel de evacuación." No se habla de cuándo sale. |
+| El resto | "El río está cerca de su punto más alto, porque…" y "Debería frenar porque…" |
+
+- Después van los cm por día de cada tramo. El motivo de que baje más lento se dice **una sola vez**.
+- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
+- En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca.
+
 Reglas de redacción:
 - Castellano simple. Nada de "residuo", "percentil", "aforo" ni "datum".
 - Todo número lleva unidad y con qué se compara.
@@ -46,7 +62,11 @@ Reglas de redacción:
 ```json
 {
   "el_nino": {"umbral_oni": 0.5, "fuerte_oni": 1.4, "peso_crecidas_nino": 3},
-  "peso_lluvia": {"parana": {"fijo": 0.5}, "paraguay": {"desde_exceso_m": 0.9, "hasta_exceso_m": 1.5}},
+  "peso_lluvia": {"parana": {"historia_maxima": 0.35, "historia_desde_dia": 14, "historia_hasta_dia": 30}, "paraguay": {"desde_exceso_m": 0.9, "hasta_exceso_m": 1.5}},
+  "corto_plazo": {"peso_dia_3": 0.5, "peso_dia_7": 1.0},
+  "tope_dato_raro": {"corrientes": 3, "clorinda": 3},
+  "impacto_afluente": {"minimo_pct": 70, "cuantos": 3},
+  "texto_bajando_m": 0.05,
   "margen_minimo_dias": {"parana": {"antes": 3, "despues": 14}, "paraguay": {"antes": 7, "despues": 21}},
   "lluvia_comparada": {"muchisima": 1.5, "mucha": 1.15, "poca": 0.85},
   "borde_lento_nino": 0.8,
@@ -73,4 +93,4 @@ Reglas de redacción:
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
 
 ## 6. Para cambiar algo
-Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, correr también `python scripts/calibrar_lluvia.py` y mirar si el error baja.
+Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, correr también `python scripts/calibrar_lluvia.py` y `python scripts/backtest_diario.py`, y mirar si el error baja. Si no baja, no se pone.

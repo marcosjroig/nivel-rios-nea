@@ -1,0 +1,197 @@
+{
+ "nota": "Generado por scripts/backtest_diario.py",
+ "rivers": {
+  "clorinda": {
+   "before": {
+    "seasons": 33,
+    "days": 3700,
+    "from": "1982-03-31",
+    "cm": {
+     "3": {
+      "error": 10,
+      "bias": 0,
+      "margin": 15
+     },
+     "7": {
+      "error": 21,
+      "bias": -2,
+      "margin": 34
+     },
+     "10": {
+      "error": 31,
+      "bias": -4,
+      "margin": 50
+     },
+     "14": {
+      "error": 42,
+      "bias": -7,
+      "margin": 72
+     },
+     "21": {
+      "error": 61,
+      "bias": -8,
+      "margin": 99
+     },
+     "30": {
+      "error": 81,
+      "bias": 0,
+      "margin": 133
+     },
+     "45": {
+      "error": 104,
+      "bias": -8,
+      "margin": 170
+     },
+     "60": {
+      "error": 117,
+      "bias": -4,
+      "margin": 196
+     }
+    }
+   },
+   "now": {
+    "seasons": 33,
+    "days": 3700,
+    "from": "1982-03-31",
+    "cm": {
+     "3": {
+      "error": 10,
+      "bias": 0,
+      "margin": 15
+     },
+     "7": {
+      "error": 21,
+      "bias": -2,
+      "margin": 34
+     },
+     "10": {
+      "error": 31,
+      "bias": -4,
+      "margin": 50
+     },
+     "14": {
+      "error": 42,
+      "bias": -7,
+      "margin": 72
+     },
+     "21": {
+      "error": 61,
+      "bias": -8,
+      "margin": 99
+     },
+     "30": {
+      "error": 81,
+      "bias": 0,
+      "margin": 133
+     },
+     "45": {
+      "error": 104,
+      "bias": -8,
+      "margin": 170
+     },
+     "60": {
+      "error": 117,
+      "bias": -4,
+      "margin": 196
+     }
+    }
+   }
+  },
+  "corrientes": {
+   "before": {
+    "seasons": 12,
+    "days": 338,
+    "from": "2001-03-01",
+    "cm": {
+     "3": {
+      "error": 18,
+      "bias": -2,
+      "margin": 29
+     },
+     "7": {
+      "error": 40,
+      "bias": -2,
+      "margin": 59
+     },
+     "10": {
+      "error": 50,
+      "bias": 1,
+      "margin": 78
+     },
+     "14": {
+      "error": 55,
+      "bias": 7,
+      "margin": 78
+     },
+     "21": {
+      "error": 59,
+      "bias": 29,
+      "margin": 92
+     },
+     "30": {
+      "error": 60,
+      "bias": 26,
+      "margin": 93
+     },
+     "45": {
+      "error": 87,
+      "bias": 50,
+      "margin": 129
+     },
+     "60": {
+      "error": 105,
+      "bias": 39,
+      "margin": 151
+     }
+    }
+   },
+   "now": {
+    "seasons": 12,
+    "days": 338,
+    "from": "2001-03-01",
+    "cm": {
+     "3": {
+      "error": 10,
+      "bias": -1,
+      "margin": 15
+     },
+     "7": {
+      "error": 25,
+      "bias": 3,
+      "margin": 41
+     },
+     "10": {
+      "error": 39,
+      "bias": 13,
+      "margin": 61
+     },
+     "14": {
+      "error": 49,
+      "bias": 20,
+      "margin": 71
+     },
+     "21": {
+      "error": 57,
+      "bias": 34,
+      "margin": 88
+     },
+     "30": {
+      "error": 59,
+      "bias": 28,
+      "margin": 90
+     },
+     "45": {
+      "error": 84,
+      "bias": 50,
+      "margin": 125
+     },
+     "60": {
+      "error": 106,
+      "bias": 43,
+      "margin": 166
+     }
+    }
+   }
+  }
+ }
+}
