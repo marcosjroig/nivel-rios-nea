@@ -82,6 +82,15 @@ def test_las_dos_barras_son_verdad_en_las_siete_ciudades():
             assert pts[0]["date"] <= k["minus_1m"]["early"] <= pts[-1]["date"]
 
 
+def test_el_verde_es_solo_para_la_marca_de_evacuacion():
+    assert "#hitos div:last-child" not in CSS and "#hitos .marca-ev{background:#dff2e6}" in CSS
+    assert re.search(r"caida\.below_evac\.sure, ' class=\"marca-ev\"'\)", JS) and JS.count("marca-ev") == 1
+
+
+def test_un_dato_nuevo_no_cierra_lo_que_se_esta_leyendo():
+    assert 'leyendo ? " open" : ""' in JS and "if (!abierta()) vista();" in JS
+
+
 def test_las_ventanas_se_cierran_de_cuatro_maneras():
     assert HTML.count('<dialog id="') == 2 and HTML.count('class="xx" aria-label="Cerrar"') == 2  # la X; Esc viene con <dialog>
     assert 'if (t === $(id) || t.closest(".xx")) cerrarVentana()' in JS  # tocar afuera

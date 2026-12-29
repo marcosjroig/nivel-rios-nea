@@ -350,8 +350,6 @@
     if (svg !== $("curva")) return leyenda; // la gráfica completa, en su ventana
     $("leycurva").innerHTML = leyenda;
     $("lectura").innerHTML = avisoRecord(f, nodo(f.id))
-      + (f.fall?.phrase ? `<strong>${esc(f.fall.phrase.text)}</strong> ${esc(f.fall.phrase.sure)} ${badge("estimacion")}<br>` : "")
-      + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">Reporte del ${dia(f.outlook.at.slice(0, 10))}</span>. <a href="${esc(E.sources[f.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a><br>` : "")
       + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar el ${dia(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
@@ -359,13 +357,14 @@
     const pronto = (k) => (k.early ? `como pronto, el ${dia(k.early)}` : "");
     const cuando = (k) => (k.when === "no" ? ["más de un mes", pronto(k)] : k.when === "quizas" ? ["quizás en 30 días", `${pronto(k)}; también puede tardar más`]
       : T(k.late) - T(k.early) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, ""] : [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]);
-    const hito = (t, v, n, c) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(una(c))}</b></div>`;
+    const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(una(c))}</b></div>`;
     const pk = caida?.peak, dicho = new Set(), una = (t) => { const k = t.split(". ")[0], ya = cel.matches && dicho.has(k); dicho.add(k); return ya && t.startsWith("sin %:") ? "sin %, por lo mismo" : t; }; // en celular la misma razón no se repite en cada fila
     $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${dia(pk.from)} al ${dia(pk.to)}`, pk.falling ? "" : `unos ${num(pk.level_m)} m${pk.falls && pk.falls[0] < pk.falls[1] ? `; bajaría desde el ${dia(pk.falls[0])}, o desde el ${dia(pk.falls[1])} según el INA` : ""}`, pk.sure)
       + hito("Baja un metro", ...cuando(caida.minus_1m), caida.minus_1m.sure)
-      + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac), caida.below_evac.sure) : "");
+      + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac), caida.below_evac.sure, ' class="marca-ev"') : "");
     const [res, ...det] = f.why.curve;
-    $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
+    const leyendo = !!$("porque").querySelector("details[open]"); // si llegan datos nuevos, no se le cierra al vecino lo que está leyendo
+    $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details${leyendo ? " open" : ""}><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
     // En orden de fecha. Los días que calcula el INA llevan también el nuestro, para poder compararlos.
     const tabla = !corta ? todos : [...todos, ...inaTodo.map((p) => ({ ...p, q: "Pronóstico del INA" }))], delIna = new Set(inaTodo.map((p) => p.date)), filas = tabla.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     $("tcurva").innerHTML = `<thead><tr><th>Fecha</th><th>Altura</th><th>De dónde sale</th></tr></thead><tbody>${filas.map((p) => `<tr><td>${dia(p.date)}</td><td>${txt(p)}</td><td>${esc(p.q)}</td></tr>`).join("")}</tbody>`;
@@ -440,8 +439,8 @@
       <p class="cuando">${tendencia(c.observed) ? `${tendencia(c.observed).replace(/^\S+ /, "")}. ` : ""}${p ? medido(p) : "Sin lecturas."}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
     $("peligro").innerHTML = `<p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar.</p><div class="bt"><a class="ab" href="tel:${esc(em.phone)}">Llamar al ${esc(em.phone)}</a>${abre("hacer", "Qué hacer", " lleno")}</div>`;
     const fr = c.fall?.phrase;
-    $("frase").innerHTML = fr ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span>${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
-    $("btcurva").innerHTML = !c.observed.length ? "" : abre("porque", "Ver por qué") + (c.outlook ? abre("ina", "Qué dice el INA") : "") + abre("numeros", "Ver los números");
+    $("frase").innerHTML = fr ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span> ${badge("estimacion")}${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
+    $("btcurva").innerHTML = !c.observed.length ? "" : abre("porque", "Por qué decimos esto") + (c.outlook ? abre("ina", "Qué dice el INA") : "") + abre("numeros", "Ver los números");
     // Lo que manda cada río de arriba
     const rios = c.upstream.map((u) => {
       const x = nodo(u.node), igu = u.node === "iguazu" && x.main.flow_m3s != null, agua = x.type === "dam" || igu, t = igu ? x.main.flow_trend : x.trend, [a, k] = deTexto(t), d = x.main.delta_24h_m;
@@ -452,7 +451,7 @@
     const van = [["parana", "Paraná"], ["paraguay", "Paraguay"]].map(([k, t]) => { const xs = af.filter((x) => x.river === k); if (!xs.length) return "";
       const con = xs.filter((x) => x.flow_m3s != null).length;
       return `<h4>Ríos que van al ${t} (${xs.length})</h4><ul class="van">${Q.map(([q, a, cl, w]) => { const y = xs.filter((x) => x.contribution === q); return y.length ? `<li><b class="${cl}">${a} ${w}: ${y.length}</b><span>${y.map((x) => esc(x.name.split(" (")[0])).join(" · ")}</span></li>` : ""; }).join("")}</ul><p class="nota">${con === xs.length ? "Caudal medido, contra una semana antes." : con ? `${con} con caudal medido; el resto, según la lluvia.` : "Según la lluvia: su caudal no se publica al día."}</p>`; }).join("");
-    $("agua1").innerHTML = (rios ? `<p class="mu">Comparado con el día anterior</p><div class="rios">${rios}</div>` : "") + van + (af.length ? `<div class="bt">${abre("afluentes", `Ver los ${af.length} ríos`)}${abre("viene", "Ver por qué")}${abre("represas", "Ver las represas")}</div>` : "");
+    $("agua1").innerHTML = (rios ? `<p class="mu">Comparado con el día anterior</p><div class="rios">${rios}</div>` : "") + van + (af.length ? `<div class="bt">${abre("afluentes", `Ver los ${af.length} ríos`)}${abre("viene", "Por qué viene esta agua")}${abre("represas", "Ver las represas")}</div>` : "");
     if (!cel.matches) (new Set(af.map((x) => x.river)).size > 1 ? izq : der).append($("cmas")); // en computadora, al lado más corto
     // Lluvia prevista
     const LL = E.rain_matrix.filter((x) => x.next3_mm != null), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
@@ -465,7 +464,7 @@
   }
 
   // Ventanas. Suman un paso al historial, como el panel: el botón Atrás las cierra. El texto es el mismo cuadro de la computadora, prestado: nada está dos veces.
-  const HOJAS = { hacer: ["Qué puede pasar y qué hacer"], porque: ["Por qué decimos esto", "lectura", "porque"], ina: ["Qué dice el INA"], viene: ["Lo que viene de río arriba", "viene"], numeros: ["Los números de la curva", "gnumeros"], afluentes: ["Los afluentes, uno por uno", "gafl"], represas: ["Represas y caudales", "grep"],
+  const HOJAS = { hacer: ["Qué puede pasar y qué hacer"], porque: ["Por qué decimos esto", "lectura", "porque"], ina: ["Qué dice el INA"], viene: ["Por qué viene esta agua", "viene"], numeros: ["Los números de la curva", "gnumeros"], afluentes: ["Los afluentes, uno por uno", "gafl"], represas: ["Represas y caudales", "grep"],
     lluvias: ["Lluvias que llegan", "glluvia"], elnino: ["El Niño y las crecidas pasadas", "gnino"], noticias: ["En las noticias", "gnoti"], fuentes: ["De dónde sale cada dato", "tfue"] };
   let devolver = [], despues = null;
   const abierta = () => $("hoja").open || $("mini").open;
@@ -477,7 +476,7 @@
     else if (k === "ina") cu.innerHTML = `<p>${esc(c.outlook.text)}</p><p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}. <a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a></p>${c.ina ? `<p>Las alturas que calcula el INA, publicadas el ${dia(c.ina.issued_at)}, están en “Ver los números”.</p>` : ""}`;
     if (k === "numeros") cu.innerHTML = `<h3>La curva completa</h3><div class="curva"><svg id="curva2" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo2" class="tip" hidden></div></div><ul class="ley" id="ley2"></ul>`;
     for (const id of ids) { const el = $(id), hueco = document.createComment(id); el.replaceWith(hueco); cu.append(el); devolver.push(() => hueco.replaceWith(el)); }
-    cu.querySelectorAll("details").forEach((x) => { x.open = true; });
+    if (k === "numeros") $("gnumeros").open = true;
     mostrar($("hoja"));
     if (k === "numeros") $("ley2").innerHTML = curva($("curva2"), $("cinfo2"), true) || "";
   }
