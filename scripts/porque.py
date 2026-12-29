@@ -4,8 +4,7 @@ Si falta un dato, la frase que lo usa no se escribe.
 """
 from __future__ import annotations
 
-
-
+import acuerdo
 import motor as m
 from contraprueba import llegada
 from reglas import REGLAS
@@ -171,6 +170,29 @@ def aprende(c):
             "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], *([["Altura del Paraguay más arriba, una por día desde 1981", "dmh"]] if a["paraguay"] else []), *([["Caudales de los ríos de Brasil, uno por día desde 2000", "ons"]] if a["flows"] else []), ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
 
 
+def por_que_baja(i, S, s, cuenca):
+    """Por qué bajaría, en tres frases cortas. Solo si las dos cuentas coinciden (acuerdo.py)."""
+    if not s:
+        return None
+    hoy, k, camino = s["from"], REGLAS["acuerdo"]["dias"], s["paths"]["normal"]
+    x = acuerdo.bloque(i, S, hoy, camino[0], camino)
+    if not x:
+        return None
+    menos = []
+    for q, n in (("q_itaipu_out", "de Itaipú"), ("q_andresito", "del Iguazú")):
+        u, d = m.ultimo(S.get(q)), m.delta(S.get(q), 168)
+        if u and d is not None and d <= -0.03 * (u[1] - d):
+            menos.append(n)
+    py = m.delta(S.get("h_clorinda"), 168) if i != "itati" and S.get("h_clorinda") else None
+    doble = cuenca.sendas(i, lluvia_x=2)
+    mas = round((doble["paths"]["normal"][k] - camino[k]) * 100) if doble else 0
+    x["why"] = [t for t in (
+        f"▼ Viene menos agua {' y '.join(menos) or 'por el Paraná'}.",
+        "▲ El Paraguay sigue creciendo: hace que baje más lento." if (py or 0) > 0.05 else None,
+        f"▲ Si llueve el doble de lo previsto, ese día estaría unos {mas} cm más alto." if mas >= 5 else None) if t]
+    return x
+
+
 def metros(v):
     return f"{v:.1f}".replace(".", ",").replace(",0", "")
 
@@ -215,7 +237,6 @@ def por_fecha(f):
     if not s:
         return None
     g = f["certainty"]["chance"]["groups"]["4-6"]
-    s.append("La fecha estimada es el día en que esa chance llega a la mitad. Su acierto es el más bajo entre todos los años, el Paraguay alto y los El Niño fuertes.")
     return " ".join(s) + f" Lo probamos en otros años: cuando la cuenta dijo unas {round(g['said'] / 10)} de cada 10, pasó {round(g['happened'] / 10)} de cada 10 ({exacto(g['days'])} días de {g['seasons']} temporadas)."
 
 

@@ -348,9 +348,15 @@
       return [`hacia el ${fecha(e.date)}`, e.to ? `Entre el ${fecha(e.from)} y el ${fecha(e.to)}` : `Desde el ${fecha(e.from)}, o más tarde: puede pasar los cuatro meses`, seg]; };
     const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong>${n ? `<span class="mu">${n}</span>` : ""}<b>${c}</b></div>`;
     const pk = caida?.peak;
-    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m`, mayus(pk.sure))
-      + hito(`Cuándo habrá bajado 1 metro desde su punto más alto <span class="nw">(a ${num(pk.level_m - 1)} m)</span>`, ...cuando(caida.minus_1m))
-      + (caida.below_evac ? hito(`Cuándo habrá bajado de la marca de evacuación <span class="nw">(${evac.level_m.toLocaleString("es-AR")} m)</span>`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
+    // Lo poco seguro no se muestra: una fecha entra solo si se cumplió 8 de cada 10 veces o más (REGLAS.md, sección 2)
+    const segura = (k) => /^acertó ([89]|10) /.test(k?.estimate?.sure || ""), ac = caida?.agree, fr = f.fall?.phrase, sobreMarca = fr?.kind === "sigue_sobre_la_marca" && fr.of_10 >= 8;
+    $("hitos").innerHTML = !caida ? "" : (pk.pct ? hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m`, mayus(pk.sure)) : "")
+      + (ac ? hito(`En 10 días <span class="nw">(${fecha(ac.date)})</span>`, "más bajo que hoy", "", mayus(ac.sure.split(":")[0])) : "")
+      + (sobreMarca ? hito(`Sigue sobre la marca de evacuación <span class="nw">(${evac.level_m.toLocaleString("es-AR")} m)</span>`, `por lo menos hasta el <span class="nw">${fecha(fr.until)}</span>`, "", `Acertó ${fr.of_10} de cada 10 veces`) : "")
+      + (segura(caida.minus_1m) ? hito(`Cuándo habrá bajado 1 metro desde su punto más alto <span class="nw">(a ${num(pk.level_m - 1)} m)</span>`, ...cuando(caida.minus_1m)) : "")
+      + (segura(caida.below_evac) ? hito(`Cuándo habrá bajado de la marca de evacuación <span class="nw">(${evac.level_m.toLocaleString("es-AR")} m)</span>`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
+    $("baja").innerHTML = ac ? `<h3>¿Por qué bajaría?</h3><ul>${ac.why.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+    $("ojo").textContent = f.fall?.over?.text || (pk && !pk.pct ? `Ojo: no podemos decir hasta dónde va a llegar. ${mayus(pk.sure.replace(/^sin %: /, ""))}.` : "");
     const [res, ...det] = f.why.curve;
     const leyendo = !!$("porque").querySelector("details[open]"); // si llegan datos nuevos, no se le cierra al vecino lo que está leyendo
     $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details${leyendo ? " open" : ""}><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
@@ -435,8 +441,7 @@
       <p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar. En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.</p>
       <p><small>${esc(origen(n))}.</small></p></details>`;
     const fr = c.fall?.phrase;
-    $("ojo").textContent = c.fall?.over?.text || "";
-    $("frase").innerHTML = fr ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span> ${badge("estimacion")}${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
+    $("frase").innerHTML = fr && fr.of_10 >= 8 && fr.kind !== "sigue_sobre_la_marca" ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span> ${badge("estimacion")}${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.fall?.stable ? "La altura la maneja la represa: por eso no se marca una fecha de bajada." : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
     matriz(c);
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
     // Lluvia prevista

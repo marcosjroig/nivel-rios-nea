@@ -112,9 +112,9 @@ def test_el_resumen_se_adapta_a_cada_situacion():
     assert "punto más alto" not in normal and "lejos de la marca de evacuación" in normal
 
 
-def test_el_resumen_no_repite_el_motivo_y_da_rango():
+def test_el_resumen_no_repite_el_motivo_ni_da_fechas_poco_seguras():
     for c in estado(5.0)["cities"]:
         t = c["why"]["curve"][0]["text"]
         assert t.count("se vacía despacio") <= 1 and t.count("suele seguir lloviendo") <= 1
         if c["fall"].get("below_evac"):
-            assert "marca de evacuación" in t
+            assert "hacia el" not in t or c["fall"]["below_evac"]["estimate"]["sure"].startswith(("acertó 8", "acertó 9"))  # lo poco seguro no se escribe

@@ -313,6 +313,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
         propio, baja = _proyeccion(c, S, sendas, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), _p50(cal, serie) if serie in cal["quantiles"] else None)
         if baja and not baja.get("stable"):
+            baja["agree"] = porque.por_que_baja(c["id"], S, sendas.get(c["id"]), cuenca)
             baja["over"] = demas.get(c["id"] if c["id"] in REGLAS["modelo"] else c["fall"]["like"])
             if baja["over"] and c["id"] not in REGLAS["modelo"]:  # la medida es del vecino: se dice
                 baja["over"] = {**baja["over"], "text": baja["over"]["text"].replace("se pasó", f"se pasó, en {CIUDADES[c['fall']['like']]},")}

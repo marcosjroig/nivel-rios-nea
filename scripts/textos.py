@@ -4,6 +4,7 @@ Todo sale de los datos del momento. Si un dato falta, esa frase no se escribe.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 import motor as m
@@ -116,9 +117,16 @@ def punto_alto(puntos, hoy, h0, nivel, oficial=None, ciudad=None, bajando=False)
             "falls": None if bajando or not fin else [fin, max(fin, oficial or fin)], "official_city": ciudad}
 
 
+def segura(e):
+    """¿La fecha estimada se cumplió 8 de cada 10 veces o más?"""
+    return bool(e and e["date"] and re.match(r"acertó ([89]|10) ", e["sure"]))
+
+
 def plazo(k, evac):
     """Cuándo bajaría de la marca de evacuación (o habría bajado un metro): la fecha estimada siempre con su rango. Si es poco segura, se dice."""
     que, e, n = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro", k["estimate"], k["chance"]
+    if not segura(e):  # lo poco seguro no se escribe (REGLAS.md, sección 2)
+        return ""
     if k["when"] == "rango":
         return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva."
     if e and e["date"]:

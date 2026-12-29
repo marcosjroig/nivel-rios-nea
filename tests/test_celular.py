@@ -70,6 +70,12 @@ def test_lo_que_siempre_se_ve():
     assert HTML.index('id="pagina"') > HTML.index("<footer>")
 
 
+def test_lo_poco_seguro_no_se_muestra():
+    v = JS[JS.index("const segura = (k)"):JS.index("const [res, ...det]")]
+    assert "/^acertó ([89]|10) /" in v and "segura(caida.minus_1m) ?" in v and "segura(caida.below_evac) ?" in v
+    assert "fr.of_10 >= 8" in v and "fr && fr.of_10 >= 8" in JS
+
+
 def test_las_tres_fechas_se_entienden_solas_y_ninguna_va_sin_rango():
     assert "Cuándo habrá bajado 1 metro" in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
     assert "${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}" in JS and 'class="flecha"' in JS  # 28-12-2026 → 04-01-2027

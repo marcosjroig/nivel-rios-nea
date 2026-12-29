@@ -690,6 +690,17 @@ Miradas y no usadas:
 - **MERGE y las estaciones IAT e INMET (por la ANA) dentro de la cuenta:** no se probó si bajan el error. Hoy sirven solo para controlar.
 - **`ws.smn.gob.ar`** contestó 503 y **`www.smn.gob.ar`** 403.
 
+## Las dos cuentas: ¿va a bajar?
+`python scripts/medir_acuerdo.py` (menos de un minuto) toma los días con el río a menos de un metro de la marca o más alto en que la cuenta de la altura decía que en 10 días bajaba 5 cm o más. Los separa según si el agua ya salida de Itaipú y el Iguazú también decía menos. Sin mirar la temporada ni las vecinas; caudales desde 2000, con su día de atraso.
+
+| Ciudad | Las dos dicen que baja | Solo la cuenta de la altura | Esta crecida, las dos |
+|---|---|---|---|
+| Corrientes | bajó 89 % (168 días, 10 temporadas) | 43 % | 86 % (30 días) |
+| Paso de la Patria | 90 % (174, 10) | 41 % | 87 % (32) |
+| Itatí | 88 % (115, 7) | 51 % | 93 % (29) |
+
+La cuenta de caudales sola no sirve para decir cuánto: a 7 días, con el río a 6 m o más, erró 27 cm contra 17 de la cuenta de la altura. Promediarlas tampoco mejora (19). Por eso se usa solo para confirmar si baja.
+
 ## Lo que se probó y no se puso
 `python scripts/comparar_cuentas.py` repite las que se pueden cambiar con un parámetro (menos de un minuto). Las demás se probaron una vez, al hacer la cuenta.
 

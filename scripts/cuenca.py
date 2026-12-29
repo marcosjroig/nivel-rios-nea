@@ -190,7 +190,7 @@ class Cuenca:
             return None
         return {"cm": r, "text": f"Ojo: esta cuenta puede decir de más. En los últimos 3 días se pasó entre {min(r)} y {max(r)} cm a 7 días, y más arriba, en Concepción, el río ya baja."}
 
-    def sendas(self, ciudad, atras=0):
+    def sendas(self, ciudad, atras=0, lluvia_x=1):
         """Altura por día para {poca, normal, mucha} lluvia, o None si faltan datos del propio puerto.
         Si falta un puerto de río arriba se usa la cuenta de respaldo (su propia altura y la lluvia de cada afluente), y se dice."""
         u, conf = m.ultimo(self.S.get("h_" + ciudad)), REGLAS["modelo"][ciudad]
@@ -207,6 +207,7 @@ class Cuenca:
                 if None in h.values():
                     continue
                 cayo, viene, falta = self.lluvias(lugares, dia)
+                viene = {g: [x * lluvia_x if n < 7 + atraso else x for n, x in enumerate(v)] for g, v in viene.items()}  # para decir qué pasaría si llueve más
                 if cual in W.ALTO and W.solo_rio_alto(conf, h[ciudad][-1]):
                     mod = self.modelo["rivers"][ciudad].get(W.ALTO[cual], mod)
                 x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])

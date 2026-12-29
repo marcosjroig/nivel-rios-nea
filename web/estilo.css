@@ -38,7 +38,7 @@ main{max-width:1440px;margin:auto;padding:16px 24px;display:grid;gap:18px;grid-t
 .ic{width:24px;height:22px;vertical-align:-5px}.hoyt{font-weight:700;fill:var(--ink)!important;paint-order:stroke;stroke:#fff;stroke-width:4px}
 .tuya rect{fill:var(--navy)}.tuya text{fill:#fff;font-size:14px;font-weight:600}.anillo{fill:none;stroke:var(--navy);stroke-width:3.5}
 .avisorec{background:#fde3e1;border-radius:6px;padding:10px 12px;margin-bottom:10px}
-.nota{font-size:14px;color:var(--mu);margin-top:8px}#ojo:empty{display:none}#ojo{margin:10px 0;padding:8px 12px;border-left:4px solid #d98a00;background:#fff6e5;border-radius:4px}.lseg{font-size:15px;margin-top:10px}
+.nota{font-size:14px;color:var(--mu);margin-top:8px}#baja:empty{display:none}#baja h3{font-size:17px;margin:12px 0 4px}#baja ul{margin:0;padding:0;list-style:none}#baja li{margin:4px 0;font-size:16px}#ojo:empty{display:none}#ojo{margin:10px 0;padding:8px 12px;border-left:4px solid #d98a00;background:#fff6e5;border-radius:4px}.lseg{font-size:15px;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f8;font-weight:600}
 .scroll{overflow-x:auto}#lluvia{min-width:600px}#matriz{table-layout:fixed}#trep{min-width:540px}
 .b{display:inline-block;flex:none;padding:1px 7px;border-radius:4px;font-size:14px;font-weight:600;background:#e3eaf2;color:#24384c;white-space:nowrap}
@@ -100,7 +100,7 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 #matriz .más td{background:#fdeceb}#matriz .menos td{background:#e7f5ec}#matriz :is(.igual,.nada) td{background:#f3f5f7}#matriz .más b,.mas-c{color:#a81f1f}#matriz .menos b,.menos-c{color:#126336}#matriz .corte th{font-size:14px;line-height:1.35}
 .flecha{width:36px;height:16px;margin:0 7px 0 2px;vertical-align:-1px;fill:#1f5f93;stroke:#1f5f93;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ab{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #175a96;border-radius:8px;background:#fff;color:#144d82;font-weight:600;font-size:16px;text-align:center}.ab.lleno{background:var(--navy);border-color:var(--navy);color:#fff}
-#frase{margin-top:12px}.movil #hitos:not(:empty)~#frase{display:none}.movil .curva text{font-size:14px}.movil .curva text.barrat{font-size:14px}.movil #leycurva{gap:4px 10px;padding:4px 0 0}
+#frase{margin-top:12px}.movil .curva text{font-size:14px}.movil .curva text.barrat{font-size:14px}.movil #leycurva{gap:4px 10px;padding:4px 0 0}
 #pronostico .curva{margin-top:0}.movil .i{width:14px}.movil .i.d{width:10px}.movil #hitos{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0 0}
 .movil #hitos div{background:none;border-radius:0;border-top:1px solid var(--line);padding:9px 0;font-size:16px}.movil #hitos strong{font-size:21px}#hitos b{font-weight:600;color:var(--ink)}.movil #hitos .mu{font-size:15px}.movil #hitos b{font-size:16px}.movil #hitos .marca-ev{background:#dff2e6;border:0;border-radius:8px;padding:10px}.chance{display:block;white-space:nowrap;font-size:13.5px}.movil .chance{font-size:15px}
 .dos h4{font-size:16px;margin:16px 0 4px}

@@ -131,13 +131,18 @@ Para "habrá bajado 1 metro" y "bajará de la marca de evacuación". Campo `esti
 - **En qué días se toma la nota** (`dias_de_la_chance`): 7, 14, 21, 30, 45, 60, 75, 90 y 120. Antes esa lista también armaba la chance, y por eso tenía el 10 y el 16. Ahora la chance se simula día por día y la lista es solo para tomar nota: se sacaron esos dos para que las dos primeras semanas no pesen de más, y se sumaron 75, 90 y 120.
 
 ### La frase de cada ciudad
-En computadora va debajo de las tres fechas; en celular, en la "i" de la curva (en Posadas, que no tiene fechas, a la vista). Es lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
+Va entre los recuadros, debajo de la curva. Es lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
 1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
 2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
 
 - El acierto se mide en temporadas que la cuenta no vio. Vale el más bajo entre todos los años, el Paraguay alto, los El Niño fuertes y esta crecida, y se redondea para abajo.
-- Si ninguna llega a 8 de cada 10, va la que más se cumplió, con su acierto real y "es poco segura". Si se probó en pocas temporadas, se dice en cuántas.
+- Si ninguna llega a 8 de cada 10, no se muestra ninguna. Si se probó en pocas temporadas, se dice en cuántas.
 - No se dice un plazo más largo que los probados. No se ensancha la frase para que acierte más.
+
+### Las dos cuentas: ¿va a bajar?
+Una cuenta mira la altura del río, sus vecinos y la lluvia. La otra es la contra-verifica hacia adelante: el agua que ya salió de Itaipú y del Iguazú y todavía no llegó. **Solo se dice "en 10 días, más bajo que hoy" si las dos dicen que baja** y si en otros años eso se cumplió 8 de cada 10 veces o más. Vale el acierto más bajo entre todos los días, las temporadas parejas y esta crecida. Se mide con `scripts/medir_acuerdo.py`. Es para Corrientes, Paso de la Patria e Itatí: a las ciudades del Paraguay no les llega esa agua.
+- Debajo va "¿Por qué bajaría?", en tres líneas cortas, sin números de caudal (van en la "i"): qué trae menos agua, qué lo frena y cuánto cambiaría si lloviera el doble de lo previsto.
+- Dice si baja, no cuánto.
 
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
@@ -195,8 +200,9 @@ Reglas de redacción:
 Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
 - **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora van a la izquierda la altura, el mapa y la lluvia; a la derecha, la curva y lo que viene.
 - **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
-- **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro desde su punto más alto (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
-- **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Qué tan segura es va siempre a la vista y tan legible como la fecha. Sin final: "o más tarde". Sin fecha: "después del…". Si no se probó: "todavía no se puede decir".
+- **Lo poco seguro no se muestra.** Una fecha estimada, una frase o un "más bajo que hoy" va a la vista, y en el resumen, solo si se cumplió 8 de cada 10 veces o más (`segura_desde`). Si no llega, no se escribe: ni siquiera con "poco segura". El punto más alto va si se pudo medir cuánto acierta, con su %.
+- **Los recuadros debajo de la curva,** en este orden y solo los que cumplen: "Punto más alto", "más bajo que hoy" (ver "Las dos cuentas"), "Sigue sobre la marca de evacuación por lo menos hasta el…", "Cuándo habrá bajado 1 metro" y "Cuándo habrá bajado de la marca de evacuación (7 m)". Las fechas van completas, con el año: "28-12-2026 → 03-01-2027". Una fecha estimada lleva siempre su rango.
+- **Si no se pudo medir** hasta dónde llega el río, en vez del recuadro va un "Ojo" que lo dice.
 - **Lo que viene de río arriba es una sola tabla,** con todos los ríos y las represas que llegan a esa ciudad, de más a menos agua (m³/s).
   - Rojo y "más": manda más agua. Verde y "menos": se está normalizando. Gris: igual o sin dato. El color va siempre con una flecha y una palabra.
   - Cada fila dice contra cuándo se compara: las represas y los puertos, contra el día anterior ("en 1 día"); los afluentes de Brasil, contra una semana antes ("en 7 días").
@@ -257,6 +263,7 @@ Seguridad y claridad para el vecino:
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
   "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
+  "acuerdo": {"dias": 10, "baja_cm": 5, "dato_maximo_dias": 3},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
   "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60, 75, 90, 120],

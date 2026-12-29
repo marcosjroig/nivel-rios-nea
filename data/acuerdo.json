@@ -1,0 +1,105 @@
+{
+ "note": "Generado por scripts/medir_acuerdo.py. pct: de cada 100 días, en cuántos el río estaba más bajo 10 días después. pct_seasons: lo mismo, con cada temporada pesando igual. this_flood: esta crecida, no entra en los demás",
+ "days_ahead": 10,
+ "rivers": {
+  "corrientes": {
+   "from_m": 6.0,
+   "both": {
+    "days": 168,
+    "seasons": 10,
+    "pct": 89,
+    "pct_seasons": 94
+   },
+   "only_level": {
+    "days": 79,
+    "seasons": 8,
+    "pct": 43,
+    "pct_seasons": 55
+   },
+   "any": {
+    "days": 319,
+    "seasons": 11,
+    "pct": 68,
+    "pct_seasons": 70
+   },
+   "this_flood": {
+    "days": 30,
+    "seasons": 1,
+    "pct": 86,
+    "pct_seasons": 86
+   },
+   "high": {
+    "days": 42,
+    "seasons": 3,
+    "pct": 97,
+    "pct_seasons": 98
+   }
+  },
+  "paso_patria": {
+   "from_m": 6.0,
+   "both": {
+    "days": 174,
+    "seasons": 10,
+    "pct": 90,
+    "pct_seasons": 93
+   },
+   "only_level": {
+    "days": 91,
+    "seasons": 8,
+    "pct": 41,
+    "pct_seasons": 59
+   },
+   "any": {
+    "days": 330,
+    "seasons": 11,
+    "pct": 67,
+    "pct_seasons": 74
+   },
+   "this_flood": {
+    "days": 32,
+    "seasons": 1,
+    "pct": 87,
+    "pct_seasons": 87
+   },
+   "high": {
+    "days": 51,
+    "seasons": 4,
+    "pct": 98,
+    "pct_seasons": 99
+   }
+  },
+  "itati": {
+   "from_m": 6.5,
+   "both": {
+    "days": 115,
+    "seasons": 7,
+    "pct": 88,
+    "pct_seasons": 91
+   },
+   "only_level": {
+    "days": 64,
+    "seasons": 8,
+    "pct": 51,
+    "pct_seasons": 76
+   },
+   "any": {
+    "days": 219,
+    "seasons": 8,
+    "pct": 68,
+    "pct_seasons": 78
+   },
+   "this_flood": {
+    "days": 29,
+    "seasons": 1,
+    "pct": 93,
+    "pct_seasons": 93
+   },
+   "high": {
+    "days": 32,
+    "seasons": 4,
+    "pct": 100,
+    "pct_seasons": 100
+   }
+  }
+ }
+}
