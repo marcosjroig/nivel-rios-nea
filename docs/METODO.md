@@ -704,6 +704,8 @@ Miradas y no usadas:
 | Corregir con lo que se erró estos días | Empeora en el Paraná; en Clorinda, de 13,9 a 13,6 a 7 días: casi nada |
 | Tope de 3 desvíos también a la subida del río | Empate en otros años; peor en esta crecida en Clorinda y Formosa |
 | Lluvia de los afluentes del Paraguay en Itatí | Empeora: ese río desemboca más abajo |
+| Porto Murtinho y Ladário, río arriba de Concepción (historia 1981-2026: ANA de Brasil y DMH) | Clorinda: igual hasta 14 días, de 44,6 a 41,5 cm a 30, y algo peor en esta crecida desde el día 10. Formosa: igual a 7 días, de 11,6 a 10,7 a 14 y de 49,7 a 43,3 a 30, pero con solo 8 temporadas y eligiendo la mejor de 7 variantes. No corrige lo que la cuenta se pasa en esta crecida: no se puso |
+| Seguir la ola desde el máximo de Concepción (solo días en que ya baja) | Peor en los seis plazos, de 3 a 30 días. Clorinda a 7 días: 8,6 cm contra 6,9. Mitad y mitad con la cuenta de hoy: 7,3, tampoco mejora |
 | Tebicuary en Clorinda y Formosa | Empate. Desemboca unos 45 km más abajo de Formosa: no se pone |
 | Historia de crecidas parecidas, desde el pico | No baja el error |
 | Días del pasado parecidos a hoy | No baja el error |
