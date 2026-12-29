@@ -65,7 +65,7 @@ def test_el_cuadro_rojo_es_corto_y_se_abre_con_la_flechita():
 
 def test_lo_que_siempre_se_ve():
     v = JS[JS.index("function vista()"):JS.index("const HOJAS")]
-    for x in ("senal()", '$("pagina").textContent', "No reemplaza los partes ni las alertas oficiales", "no medimos cuánto acierta", "Sin caudal medido", "matriz(c)"):
+    for x in ("senal()", '$("pagina").textContent', "No reemplaza los partes ni las alertas oficiales", "no lluvia medida", "x.next3_text", "Sin caudal medido", "matriz(c)"):
         assert x in v, x
     assert HTML.index('id="pagina"') > HTML.index("<footer>")
 

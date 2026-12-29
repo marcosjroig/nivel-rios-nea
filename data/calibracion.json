@@ -757,7 +757,42 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": null,
+     "corrientes": null
+    }
+   },
+   {
+    "id": "paraguay_norte",
+    "name": "Cuenca Río Paraguay (de Asunción para arriba)",
+    "area_km2": 90000,
+    "runoff": [
+     0.05,
+     0.25
+    ],
+    "api_sat_mm": 180,
+    "base_days": 25,
+    "points": [
+     [
+      -22.3,
+      -56.8
+     ],
+     [
+      -23.3,
+      -56.4
+     ],
+     [
+      -24.1,
+      -56.2
+     ],
+     [
+      -24.9,
+      -56.8
+     ],
+     [
+      -25.4,
+      -57.2
+     ]
+    ],
+    "lag_by_city": {
      "formosa": null,
      "clorinda": null,
      "asuncion": null
@@ -947,7 +982,10 @@
      "basis": "medido"
     }
    ],
-   "max": ["Máximo (1983)", 9.54],
+   "max": [
+    "Máximo (1983)",
+    9.54
+   ],
    "intro": "Paso de la Patria está justo antes de que se junten los ríos. Le llega el agua del Paraná, y el Paraguay crecido la frena.",
    "fall": {
     "events": [
@@ -975,7 +1013,10 @@
      "node": "iguazu"
     }
    ],
-   "max": ["Máximo (1983)", 10.13],
+   "max": [
+    "Máximo (1983)",
+    10.13
+   ],
    "intro": "A Itatí le llega solo agua del Paraná: lo que suelta Yacyretá más las lluvias de la zona.",
    "fall": {
     "events": [
@@ -1097,7 +1138,10 @@
    "id": "asuncion",
    "name": "Asunción",
    "upstream": [],
-   "max": ["Máximo anterior (1983)", 9.01],
+   "max": [
+    "Máximo anterior (1983)",
+    9.01
+   ],
    "intro": "A Asunción le llega el agua del Paraguay desde el norte y el Pantanal, que viaja lento: las crecidas duran semanas.",
    "fall": {
     "events": [

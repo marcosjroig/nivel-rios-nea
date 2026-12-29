@@ -12,6 +12,7 @@ import frase
 import cuenca as cu
 import motor as m
 import porque
+import servicios_lluvia
 from certeza import MEDIDA, Certeza, redondo
 from reglas import REGLAS
 from textos import CIUDADES, aviso_fallas, explicar, lago, punto_alto, ya_baja
@@ -249,8 +250,8 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             nodo["drainage"] = {"status": des if h is not None else "sin_dato", "reflux_level_m": COTA_REFLUJO, "place": "Mendoza y Costanera", "source": "municipio"}
         nodos.append(nodo)
 
-    # --- matriz de lluvias
-    matriz = []
+    # --- matriz de lluvias. Los milímetros de los próximos 3 días son el promedio de NOAA y MET Noruega; solo si faltan los dos, los de Open-Meteo
+    matriz, control = [], servicios_lluvia.revisar(ins, ahora)
     for reg in cal["rain"]["regions"]:
         r = lluvias.get(reg["id"])
         f = {"id": reg["id"], "name": reg["name"], "lag_by_city": {k: [24 * x for x in contraprueba.llegada_lluvia(reg["id"], k, niv) or ()] or v for k, v in reg["lag_by_city"].items()}, "local": bool(reg.get("local")), "last5_mm": None, "prob_today": None, "next3_mm": None,
@@ -261,7 +262,14 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             _, kind, _, conf = FUENTES[r["source"]]
             f.update(last5_mm=r["last5_mm"], prob_today=r["prob_today"], next3_mm=r.get("next3_mm"), kind=kind, confidence=conf,
                      at=r["captured_at"], api_mm=round(api), stale=m.vencido(m.parse_t(r["captured_at"]), ahora, TTL_H))
-            sig = r.get("next3_mm")
+        p3 = control["zones"][reg["id"]]["3"]
+        if p3["best_mm"] is not None:
+            f.update(next3_mm=p3["best_mm"], next3_low_mm=p3["low_mm"], next3_high_mm=p3["high_mm"], next3_by=p3["best_by"], next3_text=p3["text"], kind="modelo", confidence="media")
+        elif r and r.get("next3_mm") is not None:
+            a, b = m.parse_t(r["captured_at"]).astimezone(m.ART), ahora.astimezone(m.ART)
+            f.update(next3_by=["open_meteo"], next3_text=f"Unos {r['next3_mm']} mm en 3 días, según el último dato, del {a.day}/{a.month}." if a.date() != b.date() else None)
+        if r:
+            sig = f["next3_mm"]
             f["trend"] = ("aumenta" if sig > r["last5_mm"] * .8 and sig > 20 else "afloja" if sig < r["last5_mm"] * .3 else "se mantiene") if sig is not None \
                 else ("se mantiene" if r["prob_today"] >= 50 else "afloja")
             if reg.get("local"):
@@ -279,11 +287,13 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         viejo, out = out, None  # un texto de hace más de 4 días ya no orienta: se avisa y queda el enlace
     ciudades = []
     ult = m.ultimo(S.get("h_corrientes"))
-    cuenca = cu.Cuenca(ins, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
+    lluvia_cuenta, base_lluvia = servicios_lluvia.para_la_cuenta(ins, ahora)
+    cuenca = cu.Cuenca({**ins, "lluvia_afluentes": {**lluvia_cuenta, "aviso": base_lluvia["text"]}}, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
     sendas = {r: cuenca.sendas(r) for r in REGLAS["modelo"]}
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
+    base["rain_check"], base["rain_used"] = control, base_lluvia
     for t in base["tributaries"]:
         t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
@@ -322,7 +332,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     imp = cu.leer("impacto_afluentes.json")
     for c in ciudades:
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
-                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
+                    "rain": porque.lluvias(c, matriz, base["rain_check"]), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["balance"] = contraprueba.seguro(S)
     base["upper_parana"] = alto_parana.seguro(S)

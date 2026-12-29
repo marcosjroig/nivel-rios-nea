@@ -38,7 +38,7 @@ main{max-width:1440px;margin:auto;padding:16px 24px;display:grid;gap:18px;grid-t
 .ic{width:24px;height:22px;vertical-align:-5px}.hoyt{font-weight:700;fill:var(--ink)!important;paint-order:stroke;stroke:#fff;stroke-width:4px}
 .tuya rect{fill:var(--navy)}.tuya text{fill:#fff;font-size:14px;font-weight:600}.anillo{fill:none;stroke:var(--navy);stroke-width:3.5}
 .avisorec{background:#fde3e1;border-radius:6px;padding:10px 12px;margin-bottom:10px}
-.nota{font-size:14px;color:var(--mu);margin-top:8px}
+.nota{font-size:14px;color:var(--mu);margin-top:8px}.lseg{font-size:15px;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f8;font-weight:600}
 .scroll{overflow-x:auto}#lluvia{min-width:600px}#matriz{table-layout:fixed}#trep{min-width:540px}
 .b{display:inline-block;flex:none;padding:1px 7px;border-radius:4px;font-size:14px;font-weight:600;background:#e3eaf2;color:#24384c;white-space:nowrap}

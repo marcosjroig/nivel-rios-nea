@@ -328,6 +328,130 @@
     "why_compare"
    ],
    "properties": {
+     "rain_check": {
+     "type": "object",
+     "description": "Lluvia prevista: qué dice cada servicio y la chance medida. scripts/servicios_lluvia.py",
+     "required": [
+      "from",
+      "cuts_mm",
+      "captured_at",
+      "names",
+      "zones"
+     ],
+     "properties": {
+      "from": {
+       "type": "string"
+      },
+      "captured_at": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "zones": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "3",
+         "7"
+        ],
+        "additionalProperties": {
+         "type": "object",
+         "required": [
+          "mm",
+          "agree",
+          "best_mm",
+          "best_by",
+          "low_mm",
+          "high_mm",
+          "text",
+          "some_pct",
+          "some_usual_pct",
+          "much_pct",
+          "much_usual_pct"
+         ],
+         "properties": {
+          "mm": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+           }
+          },
+          "best_mm": {
+           "description": "El número que se muestra: promedio de NOAA y MET Noruega; con uno solo, ese; sin ninguno, Open-Meteo (solo a 3 días)",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "best_by": {
+           "type": "array",
+           "items": {
+            "enum": [
+             "noaa",
+             "noruega",
+             "open_meteo"
+            ]
+           }
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "agree": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "some_pct": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 5,
+           "maximum": 95
+          },
+          "much_pct": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 5,
+           "maximum": 95
+          },
+          "some_usual_pct": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "much_usual_pct": {
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "rain_used": {
+     "type": "object",
+     "description": "Qué lluvia prevista usó la cuenta de la altura. text: null si todo es normal",
+     "required": [
+      "used",
+      "issued",
+      "text"
+     ]
+    },
     "balance": {
      "type": [
       "object",

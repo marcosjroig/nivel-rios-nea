@@ -332,7 +332,7 @@ def rio_arriba(c, por_id, S):
     return t
 
 
-def lluvias(c, filas):
+def lluvias(c, filas, control=None):
     f = [r for r in filas if r["lag_by_city"].get(c["id"]) and r["last5_mm"] is not None]
     lejos, local = [r for r in f if not r["local"]], [r for r in f if r["local"]]
     out = []
@@ -348,6 +348,10 @@ def lluvias(c, filas):
     if local and local[0]["next3_mm"] is not None:
         out.append(f"En la ciudad cayeron {round(local[0]['last5_mm'])} mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan {round(local[0]['next3_mm'])} mm en 3 días"
                    + (", y con el río alto esa agua sale más despacio." if local[0]["next3_mm"] >= 20 else "."))
+        x = ((control or {}).get("zones", {}).get(local[0]["id"]) or {}).get("3")
+        if x and x["agree"] is False:  # un solo número escondería que hay dudas
+            out.append(f"Es el promedio de dos servicios. No todos coinciden: dan entre {min(x['mm'].values())} y {max(x['mm'].values())} mm para esos 3 días." if len(x["best_by"]) == 2 else
+                       f"Los servicios del tiempo no coinciden: dan entre {min(x['mm'].values())} y {max(x['mm'].values())} mm para esos 3 días.")
     return " ".join(out) or None
 
 

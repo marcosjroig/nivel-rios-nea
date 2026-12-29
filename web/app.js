@@ -439,10 +439,11 @@
     matriz(c);
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
     // Lluvia prevista
-    const LL = E.rain_matrix.filter((x) => x.next3_mm != null), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
+    const norte = E.rain_matrix.some((x) => x.id === "paraguay_norte" && x.lag_by_city[c.id]); // una sola fila "Río Paraguay": la que le llega a esta ciudad
+    const LL = E.rain_matrix.filter((x) => x.next3_mm != null && x.id !== (norte ? "paraguay" : "paraguay_norte")), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", paraguay_norte: "Río Paraguay", local: "Corrientes" };
     const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${suya(x) ? "yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
     const lista = (t, xs) => (xs.length ? `<div><h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
-    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p>`;
+    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + LL.filter((x) => suya(x) && x.next3_text).map((x) => `<p class="lseg"><strong>${esc(c.name)}:</strong> ${esc(x.next3_text)}</p>`).join("") + (E.basin.rain_used?.text ? `<p class="nota">${esc(E.basin.rain_used.text)}</p>` : "") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Es lo que prevén los servicios del tiempo, no lluvia medida.</p>`;
   }
 
   // La contraprueba (scripts/contraprueba.py): de dónde viene el agua que pasa por Corrientes. Lo deducido se dice siempre.
