@@ -53,6 +53,17 @@ Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el ag
 8. **El dato que falta se deduce** con los ríos vecinos y lleva siempre "deducido, no medido" y su margen. Si no alcanza, se dice.
 9. No cambia el pronóstico de altura. Si la contraprueba falla, la página sigue sin ese bloque.
 
+### El Alto Paraná
+Todo lo que baja de Brasil pasa por Itaipú. La página dice de qué río viene (`basin.upper_parana`).
+
+1. **Se suman los ríos que llegan a Itaipú, cada uno con los días que tarda:** el Paraná en Porto Primavera, el Paranapanema, el Ivaí, el Piquirí y los de Mato Grosso do Sul. Lo que nadie mide se calcula y se dice.
+2. **La suma tiene que dar lo que Itaipú dice que entra.** Si se separan más que otras veces, se avisa.
+3. **Porto Primavera ya trae el Paranaíba, el Grande y el Tietê.** Nunca se suman de nuevo: sería contar la misma agua dos veces.
+4. **Adelanta 7 días lo que soltaría Itaipú,** siempre con el margen al lado. No sabe si va a llover más ni qué harán con las compuertas.
+5. **En crecida, Itaipú casi no puede guardar agua:** lo que entra, sale en horas. Nunca decir que "la represa frena la crecida".
+
+Los números están en docs/METODO.md, "El Alto Paraná".
+
 ### Dos fuentes del mismo dato
 1. **Manda la de siempre,** la que se probó con los otros años. La otra se baja igual, en cada vuelta, y se comparan los días que publicaron las dos.
 2. **La otra la reemplaza solo si se cumplen tres cosas** (`respaldo`): la de siempre está vieja, la otra trae un dato más nuevo, y venían coincidiendo (5 días o más, con 10 % o 10 cm de diferencia como mucho). Nunca se mezclan en una misma serie.
@@ -275,7 +286,8 @@ Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
 3. `python scripts/medir_fechas.py`, que vuelve a medir las fechas estimadas (Brier) y guarda los errores con que se simula.
 4. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
-5. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-6. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+5. `python scripts/medir_alto_parana.py`, que vuelve a medir el Alto Paraná.
+6. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+7. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

@@ -452,6 +452,54 @@ Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar
 - **Dato dudoso.** El 19/12/2026, en el centro de Paraguay, la NASA marca 236 mm y Open-Meteo 29. Cambiar uno por otro mueve Corrientes 2 cm o menos, Clorinda 4 o menos y Formosa 8 a 30 días. Se deja el de siempre y se avisa.
 - La lluvia de la NASA en el alto Pilcomayo cae de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite. No se comparan esos años con los de ahora.
 
+## El Alto Paraná
+`scripts/medir_alto_parana.py` mide todo esto con la ONS desde 2000 y lo guarda en `data/alto_parana.json`. `scripts/alto_parana.py` lo usa cada día.
+
+### Las fuentes
+| Dato | Control | Resultado |
+|---|---|---|
+| Itaipú (ONS) | Lo que sale = turbinas + vertido todos los días; sin huecos en 27 años. Itaipú informó unos seis días con más de 30.000 m³/s entrando en diciembre | Confiable |
+| Rosana, Salto Caxias, Piquirí (ONS) | Contra la telemetría por hora de la ANA, 28 días de diciembre: difieren 0,3 %, 0,8 % y 0,1 %. Corriendo un día la comparación, entre 8 y 21 %: las fechas están bien | Confiable. Es la misma medición por otro camino, no otra medición |
+| Porto Primavera (ONS) | Con Rosana, contra Porto São José, estación de río más abajo: 1.093 días, 5,5 % de diferencia y 3,5 % de más | Confiable |
+| Salto Caxias por todo el Iguazú | Contra las Cataratas, 28 días: 26 % | Con reparos: entre medio entra agua y pasa tiempo |
+| São Simão, Água Vermelha | El número está bien, pero con Três Irmãos son 42 % de lo que entra a Itaipú, y 34 % con más de 18.000 | Con reparos: no explican una crecida |
+| Três Irmãos por el Tietê | Comparte agua por un canal con Ilha Solteira. El 27/12/2026: 952 m³/s, contra 2.987 en Nova Avanhandava. "Más" o "menos agua" a 7 días da distinto 61 % de los días | Con reparos serios: conviene Nova Avanhandava |
+
+La ONS publica cada día hacia las 17 h lo del día anterior. "Defluente" es lo que sale y es la que se usa; "natural" es un cálculo de lo que pasaría sin represas y no sirve acá.
+
+### De dónde viene lo que entra a Itaipú
+| | Todos los días | 15.000 a 20.000 m³/s | Más de 20.000 | Diciembre de 2026 |
+|---|---|---|---|---|
+| Porto Primavera | 62 % | 50 % | 58 % | 38 % |
+| Paranapanema (Rosana) | 13 % | 15 % | 16 % | 18 % |
+| Ivaí | 7 % | 10 % | 10 % | 12 % |
+| Piquirí | 5 % | 8 % | 6 % | 8 % |
+| Ivinhema, Amambai e Iguatemi | 6 % | 7 % | 7 % | 12 % |
+| Sin medir | 7 % | 10 % | 5 % | 12 % |
+| **Error de la suma, m³/s** | 375 (3,5 %) | 790 (4,6 %) | 1.103 (4,9 %) | 807 (3,6 %) |
+
+Porto Primavera ya trae el Paranaíba, el Grande y el Tietê: no se suman otra vez. Lo que no se mide se calcula con el Ivaí, el Piquirí y los del sur. El margen que se muestra es 5,3 % con el río bajo y 7 % con más de 14.000 m³/s, y acierta 8 de cada 10 veces en temporadas no vistas. Lo que entra a Itaipú y lo que sale difieren 883 m³/s por día; en diciembre de 2026, 1.260: es agua que guarda o suelta.
+
+**Viaje hasta Itaipú, en días** (entre paréntesis, con el río alto): Porto Primavera y Rosana 2, de 1 a 4 (2, con cola de 5 a 8, porque el valle se inunda); Ivaí 1, de 1 a 3 (0 a 5); Piquirí 0 a 1 (0 a 2); los del sur 0 a 5.
+
+### Las represas
+Lugar libre el 28/12/2026, en hm³: Paranaíba 20.903, Grande 6.404, Paranapanema 3.088, Ilha Solteira 2.670, Tietê 2.097, Itaipú 1.053, Iguazú 784, Porto Primavera 404. Guardar 1.000 hm³ en un día saca 11.574 m³/s: Itaipú y Porto Primavera juntas llenan todo su lugar en unas 16 horas del caudal de ese día. **No pueden frenar una crecida así.** Lo grande está al norte, donde esta vez no se juntó el agua. Mirar cuánto están llenas no adelanta mejor a Itaipú (a 5 días, 1.385 contra 1.356 m³/s de error).
+
+### Itaipú unos días antes
+Error medio de lo que soltaría, en m³/s, en temporadas no vistas: suponer que sigue igual / mirar solo Itaipú / mirar los ríos:
+
+| Itaipú suelta hoy | 3 días | 5 días | 7 días | 10 días |
+|---|---|---|---|---|
+| Más de 12.000 (1.905 días) | 1.393 / 1.272 / **1.071** | 1.807 / 1.639 / **1.486** | 2.118 / 1.966 / **1.806** | 2.560 / 2.336 / **2.271** |
+| Más de 18.000 (341 días) | 1.573 / 1.459 / **1.252** | 2.299 / 2.169 / **1.836** | 2.957 / 2.811 / **2.484** | 3.750 / 3.490 / **3.326** |
+
+Se muestra a 7 días, con margen de 21,5 % con el río alto. A 14 días ya casi no agrega. **No ve venir la lluvia que no cayó:** el 15/12/2026 daba 22.400 m³/s para el 22, y fueron 31.051.
+
+### Lo que falta y lo dudoso
+Mismas funciones que la contraprueba. Itaipú escondida se deduce con Puerto Iguazú y los ríos de arriba con 709 m³/s de error (3,4 %) cuando pasan más de 18.000; solo con Puerto Iguazú, 1.139. Falsas alarmas: 0,7 % de los días en Itaipú y 0,6 % en Porto Primavera. Ve un dato 30 % más bajo en 86 y 76 de cada 100 casos, y uno 15 % más bajo casi nunca. Del Ivaí, el Piquirí y el Paranapanema solo se avisa si falta el dato o es imposible.
+
+**No se pudo leer:** el boletín hidrológico de Itaipú (itaipudigital.sharepoint.com, bloqueado); hidrologia.itaipu.gov.br y jie.itaipu.gov.br no responden; www.simepar.br no permite lecturas automáticas.
+
 ## Lo que se probó y no se puso
 `python scripts/comparar_cuentas.py` repite las que se pueden cambiar con un parámetro (menos de un minuto). Las demás se probaron una vez, al hacer la cuenta.
 

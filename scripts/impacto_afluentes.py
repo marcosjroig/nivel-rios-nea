@@ -44,7 +44,7 @@ def main():
             ll[i] = {"mm5": round(float(s[sel].median())), **medir(cambio, tipico, sel)}
         out["rain"][rio] = ll
         if rio == "corrientes":
-            for k in Q:
+            for k in ("itaipu", "paranaiba", "grande", "tiete", "paranapanema", "iguazu"):
                 s = Q[k].diff(5)
                 sel = eventos(s, .02)
                 out["flow"][k] = {"up_m3s": round(float(s[sel].median()), -2), **medir(cambio, tipico, sel)}
