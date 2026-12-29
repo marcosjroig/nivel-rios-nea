@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import motor as m
 from reglas import REGLAS
+from certeza import de_cada_10
 from textos import CIUDADES, entre, fecha, miles, plazo
 
 G = REGLAS["nombres_grupos"]
@@ -129,7 +130,9 @@ def cuanto_creerle(c):
         s += f"Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de {num(z['highest_tested_m'])} m. Para las alturas, contamos solo lo que acertó en esta crecida. "
     else:
         s += "Hoy no damos un porcentaje: la cuenta se probó con el río más alto que ahora. "
-    s += (f"La probamos {'en ' + de + ' ' if copia else ''}como si no supiéramos el final ni la lluvia futura, en {exacto(z['days'])} días de {z['seasons']} temporadas desde {z['from']}. "
+    if b := z["blocks"]:
+        s += "Las alturas acertaron así: " + "; ".join(f"del día {k.replace('-', ' al ')}, {round(v / 10)} de cada 10 veces" for k, v in b.items()) + ". "
+    s += (f"La probamos {'en ' + de + ' ' if copia else ''}sin saber el final ni la lluvia que venía, en {exacto(z['days'])} días de {z['seasons']} temporadas desde {z['from']}. "
           f"En promedio le erró por {e['3']} cm a 3 días, {e['7']} a 7, {e['14']} a 14 y {e['30']} a 30. ")
     if a and a["tests"].get("7"):
         x = a["tests"]["7"]
@@ -139,6 +142,46 @@ def cuanto_creerle(c):
     if v and v["pct"] is not None and v["pct"] < 70 and v["bias"] < 0:
         s += f"Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó {round(v['pct'] / 10)} de cada 10 veces, y el río quedó más alto que lo calculado. "
     return s + "Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos."
+
+
+def metros(v):
+    return f"{v:.1f}".replace(".", ",").replace(",0", "")
+
+
+def del_al(pts):
+    """El tramo que ya no es pronóstico, con su principio y su fin."""
+    x = [p["date"] for p in pts if not p["forecast"]]
+    return entre(x[0], x[-1]) if x else "después"
+
+
+def puede_pasar(c, otros, rio):
+    """Días 17 a 30: tres casos, la chance de que casi no baje y lo que hizo el río en los El Niño fuertes. Sin altura exacta ni fecha única."""
+    x = c["fall"]["month"]
+    s = "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. "
+    casos = {q: metros(x[q]) for q in ("poca", "normal", "mucha")}
+    if len(set(casos.values())) == 1:
+        s += f"Al día 30 el río estaría cerca de {casos['normal']} m, llueva poco, lo normal o mucho: la diferencia se notaría recién después. "
+    else:
+        s += f"Al día 30, si llueve poco, el río estaría cerca de {casos['poca']} m; si llueve lo normal, cerca de {casos['normal']} m; si llueve mucho, cerca de {casos['mucha']} m. "
+    s += f"Por lo que la cuenta suele errar, puede ser desde {metros(x['low_m'])} hasta {metros(x['high_m'])} m. "
+    if x["stays"] is not None:
+        s += f"La chance de que no baje ni medio metro es de {de_cada_10(x['stays'])}. "
+    altos = [y for y in otros["strong"] if y["level_m"] >= otros["evac_m"] and y["d30_cm"] is not None]
+    if altos:
+        s += f"En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así en {CIUDADES[rio]}: " + "; ".join(f"{y['year']}, {abs(y['d30_cm'])} cm más {'alto' if y['d30_cm'] > 0 else 'bajo'}" for y in altos) + "."
+    return s
+
+
+def por_fecha(f):
+    """Chance de haber bajado para cada fecha, y si esas chances se cumplieron en otros años."""
+    s = []
+    for k, que in (("minus_1m", "De haber bajado un metro"), ("below_evac", "De haber bajado de la marca de evacuación")):
+        if f[k] and f[k]["chances"]:
+            s.append(f"{que}: " + "; ".join(f"para el {fecha(x['date'])}, {de_cada_10(x['of_10'])}" for x in f[k]["chances"]) + ".")
+    if not s:
+        return None
+    g = f["certainty"]["chance"]["groups"]["4-6"]
+    return " ".join(s) + f" Lo probamos en otros años: cuando la cuenta dijo unas {round(g['said'] / 10)} de cada 10, pasó {round(g['happened'] / 10)} de cada 10 ({exacto(g['days'])} días de {g['seasons']} temporadas)."
 
 
 def curva(c, por_id, S, base):
@@ -157,7 +200,7 @@ def curva(c, por_id, S, base):
     py = "paraguay_medio" if pa else "paraguay_arriba"  # el Tebicuary desemboca más abajo que Formosa, Clorinda y Asunción
     propio = g["parana_medio" if pa else py]
     py_alto = por_id["clorinda"]["status"] in ("evacuacion", "record")
-    falta, t = f["peak"]["level_m"] - h0, tramos(pts, f["peak"]["to"])
+    falta, t = f["peak"]["level_m"] - h0, tramos(pts[:REGLAS["pronostico_dias"]], f["peak"]["to"])
 
     # ---- resumen: qué pasa, por qué frena, cómo baja
     sube_por = []
@@ -193,7 +236,8 @@ def curva(c, por_id, S, base):
             s += f" E{entre(x['from'], x['to'])[1:]} {_vel(x)}" + (", porque " + ", y además ".join(lento) if lento and x["cm_day"] > ant["cm_day"] else "") + "."
             dicho = dicho or bool(lento) and x["cm_day"] > ant["cm_day"]
     s += "" if tranquilo else plazo(f["below_evac"] or f["minus_1m"], bool(f["below_evac"]))
-    out = [B("En resumen", s)]
+    rio = "corrientes" if pa else "clorinda"
+    out = [B("En resumen", s), B(f"Lo que puede pasar {del_al(pts)}", puede_pasar(c, base["compare"][rio], rio))]
 
     # ---- detalle
     if pa:
@@ -213,21 +257,11 @@ def curva(c, por_id, S, base):
     if raro:
         x = max(raro, key=lambda x: x["satellite_mm"] - x["model_mm"])
         out.append(B("Un dato de lluvia dudoso", f"El {fecha(x['date'])}, en {x['name']}, el satélite de la NASA marca {x['satellite_mm']} mm y Open-Meteo {x['model_mm']}. No sabemos cuál es el bueno. Usamos el de la NASA, como en todos los años probados.", "mixto"))
-    esc = f["minus_1m"]["scenarios"]
-    if any(esc.values()):
-        x = [f"{n}, {'hacia el ' + fecha(esc[k]) if esc[k] else 'no se ve una fecha'}" for k, n in (("poca", "con poca lluvia"), ("normal", "con la lluvia típica de El Niño" if base["nino"]["active"] else "con la lluvia típica"), ("mucha", "con mucha lluvia"))]
-        s = "El primer metro lo bajaría así: " + "; ".join(x) + ". El rango de fechas de arriba es más ancho porque suma lo que la cuenta suele errar."
-        be = f["below_evac"]
-        if be and be["back_above"]:
-            s += " Ojo: con mucha lluvia el río podría volver a pasar la marca de evacuación después de bajar."
-        out.append(B("Qué puede cambiar la fecha", s))
-    rio = "corrientes" if pa else "clorinda"
+    if x := por_fecha(f):
+        out.append(B("Qué chance hay para cada fecha", x))
     n = base["nino"]["days_1m"]
     a, b = n[rio + "_con"], n[rio + "_sin"]
     s = f"Con El Niño, bajar el primer metro llevó {a['median']} días (la mitad de las veces fue menos y la mitad más, en {a['n']} crecidas). Sin El Niño llevó {b['median']} días, en {b['n']} crecidas."
-    altos = [x for x in base["compare"][rio]["strong"] if x["level_m"] >= base["compare"][rio]["evac_m"] and x["d30_cm"] is not None]
-    if altos:
-        s += " En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así: " + "; ".join(f"{x['year']}, {abs(x['d30_cm'])} cm más {'alto' if x['d30_cm'] > 0 else 'bajo'}" for x in altos) + "."
     if c["id"] not in ("corrientes", "clorinda"):
         s += f" Son datos de {CIUDADES[rio]}, el puerto cercano con más años medidos."
     out.append(B("Qué dice la historia", s))

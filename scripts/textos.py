@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 import motor as m
+from certeza import de_cada_10
 from reglas import REGLAS
 
 MITADES = {0.5: "medio metro", 1.0: "un metro", 1.5: "un metro y medio", 2.0: "dos metros", 2.5: "dos metros y medio",
@@ -114,17 +115,18 @@ def punto_alto(puntos, hoy, h0, nivel, oficial=None, ciudad=None, bajando=False)
             "falls": None if bajando or not fin else [fin, max(fin, oficial or fin)], "official_city": ciudad}
 
 
-def plazo(k, evac, tipica=False):
-    """Cuándo bajaría de la marca de evacuación (o bajaría un metro), siempre con su rango."""
+def plazo(k, evac):
+    """Cuándo bajaría de la marca de evacuación (o bajaría un metro): con su rango si cabe en 30 días; si no, con la chance de que pase antes."""
     que = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro"
-    if not k["early"]:
-        return " Por lo que vemos, seguiría sobre la marca de evacuación por más de cuatro meses." if evac else " Bajar un metro llevaría más de cuatro meses."
-    if not k["mid"]:
-        return f" {que}, como pronto, hacia el {fecha(k['early'])}. Si llueve lo típico, tardaría más de cuatro meses."
-    fin = f" Si llueve lo típico, sería hacia el {fecha(k['mid'])}." if tipica else ""
-    if not k["late"]:
-        return f" {que}, como pronto, hacia el {fecha(k['early'])}; si llueve mucho puede tardar más de cuatro meses." + fin
-    return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva." + fin
+    if k["when"] == "rango":
+        return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva."
+    if k["when"] == "no" and evac:
+        s = " Lo más probable es que siga sobre la marca de evacuación por más de un mes" if k["chance"] is not None else " Por lo que vemos, seguiría sobre la marca de evacuación por más de un mes"
+    elif k["when"] == "no":
+        s = " Bajar un metro llevaría más de un mes"
+    else:
+        s = f" {que}, como pronto, hacia el {fecha(k['early'])}, y puede tardar más de un mes"
+    return s + (f". La chance de que pase dentro de los próximos 30 días es de {de_cada_10(k['chance'])}." if k["chance"] is not None else ".")
 
 
 def cuando_baja(b, evac, hoy):
@@ -150,12 +152,9 @@ def cuando_baja(b, evac, hoy):
     k = b["below_evac"] if evac else b["minus_1m"]
     if not k:
         return t
-    if evac and not k["mid"] and b["minus_1m"]["early"]:
+    if evac and k["when"] == "no" and b["minus_1m"]["when"] != "no":
         t += plazo(b["minus_1m"], False)
-    t += plazo(k, bool(evac), tipica=True)
-    if evac and k["back_above"]:  # no hay datos para un rango: no se da la fecha
-        t += " Si llueve mucho, después podría volver a pasar esa marca."
-    return t
+    return t + plazo(k, bool(evac))
 
 
 def lago(serie, habitual):

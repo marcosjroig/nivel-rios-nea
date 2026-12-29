@@ -19,6 +19,24 @@ def redondo(pct):
     return max(R["redondeo_pct"], min(R["maximo_pct"], R["redondeo_pct"] * round(pct / R["redondeo_pct"])))
 
 
+def parte(tabla, x):
+    """Qué parte de los errores medidos es menor o igual que x. tabla: 21 valores, del más chico al más grande, cada uno 5 % más."""
+    n = len(tabla) - 1
+    if x < tabla[0] or x >= tabla[-1]:
+        return float(x >= tabla[-1])
+    j = max(i for i in range(n) if tabla[i] <= x)
+    return (j + (x - tabla[j]) / (tabla[j + 1] - tabla[j])) / n
+
+
+def decimos(p):
+    """De cada 10, siempre para abajo."""
+    return min(9, int(p * 10 + 1e-6))
+
+
+def de_cada_10(n):
+    return f"{n} de cada 10" if n else "menos de 1 de cada 10"
+
+
 class Certeza:
     def __init__(self, ciudad, cuenta, h0, hoy: date, paraguay_alto):
         x, h = MEDIDA[ciudad][cuenta], h0
@@ -26,6 +44,7 @@ class Certeza:
         self.alto, sit = x["highest_m"], "sobre" if h >= x["evac_m"] else "cerca" if h >= x["evac_m"] - 1 else "resto"
         self.s = x["situations"][sit]
         self.casos = [self.s["certainty"]] + ([self.s["apart"]["high_paraguay"]] if paraguay_alto and "high_paraguay" in self.s["apart"] else [])
+        self.paraguay_alto, self.chance = paraguay_alto, x["chance"]
         self.margen = {int(k): v for k, v in self.s["margin_cm"].items()}
         self.ahora = x.get("this_flood")
         if self.ahora and (self.ahora["season"] != hoy.year + (hoy.month >= 7) or sit == "resto"):
@@ -63,14 +82,38 @@ class Certeza:
         p = self.pct("levels", "7")
         return SIN[self.motivo] + (f". A 7 días acertó {round(p / 10) or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
 
+    def chances(self, camino, d0, nivel):
+        """[(menor, mayor)] por día: chance de que el río ya haya pasado para abajo de 'nivel'. d0: día del punto más alto de la curva 'camino'."""
+        t = self.s["min_error_cm"]
+        tablas = [t["all"]] + ([t["high_paraguay"]] if self.paraguay_alto else [])
+        pts, a, b = [(max(d0, 1), 0.0, 0.0)], 0.0, 0.0
+        for d in R["dias_de_la_chance"]:
+            if d <= pts[0][0] or d >= len(camino):
+                continue
+            x = 100 * (nivel - min(camino[max(d0, 1):d + 1]))
+            p = [parte(q[str(d)], x) for q in tablas if str(d) in q]
+            if p:
+                a, b = max(a, min(p)), max(b, max(p))
+                pts.append((d, a, b))
+        out = [(0.0, 0.0)] * pts[0][0]
+        for (d, a, b), (e, f, g) in zip(pts, pts[1:]):
+            out += [(a + (f - a) * k / (e - d), b + (g - b) * k / (e - d)) for k in range(e - d)]
+        return out + [pts[-1][1:]]
+
+    def se_puede(self, clave):
+        """La chance se muestra solo si se probó en bastantes temporadas y lo que dijo se pareció a lo que pasó (REGLAS.md)."""
+        g = self.chance[clave]["groups"].values()
+        return not self.motivo and all(x and x["seasons"] >= R["temporadas_minimas"] and abs(x["said"] - x["happened"]) <= R["desvio_maximo_de_la_chance_pct"] for x in g)
+
+    def queda(self, h0, h30):
+        """Chance, de 0 a 9 de cada 10, de que en 30 días el río no haya bajado ni medio metro."""
+        return decimos(1 - parte(self.s["error_30_cm"], 100 * (h0 - REGLAS["casi_no_baja_m"] - h30))) if self.se_puede("stays") else None
+
     def fecha(self, clave, k):
         """Lo que se dice al lado de una fecha."""
         if self.motivo:
             return None, self.sin()
-        if k["late"] and (p := self.pct(clave, "between")):
-            return p, f"{p} % seguro"
-        dia = k["mid"] and f"{int(k['mid'][8:])}/{int(k['mid'][5:7])}"
-        p, q = self.pct(clave, "not_before") if k["early"] else None, self.pct(clave, "by_mid") if k["mid"] else None
-        if not p:
-            return None, "sin %: pasó muy pocas veces para medirlo"
-        return p, f"{p} % seguro de que no es antes" + (f". En {round(q / 10)} de cada 10 casos ya había bajado para el {dia}" if q else "")
+        if k["late"]:
+            p = self.pct(clave, "between")
+            return p, f"{p} % seguro" if p else "sin %: pasó muy pocas veces para medirlo"
+        return None, f"de acá a 30 días: {de_cada_10(k['chance'])}" if k["chance"] is not None else "sin %: pasó muy pocas veces para medirlo"
