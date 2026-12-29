@@ -100,14 +100,17 @@ class Certeza:
             out += [(a + (f - a) * k / (e - d), b + (g - b) * k / (e - d)) for k in range(e - d)]
         return out + [pts[-1][1:]]
 
-    def se_puede(self, clave):
-        """La chance se muestra solo si se probó en bastantes temporadas y lo que dijo se pareció a lo que pasó (REGLAS.md)."""
-        g = self.chance[clave]["groups"].values()
+    def se_puede(self, clave, n=None):
+        """La chance se muestra solo si se probó en bastantes temporadas y lo que dijo se pareció a lo que pasó (REGLAS.md).
+        n: si se da, mira solo las veces que dijo parecido a n de cada 10."""
+        g = self.chance[clave]["groups"]
+        g = g.values() if n is None else [g["1-3" if n <= 3 else "4-6" if n <= 6 else "7-9"]]
         return not self.motivo and all(x and x["seasons"] >= R["temporadas_minimas"] and abs(x["said"] - x["happened"]) <= R["desvio_maximo_de_la_chance_pct"] for x in g)
 
     def queda(self, h0, h30):
         """Chance, de 0 a 9 de cada 10, de que en 30 días el río no haya bajado ni medio metro."""
-        return decimos(1 - parte(self.s["error_30_cm"], 100 * (h0 - REGLAS["casi_no_baja_m"] - h30))) if self.se_puede("stays") else None
+        n = decimos(1 - parte(self.s["error_30_cm"], 100 * (h0 - REGLAS["casi_no_baja_m"] - h30)))
+        return n if self.se_puede("stays", n) else None
 
     def fecha(self, clave, k):
         """Lo que se dice al lado de una fecha."""

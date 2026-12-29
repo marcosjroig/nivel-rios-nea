@@ -92,7 +92,7 @@ def proyectar(hoy: date, h0, sendas, cert, evac, pico_oficial=None):
     p = cert.pct("peak")
     techo = round(h_pico + cert.s["peak_extra_cm"] / 100, 2) if p else None
     r["peak"] = {"level_m": round(h_pico, 2), "top_m": techo, "pct": p}
-    r["month"] = {"date": dia(tope), "poca": medios(sendas["poca"][tope]), "normal": medios(medio[tope]), "mucha": medios(sendas["mucha"][tope]), "low_m": medios(bajo[tope]), "high_m": medios(alto[tope]), "stays": cert.queda(h0, medio[tope])}
+    r["month"] = {"date": dia(tope), "poca": medios(sendas["poca"][tope]), "normal": medios(medio[tope]), "mucha": medios(sendas["mucha"][tope]), "low_m": medios(bajo[tope]), "high_m": medios(alto[tope]), "stays": cert.queda(h0, medio[tope]), "stays_strong": cert.chance["stays"]["strong_nino"] if cert.motivo is None else None}
     r["points"] = puntos
     return r
 

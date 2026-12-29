@@ -154,7 +154,7 @@ def del_al(pts):
     return entre(x[0], x[-1]) if x else "después"
 
 
-def puede_pasar(c, otros, rio):
+def puede_pasar(c, otros, rio, nino):
     """Días 17 a 30: tres casos, la chance de que casi no baje y lo que hizo el río en los El Niño fuertes. Sin altura exacta ni fecha única."""
     x = c["fall"]["month"]
     s = "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. "
@@ -166,6 +166,9 @@ def puede_pasar(c, otros, rio):
     s += f"Por lo que la cuenta suele errar, puede ser desde {metros(x['low_m'])} hasta {metros(x['high_m'])} m. "
     if x["stays"] is not None:
         s += f"La chance de que no baje ni medio metro es de {de_cada_10(x['stays'])}. "
+        e = x["stays_strong"]
+        if nino and e and e["seasons"] >= 4 and e["happened"] >= e["said"] + 10:
+            s += f"Ojo: en los {e['seasons']} El Niño fuertes pasó más seguido, unas {round(e['happened'] / 10)} de cada 10 veces. "
     altos = [y for y in otros["strong"] if y["level_m"] >= otros["evac_m"] and y["d30_cm"] is not None]
     if altos:
         s += f"En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así en {CIUDADES[rio]}: " + "; ".join(f"{y['year']}, {abs(y['d30_cm'])} cm más {'alto' if y['d30_cm'] > 0 else 'bajo'}" for y in altos) + "."
@@ -237,7 +240,7 @@ def curva(c, por_id, S, base):
             dicho = dicho or bool(lento) and x["cm_day"] > ant["cm_day"]
     s += "" if tranquilo else plazo(f["below_evac"] or f["minus_1m"], bool(f["below_evac"]))
     rio = "corrientes" if pa else "clorinda"
-    out = [B("En resumen", s), B(f"Lo que puede pasar {del_al(pts)}", puede_pasar(c, base["compare"][rio], rio))]
+    out = [B("En resumen", s), B(f"Lo que puede pasar {del_al(pts)}", puede_pasar(c, base["compare"][rio], rio, base["nino"]["active"]))]
 
     # ---- detalle
     if pa:

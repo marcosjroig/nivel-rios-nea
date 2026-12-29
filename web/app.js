@@ -294,17 +294,19 @@
       if (b.x >= m.l && b.x + b.width <= W && b.y >= 0 && b.y + b.height <= H - m.b && ![...otros, ...puntos].some((o) => choca(b, o))) break;
     }
     const medida = origen(nodo(f.id));
-    const todos = [...obs.map((p) => ({ ...p, q: medida })), ...own.map((p) => ({ ...p, q: `Cálculo nuestro, ${p.phase}` })), ...ina.map((p) => ({ ...p, q: "Pronóstico del INA" }))];
-    const txt = (p) => `${num(p.level_m)} m${p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}${p.pct ? `, ${p.pct} % seguro` : ""}`;
+    const todos = [...obs.map((p) => ({ ...p, q: medida })), ...own.map((p) => ({ ...p, q: p.forecast ? `Cálculo nuestro, ${p.phase}` : "Lo que puede pasar" })), ...ina.map((p) => ({ ...p, q: "Pronóstico del INA" }))];
+    const medio = (v) => (Math.round(v * 2) / 2).toLocaleString("es-AR");
+    // Después del día 16 no se da una altura exacta: solo entre qué valores puede estar
+    const txt = (p) => `${p.forecast === false ? `entre ${medio(p.low_m)} y ${medio(p.high_m)} m` : `${num(p.level_m)} m`}${p.forecast !== false && p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}${p.pct ? `, ${p.pct} % seguro` : ""}`;
     svg.onpointerdown = svg.onpointermove = (e) => {
       const caja = svg.getBoundingClientRect(), x = e.clientX - caja.left, c = todos.reduce((a, b) => (Math.abs(X(b.date) - x) < Math.abs(X(a.date) - x) ? b : a)), px = X(c.date);
       svg.querySelector("#cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);
       const tip = $("cinfo"); tip.hidden = false;
       tip.innerHTML = `<strong>${dia(c.date)}</strong><br>` + todos.filter((p) => p.date === c.date).map((p) => `${esc(p.q)}: ${txt(p)}`).join("<br>");
-      const dedo = e.pointerType === "touch", y = e.clientY - caja.top, arriba = y - tip.offsetHeight - 36;
+      const dedo = e.pointerType === "touch", y = e.clientY - caja.top, abajo = H - m.b - tip.offsetHeight - 8;
       tip.style.left = `${Math.min(Math.max(0, dedo ? px - tip.offsetWidth / 2 : px + 12), W - tip.offsetWidth)}px`;
-      // con el dedo va por encima de la yema; si ahí se sale de la pantalla, por debajo de la mano
-      tip.style.top = `${!dedo ? H - m.b - tip.offsetHeight - 60 : caja.top + arriba >= 4 ? arriba : y + 44}px`;
+      // con el dedo no tapa ni la yema ni la línea: va al pie de la gráfica; si ahí están el dedo o la línea, justo encima de la gráfica
+      tip.style.top = `${!dedo ? H - m.b - tip.offsetHeight - 60 : Math.max(y, Y(c.level_m)) < abajo - 24 ? abajo : Math.max(-tip.offsetHeight - 4, 4 - caja.top)}px`;
     };
     svg.onpointercancel = () => { $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); }; // el dedo está moviendo la página
     svg.onpointerleave = (e) => { if (e.pointerType === "touch") return; // al levantar el dedo, el valor queda
@@ -315,16 +317,17 @@
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
-    const cuando = (k) => (k.mid && k.late && T(k.late) - T(k.mid) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, `no es seguro; con lluvia típica, hacia el ${dia(k.mid)}`] : k.mid && k.late ? [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]
-      : k.mid ? ["sin fecha segura", `como pronto, el ${dia(k.early)}; con lluvia típica, hacia el ${dia(k.mid)}; puede tardar más de 4 meses`] : ["faltan meses", k.early ? `como pronto, el ${dia(k.early)}` : "más de 4 meses"]);
+    const pronto = (k) => (k.early ? `como pronto, el ${dia(k.early)}` : "");
+    const cuando = (k) => (k.when === "no" ? ["más de un mes", pronto(k)] : k.when === "quizas" ? ["puede ser este mes", `${pronto(k)}; también puede tardar más de un mes`]
+      : T(k.late) - T(k.early) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, ""] : [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]);
     const hito = (t, v, n, c) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(c)}</b></div>`;
     const pk = caida?.peak;
     $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${dia(pk.from)} al ${dia(pk.to)}`, pk.falling ? "" : `unos ${num(pk.level_m)} m${pk.falls && pk.falls[0] < pk.falls[1] ? `; bajaría desde el ${dia(pk.falls[0])}, o desde el ${dia(pk.falls[1])} según el INA` : ""}`, pk.sure)
       + hito("Baja un metro", ...cuando(caida.minus_1m), caida.minus_1m.sure)
       + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac), caida.below_evac.sure) : "");
-    const [res, ...det] = f.why.curve;
+    const posible = own.find((p) => !p.forecast), [res, ...det] = f.why.curve;
     $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
-    $("leycurva").innerHTML = `<li><i class="i"></i>${esc(medida)}</li>` + (own.length ? `<li><i class="i s"></i>Subida</li><li><i class="i t"></i>Meseta</li><li><i class="i v"></i>Bajada</li>` : "") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (own.length ? `<li><i class="i g"></i>Rango de fechas</li><li class="mu">Zona gris: el río puede andar por ahí</li>` : "");
+    $("leycurva").innerHTML = `<li><i class="i"></i>${esc(medida)}</li>` + (own.length ? `<li><i class="i s"></i>Subida</li><li><i class="i t"></i>Meseta</li><li><i class="i v"></i>Bajada</li>` : "") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (sal?.late ? `<li><i class="i g"></i>Rango de fechas</li>` : "") + (own.length ? `<li class="mu">Zona gris: el río puede andar por ahí${posible ? `. Desde el ${dia(posible.date)}, no es un pronóstico: es lo que puede pasar` : ""}</li>` : "");
     // En orden de fecha. Los días que calcula el INA llevan también el nuestro, para poder compararlos.
     const delIna = new Set(ina.map((p) => p.date)), filas = todos.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     $("tcurva").innerHTML = `<thead><tr><th>Fecha</th><th>Altura</th><th>De dónde sale</th></tr></thead><tbody>${filas.map((p) => `<tr><td>${dia(p.date)}</td><td>${txt(p)}</td><td>${esc(p.q)}</td></tr>`).join("")}</tbody>`;
