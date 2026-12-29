@@ -1,12 +1,36 @@
-"""Efecto de la lluvia sobre la altura del río, de 3 a 120 días. Python puro; la calibración está en calibrar_lluvia.py."""
+"""La cuenta de la altura futura, de 1 a 120 días. Python puro; la calibración está en calibrar_lluvia.py.
+
+Cada variable tiene un nombre que dice cómo se arma, y la calibración y la página usan la misma receta (REGLAS.md, "modelo"):
+  d:puerto:a:b    cuánto cambió la altura de ese puerto entre hace b días y hace a días, en su propia escala
+  n:puerto        cuánto está hoy ese puerto por encima de su altura del medio
+  x:puerto1:puerto2   producto de dos n: los dos ríos altos a la vez se frenan entre sí
+  r:lugar:a:b     lluvia caída en ese lugar entre hace b días y hace a días
+  f:lugar         lluvia que falta caer
+  oni, cst        El Niño y término fijo
+Nunca se resta la altura de un puerto de la de otro.
+"""
 from __future__ import annotations
 
 from datetime import date, timedelta
 
 VENTANAS = ((0, 3), (3, 8), (8, 15), (15, 30), (30, 60), (60, 120))  # días hacia atrás
+CAMBIOS = ((0, 1), (1, 3), (3, 7), (7, 14))
 GRUPOS = {  # afluentes que se mueven juntos
-    "paraguay_medio": ["norte_paraguay", "chaco", "asuncion_central", "tebicuary"], "pantanal": ["pantanal"], "andes": ["pilcomayo", "bermejo"],
+    "paraguay_medio": ["norte_paraguay", "chaco", "asuncion_central", "tebicuary"], "paraguay_arriba": ["norte_paraguay", "chaco", "asuncion_central"],
+    "pantanal": ["pantanal"], "andes": ["pilcomayo", "bermejo"],
     "parana_medio": ["ivai_piquiri", "iguazu", "misiones", "paranapanema"], "parana_alto": ["paranaiba", "grande", "tiete"]}
+
+
+def nombres(m, respaldo=False):
+    """Variables de la cuenta de una ciudad. m: su parte de REGLAS["modelo"]. El respaldo usa solo el propio puerto y la lluvia de cada afluente."""
+    yo, otros, niveles = m["propio"], [] if respaldo else m["puertos"], [] if respaldo else m["niveles"]
+    x = [f"d:{p}:{a}:{b}" for p in [yo, *otros] for a, b in CAMBIOS] + [f"n:{p}" for p in [yo, *niveles]]
+    if not respaldo and m.get("frenado"):
+        q = m["frenado"]
+        x += [f"d:{q}:0:7", f"x:{q}:{yo}", f"x:{q}:{q}", f"x:{yo}:{yo}"]
+    lugares = [i for g in m["lluvia"] for i in GRUPOS[g]] if respaldo else m["lluvia"]
+    x += [f"r:{g}:{a}:{b}" for g in lugares for a, b in (VENTANAS[:5] if respaldo else VENTANAS)]
+    return x + ["oni", "cst"] + [f"f:{g}" for g in m["lluvia"]]
 
 
 def media_areal(por_afluente, areas, grupo):
@@ -22,51 +46,57 @@ def acumulado(serie, desde, hasta):
     return sum(serie[max(0, n - hasta):n - desde])
 
 
-def rasgos(niveles, lluvias, oni, mediana, otro=None, mediana_otro=0.0):
-    """niveles: últimos 15 días de altura, el último es hoy. lluvias: {grupo: serie diaria hasta hoy}."""
-    x = {"d1": niveles[-1] - niveles[-2], "d3": niveles[-2] - niveles[-4], "d7": niveles[-4] - niveles[-8], "d14": niveles[-8] - niveles[-15],
-         "lev": niveles[-1] - mediana, "oni": oni, "cst": 1.0}
-    if otro:  # altura del otro río, últimos 8 días
-        x["py"], x["py7"] = otro[-1] - mediana_otro, otro[-1] - otro[-8]
-    for g, s in lluvias.items():
-        for a, b in VENTANAS:
-            x[f"{g}_{a}_{b}"] = acumulado(s, a, b)
+def rasgos(cuales, alturas, lluvias, oni, medianas):
+    """alturas: {puerto: últimos 15 días, el último es hoy}. lluvias: {lugar: serie diaria hasta hoy}. Las f: se calculan aparte, por horizonte."""
+    x = {}
+    for c in cuales:
+        t = c.split(":")
+        if t[0] == "d":
+            x[c] = alturas[t[1]][-1 - int(t[2])] - alturas[t[1]][-1 - int(t[3])]
+        elif t[0] == "n":
+            x[c] = alturas[t[1]][-1] - medianas[t[1]]
+        elif t[0] == "x":
+            x[c] = (alturas[t[1]][-1] - medianas[t[1]]) * (alturas[t[2]][-1] - medianas[t[2]])
+        elif t[0] == "r":
+            x[c] = acumulado(lluvias[t[1]], int(t[2]), int(t[3]))
+        elif t[0] != "f":
+            x[c] = oni if c == "oni" else 1.0
     return x
 
 
-def rasgos_afluentes(x, por_afluente):
-    """Cambia la lluvia por grupo por la de cada afluente. x: salida de rasgos()."""
-    out = {k: v for k, v in x.items() if not any(k.startswith(g + "_") for g in GRUPOS)}
-    for i, s in por_afluente.items():
-        for a, b in VENTANAS[:5]:
-            out[f"{i}_{a}_{b}"] = acumulado(s, a, b)
-    return out
-
-
-def rasgos_caudal(nombre, serie, mediana):
-    """serie: caudal diario en miles de m³/s, 8 valores, el último es el más nuevo que se conoce (el de ayer)."""
-    return {f"q_{nombre}_n": serie[-1] - mediana, f"q_{nombre}_d2": serie[-1] - serie[-3], f"q_{nombre}_d7": serie[-3] - serie[-8]}
-
-
 def futura(prevista, clima_mes, hoy: date, k, factor):
-    """mm esperados en los próximos k días: primero el pronóstico, después lo típico de un año de El Niño por 'factor'."""
+    """mm esperados en los próximos k días: primero el pronóstico, después lo típico del mes (con o sin El Niño) por 'factor'."""
     t = 0.0
     for d in range(1, k + 1):
         t += prevista[d - 1] if d <= len(prevista) else clima_mes[(hoy + timedelta(days=d)).month - 1] * factor
     return t
 
 
-def trayectoria(h0, x, modelo, fut, tope=None):
+def sin_tope(c):
+    """El tope no corre para el ritmo medido del río: si creció rápido, creció rápido."""
+    return c.startswith("d:") or c == "cst"
+
+
+def suavizar(pts, cuales):
+    """Cada plazo se calcula por separado y la curva quedaba con serruchos que no son del río. En esos días se promedia con la recta entre los plazos vecinos."""
+    return [(k, v if k not in cuales else (v + pts[j - 1][1] + (pts[j + 1][1] - pts[j - 1][1]) * (k - pts[j - 1][0]) / (pts[j + 1][0] - pts[j - 1][0])) / 2) for j, (k, v) in enumerate(pts)]
+
+
+def trayectoria(h0, x, modelo, fut, tope=None, suaves=()):
     """Altura para cada día 0..120. fut(grupo, k) -> mm esperados.
     tope: un dato más raro que 'tope' desvíos cuenta como 'tope'. La cuenta no puede saber qué pasa con algo que nunca vio."""
     pts = [(0, h0)]
     for k, m in ((int(k), m) for k, m in modelo["horizons"].items()):
         v = 0.0
         for c, b, mu, sd in zip(modelo["features"], m["coef"], m["mean"], m["sd"]):
-            z = ((fut(c[4:], k) if c.startswith("fut_") else x[c]) - mu) / sd
-            v += b * (z if tope is None or c == "cst" else max(-tope, min(tope, z)))
+            z = ((fut(c[2:], k) if c.startswith("f:") else x[c]) - mu) / sd
+            v += b * (z if tope is None or sin_tope(c) else max(-tope, min(tope, z)))
         pts.append((k, h0 + v))
-    pts.sort()
+    return por_dia(suavizar(sorted(pts), suaves))
+
+
+def por_dia(pts):
+    """Une con rectas los días calculados: [(día, valor)] -> un valor por día desde 0."""
     out, j = [], 0
     for d in range(pts[-1][0] + 1):
         while d > pts[j + 1][0]:
@@ -74,6 +104,22 @@ def trayectoria(h0, x, modelo, fut, tope=None):
         (a, u), (b, w) = pts[j], pts[j + 1]
         out.append(u + (w - u) * (d - a) / (b - a))
     return out
+
+
+def rellenar(v, hueco):
+    """Une con una recta los huecos de hasta 'hueco' días que tienen dato a los dos lados, igual que en la calibración."""
+    v, i = list(v), 0
+    while i < len(v):
+        if v[i] is None:
+            j = i
+            while j < len(v) and v[j] is None:
+                j += 1
+            if i and j < len(v) and j - i <= hueco:
+                for k in range(i, j):
+                    v[k] = v[i - 1] + (v[j] - v[i - 1]) * (k - i + 1) / (j - i + 1)
+            i = j
+        i += 1
+    return v
 
 
 def serie_afluente(medida, prevista, hoy: date, dias=125):

@@ -35,6 +35,11 @@ def dia(iso):
     return f"{d.day}/{d.month}"
 
 
+def dias(a, b):
+    """'Entre el 27 y el 28/12', sin repetir el mes."""
+    return f"Entre el {a.day if a.month == b.month else f'{a.day}/{a.month}'} y el {b.day}/{b.month}"
+
+
 def ritmo(cm):
     c = abs(cm)
     return "muy despacio" if c <= 4 else "de a poco" if c <= 9 else "rápido" if c <= 25 else "muy rápido"
@@ -45,15 +50,15 @@ def _marcha(serie):
         return ""
     t, d, sem = "", m.delta(serie, 24), m.delta(serie, 168)
     if d is not None:
-        cm = round(d * 100)
-        t = " Desde ayer casi no cambió." if abs(cm) < 2 else f" Desde ayer {'subió' if cm > 0 else 'bajó'} {abs(cm)} cm: {'sigue creciendo' if cm > 0 else 'está bajando'} {ritmo(cm)}."
+        cm, u = round(d * 100), m.ultimo(serie)[0].astimezone(m.ART)  # con fechas y no "desde ayer": la lectura puede ser de hace dos días
+        t = f" {dias(u - timedelta(days=1), u)} " + ("casi no cambió." if abs(cm) < 2 else f"{'subió' if cm > 0 else 'bajó'} {abs(cm)} cm: venía {'creciendo' if cm > 0 else 'bajando'} {ritmo(cm)}.")
     if sem is not None and abs(sem) >= 0.1:
         t += f" En una semana {'subió' if sem > 0 else 'bajó'} {en_palabras(sem)}."
     return t
 
 
 def _hacer(estado, arg=True):
-    tel = " Defensa Civil atiende en el 103." if arg else ""
+    tel = f" Defensa Civil atiende en el {REGLAS['emergencias']['Argentina']['telefono']}." if arg else f" En Paraguay, el teléfono de emergencias es el {REGLAS['emergencias']['Paraguay']['telefono']}."
     if estado in ("evacuacion", "record"):
         return ("Si vivís cerca de la costa o en una zona baja, prepará hoy un bolso con documentos, remedios, agua y cargador, y arreglá a dónde irías. "
                 "No cruces calles con agua, ni a pie ni en auto: puede haber pozos, alcantarillas abiertas o cables con corriente. "
@@ -61,6 +66,22 @@ def _hacer(estado, arg=True):
     if estado == "alerta":
         return "Todavía no hace falta irse. Subí a un lugar alto lo que se pueda mojar, tené los documentos a mano y mirá el río todos los días." + tel
     return "No hay nada urgente que hacer. Mirá cómo viene el agua de río arriba, que es lo que avisa con días de anticipación."
+
+
+ORGANISMOS = {"INA": "el INA", "ONS": "la ONS de Brasil", "NASA": "la NASA", "Open-Meteo": "Open-Meteo"}
+
+
+def aviso_fallas(registro):
+    """Aviso de arriba: solo si falló una fuente que entra en la cuenta. Dice cuál, y de cuándo es el dato que se usa."""
+    out = []
+    for org, nombre in ORGANISMOS.items():
+        f = [r for r in registro or [] if not r["ok"] and r.get("used") and r["org"] == org]
+        if not f:
+            continue
+        que = ", ".join(r["what"] for r in f[:2]) + (f" y {len(f) - 2} datos más" if len(f) > 2 else "")
+        a, b = (g((r["last"] for r in f if r["last"]), default=None) for g in (min, max))
+        out.append(f"No respondió {nombre}: {que}. " + ("No hay un dato anterior." if not a else f"Usamos el último dato válido, del {dia(a)}." if a == b else f"Usamos los últimos datos válidos, del {dia(a)} al {dia(b)}."))
+    return " ".join(out) or None
 
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -71,40 +92,83 @@ def fecha(iso):
     return f"{d.day} de {MESES[d.month - 1]}"
 
 
+def entre(a, b):
+    """'entre el 6 y el 12 de enero', sin repetir el mes."""
+    x, y = datetime.fromisoformat(a), datetime.fromisoformat(b)
+    return f"entre el {x.day if (x.year, x.month) == (y.year, y.month) else fecha(a)} y el {fecha(b)}"
+
+
+def ya_baja(serie, falta):
+    """El río ya está bajando: perdió unos cm en 7 días y la cuenta no espera otra suba."""
+    return (m.delta(serie, 168) or 0) <= -REGLAS["texto_bajando_m"] and falta < 0.03
+
+
+def punto_alto(puntos, hoy, h0, nivel, oficial=None, ciudad=None, bajando=False):
+    """Cuándo está cerca del punto más alto y cuándo empieza a bajar, leído de la misma curva que se dibuja.
+    Lo usan las tarjetas y los textos. from/to: el tramo 'meseta'. falls: primer día de 'bajada', y la fecha oficial si es posterior."""
+    fin = next((p["date"] for p in puntos if p["phase"] == "bajada"), None)
+    llano = ([hoy] if nivel - h0 <= 0.10 else []) + [p["date"] for p in puntos if p["phase"] == "meseta" and (not fin or p["date"] < fin)]
+    if bajando or not llano:
+        llano = [hoy]
+    return {"from": llano[0], "to": llano[-1], "level_m": nivel, "falling": bajando,
+            "falls": None if bajando or not fin else [fin, max(fin, oficial or fin)], "official_city": ciudad}
+
+
+def plazo(k, evac, tipica=False):
+    """Cuándo bajaría de la marca de evacuación (o bajaría un metro), siempre con su rango."""
+    que = "Bajaría de la marca de evacuación" if evac else "Habría bajado un metro"
+    if not k["early"]:
+        return " Por lo que vemos, seguiría sobre la marca de evacuación por más de cuatro meses." if evac else " Bajar un metro llevaría más de cuatro meses."
+    if not k["mid"]:
+        return f" {que}, como pronto, hacia el {fecha(k['early'])}. Si llueve lo típico, tardaría más de cuatro meses."
+    fin = f" Si llueve lo típico, sería hacia el {fecha(k['mid'])}." if tipica else ""
+    if not k["late"]:
+        return f" {que}, como pronto, hacia el {fecha(k['early'])}; si llueve mucho puede tardar más de cuatro meses." + fin
+    return f" {que} {entre(k['early'], k['late'])}. Lo que decide es cuánto llueva." + fin
+
+
 def cuando_baja(b, evac, hoy):
     p = b["peak"]
-    if p["from"] <= hoy < p["to"]:
-        t = f"El río ya está cerca de su punto más alto. Puede quedarse así hasta el {fecha(p['to'])} y después empezar a bajar."
-    elif p["to"] <= hoy:
-        t = "El río ya pasó su punto más alto y está bajando."
+    f = p["falls"]
+    if p["falling"]:
+        t = "El río ya está bajando."
+    elif p["from"] <= hoy:
+        t = "El río ya está cerca de su punto más alto."
+        if f and f[0] < f[1]:
+            t += f" Empezaría a bajar entre el {fecha(f[0])}, según nuestra cuenta, y el {fecha(f[1])}, según lo que espera el INA en {CIUDADES[p['official_city']]}."
+        elif p["to"] > hoy:
+            t += f" Seguiría así {entre(hoy, p['to'])}, y después empezaría a bajar."
+        else:
+            t += " Empezaría a bajar en los próximos días."
     elif p["from"] == p["to"]:
-        t = f"Llegaría a su punto más alto hacia el {fecha(p['to'])}, y después empezaría a bajar."
+        t = "Llegaría a su punto más alto en los próximos días, y después empezaría a bajar."
     else:
-        t = f"Llegaría a su punto más alto entre el {fecha(p['from'])} y el {fecha(p['to'])}, y después empezaría a bajar."
-    k = b["below_evac"]
-    que = "saldría del nivel de evacuación"
-    if not evac:
-        k, que = b["minus_1m"], "habría bajado un metro"
+        t = f"Estaría cerca de su punto más alto {entre(p['from'], p['to'])}"
+        t += ", y después empezaría a bajar." if not f or f[0] == f[1] else "."
+        if f and f[0] < f[1]:
+            t += f" Empezaría a bajar entre el {fecha(f[0])}, según nuestra cuenta, y el {fecha(f[1])}, según lo que espera el INA en {CIUDADES[p['official_city']]}."
+    k = b["below_evac"] if evac else b["minus_1m"]
     if not k:
         return t
-    if k.get("back_above") and evac:
-        fin = f" Si llueve mucho, después podría volver a pasar esa marca hacia el {fecha(k['back_above'])}."
-    else:
-        fin = ""
-    if k["mid"] and not k["late"]:
-        return t + f" Lo más probable es que {que.replace('saldría', 'salga').replace('habría bajado', 'baje')} hacia el {fecha(k['mid'])}, pero si llueve mucho puede tardar más de cuatro meses." + fin
-    if k["early"] and not k["late"]:
-        x = b["minus_1m"]["mid"]
-        return t + (f" Bajar el primer metro llevaría hasta el {fecha(x)}." if x and evac else "") + f" Para que {que.replace('saldría', 'salga').replace('habría bajado', 'baje')} faltan varios meses: en los casos más rápidos sería desde el {fecha(k['early'])}."
-    if not k["mid"]:
-        x = b["minus_1m"]["mid"]
-        return t + " Con las crecidas pasadas no se ve una fecha clara para salir de evacuación: puede tardar varios meses." + (f" Bajar un metro llevaría hasta el {fecha(x)}." if x else "")
-    if (datetime.fromisoformat(k["late"]) - datetime.fromisoformat(k["mid"])).days > REGLAS["rango_ancho_dias"]:
-        return t + f" Si llueve lo típico, {que} hacia el {fecha(k['mid'])}. Pero no es seguro: puede ser desde el {fecha(k['early'])} hasta el {fecha(k['late'])}." + fin
-    t += f" La fecha más probable en que {que} es el {fecha(k['mid'])}"
-    if k["early"] and k["late"]:
-        t += f", con un rango que va del {fecha(k['early'])} al {fecha(k['late'])}"
-    return t + "." + fin
+    if evac and not k["mid"] and b["minus_1m"]["early"]:
+        t += plazo(b["minus_1m"], False)
+    t += plazo(k, bool(evac), tipica=True)
+    if evac and k["back_above"]:  # no hay datos para un rango: no se da la fecha
+        t += " Si llueve mucho, después podría volver a pasar esa marca."
+    return t
+
+
+def lago(serie, habitual):
+    """Posadas, con lo medido: cuánto está sobre su altura habitual y cuánto se movió en las últimas 31 lecturas (las que dibuja la curva)."""
+    u = m.ultimo(serie)
+    if not u:
+        return None
+    c2 = lambda v: f"{v:.2f}".replace(".", ",")  # noqa: E731
+    d, ps = u[1] - habitual, serie["points"][-31:]
+    hoy = f"El lago está {'en' if abs(d) < REGLAS['texto_bajando_m'] else f'{round(abs(d) * 100)} cm por ' + ('encima' if d > 0 else 'debajo') + ' de'} su altura habitual ({c2(habitual)} m)."
+    a, b = min(v for _, v in ps), max(v for _, v in ps)
+    mes = f"Entre el {dia(ps[0][0])} y el {dia(ps[-1][0])} se movió {round((b - a) * 100)} cm: estuvo entre {c2(a)} y {c2(b)} m." if len(ps) > 7 else ""
+    return {"now": hoy, "month": mes}
 
 
 def explicar(n, nodos, ciudades, S, cal):
@@ -122,7 +186,7 @@ def explicar(n, nodos, ciudades, S, cal):
         serie, veces = (ita if i == "itaipu" else yac), q / p50
         out.append(B("Qué está pasando", f"{n['name'].replace('Represa ', '')} está soltando agua como para llenar unas {round(q / 2500)} piletas olímpicas por segundo. "
                      + (f"Es casi {round(veces)} veces lo de un día común." if veces > 1.6 else "Es parecido a un día común.")
-                     + (f" Pero ayer soltaba {'más' if n['trend'] == 'baja' else 'menos'}: está {'aflojando' if n['trend'] == 'baja' else 'aumentando'}." if n["trend"] in ("sube", "baja") else "")))
+                     + (f" Pero el día anterior soltaba {'más' if n['trend'] == 'baja' else 'menos'}: venía {'aflojando' if n['trend'] == 'baja' else 'aumentando'}." if n["trend"] in ("sube", "baja") else "")))
         if i == "itaipu":
             out.append(B("Por qué", "Toda el agua que cae en esa parte de Brasil baja hacia la represa. Las turbinas usan solo una parte. El resto pasa por el vertedero, que es la compuerta grande. "
                          "La represa no fabrica agua: deja pasar la que le llega, y guarda muy poca."))
@@ -132,7 +196,7 @@ def explicar(n, nodos, ciudades, S, cal):
             out.append(B("Por qué", "Yacyretá recibe casi toda su agua de Itaipú y del Iguazú"
                          + (f", más unos {miles(r)} m³/s de lluvias y arroyos de Misiones y Paraguay" if r and r > 500 else "") + ". Casi todo lo que entra, sale: su lago es chico para una crecida como esta."))
             out.append(B("A quién le llega", "A Itatí en unos 2 a 3 días. A Paso de la Patria y Corrientes en 3 a 4 días."
-                         + (" Como ahora suelta menos, en esos días el Paraná debería empujar menos ahí." if n["trend"] == "baja" else " Como ahora suelta más, en esos días el Paraná va a empujar más ahí." if n["trend"] == "sube" else ""), "estimacion"))
+                         + (" Como ahora suelta menos, en esos días el Paraná debería empujar menos ahí." if n["trend"] == "baja" else " Como ahora suelta más, en esos días el Paraná debería empujar más ahí." if n["trend"] == "sube" else ""), "estimacion"))
         return out
     if n["type"] == "confluence":
         yq, pq = m.ultimo(yac), m.ultimo(S.get("q_clorinda"))
@@ -154,15 +218,15 @@ def explicar(n, nodos, ciudades, S, cal):
              f"El río ya pasó la marca en la que se recomienda evacuar las zonas bajas, por {en_palabras(d)}." if d >= 0 else
              f"El río está {en_palabras(d)} por debajo de la marca de evacuación.")
         if pct and pct >= 99 and i != "iguazu":
-            t += " En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy."
+            t += " En los últimos 20 años, 99 de cada 100 días estuvo más bajo."
     else:
-        t = "El río está dentro de lo habitual para este lugar." if i == "posadas" else f"El río está en {h:.2f} m.".replace(".", ",", 1)
+        t = c["fall"]["lake"]["now"] if i == "posadas" else f"El río está en {h:.2f} m.".replace(".", ",", 1)
     out.append(B("Qué está pasando", t + _marcha(serie)))
 
     # por qué
     hace = lambda s, a, b: (lambda x, y: None if None in (x, y) else x - y)(*(m.valor_en(s, m.ultimo(serie)[0] - timedelta(days=k)) for k in (a, b))) if s and serie else None  # noqa: E731
     empuje = hace(yac, 3, 6)
-    par = (" El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná." if (dpy or 0) > 0.02 else "")
+    par = (f" El Paraguay también creció ({round((dpy or 0) * 100)} cm en un día), y al juntarse los ríos frena la salida del Paraná." if (dpy or 0) > 0.02 else "")
     if i in ("corrientes", "paso_patria", "itati"):
         if empuje is None:
             t = "El agua que llega viene sobre todo de lo que soltó Yacyretá hace unos días."
@@ -174,7 +238,7 @@ def explicar(n, nodos, ciudades, S, cal):
             t = "Yacyretá viene soltando mucha agua, y tarda unos días en llegar hasta acá."
         t += par if i != "itati" else ""
     elif i == "posadas":
-        t = "Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso cambia poco aunque el Paraná venga crecido."
+        t = "Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso no siempre sube y baja junto con el Paraná."
     elif i == "iguazu":
         mucha = q and q / dict(map(tuple, cal["quantiles"]["q_andresito"]))[50] > 1.3
         t = ("El Iguazú viene con más agua que lo habitual." if mucha else "El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: "
@@ -184,7 +248,7 @@ def explicar(n, nodos, ciudades, S, cal):
     else:
         arriba = "Asunción" if i == "clorinda" else "Clorinda y Asunción"
         sube = [x for x in ("clorinda", "asuncion") if x != i and nodos[x]["trend"] == "sube"]
-        t = f"El agua baja por el río Paraguay desde el norte. Lo que pasa en {arriba} llega acá en 1 a 3 días" + (", y ahí sigue subiendo." if sube else ".")
+        t = f"El agua baja por el río Paraguay desde el norte. Lo que pasa en {arriba} llega acá en 1 a 3 días" + (f", y en {' y '.join(CIUDADES[x] for x in sube)} el río subió en el último día medido." if sube else ".")
         t += " Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá."
     out.append(B("Por qué", t))
     if n.get("drainage", {}).get("status", "").startswith("reflujo"):
@@ -193,20 +257,21 @@ def explicar(n, nodos, ciudades, S, cal):
     # cuándo baja
     b = (c or {}).get("fall")
     if b and b.get("stable"):
-        out.append(B("Qué puede pasar", "Acá no hace falta esperar una bajada: el lago está en su altura de siempre. Suele moverse unos 20 cm para arriba o para abajo en un mes.", "estimacion"))
+        out.append(B("Qué puede pasar", "Para Posadas no calculamos una crecida ni una bajada: la altura del lago la maneja la represa. " + b["lake"]["month"]))
     elif b:
         t = cuando_baja(b, ev, m.ultimo(serie)[0].date().isoformat())
         if i in ("corrientes", "paso_patria") and nodos["clorinda"]["status"] == "evacuacion":
-            t += " Ojo: el Paraguay viene muy crecido y va a seguir largando agua durante semanas, así que puede tardar más que eso."
+            t += " Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada."
         out.append(B("Cuándo baja", t, "estimacion"))
-        t = f"Miramos {b['cases']} {b['basis']}. "
+        t = ("De una cuenta que mira cuánto cambió el río acá y en los puertos cercanos, la lluvia que cayó y la que falta caer en los afluentes, y El Niño. "
+             + ("Acá copia los cambios que se esperan en Clorinda. " if b["borrowed"] else ""))
         if b["examples"]:
-            t += "En las más parecidas, bajar un metro llevó " + ", ".join(f"{x['days_1m']} días ({x['year']})" for x in b["examples"]) + ". "
-        t += (f"En {b['rebound_cases']} de las {b['cases']} el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez. " if b["rebound_cases"] else "En ninguna hubo otra subida grande antes de los dos meses. ")
-        t += "Los años de El Niño, como este, pesan más. También cuenta la lluvia que ya cayó en los afluentes y la que falta caer." if b["rain_weight"] else "Los años de El Niño, como este, pesan más en la cuenta."
+            t += "Para comparar: en las crecidas más parecidas, bajar un metro llevó " + ", ".join(f"{x['days_1m']} días ({x['year']})" for x in b["examples"]) + ". "
+        if b["rebound_cases"]:
+            t += f"De {b['cases']} {b['basis']}, en {b['rebound_cases']} el río volvió a subir medio metro o más antes de los dos meses: puede pasar otra vez."
         out.append(B("De dónde sale esa fecha", t, "estimacion"))
     elif i == "iguazu" and di is not None:
-        t = ("Itaipú ya suelta menos agua que antes, así que lo esperable es que siga bajando o quede quieto." if di < -300 else "Itaipú está soltando más agua: puede subir en 1 a 2 días." if di > 300 else "Itaipú suelta lo mismo que ayer: no se esperan cambios grandes.")
+        t = ("Itaipú ya suelta menos agua que el día anterior, así que lo esperable es que siga bajando o quede quieto." if di < -300 else "Itaipú está soltando más agua que el día anterior: puede subir en 1 a 2 días." if di > 300 else "Itaipú suelta lo mismo que el día anterior: no se esperan cambios grandes.")
         out.append(B("Qué puede pasar", t, "estimacion"))
     out.append(B("Qué hacer", _hacer(n["status"], i != "asuncion")))
     return out

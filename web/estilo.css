@@ -47,22 +47,22 @@ main{max-width:1440px;margin:auto;padding:16px 24px;display:grid;gap:18px;grid-t
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f8;font-weight:600}
 .scroll{overflow-x:auto}#lluvia{min-width:600px}#trep{min-width:540px}
 .b{display:inline-block;flex:none;padding:1px 7px;border-radius:4px;font-size:13px;font-weight:600;background:#e3eaf2;color:#24384c;white-space:nowrap}
-.b.api,.b.parte_oficial{background:#d8f0e2;color:#0d5730}.b.noticia{background:#ffe9c7;color:#6b3f00}.b.estimacion{background:#dfe6ff;color:#27378c}.b.muestra{background:#f4dcf3;color:#72206d}.b.viejo{background:#fbdcdc;color:#8a1c1c}
-.curva{position:relative;margin-top:10px}#curva{display:block;width:100%;height:320px}#curva text{font-size:13px;fill:var(--mu)}
+.b.api,.b.parte_oficial,.b.modelo,.b.mixto{background:#d8f0e2;color:#0d5730}.b.noticia{background:#ffe9c7;color:#6b3f00}.b.estimacion{background:#dfe6ff;color:#27378c}.b.muestra{background:#f4dcf3;color:#72206d}.b.viejo{background:#fbdcdc;color:#8a1c1c}
+.curva{position:relative;margin-top:10px}#curva{display:block;width:100%;height:320px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#curva text{font-size:13px;fill:var(--mu)}
 .i{width:18px;border-top:3px solid var(--navy)}.i.s{border-color:var(--rojo)}.i.t{border-color:#d98a00}.i.v{border-color:var(--verde)}.i.d{width:10px;height:10px;border:2px solid var(--navy);transform:rotate(45deg);background:#fff}
 #leycurva{padding:8px 0}details{margin-top:6px}summary{cursor:pointer;padding:8px 0;color:#175a96}
 .tip{position:absolute;z-index:5;background:#13263a;color:#fff;padding:8px 11px;border-radius:6px;font-size:14px;line-height:1.4;pointer-events:none;max-width:250px}#tip{position:fixed;z-index:30}
 #fondo{position:fixed;inset:0;background:#0e1f3059;z-index:10}
-#panel{position:fixed;z-index:20;inset:0 0 0 auto;width:min(540px,100%);background:#fff;overflow-y:auto;box-shadow:-8px 0 30px #0003}
+#panel{position:fixed;z-index:20;inset:0 0 0 auto;width:min(540px,100%);background:#fff;overflow-y:auto;overscroll-behavior:contain;box-shadow:-8px 0 30px #0003}
 .ph{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 14px;background:var(--navy);color:#fff}.ph h2{font-size:21px;line-height:1.2}.ph p{font-size:15px;margin-top:4px}#cerrar{width:44px;height:44px;flex:none;border:0;border-radius:6px;background:#ffffff22;color:#fff;font-size:26px;line-height:1}
-.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}.tabs button{flex:1;min-height:48px;border:0;background:none;color:var(--ink);border-bottom:3px solid transparent}.tabs [aria-selected=true]{border-color:var(--navy);font-weight:700}
+.pcab{position:sticky;top:0;z-index:1}.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}.tabs button{flex:1;min-height:48px;border:0;background:none;color:var(--ink);border-bottom:3px solid transparent}.tabs [aria-selected=true]{border-color:var(--navy);font-weight:700}
 #pcuerpo{padding:18px 20px 40px}#pcuerpo h3{font-size:16px;margin:20px 0 6px}.facil h3{font-size:18px!important;color:#1d4f77}.facil h3:first-child{margin-top:0!important}.facil p{font-size:17.5px;line-height:1.55;margin-bottom:6px}.mas{min-height:44px;padding:8px 16px;border:0;border-radius:6px;background:var(--navy);color:#fff;font-weight:600}
-.dato{padding:10px 0;border-bottom:1px solid var(--line)}.dato div:first-child{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.dato strong{white-space:nowrap}.dato .nota{margin-top:3px}
+.dato{padding:10px 0;border-bottom:1px solid var(--line)}.dato div:first-child{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.dato div strong,.form strong{white-space:nowrap}.dato div strong{flex:none}.dato .nota{margin-top:3px}
 .form{background:#eef3f8;border-radius:6px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
 #tfue{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-size:14px}
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top,nav,.aviso,main,footer,.ciudades{padding-inline:16px}.cb{padding:14px}.lab{font-size:23px;stroke-width:6px}.lab .n{font-size:24px}.lab .m,.lab .dd,.tuya{display:none}#ciudades{flex-wrap:wrap}.rio{font-size:20px}.rio.p{font-size:23px}.rio:not(.p){display:none}}
+@media(max-width:600px){.top,nav,.aviso,main,footer,.ciudades{padding-inline:16px}.cb{padding:14px}.lab{font-size:23px;stroke-width:6px}.lab .n{font-size:24px}.lab .m:not(.vj),.lab .dd,.tuya{display:none}.lab .vj{font-size:20px}#ciudades{flex-wrap:wrap}.rio{font-size:20px}.rio.p{font-size:23px}.rio:not(.p){display:none}}
 #hitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#hitos:not(:empty){margin-bottom:14px}#hitos div{display:grid;gap:2px;background:#eef5fa;border-radius:8px;padding:10px 12px;font-size:14px}#hitos strong{font-size:20px;line-height:1.2}#hitos div:last-child{background:#dff2e6}
 #porque p{margin-top:10px;font-size:15px}.i.g{height:9px;border:0;border-radius:5px;background:#1b7f4755}#curva text.hito{font-weight:700;fill:#0d5730;font-size:15px;paint-order:stroke;stroke:#fff;stroke-width:4px}
 
@@ -71,3 +71,11 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 .barras{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}.barras i{height:18px;border-radius:0 4px 4px 0;background:#8fa9c2}.barras i.n{background:#2f749f}
 #noti li{padding:8px 0;border-bottom:1px solid var(--line)}
 #comp{min-width:640px}#comp .ahora td{background:#eaf3fb}#elnino h3{font-size:16px;margin:16px 0 8px}
+
+/* con el panel abierto, la página de atrás no se mueve */
+.con-panel{overflow:hidden;scrollbar-gutter:stable}#fondo{touch-action:none}
+/* sin datos: queda solo el aviso, no cuadros vacíos */
+.sin-datos main,.sin-datos nav,.sin-datos .ciudades{display:none}
+.sigue{margin:0 0 6px;font-weight:600;color:#175a96}
+/* lo que se toca con el dedo: 44 px los botones; los enlaces crecen sin mover el texto */
+@media(pointer:coarse){#ciudades button,#pausa,summary{min-height:44px}summary{padding:10px 0}.pq summary{padding-bottom:10px}main a,footer a,#panel a{padding-block:4px}a[href^="tel:"]{padding:13px 8px;margin:0 -8px}}

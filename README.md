@@ -2,20 +2,218 @@
 
 Tablero gratuito y de código abierto sobre los ríos Paraná y Paraguay en el litoral noreste argentino. Se elige la ciudad (Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda o Asunción) y se ve qué le llega de río arriba. Un link terminado en `#formosa` abre directo esa ciudad. Hecho para vecinos, y para que cualquier técnico, programador o municipio pueda auditarlo.
 
-> **Aviso.** No reemplaza los partes ni las alertas oficiales de Prefectura Naval Argentina, INA, EBY o Defensa Civil. Las estimaciones son orientativas y pueden fallar. No tomar decisiones de evacuación con esta página: seguir siempre a Defensa Civil.
+**Página:** https://marcosjroig.github.io/nivel-rios-nea/
 
-## Ponerlo en línea, gratis
-1. Crear en GitHub un repositorio **público** llamado `nivel-rios-nea`, vacío.
-2. En *Settings → Pages → Source*, elegir **GitHub Actions**.
-3. Subir esta carpeta:
-   ```
-   git init -b main && git add . && git commit -m "Primera versión"
-   git remote add origin https://github.com/USUARIO/nivel-rios-nea.git
-   git push -u origin main
-   ```
-El push corre las pruebas, baja los datos y publica el sitio. Después se actualiza solo cada 3 horas y hace commit solo si cambió algo.
+> **Aviso.** No reemplaza los partes ni las alertas oficiales de Prefectura Naval Argentina, INA, EBY o Defensa Civil. Las estimaciones son orientativas y pueden fallar. Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103. En Paraguay: 911.
 
-## Probarlo en la computadora
+Este README junta todas las reglas del proyecto. Hay otros dos documentos:
+- **[REGLAS.md](REGLAS.md): la configuración que lee el programa.** Los números se cambian ahí, no acá.
+- **[docs/METODO.md](docs/METODO.md):** las fórmulas, las pruebas y las tablas de error completas.
+
+Si este README no coincide con `REGLAS.md` en un cálculo o en un número, manda `REGLAS.md`.
+
+## Índice
+1. [Reglas del proyecto](#1-reglas-del-proyecto)
+2. [Reglas de los datos](#2-reglas-de-los-datos)
+3. [Reglas de cálculo](#3-reglas-de-cálculo)
+4. [Reglas de texto](#4-reglas-de-texto)
+5. [Reglas de diseño](#5-reglas-de-diseño)
+6. [Reglas para cambiar algo](#6-reglas-para-cambiar-algo)
+7. [Cada cuánto se actualiza](#7-cada-cuánto-se-actualiza)
+8. [Probarlo y ponerlo en línea](#8-probarlo-y-ponerlo-en-línea)
+9. [Mapa de archivos](#9-mapa-de-archivos)
+10. [Límites y errores medidos](#10-límites-y-errores-medidos)
+11. [Pendientes](#11-pendientes)
+12. [Créditos y licencia](#12-créditos-y-licencia)
+
+## 1. Reglas del proyecto
+- Es gratuito, abierto y comunitario. No puede depender de servicios pagos.
+- El aviso de arriba tiene que estar siempre en la página y en este README, con el teléfono de emergencias. Los teléfonos salen de una fuente oficial, anotada en `REGLAS.md`.
+- No se inventan datos ni fechas. Si algo falta, se dice qué falta.
+- No se dice que algo funciona si no se lo vio funcionar.
+- Todo tiene que poder auditarse: los datos, las reglas y el código están en este repositorio.
+
+## 2. Reglas de los datos
+
+### De dónde sale cada cosa
+| Fuente | Qué aporta | Confianza |
+|---|---|---|
+| INA | Alturas, caudales, niveles de alerta y pronóstico oficial | Alta |
+| ONS Brasil | Caudal de Itaipú y de 5 afluentes brasileños | Alta |
+| NOAA | Índice de El Niño (ONI) | Alta |
+| NASA POWER | Lluvia caída, por día, desde 1981 | Media |
+| Open-Meteo | Lluvia prevista, hasta 16 días | Media |
+| GDELT | Noticias, solo como contexto | Baja |
+| Prensa cargada a mano | Una altura que ninguna fuente oficial da | Baja |
+
+Prefectura se usó en la carga inicial. No se consulta desde GitHub porque su sitio no responde a esos servidores.
+
+### Qué se hace con ellos
+1. **Orden de confianza:** primero la medición o el parte oficial, después el cálculo propio, al final la prensa.
+2. **Trazabilidad:** todo dato lleva su tipo de fuente, su hora y su confianza.
+3. **Dato viejo:** a las 36 horas (`dato_viejo_horas`) se marca como viejo, con su fecha, en todos los lugares donde aparece. Se sigue mostrando. No son 24 porque el INA publica una lectura por día.
+4. **Si una fuente falla,** se usa su último dato válido, con su fecha original. Si entra en la cuenta, se avisa arriba cuál falló y de qué fecha es el dato; si no, como las noticias, se dice solo en Fuentes. La pantalla nunca queda en blanco.
+5. **Cada puerto tiene su propio cero.** Nunca se suman ni se comparan alturas de puertos distintos. Entre puertos se comparan caudales (m³/s) o cambios de altura.
+6. **Formosa, Clorinda y Asunción** son escalas distintas. Sus lecturas no se mezclan.
+7. **El agua va siempre aguas abajo.** Lo que pasa arriba se compara con lo de abajo corrido por los días de viaje.
+8. **Desborde y desagües son dos problemas.** El desborde se mira contra los niveles de alerta y evacuación del puerto. Los desagües, contra la altura a la que el río entra por las alcantarillas. La lluvia que cae en la ciudad carga los desagües; no se traduce a centímetros del río.
+9. **Las noticias nunca cambian un cálculo.** La única excepción es una altura de prensa cargada a mano donde no hay lectura oficial: es el punto de partida de esa ciudad, con confianza baja. Hoy pasa solo en Asunción.
+10. **Los valores imposibles se descartan,** y cada escala se confirma contra el nombre de su estación cuando el INA lo informa.
+
+Para cargar una altura de prensa, agregar a [data/noticias.json](data/noticias.json):
+`{"series": "h_asuncion", "at": "2026-12-29T07:00-03:00", "value": 9.25, "url": "https://..."}`
+
+## 3. Reglas de cálculo
+Los números entre paréntesis en `letra de código` son nombres de la configuración. Su valor está en [REGLAS.md, sección 4](REGLAS.md#4-configuración-la-lee-el-programa).
+
+### Qué se mira, en orden
+1. El río hoy, y cuánto cambió en 1, 3 y 7 días.
+2. El agua que viene en camino: Yacyretá, Itaipú, Iguazú y Paraguay.
+3. Los 14 afluentes, uno por uno: por qué crece cada río.
+4. La historia: 78 crecidas desde 1970 y la lluvia diaria desde 1981.
+5. El Niño: este año contra los otros.
+6. Las noticias, solo como contexto.
+
+### Caudales y días de viaje
+- **Represas:** lo que sale es lo turbinado más lo vertido. Lo que entra y no sale queda en el lago.
+- **Agua sin medir:** se calcula por descarte, lo que sale menos lo que entra, siempre con su margen. Si falta una entrada, no se calcula. Si no cierra, se avisa.
+- **De caudal a altura:** solo con la curva del INA para Corrientes. Fuera de esa curva se avisa que el valor está extrapolado.
+- **De lluvia a centímetros:** se pasa primero a caudal, según cuánta agua ya tenía el suelo. Los cm no se suman entre cuencas, porque parte de esa agua ya está en el río. Con el Paraguay muy crecido se avisa "es un cálculo aproximado".
+
+| Hasta Corrientes, desde | Días | Origen |
+|---|---|---|
+| Yacyretá | 3 a 4 | Medido |
+| Itaipú | 3 a 6 | Medido |
+| Iguazú | 3 a 7 | Medido |
+| Paraguay en Clorinda | 0 a 5 | Medido, pero con respuesta difusa |
+| Lluvia en la cuenca del Paraguay | 7 a 10 | Supuesto |
+
+Son ventanas orientativas, no horas exactas.
+
+### Los 14 afluentes
+- **Van al Paraná (7):** Paranaíba, Grande, Tietê, Paranapanema, Ivaí y Piquirí, Iguazú, Misiones y este de Paraguay.
+- **Van al Paraguay (7):** Alto Paraguay y Pantanal; Apa, Aquidabán, Ypané y Jejuí; Chaco; centro de Paraguay (Manduvirá); Tebicuary; Pilcomayo; Bermejo.
+- De cada uno se mira la lluvia caída, la normal para la fecha y la prevista.
+- Hay caudal diario de cinco: Paranaíba, Grande, Tietê, Paranapanema e Iguazú.
+- **"Crece" o "afloja":** manda el caudal de la última semana, si está medido. Si no, se compara la lluvia de estos días y la prevista con la de antes (`aporte_afluente`).
+- Lo que hizo el río otras veces cuando llovió fuerte en un afluente es **lo que pasó**, no cuánta agua puso ese afluente. Casi siempre llovía en varios a la vez.
+
+### Días 1 a 7
+- Se mezclan dos cuentas: los cambios medidos río arriba, y la lluvia caída y prevista con los afluentes.
+- Hasta el día 3 pesan igual. Después la segunda pesa cada vez más, y al día 7 vale sola (`corto_plazo`).
+- Si al día 7 el río todavía sube, la suba se prolonga frenándose, 10 días como máximo.
+- Formosa usa solo la primera cuenta.
+
+### Desde el día 8
+- **Historia:** cómo bajaron las crecidas de altura parecida. En un año de El Niño, las de El Niño cuentan triple (`peso_crecidas_nino`).
+- **Lluvia y afluentes:** qué pasó otras veces con esta altura, esta lluvia y este El Niño. En Corrientes es el promedio de dos cuentas: una con la lluvia de los 14 afluentes, y otra con la lluvia por grupos más el caudal de Itaipú y del Iguazú. Si falta el caudal, queda la primera sola.
+- **Cuánto pesa cada una en el Paraná:** la lluvia manda hasta el día 14. Después entra la historia de a poco, hasta 35 % desde el día 30 (`peso_lluvia`).
+- **En el Paraguay:** si la crecida es grande manda la lluvia; si es chica, la historia.
+- **Tope a lo nunca visto:** un dato más raro que `tope_dato_raro` cuenta como ese tope. La cuenta no puede saber qué pasa con algo que nunca vio.
+
+### Escenarios de lluvia
+Primero se usa el pronóstico. Donde termina, hay tres escenarios sobre lo típico de El Niño en ese mes: **poca, normal y mucha** lluvia. "Poca" y "mucha" son los bordes entre los que cayeron 6 de cada 10 períodos de El Niño desde 1981.
+
+### El Niño
+Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y lo que hizo el río después. Siempre contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
+
+### Márgenes y rango de fechas
+1. Ninguna fecha estimada va sola: lleva su rango.
+2. El rango nunca es más angosto que el error medido (`margen_minimo_dias`).
+3. En un año de El Niño, el final del rango no puede ser antes de lo que tardaron 8 de cada 10 crecidas de El Niño (`borde_lento_nino`). Tampoco antes del más rápido de los El Niño fuertes que a esta fecha ya tenían el río sobre evacuación.
+4. No se dan fechas a más de 120 días (`horizonte_maximo_dias`). Se dice que puede tardar más de cuatro meses.
+5. La sombra de la curva, desde el día 8, nunca es más angosta que el margen medido en otros años. En la prueba, 8 de cada 10 veces el río cayó dentro de ese margen.
+
+### Ciudades sin cuenta propia
+- **Itatí y Paso de la Patria** copian los cambios esperados en Corrientes. **Asunción,** los de Clorinda. Se copian los cambios, nunca las alturas.
+- **Formosa** tiene cuenta propia los primeros 7 días. Después usa la lluvia calculada para Clorinda y las crecidas de los dos puertos.
+- **Posadas** no tiene pronóstico de crecida: está sobre el lago de Yacyretá y la altura la maneja la represa.
+
+## 4. Reglas de texto
+Cada gráfica y cada tabla de datos lleva un cuadro **"Por qué decimos esto"**. Lo arma el programa con los datos del momento. **Si falta un dato, esa frase no se escribe.**
+
+### Orden
+1. Qué hace el río hoy.
+2. Por qué: qué pasa un paso arriba.
+3. Por qué crece ese afluente: qué pasa dos pasos arriba.
+4. Qué lluvia viene, contra lo normal.
+5. A cuántos cm por día bajaría, y entre qué fechas.
+6. Qué puede cambiarlo: poca, normal o mucha lluvia.
+7. Qué dice la historia, con y sin El Niño, y en cuántos casos.
+8. Cuánto creerle: el error medido.
+
+La curva muestra primero un resumen. El detalle se abre aparte.
+
+### Cómo empieza el resumen
+Se usa la primera situación que se cumpla:
+
+| Situación | Cómo empieza |
+|---|---|
+| La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
+| Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." |
+| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos de la marca de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
+| El resto | "El río está cerca de su punto más alto, porque…" |
+
+Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre la marca de evacuación por más de cuatro meses".
+
+### Redacción
+- Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
+- Todo número lleva unidad y con qué se compara. Todo "sube" o "baja" dice en cuánto tiempo.
+- Primero la lluvia que viene ahora; después lo que pasó en otras crecidas.
+- "Bajaría", nunca "va a bajar".
+- Ninguna fecha va sola: lleva su rango. Si no hay datos para un rango honesto, no se da la fecha.
+- Las tarjetas, la curva y los textos empiezan a bajar el mismo día: el primero que la curva pinta como bajada. Si el INA espera otra fecha, se dan las dos.
+- La causa que se nombra es siempre un río que llega a esa ciudad.
+- La lluvia prevista se compara con la de otras veces en la misma cantidad de días: 5 con 5.
+- Si el rango es ancho (`rango_ancho_dias`), va primero el rango y después la fecha más probable.
+- El motivo de que baje más lento se dice una sola vez.
+- Se escribe "Río Paraguay, en Clorinda" cuando es agua que viene de arriba, no "Clorinda" a secas.
+- El texto nunca dice que ya pasó el peligro. Tampoco "sale de evacuación", que parece una orden: se dice "baja de la marca de evacuación (7 m)", con la altura de cada ciudad.
+- Junto a la altura va cuándo se midió. Los cambios llevan las fechas de las lecturas, no "desde ayer".
+- Cada dato dice de dónde sale: "Medido", "Satélite y modelos", "Cálculo nuestro", "Dicho por el INA" o "Dicho por la prensa".
+
+## 5. Reglas de diseño
+- **No se cambian** la gráfica, el mapa animado, los colores ni el orden de la página. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
+- **Única excepción de orden, aprobada por el dueño el 29/12/2026:** en celular, "Hoy" y "Qué pasará" van primero, antes del mapa, los afluentes, las represas y las fuentes. En computadora el orden no cambia. Las secciones se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
+- **Rojo solo para problemas.** Las flechas de agua son celestes.
+- El agua animada va siempre aguas abajo. Nunca se da vuelta una flecha para mostrar que el río sube.
+- Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
+- Cada punto del mapa se abre con clic, Enter o Espacio, y se cierra con Esc o clic afuera.
+- El panel tiene **3 pestañas**: **Resumen de situación**, **Técnico** y **Fuentes**. En la página nunca se usa la palabra "Fácil".
+- La curva tiene que mostrar cuándo baja, no solo la subida.
+- Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
+- Tiene que andar en computadora y en celular.
+- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no va debajo del dedo ni fuera de la pantalla. Deslizar hacia arriba mueve la página.
+- **Los carteles de la curva** no se cortan ni se pisan. Si uno no entra, se mueve el texto, nunca el dibujo.
+- **El panel:** la X se ve siempre; el botón Atrás del teléfono lo cierra; al cerrar se vuelve al botón de donde se abrió, sin mover la página. En celular la animación se detiene mientras el panel tapa el mapa.
+- **Si una tabla no entra,** un aviso dice que sigue hacia el costado.
+- **Para tocar con el dedo:** botones de 44 px de alto y enlaces de 24 como mínimo. El mapa queda como está.
+- **Si la señal es mala:** la letra de internet no frena la página. Se muestra enseguida la última copia guardada, con su fecha, y a los 20 segundos se deja de esperar. Si no hay copia, se dice "Revisá la señal", con un botón para reintentar y los teléfonos de emergencias.
+- El menú no borra la ciudad de la dirección, y el título de la pestaña la nombra.
+
+## 6. Reglas para cambiar algo
+1. **Leer antes** este archivo, `REGLAS.md` y `docs/METODO.md`.
+2. **Un cambio chico por vez.** Se termina y se verifica antes de empezar el siguiente.
+3. **Los números de configuración se cambian en [REGLAS.md](REGLAS.md).** Toda regla o número nuevo va ahí, y el programa lo lee de ahí.
+4. **Correr las pruebas:** `python -m pytest`.
+5. **Si se toca el cálculo, medir** contra las crecidas pasadas (ver [sección 8](#8-probarlo-y-ponerlo-en-línea)). La prueba se hace parado en cada día de río alto, sin saber si ese día era el pico y sin conocer la lluvia futura.
+6. **Si el error no baja, no se pone.** Se cuenta que se probó y no sirvió.
+7. **Anotar el error antes y después** en `docs/METODO.md`.
+8. **Publicar y verificar:** la acción de GitHub terminó bien, y la página publicada muestra el cambio en computadora y en celular. El mapa y la curva se ven igual que antes.
+
+## 7. Cada cuánto se actualiza
+| Qué | Cuándo |
+|---|---|
+| Datos y página ([update.yml](.github/workflows/update.yml)) | Cada 3 horas, y en cada push a `main` |
+| Lluvia caída (NASA POWER) | Alrededor de una vez por día, dentro de esa misma acción |
+| Lluvia histórica, El Niño y caudales de Brasil ([historia.yml](.github/workflows/historia.yml)) | Una vez por mes |
+| Página ya abierta en el navegador | Vuelve a buscar los datos cada 10 minutos |
+
+La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si las pruebas fallan, no publica. La calibración no se rehace sola: se corre a mano.
+
+## 8. Probarlo y ponerlo en línea
+
+### En la computadora
 ```
 pip install -r requirements.txt
 python -m pytest
@@ -24,43 +222,112 @@ python scripts/fetch_and_balance.py --offline  # con los últimos insumos guarda
 python -m http.server 8000                     # abrir http://localhost:8000/web/
 ```
 
-## Qué hay en cada lugar
+### Medir el error, si se toca el cálculo
+```
+pip install numpy pandas
+python scripts/calibrar_lluvia.py   # recalibra; escribe data/modelo_lluvia.json
+python scripts/backtest_diario.py   # prueba cada día de río alto; escribe data/prueba_diaria.json
+python scripts/backtest.py          # prueba la bajada solo con la historia
+```
+
+### En línea, gratis
+1. Crear en GitHub un repositorio **público** llamado `nivel-rios-nea`, vacío.
+2. En *Settings → Pages → Source*, elegir **GitHub Actions**.
+3. Subir esta carpeta:
+   ```
+   git init -b main && git add . && git commit -m "Primera versión"
+   git remote add origin https://github.com/USUARIO/nivel-rios-nea.git
+   git push -u origin main
+   ```
+
+El push corre las pruebas, baja los datos y publica el sitio.
+
+## 9. Mapa de archivos
 | Ruta | Contenido |
 |---|---|
-| `data/estado_parana.json` | Lo que muestra la página. Validado con `schema/estado_parana.schema.json` |
+| [REGLAS.md](REGLAS.md) | Reglas de cálculo y de texto, y la configuración que lee el programa |
+| [docs/METODO.md](docs/METODO.md) | Método, supuestos y errores medidos |
+| **Datos** | |
+| `data/estado_parana.json` | Lo que muestra la página. Se valida con `schema/estado_parana.schema.json` |
 | `data/insumos.json` | Último dato válido de cada fuente; es el respaldo cuando una falla |
-| `data/calibracion.json` | Curva H-Q, tiempos de viaje, coeficientes y márgenes |
+| `data/calibracion.json` | Curva altura-caudal, tiempos de viaje, coeficientes y márgenes |
+| `data/modelo_lluvia.json` | Coeficientes de la cuenta de lluvia |
+| `data/subcuencas.json` | Los 14 afluentes, sus superficies y puntos de lluvia |
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
-| `data/history/` | Una foto por día, para auditoría y backtesting |
-| `data/noticias.json` | Lecturas de prensa cargadas a mano, de baja confianza |
+| `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
+| `data/prueba_diaria.json`, `impacto_afluentes.json` | Errores medidos, y qué hizo el río cuando llovió en cada afluente |
+| `data/history/` | Una foto por día, para auditar y probar |
+| `data/noticias.json` | Alturas de prensa cargadas a mano |
+| `data/estaciones_ina.json` | Lista de escalas del INA en la cuenca |
+| **Programa** | |
+| `scripts/fetch_and_balance.py` | Entrada: baja, calcula, valida y guarda |
 | `scripts/fuentes.py` | Conectores, uno por fuente |
-| `scripts/motor.py` | Cálculos puros, sin red |
-| `REGLAS.md` | **Reglas de cálculo y de texto. El programa lee su configuración de acá** |
-| `scripts/reglas.py`, `cuenca.py`, `lluvia.py` | Reglas, afluentes, El Niño y efecto de la lluvia |
-| `scripts/backtest_diario.py` | Prueba la estimación en cada día de río alto de otros años. Escribe `data/prueba_diaria.json` |
-| `scripts/bajar_caudales.py`, `impacto_afluentes.py` | Caudales oficiales de Brasil desde 2000 y qué hace el río cuando llueve en cada afluente |
-| `scripts/porque.py` | Los textos "Por qué decimos esto" |
-| `scripts/bajada.py` | Cuándo baja, según las crecidas pasadas. Se prueba con `scripts/backtest.py` |
-| `scripts/textos.py` | Explicaciones en palabras comunes |
+| `scripts/motor.py` | Balances, curva altura-caudal, días 1 a 7 y alertas. Sin red |
+| `scripts/cuenca.py`, `lluvia.py` | Afluentes, El Niño y efecto de la lluvia |
+| `scripts/bajada.py` | Cuándo baja, con rango y escenarios |
+| `scripts/porque.py`, `textos.py` | "Por qué decimos esto" y "Resumen de situación" |
+| `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
-| `web/` | HTML, SVG y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |
+| `scripts/calibrar_lluvia.py`, `backtest.py`, `backtest_diario.py`, `impacto_afluentes.py` | Calibran y prueban |
+| `scripts/bajar_historia.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
+| **Página y pruebas** | |
+| `web/` | HTML, SVG, canvas y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |
+| `tests/` | Pruebas automáticas, sin red |
 
-El método, los supuestos y los errores medidos están en [docs/METODO.md](docs/METODO.md).
+## 10. Límites y errores medidos
 
-## Fuentes
-INA (API a5 y pronóstico), ONS Brasil (Itaipú y afluentes), Open-Meteo (lluvia prevista), NASA POWER (lluvia desde 1981), NOAA (El Niño) y GDELT (noticias, solo contexto). Prefectura se usó en la carga inicial, pero no se consulta desde GitHub porque su sitio no responde a esos servidores.
+### Cuánto erra la altura
+Error medio en cm de la cuenta de lluvia e historia, probada en días de río alto de otros años, sin conocer la lluvia futura. Los datos salen de [data/prueba_diaria.json](data/prueba_diaria.json).
 
-Para una lectura de prensa, agregar a `data/noticias.json`:
-`{"series": "h_asuncion", "at": "2026-12-29T07:00-03:00", "value": 9.25, "url": "https://..."}`. Solo se usa donde no hay fuente oficial.
+| Días | Corrientes (338 días, 12 temporadas) | Clorinda (3.700 días, 33 temporadas) |
+|---|---|---|
+| 3 | 10 | 10 |
+| 7 | 25 | 21 |
+| 14 | 49 | 42 |
+| 30 | 59 | 81 |
+| 60 | 106 | 117 |
 
-## Pendiente
+En la crecida de noviembre y diciembre de 2026, a 7 días, la cuenta quedó corta 17 cm en promedio en Corrientes. En Formosa la cuenta de 7 días tuvo un error típico de 18 cm en crecidas, y en diciembre de 2026 quedó corta 30 cm en promedio.
+
+### Cuánto erra la fecha de bajar de la marca de evacuación
+Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En Corrientes **no se volvió a medir** con la cuenta nueva afluente por afluente: ese número es de la cuenta anterior.
+
+### Lo que hay que decir siempre
+- La lluvia de más de dos semanas no se puede pronosticar. Por eso hay tres escenarios.
+- En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. La cuenta daba semanas.
+- La lluvia sale de satélites y modelos, no de pluviómetros.
+- Las superficies de los afluentes son aproximadas. Cuánta de esa lluvia llega al río es un supuesto.
+- Los afluentes del Paraguay no tienen caudal al día: ahí solo se mira la lluvia.
+- El 28/12/2026 el balance de agua de Corrientes no cerraba, por unos 13.000 m³/s. La página lo avisa.
+- Por encima de 8,27 m en Corrientes, la curva altura-caudal es una extrapolación.
+- Sobre 7 m en Corrientes hay solo 4 temporadas con caudales para probar.
+
+## 11. Pendientes
+
+**Cálculo**
+- Sumar el agua afluente por afluente en m³/s y compararla con lo medido en Clorinda y Yacyretá.
+- Sumar la lluvia a los días 1 a 7 de Formosa.
+- Volver a medir el error de la fecha de bajar de la marca de evacuación con la cuenta nueva.
+- Buscar si se puede anticipar que el río casi no baje en 30 días, como en 1982 y 2015. Hoy eso solo estira el rango.
+- Historial propio para Itatí, Paso de la Patria y Asunción.
+
+**Datos**
 - Lectura automática de Asunción.
-- Historial propio para Itatí, Paso de la Patria y Asunción: hoy usan el del puerto vecino.
+- Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
+- Lluvia oficial de pluviómetros (SMN, INA, DMH) para controlar la de satélite.
 - Turbinado y vertido de Yacyretá por separado.
-- Superficies y coeficientes de escorrentía: hoy son supuestos, falta revisión de un hidrólogo.
+- Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.
+- Noticias: GDELT rechaza consultas seguidas. Consultarlo menos o usar otra fuente gratuita.
+- Enlace al documento municipal con la altura a la que fallan los desagües de Corrientes.
+
+**Programa y textos**
+- `grupo_que_explica` está en `REGLAS.md`, pero el programa todavía no lo usa.
+- La tabla y la lista de afluentes muestran en Formosa, Clorinda y Asunción todos los del Paraguay, también el Tebicuary, que desemboca unos 45 km más abajo de Formosa. Falta decidir cuáles mostrar en cada ciudad.
+
+**Más adelante**
 - Ampliar aguas abajo (Goya, Santa Fe, Rosario).
 
-## Créditos
+## 12. Créditos y licencia
 La calibración usó series públicas del INA y la ONS reunidas en [Altura_Barranqueras-](https://github.com/sergio-v69/Altura_Barranqueras-), de sergio-v69. [Cota Cero](https://github.com/arielbenz/cotacero) sirvió de referencia sobre la API del INA. No se copió código de ninguno.
 
-Licencia del código: MIT. Los datos pertenecen a cada organismo.
+Licencia del código: [MIT](LICENSE). Los datos pertenecen a cada organismo.

@@ -81,12 +81,3 @@ def test_desagues_van_aparte_del_cauce():
     assert m.estado_desagues(7.95, 7.92, 80) == "reflujo_con_lluvia"
     assert m.estado_desagues(7.70, 7.92) == "atencion"
     assert m.estado_desagues(7.0, 7.92) == "normal" and m.estado_cauce(7.0, 6.5, 7.0) == "evacuacion"
-
-
-def test_estimacion_sin_cambios_queda_igual_y_avisa_si_falta():
-    s = {k: serie(*[v] * 10) for k, v in dict(h_corrientes=6.0, q_yacyreta_out=2e4, q_itaipu_out=1e4, q_andresito=1e3, h_formosa=5).items()}
-    r = m.estimar_7_dias(s, CAL, CURVA)
-    assert {p["level_m"] for p in r["points"]} == {6.0} and r["points"][0]["phase"] == "meseta"
-    del s["q_andresito"]
-    r = m.estimar_7_dias(s, CAL, CURVA)
-    assert r["points"] == [] and r["missing"] == ["q_andresito"]

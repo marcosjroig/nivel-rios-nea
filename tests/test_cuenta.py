@@ -1,0 +1,188 @@
+"""La cuenta de la altura y cuánto se le puede creer. Cada prueba sale de un error encontrado al revisar los cálculos."""
+import copy
+import json
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+import bajada  # noqa: E402
+import certeza as ce  # noqa: E402
+import lluvia as W  # noqa: E402
+import motor as m  # noqa: E402
+from cuenca import Cuenca  # noqa: E402
+from estado import construir  # noqa: E402
+from reglas import REGLAS  # noqa: E402
+
+CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
+INS = json.loads((RAIZ / "data/insumos.json").read_text("utf-8"))
+MODELO = json.loads((RAIZ / "data/modelo_lluvia.json").read_text("utf-8"))
+HOY = m.parse_t(INS["series"]["h_corrientes"]["points"][-1][0]).astimezone(m.ART).date()
+
+
+def estado(cambiar=lambda i: None):
+    ins = copy.deepcopy(INS)
+    cambiar(ins)
+    return construir(ins, CAL, datetime.fromisoformat(f"{HOY + timedelta(days=1)}T07:00:00-03:00"))
+
+
+def ciudad(e, i):
+    return next(c for c in e["cities"] if c["id"] == i)
+
+
+def sin_dias(serie, *atras):
+    """Saca de una serie los días que están 'atras' días antes del último dato."""
+    dia = lambda t: m.parse_t(t).astimezone(m.ART).date()  # noqa: E731
+    fuera = {HOY - timedelta(days=k) for k in atras}
+    serie["points"] = [p for p in serie["points"] if dia(p[0]) not in fuera]
+
+
+# ---------------------------------------------------------------- la cuenta
+def test_la_subida_medida_no_se_recorta():
+    mod = {"features": ["d:clorinda:0:7", "r:chaco:0:3", "cst"], "horizons": {"7": {"coef": [1, 1, 0], "mean": [0, 0, 0], "sd": [1, 1, 1]}}}
+    cuenta = lambda d, r: W.trayectoria(8.0, {"d:clorinda:0:7": d, "r:chaco:0:3": r, "cst": 1.0}, mod, None, 3)[7]  # noqa: E731
+    assert cuenta(6, 0) - cuenta(3, 0) == 3 and cuenta(0, 6) == cuenta(0, 3)
+
+
+@pytest.mark.parametrize("puerto", ["corrientes", "clorinda", "itaibate", "iguazu"])
+def test_un_dia_sin_lectura_no_apaga_la_cuenta(puerto):
+    base, e = estado(), estado(lambda i: sin_dias(i["series"]["h_" + puerto], 5))
+    a, b = ciudad(base, "corrientes")["own"], ciudad(e, "corrientes")["own"]
+    assert b["notice"] is None and abs(a["points"][6]["level_m"] - b["points"][6]["level_m"]) < 0.1
+
+
+def test_si_falta_la_ons_no_desaparece_ninguna_curva():
+    def quitar(i):
+        for k in list(i["series"]):
+            if k.startswith("q_"):
+                del i["series"][k]
+    e, base = estado(quitar), estado()
+    for c in e["cities"]:
+        assert [p["level_m"] for p in c["own"]["points"]] == [p["level_m"] for p in ciudad(base, c["id"])["own"]["points"]], c["id"]
+
+
+def test_si_falta_un_puerto_de_rio_arriba_se_usa_el_respaldo_y_se_dice():
+    e = estado(lambda i: i["series"].pop("h_clorinda"))
+    for i in ("corrientes", "paso_patria", "formosa"):
+        c = ciudad(e, i)
+        assert c["own"]["points"] and "menos precisa" in c["own"]["notice"] and "Clorinda" in c["own"]["notice"], i
+
+
+def test_los_huecos_cortos_se_unen_y_los_largos_no():
+    assert W.rellenar([1, None, 3], 4) == [1, 2, 3] and W.rellenar([1, None, None, 4], 1) == [1, None, None, 4] and W.rellenar([None, 1], 4) == [None, 1]
+
+
+def test_lluvia_que_falta_no_es_cero():
+    ins = copy.deepcopy(INS)
+    d = (HOY - timedelta(days=3)).isoformat()
+    for v in ins["lluvia_afluentes"]["medida"].values():
+        v[d] = None
+    c = Cuenca(ins, ins["series"], HOY)
+    serie = c.lluvias(["parana_medio"], HOY)[0]["parana_medio"]
+    assert serie[-4] > 1  # un día típico de diciembre
+    assert c.lluvias(["parana_medio"], HOY)[2] >= 1
+
+
+def test_asuncion_se_alinea_con_clorinda_por_fecha():
+    """Copia lo que Clorinda cambia desde la fecha de la lectura de Asunción, no desde la última de Clorinda."""
+    e = estado()
+    a, c = ciudad(e, "asuncion"), ciudad(e, "clorinda")
+    ser = {m.parse_t(t).astimezone(m.ART).date().isoformat(): v for t, v in INS["series"]["h_clorinda"]["points"]}
+    desde = a["observed"][-1]
+    en = {p["date"]: p["level_m"] for p in c["own"]["points"]}
+    p = next(p for p in a["own"]["points"] if p["date"] in en and p["date"] > HOY.isoformat())
+    assert abs((p["level_m"] - desde["level_m"]) - (en[p["date"]] - ser[desde["date"]])) < 0.03
+
+
+def test_nada_llega_despues_del_horizonte_probado():
+    for c in estado()["cities"]:
+        assert len(c["own"]["points"]) <= REGLAS["horizonte_maximo_dias"] <= max(REGLAS["dias_de_la_cuenta"])
+
+
+def test_un_tramo_que_sube_no_se_llama_bajada():
+    medio = [8 + .05 * d for d in range(11)] + [8.5 - .1 * d for d in range(1, 11)] + [7.5 + .04 * d for d in range(1, 16)]
+    f = bajada.fases(8.0, medio, 10, 8.5)
+    assert f[2] == "subida" and f[9] == "meseta" and f[18] == "bajada" and f[-1] == "subida"
+    for c in estado()["cities"]:
+        v = [c["observed"][-1]["level_m"]] + [p["level_m"] for p in c["own"]["points"]]
+        for d, p in enumerate(c["own"]["points"], 1):
+            assert not (p["phase"] == "bajada" and d >= 21 and v[d] - v[d - 7] >= REGLAS["cambio_de_fase_m"]), (c["id"], p)
+
+
+def test_a_cada_ciudad_solo_la_lluvia_que_le_llega():
+    """El Tebicuary y el Bermejo desembocan aguas abajo de Formosa: no pueden mover Clorinda, Formosa ni Asunción."""
+    alcance = {s["id"]: s["reaches"] for r in json.loads((RAIZ / "data/subcuencas.json").read_text("utf-8"))["rios"].values() for s in r}
+    for i, mod in MODELO["rivers"].items():
+        for cual in mod.values():
+            for c in cual["features"]:
+                if c[:2] in ("r:", "f:"):
+                    for a in W.GRUPOS.get(c.split(":")[1], [c.split(":")[1]]):
+                        assert i in alcance[a], (i, a)
+
+
+def test_la_calibracion_y_reglas_usan_las_mismas_variables():
+    for i, mod in REGLAS["modelo"].items():
+        for cual in ("principal", "respaldo"):
+            assert MODELO["rivers"][i][cual]["features"] == W.nombres(mod, cual == "respaldo")
+
+
+# ---------------------------------------------------------------- cuánto acierta
+def test_las_tres_tarjetas_siempre_dicen_cuanto_creerles():
+    for c in estado()["cities"]:
+        for k in ("peak", "minus_1m", "below_evac"):
+            if f := c["fall"].get(k):
+                assert ("% seguro" in f["sure"]) == (f["pct"] is not None) and (f["pct"] or f["sure"].startswith("sin %")), (c["id"], k)
+
+
+def test_nunca_se_dice_100_y_siempre_de_a_5():
+    assert ce.redondo(100) == 95 and ce.redondo(77.4) == 75 and ce.redondo(0) == 5
+    for c in estado()["cities"]:
+        assert all(p["pct"] is None or 5 <= p["pct"] <= 95 and p["pct"] % 5 == 0 for p in c["own"]["points"])
+
+
+def test_con_un_rio_nunca_visto_las_fechas_no_llevan_porcentaje():
+    x = ce.MEDIDA["clorinda"]["principal"]
+    c = ce.Certeza("clorinda", "principal", x["highest_m"] + .2, HOY, False)
+    assert c.motivo == "alto" and c.pct("minus_1m", "not_before") is None and c.pct("peak") is None
+    ok = ce.Certeza("clorinda", "principal", x["highest_m"] - .5, date(2030, 1, 1), False)
+    assert ok.motivo is None and ok.pct("levels", "7")
+
+
+def test_con_el_rio_muy_bajo_no_se_afirma_nada():
+    c = ce.Certeza("corrientes", "principal", 3.0, HOY, False)
+    assert c.motivo == "bajo" and c.altura(7) is None and "tan bajo" in c.fecha("minus_1m", {"early": "2027-01-01", "mid": None, "late": None})[1]
+
+
+def test_el_porcentaje_no_es_mejor_que_lo_que_pasa_en_esta_crecida():
+    e = estado()
+    for i in REGLAS["modelo"]:
+        c = ciudad(e, i)
+        h = c["observed"][-1]["level_m"]
+        x = ce.MEDIDA[i]["principal"]
+        s = x["situations"]["sobre" if h >= x["evac_m"] else "cerca"]["apart"].get("this_flood")
+        for k in (3, 7, 14):
+            v = s and s["levels"][str(k)]
+            if v and v["days"] >= REGLAS["certeza"]["dias_minimos_esta_crecida"]:
+                assert c["own"]["points"][k - 1]["pct"] <= ce.redondo(v["pct"]), (i, k)
+
+
+def test_la_sombra_no_es_mas_angosta_que_el_error_medido():
+    c = ciudad(estado(), "corrientes")
+    x = ce.MEDIDA["corrientes"]["principal"]["situations"]["sobre"]["margin_cm"]
+    for k in (3, 7, 14, 30):
+        p = c["own"]["points"][k - 1]
+        assert p["level_m"] - p["low_m"] >= -x[str(k)][0] / 100 - .02 and p["high_m"] - p["level_m"] >= x[str(k)][1] / 100 - .02
+
+
+def test_quien_copia_del_vecino_no_afirma_una_certeza():
+    c = ciudad(estado(), "asuncion")
+    assert all(p["pct"] is None for p in c["own"]["points"]) and "faltan años medidos" in c["fall"]["peak"]["sure"]
+
+
+def test_la_certeza_dice_cuantos_casos_y_temporadas():
+    for i in REGLAS["modelo"]:
+        for s in ce.MEDIDA[i]["principal"]["situations"].values():
+            assert s["days"] > 0 and s["seasons"] >= REGLAS["certeza"]["temporadas_minimas"], i

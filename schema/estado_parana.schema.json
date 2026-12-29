@@ -12,11 +12,12 @@
     "rain_matrix",
     "cities",
     "fetch_log",
+    "fetch_warning",
     "basin"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.2"
+      "const": "1.3"
     },
     "generated_at": {
       "type": "string"
@@ -92,8 +93,137 @@
           "references",
           "record",
           "fall",
-          "why"
-        ]
+          "why",
+          "emergency"
+        ],
+        "properties": {
+          "own": {
+            "type": "object",
+            "required": [
+              "points",
+              "missing",
+              "notice"
+            ],
+            "properties": {
+              "notice": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "maxItems": 120,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "level_m",
+                    "low_m",
+                    "high_m",
+                    "phase",
+                    "pct"
+                  ],
+                  "properties": {
+                    "phase": {
+                      "enum": [
+                        "subida",
+                        "meseta",
+                        "bajada"
+                      ]
+                    },
+                    "pct": {
+                      "$ref": "#/$defs/pct"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "fall": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "stable"
+            ],
+            "if": {
+              "properties": {
+                "stable": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "peak",
+                "minus_1m",
+                "below_evac",
+                "certainty"
+              ],
+              "properties": {
+                "peak": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "pct",
+                    "sure"
+                  ],
+                  "properties": {
+                    "pct": {
+                      "$ref": "#/$defs/pct"
+                    },
+                    "sure": {
+                      "type": "string",
+                      "minLength": 5
+                    }
+                  }
+                },
+                "minus_1m": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "pct",
+                    "sure"
+                  ],
+                  "properties": {
+                    "pct": {
+                      "$ref": "#/$defs/pct"
+                    },
+                    "sure": {
+                      "type": "string",
+                      "minLength": 5
+                    }
+                  }
+                },
+                "below_evac": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "pct",
+                    "sure"
+                  ],
+                  "properties": {
+                    "pct": {
+                      "$ref": "#/$defs/pct"
+                    },
+                    "sure": {
+                      "type": "string",
+                      "minLength": 5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "basin": {
@@ -170,7 +300,8 @@
         "parte_oficial",
         "noticia",
         "estimacion",
-        "muestra"
+        "muestra",
+        "modelo"
       ]
     },
     "confidence": {
@@ -424,6 +555,7 @@
             "noticia",
             "estimacion",
             "muestra",
+            "modelo",
             "sin_dato"
           ]
         },
@@ -448,6 +580,16 @@
           }
         }
       }
+    },
+    "pct": {
+      "description": "En qué parte de los casos pasados la realidad cayó dentro de lo que se muestra. null: no se pudo medir. Nunca 100.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 5,
+      "maximum": 95,
+      "multipleOf": 5
     }
   }
 }
