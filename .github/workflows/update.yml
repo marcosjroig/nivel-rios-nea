@@ -1,0 +1,43 @@
+name: Actualizar datos y publicar
+on:
+  schedule:
+    - cron: "17 */3 * * *" # cada 3 horas, en el minuto 17
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python scripts/fetch_and_balance.py
+      - name: Guardar solo si cambió algo
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "datos: $(TZ=America/Argentina/Corrientes date '+%d/%m/%Y %H:%M')"
+          git pull --rebase
+          git push
+      - name: Armar el sitio
+        run: mkdir -p _site/data && cp web/* _site/ && cp data/estado_parana.json _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4

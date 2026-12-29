@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nivel de los Ríos NEA</title>
+<meta name="claude:search" content="Monitor comunitario de los ríos Paraná y Paraguay en el litoral noreste argentino. Se elige una ciudad (Corrientes, Posadas, Itatí, Paso de la Patria, Formosa, Clorinda o Asunción) y muestra su altura, lo que viene de río arriba, la lluvia y una curva a 7 días. Un mapa animado muestra el agua corriendo y se tocan puertos y represas para ver el detalle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1 8 9 13 1M8 9v6' stroke='%231f5f93' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <p class="sub"><strong class="marca">Nivel de los Ríos NEA</strong> · Paraná y Paraguay, ciudad por ciudad</p>
+      <h1 id="titulo">Cómo viene el río</h1>
+    </div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+  </div>
+  <div class="ciudades"><span id="lciu">¿Dónde estás?</span><div id="ciudades" role="group" aria-labelledby="lciu"></div></div>
+  <nav aria-label="Secciones">
+    <a href="#ruta">Ruta de flujo y alertas</a><a href="#pronostico">Curva de pronóstico</a><a href="#represas">Represas y caudales</a><a href="#fuentes">Fuentes</a>
+  </nav>
+</header>
+<p class="aviso"><strong>No reemplaza los partes ni las alertas oficiales</strong> de Prefectura Naval, INA, EBY o Defensa Civil. Ante una emergencia, seguí siempre a Defensa Civil.</p>
+<main>
+  <div class="col">
+  <section id="ruta" class="card mapa">
+    <div class="ch"><h2>Mapa de ruta fluida y desbordes</h2><button id="pausa" type="button" aria-pressed="false">Pausar animación</button></div>
+    <div class="maparea"><svg id="base" viewBox="0 0 760 960" aria-hidden="true"></svg><canvas id="agua" aria-hidden="true"></canvas><svg id="mapa" viewBox="0 0 760 960" role="group" aria-label="Esquema de la cuenca: el agua baja por el Paraná y el Paraguay hasta Corrientes"></svg></div>
+    <ul class="ley">
+      <li><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Sube</li><li><b class="tv">▼</b>Baja</li>
+      <li><i class="halo-l"></i>Sobre evacuación</li><li><i class="des-l"></i>Desborde de ribera</li><li class="mu">Tocá un punto para ver el detalle</li>
+    </ul>
+  </section>
+  <section class="card" id="represas">
+    <div class="ch"><h2>Represas y caudales</h2></div>
+    <div class="cb"><div class="scroll" tabindex="0" aria-label="Represas y caudales"><table id="trep"></table></div></div>
+  </section>
+  <section class="card" id="fuentes">
+    <div class="ch"><h2>De dónde sale cada dato</h2></div>
+    <div class="cb"><div id="tfue"></div></div>
+  </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <div class="ch"><h2 id="thoy">Hoy</h2></div>
+      <div class="cb" id="hoy"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h2 id="tviene">Lo que viene de río arriba</h2></div>
+      <div class="cb" id="viene"></div>
+    </section>
+    <section class="card">
+      <div class="ch"><h2 id="tlluvia">Lluvias y tiempo de llegada</h2></div>
+      <div class="cb"><div class="scroll" tabindex="0" aria-label="Matriz de lluvias"><table id="lluvia"></table></div><p class="nota" id="notalluvia"></p></div>
+    </section>
+    <section class="card" id="pronostico">
+      <div class="ch"><h2 id="tcur">Qué pasará</h2></div>
+      <div class="cb"><div id="hitos"></div><p id="lectura"></p><div class="curva"><svg id="curva" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo" class="tip" hidden></div></div>
+        <ul class="ley" id="leycurva"></ul>
+        <div id="porque"></div>
+        <details><summary>Ver los números</summary><div class="scroll"><table id="tcurva"></table></div></details></div>
+    </section>
+  </div>
+</main>
+<footer>Código abierto y gratuito, por el honor. Datos: INA, Prefectura Naval, ONS Brasil y Open-Meteo.</footer>
+<div id="tip" class="tip" hidden></div>
+<div id="fondo" hidden></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="ptit" hidden tabindex="-1">
+  <div class="ph"><div><h2 id="ptit"></h2><p id="psub"></p></div><button id="cerrar" type="button" aria-label="Cerrar">×</button></div>
+  <div class="tabs" role="tablist" aria-label="Detalle"></div>
+  <div id="pcuerpo" role="tabpanel" tabindex="0"></div>
+</aside>
+<script src="topologia.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

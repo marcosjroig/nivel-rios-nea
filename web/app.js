@@ -1,0 +1,400 @@
+// @ts-check
+"use strict";
+{
+  const $ = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(id));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const num = (v, d = 2) => (v == null ? "sin dato" : v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }));
+  const signo = (v, d) => (v > 0 ? "+" : "") + num(v, d);
+  const cm = (v) => (v == null ? "" : `${signo(Math.round(v * 100), 0)} cm`);
+  const TZ = "America/Argentina/Buenos_Aires";
+  const hora = (s) => (s ? new Date(s).toLocaleString("es-AR", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).replace(",", "") : "sin hora");
+  const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
+  const horas = (s) => (Date.now() - +new Date(s)) / 36e5;
+  const hace = (s) => { const h = horas(s); return h < 1 ? "hace menos de 1 h" : h < 48 ? `hace ${Math.round(h)} h` : `hace ${Math.round(h / 24)} días`; };
+  const KIND = { api: "API", parte_oficial: "Parte oficial", noticia: "Noticia", estimacion: "Estimación", muestra: "Muestra", sin_dato: "Sin dato" };
+  const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
+  const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Desagües: reflujo posible", reflujo_con_lluvia: "Desagües: reflujo y lluvia", sin_dato: "Desagües: sin dato" };
+  const TEND = { sube: "▲", baja: "▼", estable: "＝" };
+  const badge = (k) => `<span class="b ${esc(k)}">${esc(KIND[k] || k)}</span>`;
+  const grave = (n) => n.status === "evacuacion" || n.status === "record";
+
+  /** @type {any} */ let E = null;
+  /** @type {string|null} */ let sel = null;
+  let tab = "facil", antes = null, quieto = false, ciudad = "corrientes";
+  const C = () => E.cities.find((c) => c.id === ciudad) || E.cities[0];
+  const nodo = (id) => E.nodes.find((n) => n.id === id);
+
+  // ------------------------------------------------------------ mapa
+  // Une los tramos en recorridos completos, de la naciente a Corrientes. El ancho se guarda punto a punto.
+  const enPuntos = (/** @type {number[]} */ ids) => ids.map((i) => TRAMOS[i]);
+  /** @type {any[]} */ let flotilla = [];
+  function recorridos() {
+    const main = TRAMOS.map((t, i) => (t.node && t.node !== "iguazu" ? i : -1)).filter((i) => i >= 0);
+    const juntos = main.filter((i) => TRAMOS[i].node === "corrientes");
+    const py = main.filter((i) => ["asuncion", "clorinda", "formosa"].includes(TRAMOS[i].node));
+    const pr = main.filter((i) => !py.includes(i) && !juntos.includes(i));
+    const solos = TRAMOS.map((t, i) => (!t.node || t.node === "iguazu" ? [i] : null)).filter(Boolean);
+    return [[...pr, ...juntos], py, ...solos].map(enPuntos);
+  }
+  const FLECHA = "M27 0L5 -12L9 -4.6C-8 -3.6 -22 -2 -38 0C-22 2 -8 3.6 9 4.6L5 12Z";
+
+  function mapa() {
+    const N = Object.fromEntries(E.nodes.map((n) => [n.id, n])), svg = $("mapa");
+    const foco = document.activeElement?.closest?.(".nodo")?.getAttribute("data-id");
+    const capa = (cls, w, f = () => true) => TRAMOS.filter(f).map((t) => `<path class="agua ${cls}" d="${t.d}" stroke-width="${w(t).toFixed(1)}"/>`).join("");
+    const sale = (t) => t.node && t.node !== "iguazu" && N[t.node] && grave(N[t.node]);
+    const rios = TRAMOS.filter((t) => t.name).map((t) => `<text class="rio${t.main ? " p" : ""}" x="${t.tx}" y="${t.ty}" text-anchor="${t.a}">${esc(t.name)}</text>`).join("");
+    const nodos = E.nodes.filter((n) => PUNTOS[n.id]).map((n) => {
+      const p = PUNTOS[n.id], m = n.main, dam = n.type === "dam", rojo = grave(n), R = n.id === "corrientes" ? 13 : 9;
+      const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
+      const d = m.delta_24h_m != null ? cm(m.delta_24h_m) : m.delta_24h_m3s != null ? signo(m.delta_24h_m3s, 0) : "";
+      const vert = n.technical.find((f) => f.key === "q_spill")?.value;
+      const extra = n.id === "confluencia" ? "Se juntan los dos ríos" : dam ? (vert ? "Vertedero abierto" : "Vertedero: sin dato") : rojo ? ESTADO[n.status] : n.stale ? "Dato viejo" : "";
+      const L = (cls, t, dy) => (t ? `<tspan class="${cls}" x="${p.tx}" dy="${dy}">${t}</tspan>` : "");
+      const flecha = n.trend && n.trend !== "estable" ? `<tspan class="${n.trend}">${TEND[n.trend]}</tspan>` : TEND[n.trend] || "";
+      const forma = dam ? `<rect class="pdam" x="${p.x - 45}" y="${p.y - 29}" width="90" height="66" rx="8"/>`
+        : rojo ? `<circle class="aro" cx="${p.x}" cy="${p.y}" r="${R * 1.75}"/><circle class="pt rojo" cx="${p.x}" cy="${p.y}" r="${R}"/>`
+        : `<circle class="pt" cx="${p.x}" cy="${p.y}" r="${R}"/>`;
+      return `<g class="nodo${sel === n.id ? " sel" : ""}" role="button" tabindex="0" data-id="${n.id}" aria-label="${esc(`${n.name}. ${v} ${d}. ${ESTADO[n.status]}. Ver detalle`)}">
+        <circle cx="${p.x}" cy="${p.y}" r="38" fill="transparent"/>${forma}
+        <text class="lab" x="${p.tx}" y="${p.ty}" text-anchor="${p.a}">${L("n", esc(n.name.split(" (")[0].replace(" Paraná-Paraguay", "")), 0)}${L("v", v && `${v} ${flecha} <tspan class="d${dam ? " dd" : ""}">${d && `(${d})`}</tspan>`, "1.25em")}${L("m", esc(extra), "1.25em")}</text></g>`;
+    }).join("");
+    const presas = E.nodes.filter((n) => n.type === "dam" && PUNTOS[n.id]).map((n) => `<use href="#presa" x="${PUNTOS[n.id].x}" y="${PUNTOS[n.id].y}"/>`).join("");
+    const chorros = [-24, -8, 8, 24].map((x) => `<path d="M${x - 5.5} -6C${x - 5.5} 6 ${x - 7} 14 ${x - 7} 25H${x + 7}C${x + 7} 14 ${x + 5.5} 6 ${x + 5.5} -6Z" fill="url(#gchorro)"/>`).join("");
+    const pilares = [-32, -16, 0, 16, 32].map((x) => `<path d="M${x - 3.5} -19H${x + 3.5}L${x + 4.5} 17H${x - 4.5}Z" fill="url(#gpilar)" stroke="#5d6f80" stroke-width="1"/>`).join("");
+    const pc = PUNTOS[ciudad], ancho = 84;
+    const tuya = pc ? `<circle class="anillo" cx="${pc.x}" cy="${pc.y}" r="${ciudad === "corrientes" ? 31 : 24}"/><g class="tuya"><rect x="${pc.a === "end" ? pc.tx - ancho : pc.tx}" y="${pc.ty - 38}" width="${ancho}" height="21" rx="10"/><text x="${(pc.a === "end" ? pc.tx - ancho : pc.tx) + ancho / 2}" y="${pc.ty - 23}" text-anchor="middle">Tu ciudad</text></g>` : "";
+    $("base").innerHTML = `<defs>
+      <linearGradient id="gfle" gradientUnits="userSpaceOnUse" x1="-38" x2="22"><stop offset="0" stop-color="#e8f7ff" stop-opacity="0"/><stop offset=".6" stop-color="#e8f7ff" stop-opacity=".85"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <linearGradient id="gchorro" x2="0" y2="1"><stop offset="0" stop-color="#4f9fc9"/><stop offset="1" stop-color="#e9f7fd"/></linearGradient>
+      <linearGradient id="gpilar"><stop offset="0" stop-color="#f7f9fb"/><stop offset="1" stop-color="#a9b6c2"/></linearGradient>
+      <linearGradient id="gy" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".075" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#333"/></linearGradient>
+      <linearGradient id="gx"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <mask id="bordes" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="960"><rect width="760" height="960" fill="url(#gy)"/><rect width="760" height="960" fill="url(#gx)"/></mask>
+      <filter id="suave" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="muysuave" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+      <g id="presa"><ellipse cy="26" rx="41" ry="7" fill="#fff" opacity=".85"/>${chorros}${pilares}<path d="M-39 -25H39L42 -17H-42Z" fill="#eef2f5" stroke="#5d6f80"/><path d="M-42 -17H42V-12H-42Z" fill="#8fa0af" stroke="#5d6f80" stroke-width=".8"/></g>
+    </defs><g mask="url(#bordes)"><g filter="url(#muysuave)">${capa("desborde", (t) => t.w + 40, sale)}</g>${capa("orilla", (t) => t.w + 4)}${capa("cauce", (t) => t.w)}
+      <g filter="url(#suave)">${capa("luz", (t) => t.w * 0.45)}</g></g>${presas}`;
+    svg.innerHTML = `${rios}${tuya}${nodos}<text class="rio p" x="272" y="938">Sigue hacia Goya, Santa Fe y Rosario</text>`;
+
+    if (foco) /** @type {any} */ (svg.querySelector(`[data-id="${foco}"]`))?.focus();
+  }
+
+  // ------------------------------------------------------------ agua
+  // Cada recorrido guarda sus puntos en orden, de aguas arriba a aguas abajo. Todo lo que se mueve
+  // avanza sobre ese orden, así que el agua no puede ir al revés.
+  function prepararAgua() {
+    const N = Object.fromEntries(E.nodes.map((n) => [n.id, n])), azar = (a, b) => a + Math.random() * (b - a);
+    flotilla = recorridos().map((ts) => {
+      const tab = [];
+      for (const t of ts) {
+        const p = /** @type {SVGPathElement} */ (document.createElementNS("http://www.w3.org/2000/svg", "path")); p.setAttribute("d", t.d);
+        const L = p.getTotalLength(), r = N[t.flowNode || t.node]?.flow_ratio ?? 1, fuera = !!(t.node && t.node !== "iguazu" && N[t.node] && grave(N[t.node]));
+        for (let s = 0; s < L; s += 3) {
+          const a = p.getPointAtLength(Math.max(0, s - 3)), c = p.getPointAtLength(Math.min(L, s + 3)), q = p.getPointAtLength(s), g = Math.atan2(c.y - a.y, c.x - a.x);
+          // más caudal que lo habitual = agua más rápida
+          tab.push({ x: q.x, y: q.y, g, cos: Math.cos(g), sin: Math.sin(g), w: t.w, fuera, v: 46 * Math.min(2, Math.max(0.8, Math.sqrt(r))) });
+        }
+      }
+      const largo = tab.length * 3, medio = tab.reduce((x, p) => x + p.w, 0) / tab.length;
+      const hilos = Array.from({ length: Math.round((largo * medio) / 95) }, () => ({ s: azar(0, largo), u: azar(-0.88, 0.88), k: azar(0.8, 1.35), l: azar(9, 30), a: azar(0.35, 0.95), z: azar(0.9, 2.3), f: azar(0, 6) }));
+      const derrame = tab.some((p) => p.fuera) ? Array.from({ length: Math.round(largo / 7) }, () => ({ s: azar(0, largo), u: (Math.random() < 0.5 ? -1 : 1) * azar(3, 22), k: azar(0.18, 0.4), l: azar(6, 15), a: azar(0.3, 0.7), f: azar(0, 6) })) : [];
+      const n = Math.max(1, Math.round(largo / 105)), flechas = Array.from({ length: n }, (_, i) => ({ s: (largo * (i + 0.5)) / n }));
+      return { tab, largo, hilos, derrame, flechas, onda: 0 };
+    });
+    pintarAgua(0);
+  }
+  const cv = $("agua"), cx = cv.getContext("2d"), punta = new Path2D(FLECHA);
+  let reloj = 0;
+  function pintarAgua(dt) {
+    const W = cv.clientWidth, dpr = liviano ? 1 : Math.min(2, devicePixelRatio || 1);
+    if (!W || !E) return;
+    const w = Math.round(W * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const e = w / 760;
+    cx.setTransform(e, 0, 0, e, 0, 0); cx.clearRect(0, 0, 760, 960); cx.lineCap = "round";
+    for (const r of flotilla) {
+      const P = (s) => r.tab[Math.min(r.tab.length - 1, Math.max(0, (s / 3) | 0))];
+      const borde = (s) => Math.min(1, s / 40, (r.largo - s) / 30);
+      const xy = (s, d) => { const p = P(s); return [p.x - p.sin * d, p.y + p.cos * d]; };
+      // agua que se sale del cauce: lenta, por fuera de las orillas
+      cx.strokeStyle = "#3f93c6"; cx.lineWidth = 1.7;
+      for (const f of r.derrame) {
+        f.s = (f.s + P(f.s).v * f.k * dt) % r.largo;
+        const p = P(f.s);
+        if (!p.fuera) continue;
+        const d = (s) => Math.sign(f.u) * (p.w / 2 + Math.abs(f.u)) + Math.sin(s / 15 + f.f) * 2.5;
+        cx.globalAlpha = f.a * Math.max(0, borde(f.s)); cx.beginPath(); cx.moveTo(...xy(f.s, d(f.s))); cx.lineTo(...xy(f.s - f.l, d(f.s - f.l))); cx.stroke();
+      }
+      // olas suaves que cruzan el río
+      r.onda = (r.onda + 60 * dt) % 34;
+      cx.strokeStyle = "#fff"; cx.lineWidth = 1.5;
+      for (let s = r.onda; s < r.largo; s += 34) {
+        const a = P(s).w * 0.4; cx.globalAlpha = 0.34 * Math.max(0, borde(s));
+        cx.beginPath(); cx.moveTo(...xy(s - 9, -a)); cx.quadraticCurveTo(...xy(s + 7, 0), ...xy(s - 9, a)); cx.stroke();
+      }
+      // hilos de corriente: más rápidos en el centro, como en un río real
+      for (const f of r.hilos) {
+        const p = P(f.s); f.s = (f.s + p.v * f.k * (1.25 - 0.7 * f.u * f.u) * dt) % r.largo;
+        const d = (s) => (f.u + 0.07 * Math.sin(s / 24 + f.f)) * P(s).w * 0.46;
+        cx.globalAlpha = f.a * Math.max(0, borde(f.s)); cx.lineWidth = f.z;
+        cx.beginPath(); cx.moveTo(...xy(f.s, d(f.s))); cx.quadraticCurveTo(...xy(f.s - f.l / 2, d(f.s - f.l / 2)), ...xy(f.s - f.l, d(f.s - f.l))); cx.stroke();
+      }
+      for (const f of r.flechas) {
+        f.s = (f.s + P(f.s).v * 0.95 * dt) % r.largo;
+        const p = P(f.s), k = 0.36 + p.w / 50;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.g); cx.scale(k, k); cx.globalAlpha = Math.max(0, borde(f.s));
+        const gr = cx.createLinearGradient(-38, 0, 14, 0); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(1, "#fff");
+        cx.fillStyle = gr; cx.fill(punta); cx.lineWidth = 1; cx.strokeStyle = "#2f749f"; cx.globalAlpha *= 0.35; cx.stroke(punta); cx.restore();
+      }
+    }
+    reloj += dt;
+    for (const n of E.nodes) {
+      const p = PUNTOS[n.id];
+      if (!p) continue;
+      if (grave(n)) { // punto con problema: resplandor que late
+        const k = calmo ? 0.5 : 0.5 - 0.5 * Math.cos(reloj * 2.9), R = (n.id === "corrientes" ? 40 : 28) * (0.85 + 0.45 * k), g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+        g.addColorStop(0, "rgba(255,45,45,.9)"); g.addColorStop(0.5, "rgba(246,80,80,.45)"); g.addColorStop(1, "rgba(255,120,120,0)");
+        cx.globalAlpha = 0.45 + 0.55 * k; cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, R, 0, 7); cx.fill();
+      } else if (n.type === "dam") { // agua que cae por las compuertas
+        cx.strokeStyle = "#fff"; cx.lineWidth = 2;
+        for (const x of [-24, -8, 8, 24]) for (let j = 0; j < 3; j++) {
+          const y = ((reloj * 42 + j * 10 + (x + 24) * 3) % 30) - 5;
+          cx.globalAlpha = 0.9; cx.beginPath(); cx.moveTo(p.x + x - 3 + j * 3, p.y + y); cx.lineTo(p.x + x - 3 + j * 3, p.y + Math.min(26, y + 7)); cx.stroke();
+        }
+        cx.fillStyle = "#fff";
+        for (let j = 0; j < 7; j++) { cx.globalAlpha = 0.75; cx.beginPath(); cx.arc(p.x - 30 + j * 10, p.y + 27 + 2 * Math.sin(reloj * 5 + j * 2), 3 + 2 * Math.abs(Math.sin(reloj * 3 + j)), 0, 7); cx.fill(); }
+      }
+    }
+    cx.globalAlpha = 1;
+  }
+  let t0 = 0, lento = 0, liviano = false, visible = true;
+  function cuadro(t) {
+    const real = (t - t0) / 1000; t0 = t;
+    if (!quieto && visible && flotilla.length) {
+      // En equipos lentos se dibuja menos agua, pero avanza a la misma velocidad
+      lento = lento * 0.9 + real * 0.1;
+      if (!liviano && lento > 0.05 && reloj > 2) { liviano = true; for (const r of flotilla) { r.hilos = r.hilos.filter((_, i) => i % 2 === 0); r.derrame = r.derrame.filter((_, i) => i % 2 === 0); } }
+      pintarAgua(Math.min(0.2, real));
+    }
+    requestAnimationFrame(cuadro);
+  }
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
+
+  // ------------------------------------------------------------ paneles
+  function cabecera() {
+    const c = C(), n = nodo(c.id), p = n.provenance[0], est = grave(n) ? "rojo" : n.status === "alerta" ? "ambar" : "";
+    const modo = { inicial: "Carga inicial", parcial: "Algunas fuentes fallaron", respaldo: "Respaldo por fallo de fuente" }[E.mode];
+    $("titulo").textContent = `Cómo viene el río en ${c.name}`;
+    $("thoy").textContent = `${c.name} hoy`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = `Lluvias que llegan a ${c.name}`; $("tcur").textContent = `Qué pasará en ${c.name}`;
+    $("ciudades").innerHTML = E.cities.map((x) => `<button type="button" id="c-${x.id}" data-ciudad="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.name)}</button>`).join("");
+    $("chips").innerHTML = `<span class="chip ${est}">${n.status === "sin_umbral" ? `${num(n.main.level_m)} m` : `${esc(ESTADO[n.status])} (${num(n.main.level_m)} m)`}</span>
+      <span class="chip ${n.stale ? "ambar" : ""}">Última lectura ${esc(p ? hace(p.observed_at) : "sin dato")}</span>${modo ? `<span class="chip ambar">${modo}</span>` : ""}`;
+    const dr = n.drainage?.status;
+    $("hoy").innerHTML = `<div class="hoy"><div class="gran">${num(n.main.level_m)} m</div><div class="chips"><span class="chip ${est}">Río: ${esc(ESTADO[n.status].toLowerCase())}</span>${dr ? `<span class="chip ${/reflujo/.test(dr) ? "rojo" : dr === "atencion" ? "ambar" : ""}">${esc(DREN[dr])}</span>` : ""}</div></div>
+      ${n.easy.slice(0, 2).map((x) => `<p>${esc(x.text)}</p>`).join("")}<p><button type="button" class="mas" data-ver="${n.id}">Ver qué puede pasar y qué hacer</button></p><p class="nota">${badge(n.main.source)} Lectura del ${hora(p?.observed_at)}. ${dr ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
+    const V = { sube: ["▲", "tr"], baja: ["▼", "tv"], estable: ["＝", ""] };
+    $("viene").innerHTML = `<p>${esc(c.intro)}</p><div class="viene">` + c.upstream.map((u) => {
+      const x = nodo(u.node), m = x.main, dam = x.type === "dam", [f, k] = V[x.trend] || ["", ""];
+      const v = dam || (u.node === "iguazu" && m.flow_m3s) ? `${num(m.flow_m3s, 0)} m³/s` : m.level_m == null ? "sin dato" : `${num(m.level_m)} m`;
+      return `<button type="button" data-ver="${u.node}"><strong>${esc(x.name.split(" (")[0])}</strong><span>${v} <b class="${k}">${u.node === "iguazu" ? "" : f}</b> <span class="mu">${u.node !== "iguazu" && x.trend ? { sube: "sube", baja: "baja", estable: "estable" }[x.trend] : ""}</span></span><span>llega ${ventana(u.lag_h)}${u.basis === "supuesto" ? ' <span class="mu">(aprox.)</span>' : ""}</span></button>`;
+    }).join("") + "</div>";
+  }
+
+  const nube = (p) => `<svg class="ic" viewBox="0 0 24 22" aria-hidden="true">${p < 50 ? '<circle cx="8" cy="8" r="5" fill="#f5b52e"/>' : ""}<path d="M7 15a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.4 1.4A3.4 3.4 0 0 1 17.6 15Z" fill="${p < 50 ? "#c3d0dc" : "#8ba0b4"}"/>${p >= 30 ? '<path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3" stroke="#2f86c1" stroke-width="1.7" stroke-linecap="round"/>' : ""}</svg>`;
+  const ventana = ([a, b]) => (b <= 6 ? "enseguida (0 a 3 h)" : a === 0 ? `en 0 a ${b / 24} días` : `en ~${a / 24} a ${b / 24} días`);
+  function lluvias() {
+    const c = C(), filas = E.rain_matrix.filter((r) => r.lag_by_city[c.id]), cor = c.id === "corrientes";
+    $("lluvia").innerHTML = `<thead><tr><th>Cuenca o región</th><th>Lluvia últimos 5 días</th><th>Prob. hoy</th><th>Tendencia</th><th>Tiempo llegada a ${esc(c.name)}</th><th>Impacto est. ${esc(c.name)}</th></tr></thead><tbody>` +
+      filas.map((r) => `<tr><td><strong>${esc(r.name)}</strong><br>${badge(r.kind)}</td><td>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</td>
+        <td>${r.prob_today == null ? "sin dato" : `${num(r.prob_today, 0)}% ${nube(r.prob_today)}`}${r.next3_mm == null ? "" : `<br><span class="mu">${num(r.next3_mm, 0)} mm en 3 días</span>`}</td><td>${esc(r.trend ? r.trend[0].toUpperCase() + r.trend.slice(1) : "sin dato")}</td>
+        <td>${ventana(r.lag_by_city[c.id]).replace(/^en /, "")}</td><td>${!cor && !r.local ? `<span class="mu">Sin calcular: falta la curva altura-caudal de ${esc(c.name)}</span>` : `${r.impact_cm ? `<strong>+${r.impact_cm[0]} a +${r.impact_cm[1]} cm</strong><br>` : ""}<span class="mu">${esc(r.impact_note || "sin dato")}</span>`}</td></tr>`).join("") + "</tbody>";
+    const muestra = filas.some((r) => r.kind === "muestra");
+    $("notalluvia").textContent = (muestra ? "Los milímetros y las probabilidades son de muestra. " : "")
+      + "El tiempo de llegada es una ventana orientativa, no una hora exacta. " + (cor ? "Los cm salen de pasar la lluvia a caudal y usar solo la curva de Corrientes; no se suman entre filas, porque parte de esa agua ya está en el río." : "");
+  }
+
+  function curva() {
+    const f = C(), svg = $("curva"), W = svg.clientWidth || 600, H = 320, m = { l: 40, r: 14, t: 16, b: 30 };
+    const obs = f.observed, own = f.own.points, ina = f.ina?.points || [];
+    const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+    const fechas = [...obs, ...own, ...ina].map((p) => T(p.date));
+    if (!obs.length) { svg.innerHTML = `<text x="20" y="40">Sin lecturas</text>`; return; }
+    const t0 = Math.min(...fechas), t1 = Math.max(...fechas) + 0.5, vals = [...obs, ...own, ...ina].flatMap((p) => [p.level_m, p.low_m ?? p.level_m, p.high_m ?? p.level_m]).concat(f.references.map((r) => r.level_m));
+    const lo = Math.floor(Math.min(...vals) - 0.3), hi = Math.max(...vals) + 0.6, salto = hi - lo > 9 ? 2 : 1;
+    const X = (s) => m.l + ((T(s) - t0) / (t1 - t0)) * (W - m.l - m.r), Y = (v) => m.t + ((hi - v) / (hi - lo)) * (H - m.t - m.b);
+    const COL = { subida: "#c62f2f", meseta: "#d98a00", bajada: "#1b7f47" }, u = obs[obs.length - 1];
+    const linea = (a) => a.map((p, i) => `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(p.level_m).toFixed(1)}`).join("");
+    let s = "";
+    for (let v = lo; v <= hi; v += salto) s += `<path d="M${m.l} ${Y(v)}H${W - m.r}" stroke="#e3eaf1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v} m</text>`;
+    for (const r of f.references) s += `<path d="M${m.l} ${Y(r.level_m)}H${W - m.r}" stroke="${r.label === "Evacuación" ? "#c62f2f" : "#6b7f93"}" stroke-dasharray="5 4"/><text x="${m.l + 6}" y="${Y(r.level_m) - 5}">${esc(r.label)}: ${num(r.level_m)} m</text>`;
+    const paso = Math.ceil((t1 - t0) / (W / 58));
+    for (let t = t0; t <= t1; t += paso) { const d = new Date(t * 864e5).toISOString(); s += `<text x="${X(d)}" y="${H - 8}" text-anchor="middle">${dia(d)}</text>`; }
+    if (own.length) {
+      const b = [{ date: u.date, low_m: u.level_m, high_m: u.level_m }, ...own];
+      s += `<path d="${b.map((p, i) => `${i ? "L" : "M"}${X(p.date)} ${Y(p.high_m)}`).join("")}${b.slice().reverse().map((p) => `L${X(p.date)} ${Y(p.low_m)}`).join("")}Z" fill="#7f93a8" opacity=".2"/>`;
+    }
+    s = `<defs><linearGradient id="ga" x2="0" y2="1"><stop offset="0" stop-color="#5b9fd0" stop-opacity=".5"/><stop offset="1" stop-color="#5b9fd0" stop-opacity=".08"/></linearGradient></defs>` + s
+      + `<path d="${linea(obs)}L${X(u.date)} ${Y(lo)}L${X(obs[0].date)} ${Y(lo)}Z" fill="url(#ga)"/><path d="${linea(obs)}" fill="none" stroke="#22405f" stroke-width="2.5"/>`
+      + obs.filter((_, i) => (obs.length - 1 - i) % 3 === 0 || obs.length < 8).map((p) => `<circle cx="${X(p.date)}" cy="${Y(p.level_m)}" r="3.2" fill="#22405f"/>`).join("");
+    [u, ...own].forEach((p, i, a) => { if (i) s += `<path d="${linea([a[i - 1], p])}" stroke="${COL[p.phase]}" stroke-width="3.5" stroke-linecap="round"/>`; });
+    for (const p of ina) s += `<path d="M${X(p.date)} ${Y(p.low_m)}V${Y(p.high_m)}" stroke="#22405f" stroke-width="2"/><rect x="-5" y="-5" width="10" height="10" fill="#fff" stroke="#22405f" stroke-width="2" transform="translate(${X(p.date)} ${Y(p.level_m)}) rotate(45)"/>`;
+    const caida = f.fall && !f.fall.stable ? f.fall : null, sal = caida && (caida.below_evac || caida.minus_1m), evac = f.references.find((r) => r.label === "Evacuación");
+    if (sal?.mid && sal.late) { // la fecha que todos quieren saber
+      const x = X(sal.mid), y = Y(caida.below_evac ? evac.level_m : caida.peak.level_m - 1), q1 = X(sal.early), q3 = sal.late && T(sal.late) <= t1 ? X(sal.late) : W - m.r;
+      s += `<path d="M${q1} ${y}H${q3}" stroke="#1b7f47" stroke-width="9" stroke-opacity=".28" stroke-linecap="round"/><path d="M${x} ${y}V${H - m.b}" stroke="#1b7f47" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="6.5" fill="#1b7f47" stroke="#fff" stroke-width="2"/><text class="hito" x="${Math.min(x, W - 90)}" y="${H - m.b - 10}" text-anchor="${x > W - 130 ? "end" : "start"}" dx="${x > W - 130 ? 80 : 7}">${dia(sal.mid)}</text>`;
+    }
+    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m el ${dia(u.date)}</text><path id="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
+    svg.innerHTML = s;
+    const todos = [...obs.map((p) => ({ ...p, q: "Medido (INA)" })), ...own.map((p) => ({ ...p, q: `Estimación propia, ${p.phase}` })), ...ina.map((p) => ({ ...p, q: "Pronóstico INA" }))];
+    const txt = (p) => `${num(p.level_m)} m${p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}`;
+    svg.onpointermove = (e) => {
+      const x = e.clientX - svg.getBoundingClientRect().left, c = todos.reduce((a, b) => (Math.abs(X(b.date) - x) < Math.abs(X(a.date) - x) ? b : a)), px = X(c.date);
+      svg.querySelector("#cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);
+      const tip = $("cinfo"); tip.hidden = false;
+      tip.innerHTML = `<strong>${dia(c.date)}</strong><br>` + todos.filter((p) => p.date === c.date).map((p) => `${esc(p.q)}: ${txt(p)}`).join("<br>");
+      tip.style.left = `${Math.min(Math.max(0, px + 12), W - tip.offsetWidth)}px`; tip.style.top = `${H - m.b - tip.offsetHeight - 60}px`;
+    };
+    svg.onpointerleave = () => { $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); };
+    const rec = f.record;
+    $("lectura").innerHTML = (rec.already ? `<span class="avisorec" style="display:block"><strong>Ya superó el máximo de 1983 (${num(rec.level_m)} m).</strong></span>` : rec.own_estimate_date ? `<span class="avisorec" style="display:block"><strong>Nuestra cuenta pasa el récord de 1983 (${num(rec.level_m)} m) hacia el ${dia(rec.own_estimate_date)}.</strong> Es una estimación, no una alerta oficial: seguí a Defensa Civil.</span>` : "")
+      + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">${hora(f.outlook.at)}</span><br>` : "")
+      + (caida || !f.fall ? "" : `El lago está en su altura de siempre. Suele moverse unos 20 cm para arriba o para abajo en un mes. ${badge("estimacion")}`)
+      + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
+    const hito = (t, v, n) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span></div>`;
+    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", caida.peak.from === caida.peak.to ? `hacia el ${dia(caida.peak.to)}` : `${dia(caida.peak.from)} al ${dia(caida.peak.to)}`, `unos ${num(caida.peak.level_m)} m`)
+      + hito("Baja un metro", caida.minus_1m.mid ? `hacia el ${dia(caida.minus_1m.mid)}` : "sin fecha clara", caida.minus_1m.late ? `entre el ${dia(caida.minus_1m.early)} y el ${dia(caida.minus_1m.late)}` : "")
+      + (caida.below_evac ? hito("Sale de evacuación", caida.below_evac.late ? `hacia el ${dia(caida.below_evac.mid)}` : "faltan meses", caida.below_evac.early ? (caida.below_evac.late ? `entre el ${dia(caida.below_evac.early)} y el ${dia(caida.below_evac.late)}` : `como pronto, el ${dia(caida.below_evac.early)}`) : "") : "");
+    const exp = nodo(f.id).easy.filter((x) => /baja|sale esa/.test(x.title));
+    $("porque").innerHTML = exp.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("");
+    $("leycurva").innerHTML = `<li><i class="i"></i>Medido</li>` + (own.length ? `<li><i class="i s"></i>Subida</li><li><i class="i t"></i>Meseta</li><li><i class="i v"></i>Bajada</li>` : "") + (ina.length ? `<li><i class="i d"></i>INA, emitido el ${dia(f.ina.issued_at)}</li>` : "") + (own.length ? `<li><i class="i g"></i>Rango de fechas</li><li class="mu">Sombra: margen de altura</li>` : "");
+    $("tcurva").innerHTML = `<thead><tr><th>Fecha</th><th>Altura</th><th>Tipo</th></tr></thead><tbody>${todos.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6)).map((p) => `<tr><td>${dia(p.date)}</td><td>${txt(p)}</td><td>${esc(p.q)}</td></tr>`).join("")}</tbody>`;
+  }
+
+  function represas() {
+    const K = ["q_in", "q_turb", "q_spill", "q_out", "dv"], T = ["Entra", "Turbinado", "Vertido", "Sale", "Queda en el lago"];
+    $("trep").innerHTML = `<thead><tr><th>m³/s</th>${T.map((t) => `<th>${t}</th>`).join("")}<th>Lectura</th></tr></thead><tbody>` + E.nodes.filter((n) => n.type === "dam").map((n) => {
+      const f = Object.fromEntries(n.technical.map((x) => [x.key, x]));
+      return `<tr><td><strong>${esc(n.name)}</strong></td>${K.map((k) => `<td>${f[k]?.value == null ? '<span class="mu">sin dato</span>' : `${k === "dv" ? signo(f[k].value, 0) : num(f[k].value, 0)}<br>${badge(f[k].kind)}`}</td>`).join("")}<td>${hora(f.q_out?.at)}</td></tr>`;
+    }).join("") + "</tbody>";
+    const fallas = E.fetch_log.filter((r) => !r.ok);
+    $("tfue").innerHTML = Object.values(E.sources).map((s) => `<div class="dato"><div><span>${s.url ? `<a href="${esc(s.url)}">${esc(s.name)}</a>` : esc(s.name)}</span>${badge(s.kind)}</div><p class="nota">Confianza ${esc(s.confidence)}</p></div>`).join("")
+      + (fallas.length ? `<div class="dato"><strong>Fuentes que fallaron en la última actualización</strong><p class="nota">${fallas.map((r) => esc(r.name)).join(", ")}. Se muestra su último dato válido.</p></div>` : "");
+  }
+
+  // ------------------------------------------------------------ detalle
+  const TABS = [["facil", "Fácil"], ["tecnico", "Técnico"], ["fuentes", "Fuentes"]];
+  function detalle() {
+    const n = E.nodes.find((x) => x.id === sel);
+    if (!n) return;
+    $("ptit").textContent = n.name;
+    $("psub").textContent = n.type === "gauge" ? ESTADO[n.status] : n.type === "dam" ? "Represa" : "Unión de los dos ríos";
+    const tabs = document.querySelector(".tabs");
+    tabs.innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" id="t-${k}" data-tab="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${t}</button>`).join("");
+    const c = $("pcuerpo"); c.setAttribute("aria-labelledby", `t-${tab}`);
+    c.className = tab;
+    c.innerHTML = tab === "facil" ? facil(n) : tab === "tecnico" ? tecnico(n) : fuentes(n);
+  }
+  const facil = (n) => n.easy.map((x) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}${x.kind === "estimacion" ? ` ${badge(x.kind)}` : ""}</p>`).join("")
+    + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${hora(n.provenance[0].observed_at)}` : "Sin lecturas"}${n.stale ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
+  const dato = (f) => `<div class="dato"><div><span>${esc(f.label)}</span><strong>${f.value == null ? "sin dato" : `${/^d(\d|v)/.test(f.key) ? signo(f.value, f.decimals) : num(f.value, f.decimals)} ${esc(f.unit)}`}</strong></div>
+    <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind)} ${hora(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
+  function tecnico(n) {
+    const b = n.hydrology_balance;
+    let s = n.technical.map(dato).join("");
+    if (b.residual_m3s != null || (n.id === "corrientes" || n.id === "yacyreta")) {
+      const lag = (h) => (h ? ` hace ${h} h` : "");
+      s += `<h3>Balance por residuo</h3><p class="form">R = salida − suma de entradas, cada una corrida por su tiempo de viaje<br>${b.residual_m3s == null ? `Falta: ${esc(b.missing_sensors.join(", "))}` : `R = ${num(b.out_m3s, 0)} − (${b.inputs_used.map((i) => num(i.value_m3s, 0)).join(" + ")}) = <strong>${signo(b.residual_m3s, 0)} m³/s</strong>`}</p>`
+        + b.inputs_used.map((i) => `<p class="nota">${esc(i.name)}${lag(i.lag_h)}: ${num(i.value_m3s, 0)} m³/s</p>`).join("")
+        + (b.uncertainty_m3s ? `<p>Margen: ±${num(b.uncertainty_m3s, 0)} m³/s, que en Corrientes equivale a ±${b.uncertainty_cm_range[1]} cm. ${badge("estimacion")}</p>` : "") + `<p>${esc(b.meaning)}</p>`;
+    } else if (b.missing_sensors.length) s += `<h3>Balance</h3><p>No se calcula: falta ${esc(b.missing_sensors.join(", "))}.</p>`;
+    if (n.id === "corrientes") {
+      s += `<h3>Curva altura-caudal e histéresis</h3><p>Se usa la curva única que publica el INA. En una crecida real, a la misma altura pasa más agua cuando el río sube que cuando baja (histéresis), y esa diferencia no está incluida.</p>
+        <h3>Lluvia y tiempo de llegada</h3>` + E.rain_matrix.filter((r) => r.lag_by_city.corrientes).map((r) => `<div class="dato"><div><span>${esc(r.name)}</span><strong>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</strong></div>
+        <p class="nota">${badge(r.kind)} Índice de humedad previa (API): ${num(r.api_mm, 0)} mm · llega ${ventana(r.lag_by_city.corrientes)}${r.runoff ? ` · escurre ${num(r.runoff[0] * 100, 0)} a ${num(r.runoff[1] * 100, 0)}% · ΔQ ${num(r.impact_dq_m3s[0], 0)} a ${num(r.impact_dq_m3s[1], 0)} m³/s` : ""}</p></div>`).join("");
+    }
+    return s || "<p>Sin datos técnicos para este punto.</p>";
+  }
+  const NOM = { h: "Altura", q: "Caudal" };
+  const fuentes = (n) => n.provenance.map((p) => `<div class="dato"><div><span>${NOM[p.data[0]]}: ${p.url ? `<a href="${esc(p.url)}">${esc(p.source_name)}</a>` : esc(p.source_name)}</span>${badge(p.mode)}</div>
+    <p class="nota">Serie ${esc(p.data)} · medido ${hora(p.observed_at)} · capturado ${hora(p.captured_at)} · demora ${num(p.publication_lag_h, 1)} h · confianza ${esc(p.confidence)}${p.stale ? ' · <span class="b viejo">Dato viejo</span>' : ""}</p>${p.notes ? `<p class="nota">${esc(p.notes)}</p>` : ""}</div>`).join("")
+    + (n.drainage ? `<div class="dato"><div><span>Cota de reflujo de ${esc(n.drainage.place)}: ${esc(E.sources.municipio.name)}</span>${badge("noticia")}</div><p class="nota">Confianza ${esc(E.sources.municipio.confidence)}</p></div>` : "")
+    + `<p class="nota">Para auditar: <a href="data/estado_parana.json">estado_parana.json</a> tiene todos los valores de esta pantalla.</p>`;
+
+  function abrir(id) {
+    antes = id; sel = id; tab = "facil"; $("tip").hidden = true;
+    $("fondo").hidden = $("panel").hidden = false; mapa(); detalle(); $("panel").focus();
+  }
+  function cerrar() {
+    if (!sel) return;
+    sel = null; $("fondo").hidden = $("panel").hidden = true; mapa();
+    /** @type {any} */ (document.querySelector(`[data-id="${antes}"]`))?.focus();
+  }
+
+  const M = $("mapa"), de = (e) => e.target.closest?.(".nodo")?.getAttribute("data-id");
+  M.addEventListener("click", (e) => { const id = de(e); if (id) abrir(id); });
+  M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(id); } });
+  M.addEventListener("pointermove", (e) => {
+    const n = e.pointerType !== "touch" && E?.nodes.find((x) => x.id === de(e)), t = $("tip");
+    t.hidden = !n; if (!n) return;
+    const m = n.main, v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
+    const d = m.delta_24h_m != null ? `${cm(m.delta_24h_m)} en 24 h` : m.delta_24h_m3s != null ? `${signo(m.delta_24h_m3s, 0)} m³/s en 24 h` : "";
+    t.innerHTML = `<strong>${esc(n.name)}</strong><br>${[v, d].filter(Boolean).join(" · ")} ${badge(m.source)}`;
+    t.style.left = `${Math.min(e.clientX + 14, innerWidth - 260)}px`; t.style.top = `${Math.min(e.clientY + 14, innerHeight - 90)}px`;
+  });
+  M.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+  for (const x of ["viene", "hoy"]) $(x).addEventListener("click", (e) => { const id = e.target.closest("[data-ver]")?.dataset.ver; if (id) abrir(id); });
+  function elegir(id, foco) {
+    if (!E?.cities.some((c) => c.id === id)) return;
+    ciudad = id; try { localStorage.setItem("ciudad", id); } catch {}
+    pintar(); if (foco) $(`c-${id}`)?.focus({ preventScroll: true });
+  }
+  $("ciudades").addEventListener("click", (e) => { const id = e.target.dataset.ciudad; if (id) { history.replaceState(null, "", `#${id}`); elegir(id, true); } });
+  // Un link terminado en #formosa abre directo esa ciudad
+  addEventListener("hashchange", () => elegir(location.hash.slice(1)));
+  $("fondo").addEventListener("click", cerrar); $("cerrar").addEventListener("click", cerrar);
+  document.querySelector(".tabs").addEventListener("click", (e) => { const t = /** @type {any} */ (e.target).dataset.tab; if (t) { tab = t; detalle(); $(`t-${t}`).focus(); } });
+  document.addEventListener("keydown", (e) => {
+    if (!sel) return;
+    if (e.key === "Escape") return cerrar();
+    const el = /** @type {any} */ (document.activeElement);
+    if (el?.dataset?.tab && /^Arrow(Left|Right)$/.test(e.key)) { const i = TABS.findIndex(([k]) => k === tab); tab = TABS[(i + (e.key === "ArrowRight" ? 1 : 2)) % 3][0]; detalle(); $(`t-${tab}`).focus(); }
+    if (e.key === "Tab") { // el foco no sale del panel abierto
+      const f = [...$("panel").querySelectorAll('button:not([tabindex="-1"]),a,[tabindex="0"]')];
+      if (e.shiftKey && (el === f[0] || el === $("panel"))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && el === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // Si el sistema pide menos movimiento, el agua corre igual (es la información) pero los halos no laten. El botón pausa todo.
+  const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  try { const g = localStorage.getItem("pausa"); if (g) quieto = g === "1"; } catch {}
+  const pintarPausa = () => { document.body.classList.toggle("quieto", quieto); $("pausa").textContent = quieto ? "▶ Ver animación" : "Pausar animación"; $("pausa").setAttribute("aria-pressed", String(quieto)); };
+  $("pausa").addEventListener("click", () => { quieto = !quieto; pintarPausa(); try { localStorage.setItem("pausa", quieto ? "1" : "0"); } catch {} });
+  pintarPausa();
+  requestAnimationFrame(cuadro);
+
+  function pintar() { cabecera(); mapa(); lluvias(); curva(); represas(); if (sel) detalle(); }
+  let primera = true;
+  function recibir(j) {
+    E = j;
+    if (primera) { primera = false; let g = location.hash.slice(1); try { if (!E.cities.some((c) => c.id === g)) g = localStorage.getItem("ciudad") || ""; } catch {} if (E.cities.some((c) => c.id === g)) ciudad = g; }
+    pintar(); prepararAgua();
+  }
+  async function cargar() {
+    for (const url of ["data/estado_parana.json", "../data/estado_parana.json"]) {
+      try {
+        const r = await fetch(url, { cache: "no-cache" });
+        if (!r.ok) continue;
+        const j = await r.json(); try { localStorage.setItem("estado11", JSON.stringify(j)); } catch {}
+        return recibir(j);
+      } catch {}
+    }
+    let j = E;
+    if (!j) try { j = JSON.parse(localStorage.getItem("estado11") || "null"); } catch {}
+    if (j) recibir({ ...j, mode: "respaldo" }); else $("chips").innerHTML = `<span class="chip ambar">No se pudieron cargar los datos. Abrí el sitio desde un servidor, no como archivo suelto.</span>`;
+  }
+  new ResizeObserver(() => E && curva()).observe($("curva"));
+  new ResizeObserver(() => pintarAgua(0)).observe(cv);
+  setInterval(cargar, 10 * 60 * 1000);
+  cargar();
+}

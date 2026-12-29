@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Baja las fuentes, calcula y escribe data/estado_parana.json.
+
+  python scripts/fetch_and_balance.py            con red
+  python scripts/fetch_and_balance.py --offline  recalcula con los últimos insumos guardados
+
+Si una fuente falla se usa su último dato válido, con su fecha original y el error anotado.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import fuentes as fu  # noqa: E402
+from estado import construir  # noqa: E402
+from motor import ART  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+DATA = RAIZ / "data"
+
+
+def leer(p, defecto=None):
+    return json.loads(p.read_text("utf-8")) if p.exists() else defecto
+
+
+def guardar(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    tmp.replace(p)  # nunca queda un archivo a medio escribir
+
+
+def unir(vieja, nueva):
+    """Suma puntos nuevos a los guardados y conserva los últimos 60."""
+    def clave(t):  # la lectura de las 00:00 se guarda como fecha sola, así no se duplica
+        return t[:10] if t[10:16] == "T00:00" else t
+
+    pts = {clave(t): v for t, v in (vieja or {}).get("points", [])}
+    pts.update({clave(t): v for t, v in nueva["points"]})
+    return {**nueva, "points": [list(x) for x in sorted(pts.items())][-60:]}
+
+
+def actualizar(ins, cal, ahora):
+    """Intenta cada fuente por separado. Devuelve el registro de lo que anduvo y lo que no."""
+    reg, sello = [], ahora.isoformat(timespec="minutes")
+
+    def intentar(nombre, fn, ok, claves):
+        try:
+            ok(fn())
+            reg.append({"name": nombre, "ok": True, "error": None})
+        except Exception as e:
+            for k in claves:
+                if k in ins["series"]:
+                    ins["series"][k]["error"] = f"Último dato válido; falló la fuente: {str(e)[:160]}"
+            reg.append({"name": nombre, "ok": False, "error": str(e)[:200]})
+
+    def serie(k):
+        def f(r):
+            r = {x: r[x] for x in ("unit", "source", "url", "points")}
+            # Una serie nueva de otra fuente no se mezcla con la vieja
+            v = ins["series"].get(k)
+            ins["series"][k] = {**unir(v if v and v["source"] == r["source"] else None, r), "captured_at": sello}
+        return f
+
+    for k in fu.INA_DIARIAS:
+        intentar(f"INA {k}", lambda k=k: fu.ina_diaria(k), serie(k), [k])
+    for k in fu.INA_ESTACIONES:
+        def ok(r, k=k):
+            serie(k)(r)
+            ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
+        intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k])
+    intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"])
+    intentar("INA pronóstico", fu.ina_pronostico, lambda r: ins.update(forecast_ina={**r, "captured_at": sello}), [])
+    for reg_ll in cal["rain"]["regions"]:
+        intentar(f"Lluvia {reg_ll['id']}", lambda r=reg_ll: fu.lluvia(r),
+                 lambda d, r=reg_ll: ins["rain"].update({r["id"]: {**d, "captured_at": sello}}), [])
+    # Respaldo de baja confianza: noticias cargadas a mano, solo donde no hay fuente oficial
+    for n in leer(DATA / "noticias.json", []):
+        s = ins["series"].get(n["series"])
+        if n["series"] == "h_asuncion" or not s:
+            ins["series"][n["series"]] = {**unir(s, {"points": [[n["at"], n["value"]]]}), "unit": "m", "source": "noticia",
+                                          "url": n["url"], "captured_at": sello}
+    return reg
+
+
+def huella(estado):
+    """Firma del contenido sin las horas de captura: define si vale la pena un commit."""
+    def limpiar(o):
+        if isinstance(o, dict):
+            return {k: limpiar(v) for k, v in o.items() if k not in ("generated_at", "captured_at", "publication_lag_h", "fetch_log", "url")}
+        return [limpiar(x) for x in o] if isinstance(o, list) else o
+    return hashlib.sha256(json.dumps(limpiar(estado), sort_keys=True).encode()).hexdigest()
+
+
+def validar(estado):
+    import jsonschema
+    jsonschema.validate(estado, leer(RAIZ / "schema" / "estado_parana.schema.json"))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--ahora", help="fecha ISO para recalcular un momento pasado")
+    a = ap.parse_args()
+    ahora = datetime.fromisoformat(a.ahora).astimezone(ART) if a.ahora else datetime.now(ART)
+    ins, cal = leer(DATA / "insumos.json"), leer(DATA / "calibracion.json")
+    if a.offline:
+        reg, modo = [], "inicial"
+    else:
+        reg = actualizar(ins, cal, ahora)
+        bien = sum(r["ok"] for r in reg)
+        modo = "en_vivo" if bien == len(reg) else "parcial" if bien else "respaldo"
+    nuevo = construir(ins, cal, ahora, modo, reg)
+    validar(nuevo)
+    anterior = leer(DATA / "estado_parana.json")
+    for r in reg:
+        print(("ok    " if r["ok"] else "FALLÓ ") + r["name"] + (f": {r['error']}" if r["error"] else ""))
+    if anterior and huella(anterior) == huella(nuevo):
+        print("Sin cambios: no se escribe nada.")
+        return
+    guardar(DATA / "insumos.json", ins)
+    guardar(DATA / "estado_parana.json", nuevo)
+    guardar(DATA / "history" / f"{ahora.date()}.json", nuevo)
+    print(f"Actualizado ({modo}): Corrientes {nuevo['headline']['level_m']} m")
+
+
+if __name__ == "__main__":
+    main()

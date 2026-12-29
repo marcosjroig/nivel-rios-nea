@@ -1,0 +1,1623 @@
+{
+ "nota": "Calibrado con series diarias públicas del INA y la ONS, 2000 a 2026. Ver docs/METODO.md.",
+ "calibrated_at": "2026-12-29",
+ "hq_corrientes": {
+  "table": [
+   [
+    0.71,
+    8468
+   ],
+   [
+    0.8,
+    8671
+   ],
+   [
+    0.92,
+    8987
+   ],
+   [
+    1.02,
+    9223
+   ],
+   [
+    1.1,
+    9424
+   ],
+   [
+    1.2,
+    9666
+   ],
+   [
+    1.3,
+    9925
+   ],
+   [
+    1.4,
+    10188
+   ],
+   [
+    1.5,
+    10455
+   ],
+   [
+    1.6,
+    10726
+   ],
+   [
+    1.7,
+    11002
+   ],
+   [
+    1.8,
+    11281
+   ],
+   [
+    1.91,
+    11593
+   ],
+   [
+    2.0,
+    11852
+   ],
+   [
+    2.09,
+    12129
+   ],
+   [
+    2.21,
+    12470
+   ],
+   [
+    2.3,
+    12740
+   ],
+   [
+    2.39,
+    13029
+   ],
+   [
+    2.49,
+    13352
+   ],
+   [
+    2.58,
+    13602
+   ],
+   [
+    2.69,
+    13949
+   ],
+   [
+    2.79,
+    14269
+   ],
+   [
+    2.9,
+    14626
+   ],
+   [
+    3.02,
+    15020
+   ],
+   [
+    3.1,
+    15287
+   ],
+   [
+    3.2,
+    15624
+   ],
+   [
+    3.29,
+    15930
+   ],
+   [
+    3.39,
+    16275
+   ],
+   [
+    3.51,
+    16712
+   ],
+   [
+    3.62,
+    17083
+   ],
+   [
+    3.71,
+    17423
+   ],
+   [
+    3.77,
+    17622
+   ],
+   [
+    3.9,
+    18078
+   ],
+   [
+    4.0,
+    18466
+   ],
+   [
+    4.1,
+    18840
+   ],
+   [
+    4.19,
+    19161
+   ],
+   [
+    4.29,
+    19561
+   ],
+   [
+    4.42,
+    20063
+   ],
+   [
+    4.5,
+    20395
+   ],
+   [
+    4.63,
+    20889
+   ],
+   [
+    4.69,
+    21128
+   ],
+   [
+    4.75,
+    21369
+   ],
+   [
+    4.92,
+    22059
+   ],
+   [
+    4.97,
+    22264
+   ],
+   [
+    5.32,
+    23730
+   ],
+   [
+    5.5,
+    24503
+   ],
+   [
+    5.65,
+    25157
+   ],
+   [
+    5.76,
+    25643
+   ],
+   [
+    5.92,
+    26358
+   ],
+   [
+    6.08,
+    27084
+   ],
+   [
+    6.2,
+    27612
+   ],
+   [
+    6.29,
+    28053
+   ],
+   [
+    6.36,
+    28380
+   ],
+   [
+    6.5,
+    29040
+   ],
+   [
+    6.6,
+    29516
+   ],
+   [
+    6.67,
+    29876
+   ],
+   [
+    6.81,
+    30554
+   ],
+   [
+    6.89,
+    30945
+   ],
+   [
+    7.0,
+    31462
+   ],
+   [
+    7.07,
+    31809
+   ],
+   [
+    7.2,
+    32459
+   ],
+   [
+    7.27,
+    32812
+   ],
+   [
+    7.37,
+    33295
+   ],
+   [
+    7.51,
+    34038
+   ],
+   [
+    7.8,
+    35550
+   ],
+   [
+    7.97,
+    36453
+   ],
+   [
+    8.13,
+    37314
+   ],
+   [
+    8.27,
+    38075
+   ]
+  ],
+  "note": "Pares H-Q que publica el INA (2023-2026). Sobre 8,27 m se extrapola."
+ },
+ "forecast": {
+  "features": [
+   "c_01",
+   "c_13",
+   "y_01",
+   "y_12",
+   "y_24",
+   "y_47",
+   "i_02",
+   "i_25",
+   "a_02",
+   "a_25",
+   "f_03"
+  ],
+  "horizons": {
+   "1": {
+    "coef": [
+     0.0455,
+     -0.0342,
+     -0.0123,
+     0.1119,
+     0.2152,
+     0.0672,
+     -0.0125,
+     -0.0073,
+     -0.0135,
+     -0.0315,
+     0.2442
+    ],
+    "rmse_validacion_cm": 7.7,
+    "rmse_crecida_cm": 7.2,
+    "rmse_persistencia_crecida_cm": 13.4,
+    "rmse_dic2026_cm": 8.6,
+    "band_cm": 11
+   },
+   "2": {
+    "coef": [
+     -0.0173,
+     -0.0554,
+     0.0865,
+     0.378,
+     0.3792,
+     0.1189,
+     -0.0223,
+     -0.0205,
+     -0.039,
+     -0.0654,
+     0.4811
+    ],
+    "rmse_validacion_cm": 12.2,
+    "rmse_crecida_cm": 12.6,
+    "rmse_persistencia_crecida_cm": 24.2,
+    "rmse_dic2026_cm": 15.0,
+    "band_cm": 19
+   },
+   "3": {
+    "coef": [
+     -0.0901,
+     -0.0716,
+     0.3401,
+     0.5508,
+     0.4634,
+     0.1587,
+     -0.001,
+     -0.0115,
+     -0.0516,
+     -0.0738,
+     0.7071
+    ],
+    "rmse_validacion_cm": 15.1,
+    "rmse_crecida_cm": 16.3,
+    "rmse_persistencia_crecida_cm": 34.4,
+    "rmse_dic2026_cm": 19.3,
+    "band_cm": 25
+   },
+   "4": {
+    "coef": [
+     -0.1973,
+     -0.1013,
+     0.5103,
+     0.577,
+     0.4892,
+     0.204,
+     0.0913,
+     0.0298,
+     0.007,
+     -0.0423,
+     0.9176
+    ],
+    "rmse_validacion_cm": 19.6,
+    "rmse_crecida_cm": 18.3,
+    "rmse_persistencia_crecida_cm": 44.2,
+    "rmse_dic2026_cm": 22.1,
+    "band_cm": 28
+   },
+   "5": {
+    "coef": [
+     -0.2908,
+     -0.1044,
+     0.5409,
+     0.5279,
+     0.4735,
+     0.2383,
+     0.226,
+     0.0897,
+     0.1109,
+     0.0206,
+     1.0641
+    ],
+    "rmse_validacion_cm": 25.8,
+    "rmse_crecida_cm": 21.4,
+    "rmse_persistencia_crecida_cm": 53.0,
+    "rmse_dic2026_cm": 27.2,
+    "band_cm": 35
+   },
+   "6": {
+    "coef": [
+     -0.2676,
+     -0.1007,
+     0.5028,
+     0.4671,
+     0.4315,
+     0.2471,
+     0.3451,
+     0.159,
+     0.2075,
+     0.0868,
+     1.1249
+    ],
+    "rmse_validacion_cm": 31.4,
+    "rmse_crecida_cm": 26.8,
+    "rmse_persistencia_crecida_cm": 61.1,
+    "rmse_dic2026_cm": 36.0,
+    "band_cm": 46
+   },
+   "7": {
+    "coef": [
+     -0.1714,
+     -0.1383,
+     0.4668,
+     0.4056,
+     0.411,
+     0.2398,
+     0.4114,
+     0.2192,
+     0.2784,
+     0.1267,
+     1.1784
+    ],
+    "rmse_validacion_cm": 35.8,
+    "rmse_crecida_cm": 33.3,
+    "rmse_persistencia_crecida_cm": 68.9,
+    "rmse_dic2026_cm": 46.8,
+    "band_cm": 60
+   }
+  }
+ },
+ "travel_h": {
+  "yacyreta": [
+   72,
+   96
+  ],
+  "itaipu": [
+   72,
+   144
+  ],
+  "iguazu": [
+   72,
+   168
+  ],
+  "clorinda": [
+   0,
+   120
+  ],
+  "itaipu_yacyreta": 24
+ },
+ "residual_std_m3s": {
+  "yacyreta": 1200,
+  "corrientes": [
+   [
+    3,
+    878
+   ],
+   [
+    5,
+    1225
+   ],
+   [
+    6.5,
+    2406
+   ],
+   [
+    99,
+    4241
+   ]
+  ]
+ },
+ "residual_mean_m3s": {
+  "corrientes_sobre_6_5m": -2703
+ },
+ "quantiles": {
+  "h_corrientes": [
+   [
+    1,
+    0.39
+   ],
+   [
+    5,
+    1.25
+   ],
+   [
+    10,
+    1.74
+   ],
+   [
+    25,
+    2.55
+   ],
+   [
+    50,
+    3.29
+   ],
+   [
+    75,
+    4.1
+   ],
+   [
+    90,
+    5.1
+   ],
+   [
+    95,
+    5.75
+   ],
+   [
+    99,
+    7.01
+   ],
+   [
+    99.9,
+    7.57
+   ]
+  ],
+  "h_formosa": [
+   [
+    1,
+    -0.35
+   ],
+   [
+    5,
+    0.74
+   ],
+   [
+    10,
+    1.36
+   ],
+   [
+    25,
+    2.46
+   ],
+   [
+    50,
+    3.92
+   ],
+   [
+    75,
+    5.28
+   ],
+   [
+    90,
+    6.79
+   ],
+   [
+    95,
+    7.7
+   ],
+   [
+    99,
+    9.25
+   ],
+   [
+    99.9,
+    9.79
+   ]
+  ],
+  "h_clorinda": [
+   [
+    1,
+    -0.21
+   ],
+   [
+    5,
+    0.76
+   ],
+   [
+    10,
+    1.23
+   ],
+   [
+    25,
+    1.9
+   ],
+   [
+    50,
+    2.98
+   ],
+   [
+    75,
+    4.09
+   ],
+   [
+    90,
+    5.2
+   ],
+   [
+    95,
+    6.08
+   ],
+   [
+    99,
+    7.63
+   ],
+   [
+    99.9,
+    8.34
+   ]
+  ],
+  "h_posadas": [
+   [
+    1,
+    2.85
+   ],
+   [
+    5,
+    3.09
+   ],
+   [
+    10,
+    3.28
+   ],
+   [
+    25,
+    4.64
+   ],
+   [
+    50,
+    9.84
+   ],
+   [
+    75,
+    10.14
+   ],
+   [
+    90,
+    10.3
+   ],
+   [
+    95,
+    10.36
+   ],
+   [
+    99,
+    10.45
+   ],
+   [
+    99.9,
+    10.55
+   ]
+  ],
+  "q_yacyreta_out": [
+   [
+    1,
+    6400.0
+   ],
+   [
+    5,
+    7800.0
+   ],
+   [
+    10,
+    8900.0
+   ],
+   [
+    25,
+    10600.0
+   ],
+   [
+    50,
+    12500.0
+   ],
+   [
+    75,
+    14900.0
+   ],
+   [
+    90,
+    18600.0
+   ],
+   [
+    95,
+    21900.0
+   ],
+   [
+    99,
+    29300.0
+   ],
+   [
+    99.9,
+    38027.6
+   ]
+  ],
+  "q_itaipu_out": [
+   [
+    1,
+    5136.14
+   ],
+   [
+    5,
+    6198.7
+   ],
+   [
+    10,
+    6975.8
+   ],
+   [
+    25,
+    8498.0
+   ],
+   [
+    50,
+    9952.0
+   ],
+   [
+    75,
+    11385.75
+   ],
+   [
+    90,
+    13672.2
+   ],
+   [
+    95,
+    16496.1
+   ],
+   [
+    99,
+    22290.88
+   ],
+   [
+    99.9,
+    27878.84
+   ]
+  ],
+  "q_andresito": [
+   [
+    1,
+    256.83
+   ],
+   [
+    5,
+    419.97
+   ],
+   [
+    10,
+    550.2
+   ],
+   [
+    25,
+    898.63
+   ],
+   [
+    50,
+    1347.78
+   ],
+   [
+    75,
+    1893.18
+   ],
+   [
+    90,
+    2811.58
+   ],
+   [
+    95,
+    4086.59
+   ],
+   [
+    99,
+    8297.32
+   ],
+   [
+    99.9,
+    15936.75
+   ]
+  ],
+  "q_corrientes": [
+   [
+    1,
+    8551.49
+   ],
+   [
+    5,
+    10536.0
+   ],
+   [
+    10,
+    12014.3
+   ],
+   [
+    25,
+    14201.3
+   ],
+   [
+    50,
+    16553.9
+   ],
+   [
+    75,
+    19409.1
+   ],
+   [
+    90,
+    23508.5
+   ],
+   [
+    95,
+    26253.4
+   ],
+   [
+    99,
+    32408.57
+   ],
+   [
+    99.9,
+    35765.39
+   ]
+  ],
+  "q_clorinda": [
+   [
+    1,
+    921.69
+   ],
+   [
+    5,
+    1291.67
+   ],
+   [
+    10,
+    1563.21
+   ],
+   [
+    25,
+    2009.27
+   ],
+   [
+    50,
+    2766.82
+   ],
+   [
+    75,
+    3568.62
+   ],
+   [
+    90,
+    4696.67
+   ],
+   [
+    95,
+    5728.64
+   ],
+   [
+    99,
+    8204.42
+   ],
+   [
+    99.9,
+    10800.44
+   ]
+  ]
+ },
+ "december_mean_m": 3.7,
+ "rain": {
+  "regions": [
+   {
+    "id": "alto_parana",
+    "name": "Alto Paraná (Brasil/Misiones)",
+    "area_km2": 80000,
+    "runoff": [
+     0.15,
+     0.45
+    ],
+    "api_sat_mm": 150,
+    "base_days": 10,
+    "points": [
+     [
+      -24.3,
+      -54.0
+     ],
+     [
+      -25.4,
+      -55.2
+     ],
+     [
+      -26.6,
+      -54.9
+     ],
+     [
+      -27.2,
+      -55.6
+     ]
+    ],
+    "lag_by_city": {
+     "corrientes": [
+      72,
+      144
+     ],
+     "paso_patria": [
+      72,
+      144
+     ],
+     "itati": [
+      48,
+      120
+     ],
+     "posadas": [
+      24,
+      72
+     ]
+    }
+   },
+   {
+    "id": "iguazu",
+    "name": "Cuenca Río Iguazú",
+    "area_km2": 67000,
+    "runoff": [
+     0.15,
+     0.45
+    ],
+    "api_sat_mm": 150,
+    "base_days": 8,
+    "points": [
+     [
+      -25.6,
+      -49.6
+     ],
+     [
+      -26.0,
+      -51.2
+     ],
+     [
+      -25.8,
+      -52.7
+     ],
+     [
+      -25.6,
+      -54.2
+     ]
+    ],
+    "lag_by_city": {
+     "corrientes": [
+      72,
+      168
+     ],
+     "paso_patria": [
+      72,
+      168
+     ],
+     "itati": [
+      72,
+      120
+     ],
+     "posadas": [
+      24,
+      72
+     ]
+    }
+   },
+   {
+    "id": "paraguay",
+    "name": "Cuenca Río Paraguay (media y baja)",
+    "area_km2": 100000,
+    "runoff": [
+     0.05,
+     0.25
+    ],
+    "api_sat_mm": 180,
+    "base_days": 25,
+    "points": [
+     [
+      -23.4,
+      -57.4
+     ],
+     [
+      -25.3,
+      -57.6
+     ],
+     [
+      -26.2,
+      -58.2
+     ],
+     [
+      -26.6,
+      -57.2
+     ]
+    ],
+    "lag_by_city": {
+     "corrientes": [
+      168,
+      240
+     ],
+     "formosa": [
+      48,
+      168
+     ],
+     "clorinda": [
+      24,
+      120
+     ],
+     "asuncion": [
+      24,
+      120
+     ]
+    }
+   },
+   {
+    "id": "local",
+    "name": "Local Corrientes / Región",
+    "local": true,
+    "points": [
+     [
+      -27.47,
+      -58.83
+     ],
+     [
+      -27.4,
+      -58.3
+     ]
+    ],
+    "lag_by_city": {
+     "corrientes": [
+      0,
+      3
+     ]
+    }
+   },
+   {
+    "id": "local_posadas",
+    "name": "Local Posadas",
+    "local": true,
+    "lag_by_city": {
+     "posadas": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -27.37,
+      -55.9
+     ]
+    ]
+   },
+   {
+    "id": "local_itati",
+    "name": "Local Itatí",
+    "local": true,
+    "lag_by_city": {
+     "itati": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -27.27,
+      -58.24
+     ]
+    ]
+   },
+   {
+    "id": "local_paso_patria",
+    "name": "Local Paso de la Patria",
+    "local": true,
+    "lag_by_city": {
+     "paso_patria": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -27.32,
+      -58.57
+     ]
+    ]
+   },
+   {
+    "id": "local_formosa",
+    "name": "Local Formosa",
+    "local": true,
+    "lag_by_city": {
+     "formosa": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -26.18,
+      -58.17
+     ]
+    ]
+   },
+   {
+    "id": "local_clorinda",
+    "name": "Local Clorinda",
+    "local": true,
+    "lag_by_city": {
+     "clorinda": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -25.28,
+      -57.72
+     ]
+    ]
+   },
+   {
+    "id": "local_asuncion",
+    "name": "Local Asunción",
+    "local": true,
+    "lag_by_city": {
+     "asuncion": [
+      0,
+      3
+     ]
+    },
+    "points": [
+     [
+      -25.28,
+      -57.63
+     ]
+    ]
+   }
+  ]
+ },
+ "forecast_level": {
+  "formosa": {
+   "own": "h_formosa",
+   "other": "h_clorinda",
+   "horizons": {
+    "1": {
+     "coef": [
+      -0.0245,
+      0.1194,
+      0.0473,
+      0.2246,
+      0.1386,
+      0.0377
+     ],
+     "rmse_validacion_cm": 5.1,
+     "rmse_crecida_cm": 3.0,
+     "rmse_persistencia_crecida_cm": 6.5,
+     "rmse_dic2026_cm": 4.3,
+     "band_cm": 7
+    },
+    "2": {
+     "coef": [
+      0.1137,
+      0.2003,
+      0.073,
+      0.4563,
+      0.2515,
+      0.0691
+     ],
+     "rmse_validacion_cm": 8.7,
+     "rmse_crecida_cm": 5.1,
+     "rmse_persistencia_crecida_cm": 12.7,
+     "rmse_dic2026_cm": 7.1,
+     "band_cm": 11
+    },
+    "3": {
+     "coef": [
+      0.2339,
+      0.2667,
+      0.091,
+      0.6671,
+      0.3824,
+      0.0963
+     ],
+     "rmse_validacion_cm": 12.5,
+     "rmse_crecida_cm": 7.4,
+     "rmse_persistencia_crecida_cm": 18.8,
+     "rmse_dic2026_cm": 11.4,
+     "band_cm": 16
+    },
+    "4": {
+     "coef": [
+      0.326,
+      0.3285,
+      0.1003,
+      0.9136,
+      0.5016,
+      0.1196
+     ],
+     "rmse_validacion_cm": 16.5,
+     "rmse_crecida_cm": 9.9,
+     "rmse_persistencia_crecida_cm": 24.8,
+     "rmse_dic2026_cm": 16.9,
+     "band_cm": 22
+    },
+    "5": {
+     "coef": [
+      0.4192,
+      0.3707,
+      0.1152,
+      1.1524,
+      0.6047,
+      0.1399
+     ],
+     "rmse_validacion_cm": 20.7,
+     "rmse_crecida_cm": 12.5,
+     "rmse_persistencia_crecida_cm": 30.9,
+     "rmse_dic2026_cm": 24.3,
+     "band_cm": 31
+    },
+    "6": {
+     "coef": [
+      0.4965,
+      0.4011,
+      0.1289,
+      1.3932,
+      0.6924,
+      0.1628
+     ],
+     "rmse_validacion_cm": 25.1,
+     "rmse_crecida_cm": 15.3,
+     "rmse_persistencia_crecida_cm": 36.8,
+     "rmse_dic2026_cm": 32.8,
+     "band_cm": 42
+    },
+    "7": {
+     "coef": [
+      0.5632,
+      0.4181,
+      0.1428,
+      1.5941,
+      0.7835,
+      0.186
+     ],
+     "rmse_validacion_cm": 29.8,
+     "rmse_crecida_cm": 18.4,
+     "rmse_persistencia_crecida_cm": 42.6,
+     "rmse_dic2026_cm": 42.5,
+     "band_cm": 54
+    }
+   }
+  },
+  "clorinda": {
+   "own": "h_clorinda",
+   "other": "h_formosa",
+   "horizons": {
+    "1": {
+     "coef": [
+      0.2448,
+      0.1818,
+      0.0024,
+      0.072,
+      0.0176,
+      0.007
+     ],
+     "rmse_validacion_cm": 5.1,
+     "rmse_crecida_cm": 3.5,
+     "rmse_persistencia_crecida_cm": 6.8,
+     "rmse_dic2026_cm": 8.2,
+     "band_cm": 10
+    },
+    "2": {
+     "coef": [
+      0.556,
+      0.319,
+      -0.0033,
+      0.135,
+      0.0267,
+      0.0169
+     ],
+     "rmse_validacion_cm": 8.9,
+     "rmse_crecida_cm": 5.6,
+     "rmse_persistencia_crecida_cm": 12.7,
+     "rmse_dic2026_cm": 15.0,
+     "band_cm": 19
+    },
+    "3": {
+     "coef": [
+      0.8303,
+      0.4403,
+      -0.0144,
+      0.1818,
+      0.0409,
+      0.0307
+     ],
+     "rmse_validacion_cm": 13.0,
+     "rmse_crecida_cm": 8.4,
+     "rmse_persistencia_crecida_cm": 18.5,
+     "rmse_dic2026_cm": 22.8,
+     "band_cm": 29
+    },
+    "4": {
+     "coef": [
+      1.0708,
+      0.5448,
+      -0.0259,
+      0.2335,
+      0.0462,
+      0.046
+     ],
+     "rmse_validacion_cm": 17.2,
+     "rmse_crecida_cm": 11.2,
+     "rmse_persistencia_crecida_cm": 24.0,
+     "rmse_dic2026_cm": 32.9,
+     "band_cm": 42
+    },
+    "5": {
+     "coef": [
+      1.2815,
+      0.6377,
+      -0.0386,
+      0.2767,
+      0.0495,
+      0.0615
+     ],
+     "rmse_validacion_cm": 21.5,
+     "rmse_crecida_cm": 14.4,
+     "rmse_persistencia_crecida_cm": 29.4,
+     "rmse_dic2026_cm": 44.0,
+     "band_cm": 56
+    },
+    "6": {
+     "coef": [
+      1.4676,
+      0.7163,
+      -0.0506,
+      0.2975,
+      0.0552,
+      0.0768
+     ],
+     "rmse_validacion_cm": 25.9,
+     "rmse_crecida_cm": 18.1,
+     "rmse_persistencia_crecida_cm": 34.9,
+     "rmse_dic2026_cm": 57.0,
+     "band_cm": 73
+    },
+    "7": {
+     "coef": [
+      1.6369,
+      0.7719,
+      -0.0633,
+      0.3316,
+      0.0607,
+      0.0909
+     ],
+     "rmse_validacion_cm": 30.1,
+     "rmse_crecida_cm": 21.8,
+     "rmse_persistencia_crecida_cm": 40.0,
+     "rmse_dic2026_cm": 71.0,
+     "band_cm": 91
+    }
+   }
+  }
+ },
+ "cities": [
+  {
+   "id": "corrientes",
+   "name": "Corrientes",
+   "upstream": [
+    {
+     "node": "yacyreta",
+     "lag_h": [
+      72,
+      96
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "itaipu",
+     "lag_h": [
+      72,
+      144
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "iguazu",
+     "lag_h": [
+      72,
+      168
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "clorinda",
+     "lag_h": [
+      0,
+      120
+     ],
+     "basis": "medido"
+    }
+   ],
+   "max": [
+    "Máximo (1983)",
+    9.02
+   ],
+   "intro": "A Corrientes le llegan los dos ríos juntos: el Paraná y el Paraguay.",
+   "fall": {
+    "events": [
+     [
+      "corrientes",
+      0
+     ]
+    ],
+    "like": null,
+    "basis": "crecidas del Paraná medidas en Corrientes desde 1970",
+    "usual_m": 3.29
+   }
+  },
+  {
+   "id": "paso_patria",
+   "name": "Paso de la Patria",
+   "upstream": [
+    {
+     "node": "yacyreta",
+     "lag_h": [
+      72,
+      96
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "itaipu",
+     "lag_h": [
+      96,
+      144
+     ],
+     "basis": "supuesto"
+    },
+    {
+     "node": "clorinda",
+     "lag_h": [
+      0,
+      120
+     ],
+     "basis": "supuesto"
+    }
+   ],
+   "max": null,
+   "intro": "Paso de la Patria está justo antes de que se junten los ríos. Le llega el agua del Paraná, y el Paraguay crecido la frena.",
+   "fall": {
+    "events": [
+     [
+      "corrientes",
+      0.57
+     ]
+    ],
+    "like": "corrientes",
+    "basis": "crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial",
+    "usual_m": 3.86
+   }
+  },
+  {
+   "id": "itati",
+   "name": "Itatí",
+   "upstream": [
+    {
+     "node": "yacyreta",
+     "lag_h": [
+      48,
+      72
+     ],
+     "basis": "supuesto"
+    },
+    {
+     "node": "itaipu",
+     "lag_h": [
+      72,
+      120
+     ],
+     "basis": "supuesto"
+    },
+    {
+     "node": "iguazu",
+     "lag_h": [
+      72,
+      120
+     ],
+     "basis": "supuesto"
+    }
+   ],
+   "max": null,
+   "intro": "A Itatí le llega solo agua del Paraná: lo que suelta Yacyretá más las lluvias de la zona.",
+   "fall": {
+    "events": [
+     [
+      "corrientes",
+      0.71
+     ]
+    ],
+    "like": "corrientes",
+    "basis": "crecidas del Paraná medidas en Corrientes desde 1970, porque en este puerto falta historial",
+    "usual_m": 4.0
+   }
+  },
+  {
+   "id": "posadas",
+   "name": "Posadas",
+   "upstream": [
+    {
+     "node": "itaipu",
+     "lag_h": [
+      24,
+      48
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "iguazu",
+     "lag_h": [
+      24,
+      48
+     ],
+     "basis": "medido"
+    }
+   ],
+   "max": null,
+   "intro": "Posadas está sobre el lago de Yacyretá. Su altura depende sobre todo de cómo maneja el agua la represa, no tanto de cuánto trae el río: por eso cambia poco aunque pase mucha agua.",
+   "fall": {
+    "events": [],
+    "like": null,
+    "basis": "cambios de altura del lago desde 2015",
+    "band_7": 0.17,
+    "band_30": 0.21,
+    "usual_m": null
+   }
+  },
+  {
+   "id": "formosa",
+   "name": "Formosa",
+   "upstream": [
+    {
+     "node": "clorinda",
+     "lag_h": [
+      0,
+      48
+     ],
+     "basis": "medido"
+    },
+    {
+     "node": "asuncion",
+     "lag_h": [
+      0,
+      72
+     ],
+     "basis": "medido"
+    }
+   ],
+   "max": [
+    "Máximo (1983)",
+    10.73
+   ],
+   "intro": "A Formosa le llega el río Paraguay. Lo que largan Itaipú y Yacyretá no pasa por acá, pero el Paraná alto frena la salida del Paraguay.",
+   "fall": {
+    "events": [
+     [
+      "formosa",
+      0
+     ],
+     [
+      "clorinda",
+      1.55
+     ]
+    ],
+    "like": null,
+    "basis": "crecidas del Paraguay medidas en Formosa y Puerto Pilcomayo desde 1970",
+    "usual_m": 3.92
+   }
+  },
+  {
+   "id": "clorinda",
+   "name": "Clorinda",
+   "upstream": [
+    {
+     "node": "asuncion",
+     "lag_h": [
+      0,
+      48
+     ],
+     "basis": "medido"
+    }
+   ],
+   "max": [
+    "Máximo anterior (1983)",
+    9.22
+   ],
+   "intro": "A Clorinda le llega el río Paraguay desde Asunción y el Pantanal. Lo que largan Itaipú y Yacyretá no pasa por acá.",
+   "fall": {
+    "events": [
+     [
+      "clorinda",
+      0
+     ]
+    ],
+    "like": null,
+    "basis": "crecidas del Paraguay medidas en Puerto Pilcomayo desde 1970",
+    "usual_m": 2.98
+   }
+  },
+  {
+   "id": "asuncion",
+   "name": "Asunción",
+   "upstream": [],
+   "max": null,
+   "intro": "A Asunción le llega el agua del Paraguay desde el norte y el Pantanal, que viaja lento: las crecidas duran semanas.",
+   "fall": {
+    "events": [
+     [
+      "clorinda",
+      -0.3
+     ]
+    ],
+    "like": "clorinda",
+    "basis": "crecidas del Paraguay medidas en Puerto Pilcomayo, que está enfrente, desde 1970",
+    "usual_m": 2.7
+   }
+  }
+ ],
+ "el_nino": {
+  "active": true,
+  "since": "2026-06",
+  "note": "Se cambia a mano cuando termina el episodio."
+ }
+}
