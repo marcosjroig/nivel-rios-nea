@@ -1,7 +1,7 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-29T20:22-03:00",
- "mode": "inicial",
+ "generated_at": "2026-12-29T20:25-03:00",
+ "mode": "parcial",
  "headline": {
   "station": "corrientes",
   "level_m": 8.31,
@@ -186,8 +186,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -198,8 +198,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -210,8 +210,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -354,8 +354,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -366,8 +366,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -492,8 +492,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -642,8 +642,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -654,8 +654,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -666,8 +666,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "q_yacyreta_spill",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -678,8 +678,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "h_lago_yacyreta",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -811,8 +811,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -954,8 +954,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1073,8 +1073,8 @@
      "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
      "data": "h_asuncion",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1238,8 +1238,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1250,8 +1250,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1405,8 +1405,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1498,8 +1498,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1510,8 +1510,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1698,8 +1698,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1710,8 +1710,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 44.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 44.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1722,8 +1722,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-29T00:00-03:00",
-     "captured_at": "2026-12-29T20:11-03:00",
-     "publication_lag_h": 20.2,
+     "captured_at": "2026-12-29T20:25-03:00",
+     "publication_lag_h": 20.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -3030,7 +3030,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2026-12-29T20:11-03:00"
+    "captured_at": "2026-12-29T20:25-03:00"
    },
    "emergency": {
     "country": "Argentina",
@@ -10049,6 +10049,475 @@
   "why_dams": "Itaipú suelta menos agua que hace 7 días: pasó de 30.500 a 26.400 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.100 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (15.200 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema, Ivaí y Piquirí e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
- "fetch_log": [],
- "fetch_warning": null
+ "fetch_log": [
+  {
+   "name": "INA h_corrientes",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Corrientes",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_formosa",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Formosa",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_clorinda",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Clorinda",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_posadas",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Posadas",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_itaibate",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Itá Ibaté",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_itati",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Itatí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_paso_patria",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Paso de la Patria",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA h_iguazu",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "altura de Puerto Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA q_yacyreta_out",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "lo que sale de Yacyretá",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_yacyreta_in",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "lo que entra a Yacyretá",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_andresito",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "caudal del Iguazú",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "INA q_clorinda",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "caudal del Paraguay",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "DMH Asunción",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Asunción",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "DMH Concepción",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Concepción (Paraguay)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "DMH Rosario",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Rosario (Paraguay)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "ONS Itaipú",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal de Itaipú",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ONS afluentes",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal de los afluentes de Brasil",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ONS ríos hasta Itaipú",
+   "ok": true,
+   "error": null,
+   "org": "ONS",
+   "what": "caudal del Ivaí y el Piquirí",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "ANA Porto Murtinho",
+   "ok": true,
+   "error": null,
+   "org": "ANA",
+   "what": "caudal del Paraguay en Porto Murtinho (Brasil)",
+   "used": true,
+   "last": "2026-12-28"
+  },
+  {
+   "name": "Respaldo Yacyretá, sitio de la represa",
+   "ok": true,
+   "error": null,
+   "org": "EBY",
+   "what": "lo que entra a Yacyretá",
+   "used": false,
+   "last": "2026-12-29",
+   "compare": {
+    "days": 8,
+    "diff": 1.2,
+    "unit": "%",
+    "used": "eby"
+   }
+  },
+  {
+   "name": "Respaldo Posadas, medido en Encarnación",
+   "ok": true,
+   "error": null,
+   "org": "DMH",
+   "what": "altura de Posadas",
+   "used": false,
+   "last": "2026-12-29",
+   "compare": {
+    "days": 30,
+    "diff": 0.01,
+    "unit": "m",
+    "used": "ina_a5"
+   }
+  },
+  {
+   "name": "Respaldo Iguazú, medido en las Cataratas",
+   "ok": true,
+   "error": null,
+   "org": "ANA",
+   "what": "caudal del Iguazú",
+   "used": false,
+   "last": "2026-12-28",
+   "compare": {
+    "days": 20,
+    "diff": 16.5,
+    "unit": "%",
+    "used": "ina_a5"
+   }
+  },
+  {
+   "name": "Pronóstico de lluvia paranaiba",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Paranaíba",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia grande",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Grande",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia tiete",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Tietê",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia paranapanema",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Paranapanema",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia ivai_piquiri",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Ivaí y Piquirí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia iguazu",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia misiones",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Misiones y este de Paraguay",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia pantanal",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Alto Paraguay y Pantanal",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia norte_paraguay",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Apa, Aquidabán, Ypané y Jejuí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia chaco",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Chaco",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia asuncion_central",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Centro de Paraguay (Manduvirá)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia tebicuary",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Tebicuary",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia pilcomayo",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Pilcomayo (alto)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Pronóstico de lluvia bermejo",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia prevista en Bermejo",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Noticias",
+   "ok": false,
+   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests",
+   "org": "GDELT",
+   "what": "noticias",
+   "used": false,
+   "last": null
+  },
+  {
+   "name": "INA reporte",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "reporte diario: qué espera el INA",
+   "used": false,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "INA pronóstico",
+   "ok": true,
+   "error": null,
+   "org": "INA",
+   "what": "pronóstico oficial de Corrientes",
+   "used": false,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia alto_parana",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Alto Paraná (Brasil/Misiones)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia iguazu",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Iguazú",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia paraguay",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Paraguay (media y baja)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia paraguay_norte",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Cuenca Río Paraguay (de Asunción para arriba)",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Corrientes / Región",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_posadas",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Posadas",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_itati",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Itatí",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_paso_patria",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Paso de la Patria",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_formosa",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Formosa",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_clorinda",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Clorinda",
+   "used": true,
+   "last": "2026-12-29"
+  },
+  {
+   "name": "Lluvia local_asuncion",
+   "ok": false,
+   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "org": "Open-Meteo",
+   "what": "lluvia en Local Asunción",
+   "used": true,
+   "last": "2026-12-29"
+  }
+ ],
+ "fetch_warning": "No respondió Open-Meteo: lluvia prevista en Paranaíba, lluvia prevista en Grande y 23 datos más. Usamos el último dato válido, del 29/12."
 }
