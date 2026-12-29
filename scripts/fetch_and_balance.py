@@ -24,9 +24,9 @@ from textos import CIUDADES  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
-NO_ENTRAN = ("Noticias", "INA pronóstico", "INA h_iguazu")
+NO_ENTRAN = ("Noticias", "INA pronóstico")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
-           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
+           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
 
 def leer(p, defecto=None):

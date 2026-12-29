@@ -81,7 +81,7 @@ Seguridad y claridad para el vecino:
 ## 4. Configuración (la lee el programa)
 ```json
 {
-  "el_nino": {"umbral_oni": 0.5, "fuerte_oni": 1.4, "peso_crecidas_nino": 3},
+  "el_nino": {"umbral_oni": 0.5, "fuerte_oni": 1.4},
   "modelo": {
     "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
@@ -89,17 +89,19 @@ Seguridad y claridad para el vecino:
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
-  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "redondeo_pct": 5, "maximo_pct": 95},
+  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "maximo_pct": 95},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120],
   "probado_desde_m_bajo_evacuacion": 3,
   "hueco_maximo_dias": 4,
   "salto_imposible_m": {"iguazu": 10, "otros": 1.5},
   "tope_dato_raro": 3,
+  "atraso_maximo_dias": 2,
+  "lluvia_faltante_dias": 3,
+  "lluvia_que_no_coincide_mm": 100,
+  "cambio_de_fase_m": 0.05,
   "impacto_afluente": {"minimo_pct": 70, "cuantos": 3},
   "texto_bajando_m": 0.05,
-  "margen_minimo_dias": {"parana": {"antes": 3, "despues": 14}, "paraguay": {"antes": 7, "despues": 21}},
   "lluvia_comparada": {"muchisima": 1.5, "mucha": 1.15, "poca": 0.85},
-  "borde_lento_nino": 0.8,
   "aporte_afluente": {"dias_recientes": 10, "dias_previos": 20, "crece": 1.25, "afloja": 0.75, "cambio_caudal": 0.1},
   "rango_ancho_dias": 21,
   "horizonte_maximo_dias": 120,
@@ -107,9 +109,9 @@ Seguridad y claridad para el vecino:
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
-  "grupo_que_explica": {"paraguay": "paraguay_medio", "parana": "parana_medio"},
   "nombres_grupos": {
     "paraguay_medio": "la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco)",
+    "paraguay_arriba": "la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco)",
     "pantanal": "el Pantanal", "andes": "el Pilcomayo y el Bermejo",
     "parana_medio": "la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones)",
     "parana_alto": "el alto Paraná en Brasil"

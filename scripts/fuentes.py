@@ -19,7 +19,7 @@ METEO = "https://api.open-meteo.com/v1/forecast"
 # Series de medias diarias del INA: clave -> (id, unidad, mínimo y máximo creíbles)
 INA_DIARIAS = {
     "h_corrientes": (26261, "m", -2, 12), "h_formosa": (26299, "m", -3, 14),
-    "h_clorinda": (26297, "m", -3, 13), "h_posadas": (26256, "m", -2, 16),
+    "h_clorinda": (26297, "m", -3, 13), "h_posadas": (26256, "m", -2, 16), "h_itaibate": (26258, "m", -2, 13),
     "q_yacyreta_out": (26685, "m3/s", 0, 90000), "q_yacyreta_in": (26684, "m3/s", 0, 90000),
     "q_andresito": (26605, "m3/s", 0, 50000), "q_clorinda": (26652, "m3/s", 0, 40000),
 }

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, time, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 import lluvia as W
@@ -13,8 +13,7 @@ D = Path(__file__).resolve().parent.parent / "data"
 leer = lambda n: json.loads((D / n).read_text("utf-8"))  # noqa: E731
 TRIM = {"DJF": "diciembre-febrero", "JFM": "enero-marzo", "FMA": "febrero-abril", "MAM": "marzo-mayo", "AMJ": "abril-junio", "MJJ": "mayo-julio", "JJA": "junio-agosto",
         "JAS": "julio-septiembre", "ASO": "agosto-octubre", "SON": "septiembre-noviembre", "OND": "octubre-diciembre", "NDJ": "noviembre-enero"}
-
-CAUDALES = {"itaipu": "q_itaipu_out", "iguazu": "q_af_iguazu"}  # las dos represas que más mueven a Corrientes
+PUERTOS = {"itaibate": "Itá Ibaté", "itati": "Itatí", "paso_patria": "Paso de la Patria", "iguazu": "Puerto Iguazú", "corrientes": "Corrientes", "clorinda": "Clorinda", "formosa": "Formosa"}
 
 
 class Cuenca:
@@ -22,7 +21,7 @@ class Cuenca:
         self.hoy, self.S = hoy, S
         self.sub, self.hist, self.modelo = leer("subcuencas.json")["rios"], leer("lluvia_historica.json"), leer("modelo_lluvia.json")
         self.areas = {s["id"]: s["area_km2"] for r in self.sub.values() for s in r}
-        af = ins.get("lluvia_afluentes") or {"medida": {}, "prevista": {}}
+        self.af = af = ins.get("lluvia_afluentes") or {"medida": {}, "prevista": {}}
         self.prevista_at, ini = af.get("prevista_at"), date.fromisoformat(self.hist["from"])
         self.pasado, self.futuro = {}, {}
         for i in self.areas:
@@ -65,7 +64,7 @@ class Cuenca:
                     a = sum(antes) / len(antes)
                     k = (sum(ya) / len(ya) + 0.5) / (a + 0.5) if ya else None  # 0,5 mm evita dividir por casi nada en seca
                     aporte = None if k is None else "más" if k >= c["crece"] else "menos" if k <= c["afloja"] else "igual"
-                out.append({"id": i, "name": s["name"], "river": rio, "area_km2": s["area_km2"], "last30": {k: r[k] for k in ("mm", "normal_mm", "ratio", "rank", "years")},
+                out.append({"id": i, "name": s["name"], "river": rio, "reaches": s["reaches"], "area_km2": s["area_km2"], "last30": {k: r[k] for k in ("mm", "normal_mm", "ratio", "rank", "years")},
                             "next7": p and {**{k: p[k] for k in ("mm", "normal_mm", "ratio")}, "max5_mm": max((round(sum(f[j:j + 5])) for j in range(len(f) - 4)), default=None)}, "flow_m3s": u and round(u[1]), "flow_d7_m3s": d7 and round(d7),
                             "flow_at": u and u[0].isoformat(timespec="minutes"), "contribution": aporte})
         return out
@@ -87,7 +86,8 @@ class Cuenca:
         """Este año contra los otros: lluvia desde el 1 de octubre, altura el mismo día y qué hizo el río después."""
         al = leer("alturas_historicas.json")
         niv, ia, ir = al["levels"][rio], date.fromisoformat(al["from"]), date.fromisoformat(self.hist["from"])
-        gr = {g: W.media_areal(self.hist["rain"], self.areas, g) for g in ("paraguay_medio", "parana_medio")}
+        py = "paraguay_arriba" if rio == "clorinda" else "paraguay_medio"  # solo los afluentes que le llegan
+        gr = {g: W.media_areal(self.hist["rain"], self.areas, g) for g in (py, "parana_medio")}
         mes, dia = map(int, REGLAS["temporada_desde"].split("-"))
         y1 = self.hoy.year if (self.hoy.month, self.hoy.day) >= (mes, dia) else self.hoy.year - 1
         n = min(125, (self.hoy - date(y1, mes, dia)).days + 1)
@@ -120,7 +120,7 @@ class Cuenca:
         resto = {"years": len(sin), "rain": {g: round(prom([f["rain"][g] for f in sin])) for g in gr}, "level_m": round(prom([f["level_m"] for f in sin]), 2),
                  "days_over": round(prom([f["days_over"] for f in sin]))}
         # Cuánto más alto estuvo el río por cada 100 mm más de lluvia en su cuenca, mirando todos los años
-        g = "paraguay_medio" if rio == "clorinda" else "parana_medio"
+        g = py if rio == "clorinda" else "parana_medio"
         a, b = [f["rain"][g] for f in filas], [f["level_m"] for f in filas]
         ma, mb = prom(a), prom(b)
         sab, saa, sbb = sum((x - ma) * (z - mb) for x, z in zip(a, b)), sum((x - ma) ** 2 for x in a), sum((z - mb) ** 2 for z in b)
@@ -130,69 +130,73 @@ class Cuenca:
         return {"evac_m": evac, "now": ahora, "strong": fuertes, "without": resto, "closest": parecido,
                 "slope": {"group": g, "cm_per_100mm": round(sab / saa * 1e4), "corr": round(sab / (saa * sbb) ** 0.5, 2), "years": len(filas)}}
 
-    # -------------------------------------------------- efecto de la lluvia en la altura
-    def sendas(self, rio, serie):
-        """{poca, normal, mucha}: altura por día según cuánto llueva. None si falta algún dato."""
-        mod = self.modelo["rivers"][rio]
-        u = m.ultimo(serie)
+    # -------------------------------------------------- la altura que viene
+    def alturas(self, puerto, dia):
+        """Últimos 15 días de un puerto hasta 'dia', con los huecos cortos completados. None si no alcanza."""
+        d = {m.parse_t(t).astimezone(m.ART).date(): v for t, v in (self.S.get("h_" + puerto) or {}).get("points", [])}
+        v = W.rellenar([d.get(dia - timedelta(days=k)) for k in range(18, -1, -1)], REGLAS["hueco_maximo_dias"])[-15:]
+        return None if None in v else v
+
+    def lluvias(self, lugares, dia):
+        """({lugar: serie hasta 'dia'}, {lugar: lo previsto desde el día siguiente}, cuántos días faltaban). Un día sin dato cuenta como un día típico, nunca como 0 mm."""
+        corte = len(next(iter(self.pasado.values()))) - (self.hoy - dia).days
+        serie, falta = {}, 0
+        for i in self.areas:
+            v = self.pasado[i] + self.futuro[i]
+            falta = max(falta, sum(x is None for x in v[corte - 30:corte]))
+            serie[i] = [self.tipica(i, dia + timedelta(days=k + 1 - corte)) if x is None else x for k, x in enumerate(v)]
+        de = lambda g: W.media_areal({i: serie[i][:min(len(serie[j]) for j in W.GRUPOS[g])] for i in W.GRUPOS[g]}, self.areas, g) if g in W.GRUPOS else serie[g]  # noqa: E731
+        todo = {g: de(g) for g in lugares}
+        return {g: v[:corte] for g, v in todo.items()}, {g: v[corte:] for g, v in todo.items()}, falta
+
+    def tipica(self, i, dia):
+        if not hasattr(self, "_tipica"):
+            self._tipica = {}
+        if (i, dia.month) not in self._tipica:
+            ini = date.fromisoformat(self.hist["from"])
+            v = [x for k, x in enumerate(self.hist["rain"][i]) if x is not None and (ini + timedelta(days=k)).month == dia.month]
+            self._tipica[i, dia.month] = sum(v) / len(v)
+        return self._tipica[i, dia.month]
+
+    def sendas(self, ciudad):
+        """Altura por día para {poca, normal, mucha} lluvia, o None si faltan datos del propio puerto.
+        Si falta un puerto de río arriba se usa la cuenta de respaldo (su propia altura y la lluvia de cada afluente), y se dice."""
+        u, conf = m.ultimo(self.S.get("h_" + ciudad)), REGLAS["modelo"][ciudad]
         if not u:
             return None
-        niv = [m.valor_en(serie, u[0] - timedelta(days=k), 13) for k in range(14, -1, -1)]
-        otro = None
-        if mod.get("other"):
-            so = self.S.get("h_" + mod["other"])
-            otro = [m.valor_en(so, u[0] - timedelta(days=k), 25) for k in range(7, -1, -1)] if so else [None]
-            if None in otro:
-                return None
-        gr = {g: W.media_areal(self.pasado, self.areas, g) for g in mod["groups"]}
-        if None in niv:
-            return None
-        x = W.rasgos(niv, gr, min(self.oni[-1][2], self.modelo["oni_max"]), mod["median_m"], otro, mod.get("other_median_m") or 0.0)
-        prev = {g: (W.media_areal({i: self.futuro[i][:min(len(self.futuro[j]) for j in W.GRUPOS[g])] for i in W.GRUPOS[g]}, self.areas, g) if all(self.futuro[i] for i in W.GRUPOS[g]) else []) for g in gr}
-        rx = [(x, mod)]
-        if mod.get("models"):  # Corrientes: lluvia de cada afluente por un lado, caudales de las represas por otro
-            rx, ms = [], mod["models"]
-            if all(None not in self.pasado[i][-60:] for i in self.areas):
-                rx.append((W.rasgos_afluentes(x, self.pasado), ms["afluentes"]))
-            q = {k: self._caudal(v) for k, v in CAUDALES.items()}
-            if None not in q.values():
-                y = dict(x)
-                for k, s in q.items():
-                    y.update(W.rasgos_caudal(k, s, ms["caudales"]["flow_median"][k]))
-                rx.append((y, ms["caudales"]))
-            rx = rx or [(x, mod)]
-        fac = {"poca": self.modelo["scenario_factors"]["seco"], "normal": 1.0, "mucha": self.modelo["scenario_factors"]["lluvioso"]}
-        out, tope = {}, REGLAS["tope_dato_raro"][rio]
-        for n, f in fac.items():
-            ts = [W.trayectoria(u[1], a, b, lambda g, k, f=f: W.futura(prev[g], self.modelo["climate_nino_mm_day"][g], self.hoy, k, f), tope) for a, b in rx]
-            out[n] = [sum(v) / len(v) for v in zip(*ts)]
-        return out
-
-    def _caudal(self, clave):
-        """8 días de caudal en miles de m³/s, hasta ayer o hasta 3 días antes si la fuente se atrasó. None si falta."""
-        for atraso in (1, 2, 3, 4):
-            s = [m.valor_en(self.S.get(clave), datetime.combine(self.hoy - timedelta(days=atraso + k), time(), m.ART), 13) for k in range(7, -1, -1)] if self.S.get(clave) else [None]
-            if None not in s:
-                return [v / 1000 for v in s]
+        hoy, nino = u[0].astimezone(m.ART).date(), self.oni[-1][2] >= REGLAS["el_nino"]["umbral_oni"]
+        for cual in ("principal", "respaldo"):
+            mod = self.modelo["rivers"][ciudad][cual]
+            puertos = sorted({p for c in mod["features"] if c[0] in "dnx" and ":" in c for p in c.split(":")[1:] if not p.isdigit()})
+            lugares = list(dict.fromkeys(c.split(":")[1] for c in mod["features"] if c[:2] in ("r:", "f:")))
+            for atraso in range(REGLAS["atraso_maximo_dias"] + 1):  # si a un puerto le falta la lectura de hoy, la cuenta arranca un día antes
+                dia = hoy - timedelta(days=atraso)
+                h = {p: self.alturas(p, dia) for p in puertos}
+                if None in h.values():
+                    continue
+                cayo, viene, falta = self.lluvias(lugares, dia)
+                x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])
+                q = "con" if nino else "sin"
+                clima, fac = self.modelo["climate_mm_day"][q], {**self.modelo["scenario_factors"][q], "normal": 1.0}
+                s = {n: W.trayectoria(h[ciudad][-1], x, mod, lambda g, k, f=f: W.futura(viene[g], clima[g], dia, k, f), REGLAS["tope_dato_raro"]) for n, f in fac.items()}
+                t = list(zip(s["poca"], s["normal"], s["mucha"]))
+                s = {"poca": [min(v) for v in t], "normal": s["normal"], "mucha": [max(v) for v in t]}
+                aviso = []
+                if cual == "respaldo":
+                    sin = [p for p in dict.fromkeys(conf["puertos"] + conf["niveles"]) if all(self.alturas(p, hoy - timedelta(days=k)) is None for k in range(REGLAS["atraso_maximo_dias"] + 1))]
+                    aviso.append("Hoy la cuenta es menos precisa: faltan lecturas recientes de " + " y ".join(PUERTOS[p] for p in sin or conf["puertos"]) + ".")
+                if falta > REGLAS["lluvia_faltante_dias"]:
+                    aviso.append(f"Faltan {falta} de los últimos 30 días de lluvia en algún afluente: esos días cuentan como un día típico.")
+                if any(len(v) < 7 for v in viene.values()):
+                    aviso.append("Falta el pronóstico de lluvia: usamos la lluvia típica del mes.")
+                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "notice": " ".join(aviso) or None, "from": hoy}
         return None
 
-
-def sumar_lluvia(corto, senda):
-    """Días 1 a 7: mezcla la cuenta de caudales con la de lluvia y afluentes, que pesa más cada día. El margen no se achica."""
-    c = REGLAS["corto_plazo"]
-    if not senda or not corto["points"]:
-        return corto
-    pts = []
-    for k, p in enumerate(corto["points"], 1):
-        w = c["peso_dia_3"] + (c["peso_dia_7"] - c["peso_dia_3"]) * min(1, max(0, (k - 3) / 4))
-        d = w * (senda["normal"][k] - p["level_m"])
-        pts.append({**p, **{q: round(p[q] + d, 2) for q in ("level_m", "low_m", "high_m")}})
-    return {**corto, "points": m.fases(senda["normal"][0], pts)}
-
-
-def peso_lluvia(rio, exceso):
-    p = REGLAS["peso_lluvia"][rio]
-    if "historia_maxima" in p:  # la historia recién ayuda cuando se acaba lo que se puede prever
-        a, b = p["historia_desde_dia"], p["historia_hasta_dia"]
-        return lambda d: 1 - p["historia_maxima"] * min(1.0, max(0.0, (d - a) / (b - a)))
-    return min(1.0, max(0.0, (exceso - p["desde_exceso_m"]) / (p["hasta_exceso_m"] - p["desde_exceso_m"])))
+    def lluvia_dudosa(self):
+        """Días en que el satélite y el modelo de lluvia no coinciden ni de cerca. No cambia la cuenta: se avisa."""
+        out = []
+        for r in self.sub.values():
+            for s in r:
+                a, b = (self.af.get(k, {}).get(s["id"]) or {} for k in ("medida", "prevista"))
+                out += [{"name": s["name"], "date": d, "satellite_mm": round(a[d]), "model_mm": round(b[d])} for d in a if d in b and None not in (a[d], b[d]) and abs(a[d] - b[d]) >= REGLAS["lluvia_que_no_coincide_mm"]]
+        return out
