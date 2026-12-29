@@ -681,18 +681,9 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      24,
-      168
-     ],
-     "paso_patria": [
-      24,
-      144
-     ],
-     "itati": [
-      24,
-      120
-     ],
+     "corrientes": null,
+     "paso_patria": null,
+     "itati": null,
      "posadas": [
       24,
       72
@@ -728,21 +719,12 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      120,
-      216
-     ],
-     "paso_patria": [
-      96,
-      216
-     ],
-     "itati": [
-      96,
-      192
-     ],
+     "corrientes": null,
+     "paso_patria": null,
+     "itati": null,
      "posadas": [
       24,
-      96
+      72
      ]
     }
    },
@@ -775,10 +757,7 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      24,
-      216
-     ]
+     "corrientes": null
     }
    },
    {
@@ -814,18 +793,9 @@
      ]
     ],
     "lag_by_city": {
-     "formosa": [
-      72,
-      360
-     ],
-     "clorinda": [
-      24,
-      312
-     ],
-     "asuncion": [
-      24,
-      288
-     ]
+     "formosa": null,
+     "clorinda": null,
+     "asuncion": null
     }
    },
    {
@@ -1012,7 +982,10 @@
      "basis": "medido"
     }
    ],
-   "max": null,
+   "max": [
+    "Máximo (1983)",
+    9.54
+   ],
    "intro": "Paso de la Patria está justo antes de que se junten los ríos. Le llega el agua del Paraná, y el Paraguay crecido la frena.",
    "fall": {
     "events": [
@@ -1040,7 +1013,10 @@
      "node": "iguazu"
     }
    ],
-   "max": null,
+   "max": [
+    "Máximo (1983)",
+    10.13
+   ],
    "intro": "A Itatí le llega solo agua del Paraná: lo que suelta Yacyretá más las lluvias de la zona.",
    "fall": {
     "events": [
@@ -1162,7 +1138,10 @@
    "id": "asuncion",
    "name": "Asunción",
    "upstream": [],
-   "max": ["Máximo anterior (1983)", 9.01],
+   "max": [
+    "Máximo anterior (1983)",
+    9.01
+   ],
    "intro": "A Asunción le llega el agua del Paraguay desde el norte y el Pantanal, que viaja lento: las crecidas duran semanas.",
    "fall": {
     "events": [

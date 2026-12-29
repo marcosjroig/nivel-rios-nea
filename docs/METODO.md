@@ -33,7 +33,17 @@ Se miden en `scripts/medir_contraprueba.py` con los cambios diarios desde 2000: 
 - Desde Andresito, donde se mide el caudal del Iguazú que muestra la página, sería un día menos. Medido ahí la respuesta es pareja, de 2 a 7 días: no se distingue bien.
 - Las cuentas del pronóstico no usan estos días. El balance simple sí: con el río alto, tomar Yacyretá 4 días antes en vez de 3 baja su error de 2.211 a 1.935 m³/s (648 días).
 
-Esos son los viajes del agua por el río. Los de la lluvia son más largos y se midieron aparte: ver "Control de la lluvia".
+**Desde que llueve** (`rain`): cambio diario de altura contra la lluvia de cada uno de los 15 días anteriores, desde 1981. Cuentan los días con un tercio o más del efecto del más fuerte. Antes eran supuestos.
+
+| Región | Corrientes, bajo / alto | Paso de la Patria | Itatí | Clorinda | Formosa |
+|---|---|---|---|---|---|
+| Alto Paraná (Misiones) | 1 a 6 / 1 a 8 | 1 a 5 / 1 a 7 | 1 a 5 / 2 a 6 | | |
+| Iguazú | 5 a 8 / 5 a 9 | 5 a 8 / 5 a 9 | 4 a 8 | | |
+| Paraguay | 1 a 14 / 1 a 15 | | | 1 a 14 / 1 a 15 | 1 a 15 |
+
+- La de Alto Paraná se midió con la lluvia de Misiones, donde están tres de los cuatro puntos de esa región. La que cae río arriba de Itaipú (Ivaí y Piquirí) tarda más: 6 a 15 días con el río alto.
+- La del Paraguay es floja y repartida: cerca de Asunción se nota en 1 a 5 días y la del norte después de 5 a 15. El final, día 15, es también el límite de la prueba.
+- El tiempo hasta Posadas sigue siendo un supuesto: el lago lo maneja la represa.
 
 ## Curva altura-caudal de Corrientes
 Hasta 6,5 m, los pares que publica el INA (2023 a 2026). Más arriba, la suma de los ríos que llegan (ver "La contraprueba"). A 8,27 m, cada 1.000 m³/s más suben unos 9 cm; con la curva publicada daban 18, el doble. No entra en el pronóstico de altura: solo cambia el caudal que se muestra y los "cm que podría subir por la lluvia".
@@ -130,6 +140,24 @@ Se esconde todo lo que publicó la represa y se compara. Error medio en m³/s:
 - **La región de lluvia** de Formosa, Clorinda y Asunción tenía un punto en el Tebicuary (26,6° S). Corregido: ahora hay una zona propia (`paraguay_norte`).
 - **Los tiempos de viaje eran fijos** (3 a 4 días desde Yacyretá, 3 a 6 desde Itaipú) y algunos supuestos. Quedaban cortos con el río alto. Ahora son medidos y cambian con la altura.
 
+### Control de los datos y las cuentas (29/12/2026)
+**Alturas.** Las diarias del INA son iguales a las del puesto (45 días, sin una diferencia). Contra la estación automática, que es otro aparato, se apartan en promedio 1 cm en Corrientes, 8 en Formosa, 6 en Clorinda y 4 en Itatí; el peor día, 28 cm. No hay días faltantes ni saltos imposibles. Paso de la Patria, Itá Ibaté y Asunción no tienen una segunda lectura para comparar.
+
+**Yacyretá con lo de arriba.** Lo que entra menos Itaipú y el Iguazú del día anterior da siempre positivo, con 4.500 m³/s en el medio. El 14/12 saltó a 13.300: coincide con las lluvias de Misiones y no se repitió.
+
+**Récords.** Las series completas del INA confirman 1983 en Corrientes (9,02 m, desde 1901), Paso de la Patria (9,54, desde 1956), Itatí (10,13, desde 1912) y Clorinda (9,22, desde 1910). El de Asunción, 9,01, figura en la prensa. **El de Formosa, 10,73, no se pudo confirmar:** esa serie del INA empieza en 2006.
+
+**El pronóstico, rehecho aparte.** Un programa que no usa nada de `scripts/` da lo mismo en las cinco cuentas propias, con 5 mm de diferencia como mucho, y las mismas chances en los tres puertos del Paraná. Que dé lo mismo dice que está bien calculado, no que acierte.
+
+**¿Tiene sentido?** En el Paraná, sí: a 14 días bajaría unos 50 cm en Corrientes, y en otros años, con el río así de alto, el cambio fue casi siempre de −157 a +68 cm. En Corrientes, la chance de bajar 1 m en 30 días (4 de cada 10) es prudente: con el Paraguay así de alto pasó en 7 de cada 10, pero en 1983 casi nunca.
+
+**Clorinda y Formosa: con reparos, puede dar de más.** La cuenta suma 74 cm en Clorinda y 1,32 m en Formosa hasta el 11 de enero. Tres señales en contra:
+- Concepción ya baja, 14 cm en el último día. Otras cinco veces con Concepción bajando y Clorinda subiendo sobre 7 m, faltaban entre 8 y 31 cm. En Formosa, con el río muy alto, hay un solo caso: faltaban 95.
+- Desde el 19/12 la cuenta de Clorinda viene diciendo de más en todos los días probados: 45, 60 y 71 cm a 7 días.
+- El INA espera que Clorinda llegue a su punto más alto en poco tiempo.
+
+A favor: Concepción superó por un metro su propio récord, así que esos casos no alcanzan para descartarla. Se probó corregir con lo que la cuenta erró 3 y 5 días antes: en otros años no mejora en ninguna de las cinco cuentas de forma pareja. No se cambió.
+
 ## La cuenta del pronóstico
 Una por ciudad, en `scripts/lluvia.py`. Se ajusta con `scripts/calibrar_lluvia.py` y queda en `data/modelo_lluvia.json`.
 
@@ -191,7 +219,9 @@ Con el río a menos de 1,5 m de la marca, o más alto, la cuenta de Clorinda apr
 
 En las otras cuatro ciudades se probó y no baja el error (Formosa, a 14 días: de 17,0 a 21,2). No se usa.
 
-### Por qué queda corta en esta crecida
+### Por qué quedó corta en esta crecida
+Vale hasta el 18/12. Desde el 19, en Clorinda, dice de más (ver "Control de los datos y las cuentas").
+
 A 7 días, en esta crecida, erró 25 cm en Corrientes y 47 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 38 cm a 7 días y 123 a 14. En Clorinda el río ya pasó el máximo de 1983. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
 
 ## Cuánto acierta
@@ -545,24 +575,12 @@ Error de la altura a 30 días, en cm, sin mirar la temporada ni las vecinas (ni 
 - **Corrección:** la prueba publicada usa una lluvia típica que incluye la temporada examinada. Sacándola, el error a 30 días sube entre 0,3 y 1,7 cm. Es chico, pero la próxima medición tiene que hacerlo así.
 
 ### Cuánto tarda la lluvia en verse en el río
-Respuesta del cambio diario del río a la lluvia de cada día anterior, 1981-2026; en Formosa desde 2006. Días en que ya llegó 10, 50 y 90 % de la suba:
-
-| Lluvia en | Llega a | 10 / 50 / 90 % | La página decía |
-|---|---|---|---|
-| Paraguay, de Asunción para arriba | Asunción | 1 / 6 / 12 | 1 a 5 |
-| | Clorinda | 1 / 7 / 13 | 1 a 5 |
-| | Formosa | 3 / 9 / 15 | 2 a 7 |
-| Paraguay, media y baja | Corrientes | 1 / 5 / 9 | 7 a 10 (supuesto) |
-| Iguazú | Corrientes | 5 / 7 / 9 | 3 a 7 |
-| | Paso de la Patria, Itatí | 4 / 6 / 9 y 8 | 3 a 7 y 3 a 5 |
-| Misiones y este de Paraguay | Corrientes | 1 / 4 / 7 | 3 a 6 |
-
-Separando 1981-2003 y 2004-2026 cambia 2 días o menos, salvo el comienzo en algún caso. En Posadas la altura la maneja la represa: el valor es orientativo.
+Los días que usa la página son los de "Tiempos de viaje", "Desde que llueve": un solo lugar. Otra medición, contando desde que llegó una décima parte de la suba hasta nueve, dio parecido en el Paraná (Iguazú a Corrientes, 5 a 9 días; Misiones, 1 a 7) y en Clorinda (1 a 13) y Formosa (3 a 15). Difiere en el final de la lluvia del Paraguay hasta Corrientes: 9 días contra 14 o 15.
 
 ### Las cuentas que usan lluvia, rehechas aparte
 Con los datos del 29/12 y otro programa: lluvia de la temporada y de 7 días de los seis grupos, normales, puestos, lluvia de los 14 afluentes, humedad previa, m³/s por lluvia, y altura de Corrientes y Clorinda a 3, 7, 14, 16 y 30 días. **Todo dio igual** (a 30 días hasta 5 cm de diferencia, que es el suavizado de la curva). Se encontró y corrigió:
 - la zona "Río Paraguay" de Formosa, Clorinda y Asunción tenía un punto en el Tebicuary y otro al lado de Formosa: ahora hay una zona propia, `paraguay_norte`;
-- los tiempos de llegada de la tabla de arriba;
+- los tiempos de llegada, que eran supuestos;
 - un día sin dato contaba como 0 mm en la lluvia de 3 y 5 días y en las sumas de la temporada.
 
 Si no cayera una gota en 16 días, a 30 días Corrientes estaría 105 cm más abajo que con la prevista. Usar la NOAA en vez de Open-Meteo los primeros 7 días la baja 12 cm; usar MET Noruega la sube 4.

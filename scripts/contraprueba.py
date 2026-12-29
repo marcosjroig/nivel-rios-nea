@@ -93,6 +93,13 @@ def llegada(nodo, ciudad, h, conf=None):
     return r and list(r[alto(h, c)])
 
 
+def llegada_lluvia(region, ciudad, h, conf=None):
+    """[desde, hasta] días entre que llueve en una región y se nota en la ciudad. None si no está medido."""
+    c = conf or configuracion()
+    r = c["travel"]["rain"].get("paraguay" if region == "paraguay_norte" else region, {}).get(ciudad)  # la zona de Asunción para arriba usa lo medido para el Paraguay
+    return r and list(r[alto(h, c)])
+
+
 def dia_fuerte(h, conf=None):
     """El día en que más pesa en Corrientes lo que soltó Yacyretá."""
     c = conf or configuracion()

@@ -212,7 +212,7 @@ def explicar(n, nodos, ciudades, S, cal):
     pct = next((f["value"] for f in n["technical"] if f["key"] == "pct"), None)
     serie, c = S.get("h_" + i), ciudades.get(i)
     if n["status"] == "record":
-        t = "El río está en el punto más alto que se haya medido acá."
+        t = "El río está en el punto más alto que se haya medido acá." + (f" Está {en_palabras(h - ev)} por encima de la marca en la que se recomienda evacuar las zonas bajas." if ev is not None else "")
     elif ev is not None:
         d = h - ev
         t = (f"El río está muy alto: {en_palabras(d)} por encima de la marca en la que se recomienda evacuar las zonas bajas." if d > 1 else

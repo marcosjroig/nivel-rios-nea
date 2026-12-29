@@ -182,11 +182,10 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             r = q / _p50(cal, "q_andresito")
             facil.append("El Iguazú trae " + ("más agua que lo habitual." if r > 1.3 else "menos agua que lo habitual." if r < .7 else "un caudal cercano al habitual.")
                          + " La escala de Puerto Iguazú también siente lo que larga Itaipú: por eso puede marcar alto aunque el Iguazú esté tranquilo.")
-        if nid == "asuncion" and h is not None:
-            tope = next(c["max"][1] for c in cal["cities"] if c["id"] == nid)
-            if h > tope:
-                estado = "record"
-                facil.append(f"Es la altura más alta medida acá desde 1904. El récord anterior era de {num(tope)} m, en 1983.")
+        tope = next((c["max"][1] for c in cal["cities"] if c["id"] == nid and c["max"]), None)
+        if h is not None and tope and h > tope:
+            estado = "record"
+            facil.append(f"Es la altura más alta medida acá. El récord anterior era de {num(tope)} m, en 1983.")
         if nid == "formosa":
             facil.append("Es una escala distinta a la de Clorinda: los metros de una y otra no se comparan.")
         if nid == "corrientes" and h is not None:
@@ -254,7 +253,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     matriz, control = [], servicios_lluvia.revisar(ins, ahora)
     for reg in cal["rain"]["regions"]:
         r = lluvias.get(reg["id"])
-        f = {"id": reg["id"], "name": reg["name"], "lag_by_city": reg["lag_by_city"], "local": bool(reg.get("local")), "last5_mm": None, "prob_today": None, "next3_mm": None,
+        f = {"id": reg["id"], "name": reg["name"], "lag_by_city": {k: [24 * x for x in contraprueba.llegada_lluvia(reg["id"], k, niv) or ()] or v for k, v in reg["lag_by_city"].items()}, "local": bool(reg.get("local")), "last5_mm": None, "prob_today": None, "next3_mm": None,
              "trend": None, "impact_cm": None, "impact_note": None, "kind": "sin_dato", "confidence": "sin_dato", "at": None}
         if r:
             dias = r.get("daily_mm")

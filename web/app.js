@@ -623,7 +623,7 @@
   const ordenar = () => {
     document.body.classList.toggle("movil", cel.matches);
     if (cel.matches) izq.append($("ahora"), $("ruta"), $("pronostico"), $("cviene"), $("clluvias"));
-    else { izq.append($("ahora"), $("ruta")); der.append($("pronostico"), $("cviene")); der.after($("clluvias")); }
+    else { izq.append($("ahora"), $("ruta"), $("clluvias")); der.append($("pronostico"), $("cviene")); }
   };
   cel.onchange = () => { ordenar(); if (E && !abierta()) pintar(); }; ordenar(); // al girar el teléfono no se recarga: sigue la misma ciudad y la ventana abierta
   // Las tablas anchas avisan que siguen al costado, solo cuando no entran
