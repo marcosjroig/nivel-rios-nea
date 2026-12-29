@@ -69,9 +69,19 @@ Reglas de redacción:
 ```json
 {
   "el_nino": {"umbral_oni": 0.5, "fuerte_oni": 1.4, "peso_crecidas_nino": 3},
-  "peso_lluvia": {"parana": {"historia_maxima": 0.35, "historia_desde_dia": 14, "historia_hasta_dia": 30}, "paraguay": {"desde_exceso_m": 0.9, "hasta_exceso_m": 1.5}},
-  "corto_plazo": {"peso_dia_3": 0.5, "peso_dia_7": 1.0},
-  "tope_dato_raro": {"corrientes": 3, "clorinda": 3},
+  "modelo": {
+    "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
+    "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
+    "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.5},
+    "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0},
+    "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
+  },
+  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "redondeo_pct": 5, "maximo_pct": 95},
+  "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120],
+  "probado_desde_m_bajo_evacuacion": 3,
+  "hueco_maximo_dias": 4,
+  "salto_imposible_m": {"iguazu": 10, "otros": 1.5},
+  "tope_dato_raro": 3,
   "impacto_afluente": {"minimo_pct": 70, "cuantos": 3},
   "texto_bajando_m": 0.05,
   "margen_minimo_dias": {"parana": {"antes": 3, "despues": 14}, "paraguay": {"antes": 7, "despues": 21}},
