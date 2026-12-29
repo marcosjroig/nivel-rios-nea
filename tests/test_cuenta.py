@@ -238,3 +238,9 @@ def test_el_rango_redondeado_no_queda_mas_angosto_que_el_medido():
     for v in (5.98, 6.24, 7.61, 8.57, 8.74):
         assert bajada.medios(v, -1) <= v + .101 and bajada.medios(v, 1) >= v - .101
     assert bajada.medios(5.98, -1) == 6 and bajada.medios(8.64, 1) == 9
+
+
+def test_no_dice_que_nunca_se_midio_un_rio_tan_alto():
+    """Formosa llegó a 10,73 m en 1983: la falta es de años probados, no de crecidas."""
+    import certeza
+    assert "nunca se midió" not in certeza.SIN["alto"] and "años que probamos" in certeza.SIN["alto"]
