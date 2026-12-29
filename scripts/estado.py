@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import bajada
+import contraprueba
 import frase
 import cuenca as cu
 import motor as m
@@ -186,7 +187,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             q = curva.caudal(h)
             pend = curva.cm_por_1000(h)
             fuera = "" if curva.en_rango(h) else " Altura fuera de la curva: valor extrapolado."
-            tec += [fila("flow", "Caudal según la curva altura-caudal", round(q), "m³/s", "estimacion", t, 0, "Curva del INA." + fuera),
+            tec += [fila("flow", "Caudal según la curva altura-caudal", round(q), "m³/s", "estimacion", t, 0, "Hasta 6,5 m, curva del INA; más arriba, corregida con la suma de los ríos." + fuera),
                     fila("slope", "Suba por cada 1.000 m³/s más", round(pend, 1), "cm", "estimacion", t, 1),
                     fila("reflux", "Cota de reflujo, Mendoza y Costanera", COTA_REFLUJO, "m", "municipio", t)]
             std = next(b for lim, b in cal["residual_std_m3s"]["corrientes"] if h < lim)
@@ -316,6 +317,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
                     "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
+    base["balance"] = contraprueba.seguro(S)
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
     usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}

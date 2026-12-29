@@ -1,0 +1,634 @@
+{
+ "note": "Generado por scripts/medir_contraprueba.py. Caudales en m³/s, alturas en m de la escala de cada puerto. Ver docs/METODO.md, «La contraprueba».",
+ "measured_at": "2026-12-28",
+ "travel": {
+  "yacyreta": {
+   "low": {
+    "2": 0.171,
+    "3": 0.392,
+    "4": 0.283,
+    "5": 0.153
+   },
+   "high": {
+    "3": 0.228,
+    "4": 0.262,
+    "5": 0.177,
+    "6": 0.146,
+    "7": 0.187
+   }
+  },
+  "itaipu": {
+   "low": {
+    "3": 0.233,
+    "4": 0.213,
+    "5": 0.196,
+    "6": 0.171,
+    "7": 0.097,
+    "8": 0.089
+   },
+   "high": {
+    "4": 0.151,
+    "5": 0.233,
+    "6": 0.201,
+    "7": 0.229,
+    "8": 0.188
+   }
+  },
+  "iguazu": {
+   "low": {
+    "3": 0.166,
+    "4": 0.183,
+    "5": 0.219,
+    "6": 0.2,
+    "7": 0.146,
+    "8": 0.086
+   },
+   "high": {
+    "4": 0.143,
+    "5": 0.27,
+    "6": 0.287,
+    "7": 0.182,
+    "8": 0.119
+   }
+  },
+  "high_from_m": 5.5,
+  "paraguay_days": [
+   0,
+   5
+  ]
+ },
+ "paraguay": {
+  "formosa_table": [
+   [
+    -0.5,
+    953.44
+   ],
+   [
+    0.0,
+    1151
+   ],
+   [
+    0.5,
+    1339
+   ],
+   [
+    1.0,
+    1542
+   ],
+   [
+    1.5,
+    1765
+   ],
+   [
+    2.0,
+    1943
+   ],
+   [
+    3.0,
+    2213
+   ],
+   [
+    3.5,
+    2503
+   ],
+   [
+    4.0,
+    2791
+   ],
+   [
+    4.5,
+    3176
+   ],
+   [
+    5.0,
+    3587
+   ],
+   [
+    5.5,
+    3996
+   ],
+   [
+    6.0,
+    4430
+   ],
+   [
+    6.5,
+    4896
+   ],
+   [
+    7.0,
+    5440
+   ],
+   [
+    7.5,
+    5954
+   ],
+   [
+    8.0,
+    6489
+   ],
+   [
+    8.5,
+    7127
+   ],
+   [
+    9.0,
+    7779
+   ],
+   [
+    9.5,
+    8436
+   ],
+   [
+    10.0,
+    8924
+   ]
+  ],
+  "a": 1.055,
+  "b_high_parana": -578,
+  "high_from_m": 5,
+  "c": 432,
+  "without_formosa": {
+   "features": [
+    "h_clorinda:0",
+    "h_clorinda:0:2",
+    "h_clorinda:2",
+    "h_corrientes:0"
+   ],
+   "coef": [
+    -571.062,
+    74.3893,
+    812.28,
+    53.2128
+   ],
+   "intercept": 1800.5
+  }
+ },
+ "corrientes": {
+  "table": [
+   [
+    1.0,
+    9260
+   ],
+   [
+    1.5,
+    10672
+   ],
+   [
+    2.0,
+    12274
+   ],
+   [
+    2.5,
+    13829
+   ],
+   [
+    3.0,
+    15483
+   ],
+   [
+    3.5,
+    17139
+   ],
+   [
+    4.0,
+    18964
+   ],
+   [
+    4.5,
+    20778
+   ],
+   [
+    5.0,
+    22849
+   ],
+   [
+    5.5,
+    24902
+   ],
+   [
+    6.0,
+    27192
+   ],
+   [
+    6.5,
+    29404
+   ],
+   [
+    7.0,
+    34007
+   ],
+   [
+    7.5,
+    37907
+   ],
+   [
+    8.0,
+    42509
+   ],
+   [
+    8.5,
+    48067
+   ],
+   [
+    9.0,
+    55648
+   ]
+  ],
+  "rise_m3s_per_m": [
+   [
+    1.0,
+    249
+   ],
+   [
+    1.5,
+    364
+   ],
+   [
+    2.0,
+    146
+   ],
+   [
+    2.5,
+    235
+   ],
+   [
+    3.0,
+    219
+   ],
+   [
+    3.5,
+    68
+   ],
+   [
+    4.0,
+    473
+   ],
+   [
+    4.5,
+    1103
+   ],
+   [
+    5.0,
+    1792
+   ],
+   [
+    5.5,
+    1939
+   ],
+   [
+    6.0,
+    1887
+   ],
+   [
+    6.5,
+    3580
+   ],
+   [
+    7.0,
+    3808
+   ],
+   [
+    7.5,
+    3214
+   ],
+   [
+    8.0,
+    1733
+   ],
+   [
+    8.5,
+    0
+   ],
+   [
+    9.0,
+    0
+   ]
+  ],
+  "rise_cap_m": 0.6
+ },
+ "error": {
+  "parana_rel": 0.043,
+  "paraguay_rel": 0.134,
+  "corrientes_rel": [
+   [
+    2,
+    0.025
+   ],
+   [
+    3,
+    0.033
+   ],
+   [
+    4,
+    0.053
+   ],
+   [
+    5,
+    0.062
+   ],
+   [
+    6,
+    0.035
+   ],
+   [
+    7,
+    0.037
+   ],
+   [
+    8,
+    0.033
+   ],
+   [
+    9,
+    0.046
+   ]
+  ],
+  "itaipu_margin_rel": 0.05,
+  "iguazu_margin_rel": 0.15,
+  "open_from_sigmas": 1.5,
+  "margin_rel": {
+   "total": {
+    "low": 0.054,
+    "high": 0.05
+   },
+   "parana": {
+    "low": 0.074,
+    "high": 0.079
+   },
+   "paraguay": {
+    "low": 0.21,
+    "high": 0.212
+   }
+  },
+  "change_margin_rel": 0.052
+ },
+ "deduce": {
+  "yacyreta": [
+   {
+    "name": "2 días después",
+    "features": [
+     "itaipu:1",
+     "itaipu:2",
+     "iguazu:1",
+     "iguazu:2",
+     "h_itaibate:-1",
+     "h_itaibate:-2",
+     "h_itaibate:-1:2",
+     "h_itaibate:-2:2",
+     "h_itati:-2",
+     "h_itati:-2:2"
+    ],
+    "coef": [
+     0.171841,
+     -0.0325589,
+     0.0784161,
+     0.185634,
+     931.42,
+     -234.102,
+     80.3638,
+     448.317,
+     1400.86,
+     -198.443
+    ],
+    "intercept": 4196.25,
+    "margin_rel": 0.043
+   },
+   {
+    "name": "el mismo día",
+    "features": [
+     "itaipu:1",
+     "itaipu:2",
+     "iguazu:1",
+     "iguazu:2",
+     "h_itaibate:0",
+     "h_itaibate:0:2",
+     "h_itati:0",
+     "h_itati:0:2"
+    ],
+    "coef": [
+     0.596135,
+     -0.151777,
+     0.470727,
+     0.213696,
+     438.485,
+     462.607,
+     1305.25,
+     -239.145
+    ],
+    "intercept": 2445.04,
+    "margin_rel": 0.075
+   },
+   {
+    "name": "solo Itatí",
+    "features": [
+     "h_itati:-2",
+     "h_itati:-2:2",
+     "h_itati:-3",
+     "h_itati:-3:2"
+    ],
+    "coef": [
+     1935.79,
+     -422.692,
+     -639.648,
+     686.704
+    ],
+    "intercept": 5130.32,
+    "margin_rel": 0.08
+   },
+   {
+    "name": "solo río arriba",
+    "features": [
+     "itaipu:1",
+     "itaipu:2",
+     "iguazu:1",
+     "iguazu:2"
+    ],
+    "coef": [
+     0.659121,
+     0.424862,
+     0.707361,
+     0.728185
+    ],
+    "intercept": 179.473,
+    "margin_rel": 0.121
+   }
+  ],
+  "itaipu": [
+   {
+    "name": "Puerto Iguazú y Yacyretá",
+    "features": [
+     "h_iguazu:0",
+     "h_iguazu:0:2",
+     "iguazu:0",
+     "iguazu:1",
+     "yacyreta:-1",
+     "yacyreta:-2"
+    ],
+    "coef": [
+     330.001,
+     10.4194,
+     -0.15198,
+     -0.901466,
+     0.00302023,
+     0.248043
+    ],
+    "intercept": 2411.89,
+    "margin_rel": 0.082
+   },
+   {
+    "name": "Puerto Iguazú",
+    "features": [
+     "h_iguazu:0",
+     "h_iguazu:0:2",
+     "iguazu:0",
+     "iguazu:1"
+    ],
+    "coef": [
+     439.429,
+     15.0267,
+     0.0834437,
+     -1.0718
+    ],
+    "intercept": 3408.9,
+    "margin_rel": 0.082
+   },
+   {
+    "name": "Yacyretá",
+    "features": [
+     "yacyreta:-1",
+     "iguazu:0",
+     "iguazu:1"
+    ],
+    "coef": [
+     0.828673,
+     -0.465092,
+     -0.563231
+    ],
+    "intercept": 939.445,
+    "margin_rel": 0.122
+   }
+  ],
+  "iguazu": [
+   {
+    "name": "Andresito",
+    "features": [
+     "andresito:-1",
+     "andresito:0"
+    ],
+    "coef": [
+     0.650176,
+     0.0905527
+    ],
+    "intercept": 303.462,
+    "margin_rel": 0.252
+   },
+   {
+    "name": "el mismo día",
+    "features": [
+     "andresito:0"
+    ],
+    "coef": [
+     0.684564
+    ],
+    "intercept": 467.502,
+    "margin_rel": 0.627
+   }
+  ]
+ },
+ "doubt": {
+  "yacyreta": {
+   "min": 3420,
+   "max": 51610,
+   "witnesses": [
+    {
+     "features": [
+      "itaipu:0",
+      "itaipu:1",
+      "itaipu:2",
+      "itaipu:3",
+      "iguazu:1",
+      "iguazu:2",
+      "iguazu:3"
+     ],
+     "coef": [
+      0.417478,
+      0.174769,
+      0.269936,
+      0.228272,
+      0.747985,
+      0.269217,
+      0.470841
+     ],
+     "intercept": 16.1333,
+     "limit_rel": 0.2,
+     "limit_repeated_rel": 0.12
+    },
+    {
+     "features": [
+      "h_itaibate:0",
+      "h_itaibate:0:2",
+      "h_itati:0",
+      "h_itati:0:2"
+     ],
+     "coef": [
+      821.796,
+      792.843,
+      2095.54,
+      -414.988
+     ],
+     "intercept": 4682.45,
+     "limit_rel": 0.21,
+     "limit_repeated_rel": 0.13
+    }
+   ]
+  },
+  "itaipu": {
+   "min": 2496,
+   "max": 42166,
+   "witnesses": [
+    {
+     "features": [
+      "h_iguazu:0",
+      "h_iguazu:0:2",
+      "iguazu:0",
+      "iguazu:1"
+     ],
+     "coef": [
+      439.429,
+      15.0267,
+      0.0834437,
+      -1.0718
+     ],
+     "intercept": 3408.9,
+     "limit_rel": 0.19,
+     "limit_repeated_rel": 0.12
+    },
+    {
+     "features": [
+      "yacyreta:-1",
+      "iguazu:0",
+      "iguazu:1"
+     ],
+     "coef": [
+      0.828673,
+      -0.465092,
+      -0.563231
+     ],
+     "intercept": 939.445,
+     "limit_rel": 0.24,
+     "limit_repeated_rel": 0.14
+    }
+   ]
+  },
+  "iguazu": {
+   "min": 77,
+   "max": 27695,
+   "witnesses": []
+  }
+ },
+ "repeated_days": 3,
+ "check_days": 9,
+ "report_days": 3,
+ "change_days": 7
+}
