@@ -193,7 +193,7 @@ class Cuenca:
                     aviso.append(f"Faltan {falta} de los últimos 30 días de lluvia en algún afluente: esos días cuentan como un día típico.")
                 if any(len(v) < 7 for v in viene.values()):
                     aviso.append("Falta el pronóstico de lluvia: usamos la lluvia típica del mes.")
-                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "learned": mod["learned"], "notice": " ".join(aviso) or None, "from": hoy}
+                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "learned": mod["learned"], "notice": " ".join(aviso) or None, "from": hoy, "strong_nino": self.oni[-1][2] >= REGLAS["el_nino"]["fuerte_oni"]}
         return None
 
     def lluvia_dudosa(self):

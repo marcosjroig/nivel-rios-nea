@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
+import fechas
 from certeza import decimos
 from reglas import REGLAS
 
@@ -73,22 +74,24 @@ def proyectar(hoy: date, h0, sendas, cert, evac, pico_oficial=None):
     puntos = [{"date": dia(d), "level_m": round(medio[d], 2), "low_m": round(bajo[d], 2), "high_m": round(alto[d], 2), "phase": f, "pct": cert.altura(d), "forecast": d <= REGLAS["pronostico_dias"]}
               for d, f in enumerate(fases(h0, medio, d_pico, h_pico), 1)]
 
-    def cruce(clave, nivel):
+    def cruce(clave, nivel, metro=None):
         pasa = lambda s: next((d for d in range(max(1, d_pico), tope + 1) if s[d] <= nivel), None)  # noqa: E731
         esc = {k: pasa(sendas[k]) for k in ("poca", "normal", "mucha")}
         ch, (a10, a90) = cert.chances(sendas["normal"], d_pico, nivel), CERTEZA["bordes_del_rango"]
-        llega = lambda j, p: next((d for d, x in enumerate(ch) if d and x[j] >= p), 999)  # noqa: E731
-        a, z = min(llega(1, a10), esc["normal"] or 999), max(llega(0, a90), esc["normal"] or 999)  # el rango siempre abarca la curva dibujada
+        a, z = (min(fechas.llega(ch, a10) or 999, esc["normal"] or 999), max(fechas.llega(ch, a90) or 999, esc["normal"] or 999))  # el rango siempre abarca la curva dibujada
         va = cert.se_puede(clave)
-        n = decimos(ch[min(tope, len(ch) - 1)][0]) if va else None
+        n = decimos(ch[min(tope, len(ch) - 1)]) if va else None
         k = {"early": dia(a) if a <= tope else None, "mid": dia(esc["normal"]), "late": dia(z) if z <= tope else None, "scenarios": {q: dia(d) for q, d in esc.items()}, "chance": n,
-             "chances": [{"date": dia(d), "of_10": decimos(ch[d][0])} for d in CERTEZA["fechas_de_la_chance"] if d < len(ch)] if va else []}
+             "chances": [{"date": dia(d), "of_10": decimos(ch[d])} for d in CERTEZA["fechas_de_la_chance"] if d < len(ch)] if va else []}
         # rango: se cierra dentro de los 30 días. quizas: puede ser este mes. no: lo más probable es que lleve más de un mes
         k["when"] = "rango" if k["late"] else "quizas" if k["early"] and (n >= 5 if n is not None else bool(k["mid"])) else "no"
         k["pct"], k["sure"] = cert.fecha(clave, k)
-        return k
+        dias = fechas.estimar(ch, esc["normal"], metro)
+        k["estimate"] = cert.fecha_estimada(clave, hoy, ch, dias)
+        return k, dias
 
-    r = {"minus_1m": cruce("minus_1m", h_pico - 1.0), "below_evac": cruce("below_evac", evac) if evac and h_pico > evac else None}
+    metro, dias = cruce("minus_1m", h_pico - 1.0)
+    r = {"minus_1m": metro, "below_evac": cruce("below_evac", evac, dias if evac <= h_pico - 1 else None)[0] if evac and h_pico > evac else None}
     p = cert.pct("peak")
     techo = round(h_pico + cert.s["peak_extra_cm"] / 100, 2) if p else None
     r["peak"] = {"level_m": round(h_pico, 2), "top_m": techo, "pct": p}

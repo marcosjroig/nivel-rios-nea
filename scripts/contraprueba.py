@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 from bisect import bisect_right
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
 import motor as m
@@ -76,6 +77,32 @@ def lecturas(series, cuales=SERIES):
                 d[m.parse_t(t).astimezone(m.ART).date()] = v
         out[n] = d
     return out
+
+
+# ---------------------------------------------------------------- cuánto tarda el agua: el único lugar de donde salen esos días
+def alto(h, c):
+    """'high' si el río está alto en Corrientes: ahí el agua tarda más. Sin lectura, 'low'."""
+    return "high" if h is not None and h >= c["travel"]["high_from_m"] else "low"
+
+
+def llegada(nodo, ciudad, h, conf=None):
+    """[desde, hasta] días que tarda el agua de una represa o del Iguazú en llegar a una ciudad del Paraná, según la altura h de Corrientes.
+    None si ese par no está medido. Lo usan la tabla, los textos y el reparto."""
+    c = conf or configuracion()
+    r = c["travel"]["days"].get(ciudad, {}).get(nodo)
+    return r and list(r[alto(h, c)])
+
+
+def dia_fuerte(h, conf=None):
+    """El día en que más pesa en Corrientes lo que soltó Yacyretá."""
+    c = conf or configuracion()
+    w = c["travel"]["yacyreta"][alto(h, c)]
+    return int(max(w, key=w.get))
+
+
+@lru_cache(1)
+def configuracion():
+    return json.loads(ARCHIVO.read_text("utf-8"))
 
 
 # ---------------------------------------------------------------- deducir un dato y dudar de lo publicado
@@ -137,8 +164,8 @@ def reparto(s, dia, c):
     h, h3 = s["h_corrientes"].get(dia), s["h_corrientes"].get(dia - timedelta(days=3))
     if h is None:
         return None
-    alto = "high" if h >= c["travel"]["high_from_m"] else "low"
-    v = {k: viaje(s, k, dia, c["travel"][k][alto]) for k in ("yacyreta", "itaipu", "iguazu")}
+    nivel = alto(h, c)
+    v = {k: viaje(s, k, dia, c["travel"][k][nivel]) for k in ("yacyreta", "itaipu", "iguazu")}
     g = caudal_paraguay(s, dia, c)
     if g is None:
         return None
@@ -152,9 +179,9 @@ def reparto(s, dia, c):
         r, s2 = p + g - t, st ** 2 + sp ** 2 + sg ** 2
         ancho = max(1.0, abs(r) / (e["open_from_sigmas"] * s2 ** .5))  # si no cierra, el margen se abre
         tt, p, g = t + r * st ** 2 / s2, p - r * sp ** 2 / s2, g - r * sg ** 2 / s2
-    mr = {k: x[alto] * ancho for k, x in e["margin_rel"].items()}
+    mr = {k: x[nivel] * ancho for k, x in e["margin_rel"].items()}
     o = {"total": tt, "parana": p, "paraguay": g, "m_total": mr["total"] * tt, "m_parana": mr["parana"] * p, "m_paraguay": mr["paraguay"] * g * (1.5 if sin_formosa else 1), "gap": r,
-         "closes": r is None or abs(r) <= e["open_from_sigmas"] * s2 ** .5, "level": alto, "itaipu": v["itaipu"], "iguazu": v["iguazu"], "formosa": not sin_formosa}
+         "closes": r is None or abs(r) <= e["open_from_sigmas"] * s2 ** .5, "level": nivel, "itaipu": v["itaipu"], "iguazu": v["iguazu"], "formosa": not sin_formosa}
     if v["itaipu"] is not None and v["iguazu"] is not None:
         o["resto"] = p - v["itaipu"] - v["iguazu"]
         o["m_itaipu"], o["m_iguazu"] = e["itaipu_margin_rel"] * v["itaipu"], e["iguazu_margin_rel"] * v["iguazu"]
@@ -185,14 +212,19 @@ def _duda(q, dia, motivo, pub, ded, mar, nombres=NOMBRE):
     return s + (f" Por los ríos vecinos serían unos {_n(ded)} m³/s, {_n(mar)} más o menos (deducido, no medido)." if ded is not None else " No alcanzan los datos para deducirlo.")
 
 
-def _reparto_texto(o):
-    de10 = round(10 * o["parana"] / o["total"])
-    s = f"Por Corrientes pasan unos {_n(o['total'])} m³ de agua por segundo ({_n(o['m_total'])} más o menos). "
-    s += f"De cada 10 litros, unos {de10} vienen del Paraná de río arriba y {10 - de10} del Paraguay."
-    if "resto" in o and o["resto"] > 0:
-        mayor = max((("de Itaipú", o["itaipu"]), ("del Iguazú", o["iguazu"]), ("de las lluvias y arroyos entre Itaipú y Corrientes", o["resto"])), key=lambda x: x[1])
-        s += f" Lo que más pesa en el Paraná es el agua {mayor[0]}: unos {_n(mayor[1])} m³/s."
+def _reparto_texto(o, dias):
+    """Cuántos m³/s vienen de cada río. Corto: entra en tres renglones de celular. Los márgenes van en el detalle."""
+    s = f"Por Corrientes pasan unos {_n(o['total'])} m³/s: {_n(o['parana'])} del Paraná y {_n(o['paraguay'])} del Paraguay."
+    if o["itaipu"] is not None:
+        s += f" Del Paraná, {_n(o['itaipu'])} salieron de Itaipú hace {dias[0]} a {dias[1]} días."
     return s
+
+
+def serie_paraguay(series, conf=None):
+    """Caudal diario del Paraguay al llegar al Paraná, con la altura de Formosa. Un solo valor del Paraguay para toda la página."""
+    c, s = conf or configuracion(), lecturas(series)
+    v = {d: caudal_paraguay(s, d, c) for d in s["h_formosa"] if d in s["h_corrientes"]}
+    return {"unit": "m3/s", "points": [[d.isoformat(), round(x[0])] for d, x in sorted(v.items()) if x]}
 
 
 def cambio(hoy, antes, dias, desde, c):
@@ -232,7 +264,7 @@ def redondo(v):
 
 # ---------------------------------------------------------------- todo junto
 def bloque(series, conf=None):
-    c = conf or json.loads(ARCHIVO.read_text("utf-8"))
+    c = conf or configuracion()
     s = lecturas(series)
     if not s["h_corrientes"]:
         return None
@@ -263,7 +295,7 @@ def bloque(series, conf=None):
     cam, cam_t = cambio(o, antes, dias, hoy - timedelta(days=dias), c) if antes else (None, None)
     tot = o["total"]
     usa = lambda q: any(hoy - timedelta(days=int(k)) in deducidos.get(q, ()) for k in c["travel"][q][o["level"]])  # noqa: E731
-    dd = lambda q: [int(min(c["travel"][q][o["level"]], key=int)), int(max(c["travel"][q][o["level"]], key=int))]  # noqa: E731
+    dd = lambda q: llegada(q, "corrientes", s["h_corrientes"][hoy], c)  # noqa: E731
 
     def lado(k):
         a, b = o[k] - o["m_" + k], o[k] + o["m_" + k]
@@ -274,7 +306,8 @@ def bloque(series, conf=None):
         partes += [{"id": "itaipu", "name": "Itaipú", "m3s": redondo(o["itaipu"]), "margin_m3s": redondo(o["m_itaipu"]), "days": dd("itaipu"), "deduced": usa("itaipu")},
                    {"id": "iguazu", "name": "Río Iguazú", "m3s": redondo(o["iguazu"]), "margin_m3s": redondo(o["m_iguazu"]), "days": dd("iguazu"), "deduced": usa("iguazu")},
                    {"id": "resto_parana", "name": "Otros ríos y lluvias entre Itaipú y Corrientes", "m3s": redondo(o["resto"]), "margin_m3s": redondo(o["m_resto"]), "days": dd("yacyreta"), "deduced": True}]
-    detalle = ("El agua que pasa por Corrientes no se mide todos los días: se calcula con la altura. Yacyretá, Itaipú y el Iguazú salen de sus represas; el Paraguay, de la altura en Formosa. "
+    detalle = (f"Margen: {_n(o['m_total'])} m³/s más o menos en el total, {_n(o['m_parana'])} en el Paraná y {_n(o['m_paraguay'])} en el Paraguay. "
+               "El agua que pasa por Corrientes no se mide todos los días: se calcula con la altura. Yacyretá, Itaipú y el Iguazú salen de sus represas; el Paraguay, de la altura en Formosa. "
                "El margen quiere decir que, en otros años, 8 de cada 10 veces cayó ahí adentro lo que decían los puestos de Itatí y Puerto Bermejo, que no usamos.")
     if not o["closes"]:
         detalle += f" Hoy la suma de los ríos y la altura de Corrientes se separan {_n(o['gap'])} m³/s, más que otras veces: por eso el margen es más ancho."
@@ -282,7 +315,7 @@ def bloque(series, conf=None):
             "parts": sorted(partes, key=lambda p: -p["m3s"]), "change": cam, "closes": o["closes"], "gap_m3s": None if o["gap"] is None else redondo(o["gap"]),
             "doubtful": [{"id": q, "name": NOMBRE[q], "date": d.isoformat(), "reason": mo, "published_m3s": None if p is None else round(p), "deduced_m3s": None if x is None else redondo(x),
                           "margin_m3s": None if x is None else redondo(mm), "text": _duda(q, d, mo, p, x, mm)} for q, d, mo, p, x, mm in dudas],
-            "text": _reparto_texto(o), "change_text": cam_t, "detail": detalle}
+            "text": _reparto_texto(o, dd("itaipu")), "change_text": cam_t, "detail": detalle}
 
 
 def completar(d, hoy, maximo=2):

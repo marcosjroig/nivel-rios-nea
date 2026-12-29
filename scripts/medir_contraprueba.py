@@ -34,6 +34,7 @@ DEDUCE = {
 TESTIGOS = {"yacyreta": [ARR, ["h_itaibate:0", "h_itaibate:0:2", "h_itati:0", "h_itati:0:2"]],
             "itaipu": [["h_iguazu:0", "h_iguazu:0:2", "iguazu:0", "iguazu:1"], ["yacyreta:-1", "iguazu:0", "iguazu:1"]],
             }  # al Iguazú le falta un segundo testigo: la altura de Puerto Iguazú sigue a Itaipú. Solo se ve si falta o es imposible
+CORTE = 5.5  # m en Corrientes: desde acá el río cuenta como alto y el agua tarda más
 CUANTIL = {"yacyreta": 95, "itaipu": 95}  # cada testigo, solo, discrepa así en 1 de cada 20 días; los dos juntos, mucho menos
 
 
@@ -129,19 +130,20 @@ def mediana_tabla(h, q, paso):
 
 
 # ---------------------------------------------------------------- 1. tiempos de viaje
-def viajes(b, q):
-    """Cuántos días tarda: con cambios diarios, qué parte del cambio de Corrientes llega a cada atraso. Aparte, con el río bajo y alto."""
+def viajes(b, q, iguazu="iguazu"):
+    """Cuántos días tarda: con cambios diarios, qué parte del cambio de abajo (q) llega a cada atraso. Aparte, con el río bajo y alto en Corrientes.
+    Los días que traen menos de una décima parte no se cuentan."""
     h, out = b.X["h_corrientes"], {}
     dif = lambda x: x - corr(x, 1)  # noqa: E731
-    for alto, sel in (("low", h < 5.5), ("high", h >= 5.5)):
-        for grupo, lag in ((("yacyreta",), range(2, 8)), (("itaipu", "iguazu"), range(3, 9))):
+    for alto, sel in (("low", h < CORTE), ("high", h >= CORTE)):
+        for grupo, lag in ((("yacyreta",), range(1, 8)), (("itaipu", iguazu), range(2, 9))):
             M = np.column_stack([dif(corr(b.X[k], j)) for k in grupo for j in lag] + [np.ones(b.n)])
             y = dif(q)
             g = sel & ~np.isnan(M).any(1) & ~np.isnan(y)
             c = np.linalg.lstsq(M[g], y[g], rcond=None)[0][:-1].reshape(len(grupo), -1)
             for k, w in zip(grupo, c):
                 w = np.clip(w, 0, None)
-                w = np.where(w < .08 * w.sum(), 0, w)
+                w = np.where(w < .1 * w.sum(), 0, w)
                 w = w / w.sum()
                 out.setdefault(k, {})[alto] = {str(j): round(float(x), 3) for j, x in zip(lag, w) if x > 0}
     return out
@@ -156,8 +158,13 @@ def main():
     pm = lambda *a: print(*a, flush=True)  # noqa: E731
 
     # ---- viaje
-    conf["travel"] = {**viajes(b, qi), "high_from_m": 5.5, "paraguay_days": [0, 5]}
-    llega = lambda k: np.where(h >= 5.5, sum(w * corr(X[k], j) for j, w in conf["travel"][k]["high"].items()), sum(w * corr(X[k], j) for j, w in conf["travel"][k]["low"].items()))  # noqa: E731
+    conf["travel"] = {**viajes(b, qi), "high_from_m": CORTE, "paraguay_days": [0, 5]}
+    rango = lambda v: {k: {r: [int(min(w, key=int)), int(max(w, key=int))] for r, w in x.items()} for k, x in v.items()}  # noqa: E731
+    conf["travel"]["days"] = {c: rango(viajes(b, y)) for c, y in (("corrientes", qi), ("paso_patria", X["h_paso_patria"]), ("itati", X["h_itati"]))}
+    for c, v in conf["travel"]["days"].items():
+        pm("días hasta", c, v)
+    pm("control, el Iguazú medido en Andresito hasta corrientes", rango(viajes(b, qi, "andresito"))["andresito"])
+    llega = lambda k: np.where(h >= CORTE, sum(w * corr(X[k], j) for j, w in conf["travel"][k]["high"].items()), sum(w * corr(X[k], j) for j, w in conf["travel"][k]["low"].items()))  # noqa: E731
     for k in ("yacyreta", "itaipu", "iguazu"):
         pm("viaje", k, conf["travel"][k])
     yl = llega("yacyreta")

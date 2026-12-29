@@ -64,7 +64,7 @@ def test_ninguna_fecha_estimada_va_sola(i):
         assert "Lo más probable" not in texto
         for f in re.split(r"(?<=[.!])\s", texto):
             if re.search(FECHA, f) and "desde el 1 de octubre" not in f:
-                assert re.search(r"[Ee]ntre el .* y el |como pronto|de cada 10", f), f
+                assert re.search(r"[Ee]ntre el .* y el |como pronto|de cada 10|más de la mitad de los caminos", f), f
 
 
 def test_el_punto_mas_alto_de_clorinda_y_asuncion_tiene_rango():
