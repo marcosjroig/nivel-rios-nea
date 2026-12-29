@@ -16,6 +16,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
    - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro (los bordes se redondean hacia afuera, para que el porcentaje siga valiendo), y la chance de que casi no baje si se pudo medir.
    - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
+   En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
 3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. **Posadas** no lleva pronóstico: la altura la maneja la represa.
 4. **Respaldo:** si a un puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
 5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
@@ -39,10 +40,19 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 3. Se redondea para abajo, de `redondeo_pct` en `redondeo_pct`. Nunca se muestra más de `maximo_pct` %.
 4. **Se ve siempre,** sin tocar nada, en las tarjetas, también en el celular. Si no se pudo medir, la tarjeta dice "sin %" y por qué.
 5. Tres casos: una **medición** no lleva porcentaje; un **cálculo probado** lo lleva; un **cálculo que no se pudo probar** lo dice, sin inventar un número.
-6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen de esta crecida entra en la cuenta.
+6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen se abre hasta cubrir esos errores. Y a más días crece por lo menos en proporción, hasta el día 14 (`esta_crecida_hasta_dia`): si a 3 días erró 40 cm, a 6 no puede decir menos de 80.
 7. **La chance de una fecha** ("4 de cada 10") sale de cuánto erró la cuenta en ese mismo plazo. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
 8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
+
+### La frase de cada ciudad
+Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
+1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
+2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
+
+- El acierto se mide en temporadas que la cuenta no vio. Vale el más bajo entre todos los años, el Paraguay alto, los El Niño fuertes y esta crecida, y se redondea para abajo.
+- Si ninguna llega a 8 de cada 10, va la segunda con su acierto real y "es poco segura". Si se probó en pocas temporadas, se dice en cuántas.
+- No se dice un plazo más largo que los probados. No se ensancha la frase para que acierte más.
 
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
@@ -130,6 +140,7 @@ Seguridad y claridad para el vecino:
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
   "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "fechas_de_la_chance": [16, 30, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
+  "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60],
   "suavizar_dias": [21, 30],
   "probado_desde_m_bajo_evacuacion": 3,
@@ -164,7 +175,7 @@ Seguridad y claridad para el vecino:
 ## 5. Límites que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
-- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda. Por eso ahí no hay porcentaje para las fechas.
+- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda y en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
@@ -173,6 +184,7 @@ Seguridad y claridad para el vecino:
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
-3. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+3. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+4. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

@@ -132,7 +132,7 @@ def cuanto_creerle(c):
     else:
         s += "Hoy no damos un porcentaje: la cuenta se probó con el río más alto que ahora. "
     if b := z["blocks"]:
-        s += "Las alturas acertaron así: " + "; ".join(f"del día {k.replace('-', ' al ')}, {round(v / 10)} de cada 10 veces" for k, v in b.items()) + ". "
+        s += "Las alturas acertaron así: " + "; ".join(f"del día {k.replace('-', ' al ')}, {v // 10} de cada 10 veces" for k, v in b.items()) + ". "
     s += (f"La probamos {'en ' + de + ' ' if copia else ''}sin saber el final ni la lluvia que venía, en {exacto(z['days'])} días de {z['seasons']} temporadas desde {z['from']}. "
           f"En promedio le erró por {e['3']} cm a 3 días, {e['7']} a 7, {e['14']} a 14 y {e['30']} a 30. ")
     if a and a["tests"].get("7"):
@@ -141,7 +141,7 @@ def cuanto_creerle(c):
               + f" ({x['days']} días probados, hasta el {fecha(a['to'])}). Por eso ensanchamos el margen. ")
     v = (z["like_1983"] or {}).get("30") if z["measured"] else None
     if v and v["pct"] is not None and v["pct"] < 70 and v["bias"] < 0:
-        s += f"Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó {round(v['pct'] / 10)} de cada 10 veces, y el río quedó más alto que lo calculado. "
+        s += f"Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó {v['pct'] // 10} de cada 10 veces, y el río quedó más alto que lo calculado. "
     return s + "Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos."
 
 

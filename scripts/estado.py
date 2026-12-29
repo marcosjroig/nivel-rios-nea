@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import bajada
+import frase
 import cuenca as cu
 import motor as m
 import porque
@@ -211,7 +212,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             if des.startswith("reflujo"):
                 facil.append("Ojo con los desagües: el río está más alto que las alcantarillas de Mendoza y Costanera, y puede salir agua por ahí aunque no desborde la Costanera.")
 
-        if bal and bal["uncertainty_m3s"]:
+        if bal and bal["uncertainty_m3s"] and niv is not None:
             pend = curva.cm_por_1000(niv) / 1000
             bal["uncertainty_cm_range"] = [-round(bal["uncertainty_m3s"] * pend), round(bal["uncertainty_m3s"] * pend)]
         if bal is None:
@@ -343,7 +344,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
         for d, p in enumerate(pts, 1):
             k = str(next(k for k in ks if k >= d))
             p["pct"] = redondo(min(x["levels"][k]["pct"], x["this_flood"][k]["pct"]))
-        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "basis": f["basis"], "lake": lago(S["h_" + i], habitual), "certainty": {"measured": True, "days": x["days"], "seasons": x["seasons"]}}
+        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "phrase": frase.elegir(hoy, h0, None, pts, None, None), "basis": f["basis"], "lake": lago(S["h_" + i], habitual), "certainty": {"measured": True, "days": x["days"], "seasons": x["seasons"]}}
     ref = i if i in REGLAS["modelo"] else f["like"]
     s = sendas.get(ref)
     if not s:
@@ -378,6 +379,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
     r["certainty"]["learned"] = {**s["learned"], "fallback": s["model"] == "respaldo"}
     pts = r.pop("points")
+    r["phrase"] = frase.elegir(hoy, h0, evac, pts, r["below_evac"], frase.MEDIDA[ref][s["model"]] if ref == i else None)
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}
 
 

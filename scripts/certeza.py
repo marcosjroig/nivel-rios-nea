@@ -80,7 +80,7 @@ class Certeza:
     def sin(self):
         """Por qué no hay % y, si se puede, cuánto viene acertando la altura en esta crecida."""
         p = self.pct("levels", "7")
-        return SIN[self.motivo] + (f". A 7 días acertó {round(p / 10) or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
+        return SIN[self.motivo] + (f". A 7 días acertó {p // 10 or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
 
     def chances(self, camino, d0, nivel):
         """[(menor, mayor)] por día: chance de que el río ya haya pasado para abajo de 'nivel'. d0: día del punto más alto de la curva 'camino'."""

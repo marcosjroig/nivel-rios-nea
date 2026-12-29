@@ -104,13 +104,16 @@ def margenes(E, t, bajo, alto):
 
 def de_esta_crecida(E, dia, hoy):
     """Margen (abajo, arriba) por plazo con los errores de la misma crecida que ya se podían comprobar el día 'hoy'. E y dia: errores y fechas de esa crecida."""
-    b, a = [0.0], [0.0]
+    b, a, ks = [0.0], [0.0], [0]
     for k in KS:
         e = E[dia + k <= hoy, k - 1]
         e = e[np.isfinite(e)]
-        x = np.quantile(e, (.1, .9)) if len(e) >= R["dias_minimos_esta_crecida"] and k <= R["esta_crecida_hasta_dia"] else (0, 0)
-        b.append(min(b[-1], float(x[0])))
-        a.append(max(a[-1], float(x[1])))
+        cerca = k <= R["esta_crecida_hasta_dia"]
+        x = np.quantile(e, (.1, .9)) if len(e) >= R["dias_minimos_esta_crecida"] and cerca else (0, 0)
+        f = k / ks[-1] if ks[-1] and cerca else 1  # el error se junta día a día: a más días, por lo menos en proporción
+        b.append(min(b[-1] * f, float(x[0])))
+        a.append(max(a[-1] * f, float(x[1])))
+        ks.append(k)
     return b, a
 
 
