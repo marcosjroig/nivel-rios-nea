@@ -10,7 +10,7 @@ import cuenca as cu
 import motor as m
 import porque
 from reglas import REGLAS
-from textos import aviso_fallas, explicar, punto_alto, ya_baja
+from textos import aviso_fallas, explicar, lago, punto_alto, ya_baja
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
 TTL_H = REGLAS["dato_viejo_horas"]  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
@@ -32,6 +32,8 @@ FUENTES = {
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
+# Dónde mide la ONS cada afluente de Brasil (fuentes.ONS_AFLUENTES): no es el mismo punto que mide el INA
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
@@ -228,6 +230,9 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                 "flow_ratio": round(q / _p50(cal, ref), 2) if q and ref else None,
                 "easy_summary": " ".join(facil) or "No hay lecturas recientes de este punto.",
                 "technical": tec, "hydrology_balance": bal, "provenance": prov}
+        if nid == "iguazu" and uq:  # se muestra su caudal: la tendencia tiene que ser la del caudal, no la de la altura del puerto
+            dq = m.delta(S[sq], 24)
+            nodo["main"]["flow_trend"] = None if dq is None else "sube" if dq >= 0.03 * q else "baja" if dq <= -0.03 * q else "estable"
         if nid == "corrientes":
             nodo["drainage"] = {"status": des if h is not None else "sin_dato", "reflux_level_m": COTA_REFLUJO, "place": "Mendoza y Costanera", "source": "municipio"}
         nodos.append(nodo)
@@ -252,7 +257,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             elif niv is not None:
                 im = m.impacto_lluvia(r["last5_mm"], api, reg, curva, niv)
                 f.update(impact_cm=im["dh_cm"], impact_dq_m3s=im["dq_m3s"], runoff=im["runoff"],
-                         impact_note="Alta incertidumbre, no lineal: el Paraguay crecido frena la salida" if tapon else "Orientativo")
+                         impact_note="Es un cálculo aproximado: el Paraguay crecido frena la salida" if tapon else "Orientativo")
         matriz.append(f)
 
     # --- una vista por ciudad
@@ -269,7 +274,12 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     cortos.update({r: cu.sumar_lluvia(cortos[r], s) for r, s in lluvia_rio.items()})
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
-            "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "wide_days": cu.REGLAS["rango_ancho_dias"]}
+            "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
+    for t in base["tributaries"]:
+        t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
+    for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
+        for f in x["strong"]:
+            f["days_over"] -= f["level_m"] >= x["evac_m"]
     for c in cal["cities"]:
         serie = "h_" + c["id"]
         obs = [{"date": a[:10], "level_m": v} for a, v in (S.get(serie) or {}).get("points", [])][-31:]
@@ -281,7 +291,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             ref.append({"label": "Promedio de diciembre", "level_m": cal["december_mean_m"], "source": "estimacion"})
         elif serie in cal["quantiles"]:
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
-        propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), base["nino"]["active"], lluvia_rio, base["compare"])
+        propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), base["nino"]["active"], lluvia_rio, base["compare"], _p50(cal, serie) if serie in cal["quantiles"] else None)
         pais = PAIS.get(c["id"], "Argentina")
         texto = (out or {}).get("cities", {}).get(c["id"])
         rec = c["max"][1] if c["max"] else None
@@ -296,6 +306,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
         n["easy_summary"] = " ".join(x["text"] for x in n["easy"][:2])
+    base["why_days"] = {r: porque.dias_nino(base["nino"], r) for r in base["compare"]}
     prueba, imp = cu.leer("prueba_diaria.json"), cu.leer("impacto_afluentes.json")
     for c in ciudades:
         c["why"] = {"curve": porque.curva(c, por_id, S, base, cuenca.modelo, prueba), "upstream": porque.rio_arriba(c, por_id, S),
@@ -321,14 +332,14 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     }
 
 
-def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino, lluvia_rio=None, comparado=None):
+def _proyeccion(c, S, cortos, crecidas, evac, pico_oficial, nino, lluvia_rio=None, comparado=None, habitual=None):
     """Curva completa de una ciudad: corto plazo propio (o el del puerto vecino) y después la bajada histórica."""
     u, f = m.ultimo(S.get("h_" + c["id"])), c["fall"]
     if not u:
         return {"points": [], "missing": ["altura de " + c["name"]]}, None
     hoy, h0 = u[0].astimezone(m.ART).date(), u[1]
     if not f["events"]:
-        return {"points": bajada.estable(hoy, h0, f["band_7"], f["band_30"]), "missing": []}, {"stable": True, "basis": f["basis"]}
+        return {"points": bajada.estable(hoy, h0, f["band_7"], f["band_30"]), "missing": []}, {"stable": True, "basis": f["basis"], "lake": lago(S["h_" + c["id"]], habitual)}
     corto = cortos[f["like"] or c["id"]]
     if not corto["points"]:
         return corto, None

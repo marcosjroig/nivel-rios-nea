@@ -20,18 +20,18 @@
   </div>
   <div class="ciudades"><span id="lciu">¿Dónde estás?</span><div id="ciudades" role="group" aria-labelledby="lciu"></div></div>
   <nav aria-label="Secciones">
-    <a href="#ruta">Ruta de flujo y alertas</a><a href="#pronostico">Curva de pronóstico</a><a href="#afluentes">Afluentes</a><a href="#represas">Represas y caudales</a><a href="#elnino">El Niño</a><a href="#fuentes">Fuentes</a>
+    <a href="#ruta">Mapa del río</a><a href="#pronostico">Curva de pronóstico</a><a href="#afluentes">Afluentes</a><a href="#represas">Represas y caudales</a><a href="#elnino">El Niño</a><a href="#fuentes">Fuentes</a>
   </nav>
 </header>
 <p class="aviso" id="aviso"><strong>No reemplaza los partes ni las alertas oficiales</strong> de Prefectura Naval, INA, EBY o Defensa Civil. <strong>Esta página no ordena evacuar.</strong> Si <span id="avisa">Defensa Civil</span> te avisa o ves que el agua se acerca, salí. <span id="tel">En Argentina: <a href="tel:103">103</a>. En Paraguay: <a href="tel:911">911</a>.</span></p>
 <main>
   <div class="col">
   <section id="ruta" class="card mapa">
-    <div class="ch"><h2>Mapa de ruta fluida y desbordes</h2><button id="pausa" type="button" aria-pressed="false">Pausar animación</button></div>
+    <div class="ch"><h2>Mapa del río</h2><button id="pausa" type="button" aria-pressed="false">Pausar animación</button></div>
     <div class="maparea"><svg id="base" viewBox="0 0 760 960" aria-hidden="true"></svg><canvas id="agua" aria-hidden="true"></canvas><svg id="mapa" viewBox="0 0 760 960" role="group" aria-label="Esquema de la cuenca: el agua baja por el Paraná y el Paraguay hasta Corrientes"></svg></div>
     <ul class="ley">
-      <li><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Sube</li><li><b class="tv">▼</b>Baja</li>
-      <li><i class="halo-l"></i>Sobre evacuación</li><li><i class="des-l"></i>Desborde de ribera</li><li class="mu">Tocá un punto para ver el detalle</li>
+      <li><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Subió en un día</li><li><b class="tv">▼</b>Bajó en un día</li>
+      <li><i class="halo-l"></i>Sobre la marca de evacuación</li><li><i class="des-l"></i>Agua fuera del cauce</li><li class="mu">Tocá un punto para ver el detalle</li><li class="mu">Cada ciudad mide desde su propio cero: los metros de una no se comparan con los de otra</li>
     </ul>
   </section>
   <section class="card" id="afluentes">
