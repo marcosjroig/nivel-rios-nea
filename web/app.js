@@ -11,7 +11,6 @@
   const aLas = (s) => hora(s).replace(" ", " a las ");
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
   const horas = (s) => (Date.now() - +new Date(s)) / 36e5;
-  const hace = (s) => { const h = horas(s); return h < 1 ? "hace menos de 1 h" : h < 48 ? `hace ${Math.round(h)} h` : `hace ${Math.round(h / 24)} días`; };
   const KIND = { api: "Medido", modelo: "Satélite y modelos", mixto: "Medido; lluvia por satélite", parte_oficial: "Dicho por el INA", noticia: "Dicho por la prensa", estimacion: "Cálculo nuestro", muestra: "Muestra", sin_dato: "Sin dato" };
   const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre la marca de evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
   const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Puede salir agua por las alcantarillas", reflujo_con_lluvia: "Puede salir agua por las alcantarillas, más si llueve", sin_dato: "Desagües: sin dato" };
@@ -24,8 +23,14 @@
   const hoyAR = () => new Date().toLocaleDateString("en-CA", { timeZone: TZ });
   /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa y Paraguay dan solo el día. */
   const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
-    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${p.source_name.startsWith("DMH") ? "" : ` a las ${h} h`}`}; ahora puede estar distinto.`; };
+    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${p.source_name.startsWith("DMH") ? "" : ` a las ${h}\u00a0h`}`}; ahora puede estar distinto.`; };
   const grave = (n) => n.status === "evacuacion" || n.status === "record";
+
+  const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  // Números de la vista corta. Son los de "vista" en REGLAS.md; una prueba revisa que sean los mismos.
+  const DIAS_PROMEDIO = 3, DIAS_CURVA = 21, LLUVIA_ALGO = 15, LLUVIA_MUCHA = 50;
+  // Celular parado, acostado y tableta parada. Se detecta solo y se reacomoda al girar.
+  const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)");
 
   /** @type {any} */ let E = null;
   /** @type {string|null} */ let sel = null;
@@ -208,18 +213,18 @@
   /** De dónde sale la altura de esta ciudad: lo dice su propia serie, no la página. */
   const origen = (n) => { const p = n.provenance.find((x) => x.data[0] === "h"), org = p?.source_name.split(",")[0];
     return !p ? "Sin dato" : p.mode === "api" ? `Medido (${org})` : p.mode === "noticia" ? `Dicho por la prensa${p.url ? ` (${org})` : ""}` : p.mode === "parte_oficial" ? `Dicho por ${org}` : KIND[p.mode]; };
+  const senal = () => (copia === "buscando" ? `Buscando datos nuevos. Mientras tanto, estos son los guardados, del ${aLas(E.generated_at)}.` : copia ? `No pudimos actualizar. Revisá la señal. Estos datos son del ${aLas(E.generated_at)}.` : E.fetch_warning || (E.mode === "respaldo" ? "No pudimos actualizar. Mostramos los últimos datos guardados." : ""));
   function cabecera() {
     const em = C().emergency; // qué teléfono: REGLAS.md
     if (em) $("avisa").textContent = em.who;
     if (em) $("tel").innerHTML = `En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.`;
     const c = C(), n = nodo(c.id), p = n.provenance[0], est = grave(n) ? "rojo" : n.status === "alerta" ? "ambar" : "";
-    const modo = copia === "buscando" ? `Buscando datos nuevos. Mientras tanto, estos son los guardados, del ${aLas(E.generated_at)}.` : copia ? `No pudimos actualizar. Revisá la señal. Estos datos son del ${aLas(E.generated_at)}.` : E.fetch_warning || (E.mode === "respaldo" ? "No pudimos actualizar. Mostramos los últimos datos guardados." : ""), deHoy = p?.observed_at.slice(0, 10) === hoyAR();
+    const modo = senal(), deHoy = p?.observed_at.slice(0, 10) === hoyAR();
     document.title = `${c.name} · Nivel de los Ríos NEA`;
     $("titulo").textContent = `Cómo viene el río en ${c.name}`;
-    $("thoy").textContent = deHoy ? `${c.name} hoy` : `${c.name}: última altura medida`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = `Lluvias que llegan a ${c.name}`; $("tcur").textContent = `Qué pasará en ${c.name}`;
+    $("thoy").textContent = deHoy ? `${c.name} hoy` : `${c.name}: última altura medida`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = "Lluvia prevista, próximos 3 días"; $("tcur").textContent = `Qué pasará en ${c.name}`;
     $("ciudades").innerHTML = E.cities.map((x) => `<button type="button" id="c-${x.id}" data-ciudad="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.name)}</button>`).join("");
-    $("chips").innerHTML = `<span class="chip ${est}">${n.status === "sin_umbral" ? `${num(n.main.level_m)} m` : `${esc(ESTADO[n.status])} (${num(n.main.level_m)} m)`}</span>
-      ${tendencia(c.observed) ? `<span class="chip">${tendencia(c.observed)}</span>` : ""}<span class="chip ${viejo(n) ? "ambar" : ""}">Última lectura ${esc(p ? hace(p.observed_at) : "sin dato")}</span>${modo ? `<span class="chip ambar">${esc(modo)}</span>` : ""}${copia === "fallo" ? REINTENTAR : ""}`;
+    $("chips").innerHTML = modo ? `<span class="chip ambar">${esc(modo)}</span>${copia === "fallo" ? REINTENTAR : ""}` : ""; // la altura, el cambio y la fecha están en el recuadro grande
     const dr = n.drainage?.status;
     $("hoy").innerHTML = `<div class="hoy"><div class="gran">${num(n.main.level_m)} m</div><div class="chips"><span class="chip ${est}">Río: ${esc(ESTADO[n.status].toLowerCase())}</span>${dr ? `<span class="chip ${/reflujo/.test(dr) ? "rojo" : dr === "atencion" ? "ambar" : ""}">${esc(DREN[dr])}</span>` : ""}</div></div>${p ? `<p><strong>${medido(p)}</strong> <span class="mu">Página actualizada el ${aLas(E.generated_at)}.</span></p>` : ""}${avisoRecord(c, n).replace("display:block", "display:block;margin:10px 0 0")}
       ${n.easy.slice(0, 2).map((x) => `<p>${esc(x.text)}</p>`).join("")}<p><button type="button" class="mas" data-ver="${n.id}">Ver qué puede pasar y qué hacer</button></p><p class="nota">${badge(n.main.source)} ${dr ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
@@ -250,21 +255,33 @@
       + "El tiempo de llegada es una ventana orientativa, no una hora exacta. " + (cor ? "Los cm salen de pasar la lluvia a caudal y usar solo la curva de Corrientes; no se suman entre filas, porque parte de esa agua ya está en el río." : "");
   }
 
-  function curva() {
-    const f = C(), svg = $("curva"), W = svg.clientWidth || 600, H = 320, m = { l: 40, r: 14, t: 16, b: 30 };
-    $("cinfo").hidden = true; // un cartelito abierto quedaría con los números de antes
-    const obs = f.observed, own = f.own.points, ina = f.ina?.points || [];
-    const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  /** Las dos barras punteadas. 1: el primer día que la curva pinta como bajada. 2: lo más pronto que podría haber un metro menos.
+   *  Salen de `fall`. Si una fecha no existe o no entra en la curva, esa barra no se dibuja (REGLAS.md, sección 3). */
+  function barras(f, fin) {
+    const k = f.fall && !f.fall.stable ? f.fall : null, u = f.observed[f.observed.length - 1];
+    if (!k || !u) return [];
+    const baja = k.peak.falls?.[0], menos = k.minus_1m?.early;
+    return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : baja && { date: baja, t: `Bajaría desde el ${dia(baja)}`, corto: `Bajaría: ${dia(baja)}` },
+      menos && menos > u.date && { date: menos, t: `1 metro menos: como pronto ${dia(menos)}`, corto: `1 m menos: como pronto ${dia(menos)}`, menos: true }].filter((x) => x && T(x.date) <= fin);
+  }
+  /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
+  function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {
+    const f = C(), W = svg.clientWidth || 600;
+    tip.hidden = true; // un cartelito abierto quedaría con los números de antes
+    const corta = !todo && cel.matches, obs = corta ? f.observed.slice(-DIAS_CURVA) : f.observed, own = f.own.points, inaTodo = f.ina?.points || [], ina = corta ? [] : inaTodo;
+    const refs = todo ? f.references : f.references.filter((r) => /^(Evacuación|Máximo)/.test(r.label));
+    const ba = barras(f, Math.max(0, ...own.map((p) => T(p.date)))), alto = 16 + 21 * ba.length, H = 304 + alto, m = { l: 40, r: 14, t: alto, b: 30 };
+    svg.style.height = `${H}px`;
     const fechas = [...obs, ...own, ...ina].map((p) => T(p.date));
-    if (!obs.length) { svg.innerHTML = `<text x="20" y="40">Sin lecturas</text>`; return; }
-    const t0 = Math.min(...fechas), t1 = Math.max(...fechas) + 0.5, vals = [...obs, ...own, ...ina].flatMap((p) => [p.level_m, p.low_m ?? p.level_m, p.high_m ?? p.level_m]).concat(f.references.map((r) => r.level_m));
+    if (!obs.length) { svg.style.height = "60px"; $("hitos").innerHTML = $("leycurva").innerHTML = ""; svg.innerHTML = `<text x="20" y="40">Sin lecturas</text>`; return; }
+    const t0 = Math.min(...fechas), t1 = Math.max(...fechas) + 0.5, vals = [...obs, ...own, ...ina].flatMap((p) => [p.level_m, p.low_m ?? p.level_m, p.high_m ?? p.level_m]).concat(refs.map((r) => r.level_m));
     const lo = Math.floor(Math.min(...vals) - 0.3), hi = Math.max(...vals) + 0.6, salto = hi - lo > 9 ? 2 : 1;
     const X = (s) => m.l + ((T(s) - t0) / (t1 - t0)) * (W - m.l - m.r), Y = (v) => m.t + ((hi - v) / (hi - lo)) * (H - m.t - m.b);
     const COL = { subida: "#c62f2f", meseta: "#d98a00", bajada: "#1b7f47" }, u = obs[obs.length - 1];
     const linea = (a) => a.map((p, i) => `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(p.level_m).toFixed(1)}`).join("");
     let s = "";
     for (let v = lo; v <= hi; v += salto) s += `<path d="M${m.l} ${Y(v)}H${W - m.r}" stroke="#e3eaf1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v} m</text>`;
-    for (const r of f.references) s += `<path d="M${m.l} ${Y(r.level_m)}H${W - m.r}" stroke="${r.label === "Evacuación" ? "#c62f2f" : "#6b7f93"}" stroke-dasharray="5 4"/><text class="ref" x="${m.l + 6}" y="${Y(r.level_m) - 5}">${r.label === "Evacuación" ? "Marca de evacuación" : esc(r.label)}: ${num(r.level_m)} m</text>`;
+    for (const r of refs) s += `<path d="M${m.l} ${Y(r.level_m)}H${W - m.r}" stroke="${r.label === "Evacuación" ? "#c62f2f" : "#6b7f93"}" stroke-dasharray="5 4"/><text class="ref" data-y="${Y(r.level_m)}" x="${m.l + 6}" y="${Y(r.level_m) - 5}">${r.label === "Evacuación" ? "Marca de evacuación" : esc(r.label)}: ${num(r.level_m)} m</text>`;
     const paso = Math.ceil((t1 - t0) / (W / 58));
     for (let t = t0; t <= t1; t += paso) { const d = new Date(t * 864e5).toISOString(); s += `<text x="${X(d)}" y="${H - 8}" text-anchor="middle">${dia(d)}</text>`; }
     if (own.length) {
@@ -281,17 +298,35 @@
       const x = X(sal.mid), y = Y(caida.below_evac ? evac.level_m : caida.peak.level_m - 1), q1 = X(sal.early), q3 = sal.late && T(sal.late) <= t1 ? X(sal.late) : W - m.r;
       s += `<path d="M${q1} ${y}H${q3}" stroke="#1b7f47" stroke-width="9" stroke-opacity=".28" stroke-linecap="round"/><path d="M${x} ${y}V${H - m.b}" stroke="#1b7f47" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="6.5" fill="#1b7f47" stroke="#fff" stroke-width="2"/><text class="hito" x="${x}" y="${H - m.b - 10}" text-anchor="${x > W - 60 ? "end" : "start"}" dx="${x > W - 60 ? -7 : 7}">${dia(sal.mid)}</text>`;
     }
-    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m el ${dia(u.date)}</text><path id="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
+    // Cada barra lleva su cartel en la franja de arriba, uno por renglón: no pisan el dibujo ni se pisan entre ellos
+    ba.forEach((b, i) => { const x = X(b.date), y = 14 + 21 * (ba.length - 1 - i);
+      s += `<path class="barra${b.menos ? " dos" : ""}" d="M${x} ${b.menos ? y + 6 : y - 12}V${H - m.b}"/><text class="barrat${b.menos ? " dos" : ""}" x="${b.menos ? x : x - 7}" y="${y}" text-anchor="${b.menos ? "middle" : "end"}">${b.t}</text>`; });
+    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${!corta ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
     svg.innerHTML = s;
+    // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se acorta
+    for (const t of /** @type {any} */ (svg.querySelectorAll(".barrat"))) {
+      if (t.classList.contains("dos")) { if (t.getBBox().width > W) t.textContent = ba.find((b) => b.menos).corto; const b = t.getBBox(); t.setAttribute("x", +t.getAttribute("x") + Math.max(0, -b.x) - Math.max(0, b.x + b.width - W)); }
+      else if (t.getBBox().x < 0) { t.textContent = ba[0].corto || ba[0].t; const b = t.getBBox(); if (b.x < 0) t.setAttribute("x", +t.getAttribute("x") - b.x); }
+    }
+    const choca = (b, o) => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height;
+    // Los nombres de las líneas de referencia van donde menos cosas tapan: a la izquierda o a la derecha, arriba o abajo de su línea
+    const trazo = [...obs, ...own].flatMap((p, i, a) => (i ? [0, .25, .5, .75].map((k) => ({ x: X(a[i - 1].date) + (X(p.date) - X(a[i - 1].date)) * k, y: Y(a[i - 1].level_m + (p.level_m - a[i - 1].level_m) * k), width: 1, height: 1 })) : []));
+    const rayas = ba.map((b) => ({ x: X(b.date) - 1, y: 0, width: 2, height: H }));
+    for (const t of /** @type {any} */ (svg.querySelectorAll(".ref"))) {
+      const pon = ([a, dy]) => { t.setAttribute("text-anchor", a); t.setAttribute("x", a === "start" ? m.l + 6 : W - m.r); t.setAttribute("y", +t.dataset.y + dy); const b = t.getBBox(); return 2 * trazo.filter((o) => choca(b, o)).length + rayas.filter((o) => choca(b, o)).length + (a === "end" ? 5 : 0); };
+      if (t.getBBox().width > W - m.l - m.r) t.textContent = t.textContent.replace("Marca de evacuación", "Evacuación").replace(" anterior", ""); // letra grande en pantalla angosta
+      const sitios = [["start", -5], ["start", 15], ["end", -5], ["end", 15]]; pon(sitios.reduce((a, b) => (pon(b) < pon(a) ? b : a)));
+      svg.append(t);
+    }
     // El cartel de la última altura no se corta ni pisa a otro ni a la línea. Si no entra a la izquierda, se prueba a la derecha: arriba y después abajo
     const cartel = svg.querySelector(".hoyt"), otros = [...svg.querySelectorAll(".ref,.hito")].map((t) => /** @type {any} */ (t).getBBox());
     const puntos = [...own, ...ina].map((p) => ({ x: X(p.date), y: Y(p.level_m), width: 0, height: 0 }));
-    const choca = (b, o) => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height;
-    for (const [lado, dy] of [["end", -12], ...[-12, -20, -28, -36, -44, -52, 22, 40, 58].map((v) => ["start", v])]) {
+    const lugar = ([lado, dy]) => {
       cartel.setAttribute("text-anchor", lado); cartel.setAttribute("x", X(u.date) + (lado === "end" ? -8 : 8)); cartel.setAttribute("y", Y(u.level_m) + dy);
       const b = cartel.getBBox();
-      if (b.x >= m.l && b.x + b.width <= W && b.y >= 0 && b.y + b.height <= H - m.b && ![...otros, ...puntos].some((o) => choca(b, o))) break;
-    }
+      return (b.x >= m.l && b.x + b.width <= W && b.y >= 0 && b.y + b.height <= H - m.b ? 0 : 100) + 9 * otros.filter((o) => choca(b, o)).length + [...puntos, ...rayas, ...trazo].filter((o) => choca(b, o)).length;
+    };
+    lugar([["end", -12], ...[-12, -20, -28, -36, -44, -52, 22, 40, 58].map((v) => ["start", v])].map((l) => ({ l, n: lugar(l) })).reduce((a, b) => (b.n < a.n ? b : a)).l);
     const medida = origen(nodo(f.id));
     const todos = [...obs.map((p) => ({ ...p, q: medida })), ...own.map((p) => ({ ...p, q: p.forecast ? `Cálculo nuestro, ${p.phase}` : "Lo que puede pasar" })), ...ina.map((p) => ({ ...p, q: "Pronóstico del INA" }))];
     const medio = (v, borde) => (Math.round((v + .15 * borde) * 2) / 2).toLocaleString("es-AR");
@@ -299,20 +334,22 @@
     const txt = (p) => `${p.forecast === false ? `entre ${medio(p.low_m, -1)} y ${medio(p.high_m, 1)} m` : `${num(p.level_m)} m`}${p.forecast !== false && p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}${p.pct ? `, ${p.pct} % seguro` : ""}`;
     svg.onpointerdown = svg.onpointermove = (e) => {
       const caja = svg.getBoundingClientRect(), x = e.clientX - caja.left, c = todos.reduce((a, b) => (Math.abs(X(b.date) - x) < Math.abs(X(a.date) - x) ? b : a)), px = X(c.date);
-      svg.querySelector("#cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);
-      const tip = $("cinfo"); tip.hidden = false;
+      svg.querySelector(".cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);
+      tip.hidden = false;
       tip.innerHTML = `<strong>${dia(c.date)}</strong><br>` + todos.filter((p) => p.date === c.date).map((p) => `${esc(p.q)}: ${txt(p)}`).join("<br>");
       const dedo = e.pointerType === "touch", y = e.clientY - caja.top, abajo = H - m.b - tip.offsetHeight - 8;
       tip.style.left = `${Math.min(Math.max(0, dedo ? px - tip.offsetWidth / 2 : px + 12), W - tip.offsetWidth)}px`;
       // con el dedo no tapa ni la yema ni la línea: va al pie de la gráfica; si ahí están el dedo o la línea, justo encima de la gráfica
       tip.style.top = `${!dedo ? H - m.b - tip.offsetHeight - 60 : Math.max(y, Y(c.level_m)) < abajo - 24 ? abajo : Math.max(-tip.offsetHeight - 4, 4 - caja.top)}px`;
     };
-    svg.onpointercancel = () => { $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); }; // el dedo está moviendo la página
+    svg.onpointercancel = () => { tip.hidden = true; svg.querySelector(".cruz").setAttribute("d", ""); }; // el dedo está moviendo la página
     svg.onpointerleave = (e) => { if (e.pointerType === "touch") return; // al levantar el dedo, el valor queda
-       $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); };
+      tip.hidden = true; svg.querySelector(".cruz").setAttribute("d", ""); };
+    const posible = own.find((p) => !p.forecast);
+    const leyenda = `<li><i class="i"></i>${esc(medida)}</li>` + [["subida", "s"], ["meseta", "t"], ["bajada", "v"]].filter(([q]) => own.some((p) => p.phase === q)).map(([q, k]) => `<li><i class="i ${k}"></i>${q[0].toUpperCase()}${q.slice(1)}</li>`).join("") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (sal?.late ? `<li><i class="i g"></i>Rango de fechas</li>` : "") + (own.length ? `<li class="mu">Zona gris: el río puede andar por ahí${posible ? `. Desde el ${dia(posible.date)}, no es un pronóstico: es lo que puede pasar` : ""}</li>` : "");
+    if (svg !== $("curva")) return leyenda; // la gráfica completa, en su ventana
+    $("leycurva").innerHTML = leyenda;
     $("lectura").innerHTML = avisoRecord(f, nodo(f.id))
-      + (f.fall?.phrase ? `<strong>${esc(f.fall.phrase.text)}</strong> ${esc(f.fall.phrase.sure)} ${badge("estimacion")}<br>` : "")
-      + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">Reporte del ${dia(f.outlook.at.slice(0, 10))}</span>. <a href="${esc(E.sources[f.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a><br>` : "")
       + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar el ${dia(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
@@ -320,16 +357,16 @@
     const pronto = (k) => (k.early ? `como pronto, el ${dia(k.early)}` : "");
     const cuando = (k) => (k.when === "no" ? ["más de un mes", pronto(k)] : k.when === "quizas" ? ["quizás en 30 días", `${pronto(k)}; también puede tardar más`]
       : T(k.late) - T(k.early) > E.basin.wide_days ? [`${dia(k.early)} al ${dia(k.late)}`, ""] : [`hacia el ${dia(k.mid)}`, `entre el ${dia(k.early)} y el ${dia(k.late)}`]);
-    const hito = (t, v, n, c) => `<div><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(c)}</b></div>`;
-    const pk = caida?.peak;
+    const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong><span class="mu">${n}</span><b>${esc(una(c))}</b></div>`;
+    const pk = caida?.peak, dicho = new Set(), una = (t) => { const k = t.split(". ")[0], ya = cel.matches && dicho.has(k); dicho.add(k); return ya && t.startsWith("sin %:") ? "sin %, por lo mismo" : t; }; // en celular la misma razón no se repite en cada fila
     $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${dia(pk.from)} al ${dia(pk.to)}`, pk.falling ? "" : `unos ${num(pk.level_m)} m${pk.falls && pk.falls[0] < pk.falls[1] ? `; bajaría desde el ${dia(pk.falls[0])}, o desde el ${dia(pk.falls[1])} según el INA` : ""}`, pk.sure)
       + hito("Baja un metro", ...cuando(caida.minus_1m), caida.minus_1m.sure)
-      + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac), caida.below_evac.sure) : "");
-    const posible = own.find((p) => !p.forecast), [res, ...det] = f.why.curve;
-    $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
-    $("leycurva").innerHTML = `<li><i class="i"></i>${esc(medida)}</li>` + (own.length ? `<li><i class="i s"></i>Subida</li><li><i class="i t"></i>Meseta</li><li><i class="i v"></i>Bajada</li>` : "") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (sal?.late ? `<li><i class="i g"></i>Rango de fechas</li>` : "") + (own.length ? `<li class="mu">Zona gris: el río puede andar por ahí${posible ? `. Desde el ${dia(posible.date)}, no es un pronóstico: es lo que puede pasar` : ""}</li>` : "");
+      + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac), caida.below_evac.sure, ' class="marca-ev"') : "");
+    const [res, ...det] = f.why.curve;
+    const leyendo = !!$("porque").querySelector("details[open]"); // si llegan datos nuevos, no se le cierra al vecino lo que está leyendo
+    $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details${leyendo ? " open" : ""}><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
     // En orden de fecha. Los días que calcula el INA llevan también el nuestro, para poder compararlos.
-    const delIna = new Set(ina.map((p) => p.date)), filas = todos.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const tabla = !corta ? todos : [...todos, ...inaTodo.map((p) => ({ ...p, q: "Pronóstico del INA" }))], delIna = new Set(inaTodo.map((p) => p.date)), filas = tabla.filter((p, i) => i >= obs.length - 7 && (i < obs.length + 7 || i >= obs.length + own.length || (i - obs.length) % 7 === 6 || delIna.has(p.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     $("tcurva").innerHTML = `<thead><tr><th>Fecha</th><th>Altura</th><th>De dónde sale</th></tr></thead><tbody>${filas.map((p) => `<tr><td>${dia(p.date)}</td><td>${txt(p)}</td><td>${esc(p.q)}</td></tr>`).join("")}</tbody>`;
   }
 
@@ -341,7 +378,7 @@
     const t = b.tributaries.filter((x) => x.reaches.includes(c.id));
     $("tafl").textContent = `Los afluentes que llegan a ${c.name}`;
     const lim = b.rain_compared; // los límites salen de REGLAS.md
-    const veces = (r) => (r == null ? "" : r >= lim.mucha ? `<b class="tr">${num(r, 1)} veces lo normal</b>` : r <= lim.poca ? `<b class="tv">${num(r, 1)} veces lo normal</b>` : "normal");
+    const veces = (r) => (r == null ? "" : r >= lim.mucha ? `<b>${num(r, 1)} veces lo normal</b>` : r <= lim.poca ? `<b>${num(r, 1)} veces lo normal</b>` : "normal");
     const mm = (x) => (x ? `${num(x.mm, 0)} mm<br><span class="mu">${veces(x.ratio)}</span>` : "sin dato");
     let rio = "";
     $("afl").innerHTML = `<thead><tr><th>Afluente</th><th>Lluvia en 30 días</th><th>Se espera en 7 días</th><th>Último caudal</th><th>Cómo viene</th></tr></thead><tbody>` + t.map((x) => {
@@ -374,6 +411,105 @@
     $("tfue").innerHTML = Object.entries(E.sources).map(([k, s]) => `<div class="dato"><div><span>${s.url ? `<a href="${esc(s.url)}">${esc(s.name)}</a>` : esc(s.name)}</span>${badge(s.kind, k)}</div><p class="nota">Confianza ${esc(s.confidence)}</p></div>`).join("")
       + (fallas.length ? `<div class="dato"><strong>Fuentes que fallaron en la última actualización</strong><p class="nota">${fallas.map((r) => `${esc(r.what || r.name)} (${esc(r.org || "")})${r.last ? `: se usa el último dato válido, del ${dia(r.last)}` : ""}`).join("<br>")}</p></div>` : "");
   }
+
+  // ------------------------------------------------------------ vista corta: el dato a la vista, el texto en ventanas (README, sección 5)
+  /** Cuánto sube o baja por día, promedio de los últimos días medidos. */
+  function ritmo(obs) {
+    const u = obs[obs.length - 1], a = u && obs.filter((p) => T(p.date) <= T(u.date) - DIAS_PROMEDIO).pop(), n = a ? T(u.date) - T(a.date) : 0;
+    return !a || n > 2 * DIAS_PROMEDIO ? null : { cm: Math.round(((u.level_m - a.level_m) * 100) / n), n, desde: a.date, hasta: u.date };
+  }
+  /** [signo, color, palabra] según suba, baje o quede quieto. */
+  const rumbo = (v) => (v == null ? ["", "mu", "sin dato"] : v > 0 ? ["▲", "tr", "sube"] : v < 0 ? ["▼", "tv", "baja"] : ["＝", "", "casi quieto"]);
+  const porDia = (r) => (r.cm ? `${rumbo(r.cm)[2]} ${Math.abs(r.cm)} cm por día` : "casi quieto");
+  const deTexto = (t) => rumbo(t === "sube" ? 1 : t === "baja" ? -1 : t ? 0 : null);
+  const marca = (c) => c.references.find((r) => r.label === "Evacuación");
+  const sobre = (c, v) => { const e = marca(c); return !e || v == null ? "" : `<strong>${num(Math.abs(v - e.level_m))} m por ${v >= e.level_m ? "encima" : "debajo"}</strong> de la marca de evacuación <span class="nw">(${e.level_m.toLocaleString("es-AR")} m)</span>`; };
+  const abre = (k, t, mas = "") => `<button type="button" class="ab${mas}" data-hoja="${k}">${t}</button>`;
+  const cuantaLluvia = (v) => (v >= LLUVIA_MUCHA ? "mucha" : v >= LLUVIA_ALGO ? "algo" : "poca");
+
+  function vista() {
+    const c = C(), n = nodo(c.id), p = n.provenance[0], r = ritmo(c.observed), [f] = rumbo(r?.cm), modo = senal(), em = c.emergency, dr = n.drainage?.status;
+    $("senal").innerHTML = modo ? `<p>${esc(modo)}</p>${copia === "fallo" ? REINTENTAR : ""}` : ""; $("senal").hidden = !modo;
+    $("cciu").innerHTML = E.cities.map((x) => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("");
+    const rec = avisoRecord(c, n).replace(/<strong>Ya superó/, "<strong>Récord: ya superó").replace(/ Es una estimación.*?Defensa Civil\./, " Es una estimación.").replace(/ class="avisorec" style="display:block"/, "");
+    $("alto").className = `nuevo alto ${grave(n) ? "rojo" : n.status === "alerta" ? "ambar" : ""}`;
+    $("alto").innerHTML = `<div class="fila"><div><span>Altura del río</span><strong class="gran">${n.main.level_m == null ? "sin dato" : `${num(n.main.level_m)}<small> m</small>`}</strong></div>
+        <div class="fle">${r ? `<b aria-hidden="true">${f}</b><strong>${porDia(r)}</strong><small>promedio de ${r.n} días</small>` : "<small>No hay lecturas para decir cuánto cambia por día</small>"}</div></div>
+      ${sobre(c, n.main.level_m) ? `<p>${sobre(c, n.main.level_m)}</p>` : n.status === "sin_umbral" ? "<p>Esta ciudad no tiene una marca de evacuación cargada</p>" : ""}${rec ? `<p>${rec}</p>` : ""}${/reflujo/.test(dr) ? `<p>${esc(DREN[dr])}</p>` : ""}
+      <p class="cuando">${tendencia(c.observed) ? `${tendencia(c.observed).replace(/^\S+ /, "")}. ` : ""}${p ? medido(p) : "Sin lecturas."}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
+    $("peligro").innerHTML = `<p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar.</p><div class="bt"><a class="ab" href="tel:${esc(em.phone)}">Llamar al ${esc(em.phone)}</a>${abre("hacer", "Qué hacer", " lleno")}</div>`;
+    const fr = c.fall?.phrase;
+    $("frase").innerHTML = fr ? `<strong>${esc(fr.text)}</strong> <span class="mu">${esc(fr.sure)}</span> ${badge("estimacion")}${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
+    $("btcurva").innerHTML = !c.observed.length ? "" : abre("porque", "Por qué decimos esto") + (c.outlook ? abre("ina", "Qué dice el INA") : "") + abre("numeros", "Ver los números");
+    // Lo que manda cada río de arriba
+    const rios = c.upstream.map((u) => {
+      const x = nodo(u.node), igu = u.node === "iguazu" && x.main.flow_m3s != null, agua = x.type === "dam" || igu, t = igu ? x.main.flow_trend : x.trend, [a, k] = deTexto(t), d = x.main.delta_24h_m;
+      const que = !t ? "sin dato" : agua ? (t === "sube" ? "manda más agua" : t === "baja" ? "manda menos agua" : "manda lo mismo") : t === "estable" ? "está quieto" : `${t === "sube" ? "subió" : "bajó"} ${num(Math.abs(d) * 100, 0)} cm`;
+      return `<button type="button" data-mini="${u.node}"><span><strong>${["clorinda", "asuncion"].includes(u.node) ? `Río Paraguay, en ${esc(x.name)}` : esc(x.name.split(" (")[0])}</strong><small>llega ${ventana(u.lag_h)}</small></span><span><b class="${k}">${a} ${que}</b>${viejo(x) ? `<small class="vj">${esViejo(x)}</small>` : ""}</span></button>`;
+    }).join("");
+    const af = E.basin.tributaries.filter((x) => x.reaches.includes(c.id)), Q = [["más", "▲", "tr", "Más agua"], ["menos", "▼", "tv", "Menos agua"], ["igual", "＝", "", "Igual"]];
+    const van = [["parana", "Paraná"], ["paraguay", "Paraguay"]].map(([k, t]) => { const xs = af.filter((x) => x.river === k); if (!xs.length) return "";
+      const con = xs.filter((x) => x.flow_m3s != null).length;
+      return `<h4>Ríos que van al ${t} (${xs.length})</h4><ul class="van">${Q.map(([q, a, cl, w]) => { const y = xs.filter((x) => x.contribution === q); return y.length ? `<li><b class="${cl}">${a} ${w}: ${y.length}</b><span>${y.map((x) => esc(x.name.split(" (")[0])).join(" · ")}</span></li>` : ""; }).join("")}</ul><p class="nota">${con === xs.length ? "Caudal medido, contra una semana antes." : con ? `${con} con caudal medido; el resto, según la lluvia.` : "Según la lluvia: su caudal no se publica al día."}</p>`; }).join("");
+    $("agua1").innerHTML = (rios ? `<p class="mu">Comparado con el día anterior</p><div class="rios">${rios}</div>` : "") + van + (af.length ? `<div class="bt">${abre("afluentes", `Ver los ${af.length} ríos`)}${abre("viene", "Por qué viene esta agua")}${abre("represas", "Ver las represas")}</div>` : "");
+    if (!cel.matches) (new Set(af.map((x) => x.river)).size > 1 ? izq : der).append($("cmas")); // en computadora, al lado más corto
+    // Lluvia prevista
+    const LL = E.rain_matrix.filter((x) => x.next3_mm != null), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
+    const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${suya(x) ? "yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
+    const lista = (t, xs) => (xs.length ? `<div><h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
+    $("notabarras").textContent = barras(c, Infinity).length ? "Las barras verdes son fechas estimadas: abajo está cuánto puede tardar cada una." : "";
+    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p><div class="bt">${abre("lluvias", "Cuánto subiría el río")}</div>`;
+    $("mas1").innerHTML = abre("elnino", "El Niño y otras crecidas") + (E.basin.news.length ? abre("noticias", "Noticias") : "") + abre("fuentes", "De dónde sale cada dato");
+    $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
+  }
+
+  // Ventanas. Suman un paso al historial, como el panel: el botón Atrás las cierra. El texto es el mismo cuadro de la computadora, prestado: nada está dos veces.
+  const HOJAS = { hacer: ["Qué puede pasar y qué hacer"], porque: ["Por qué decimos esto", "lectura", "porque"], ina: ["Qué dice el INA"], viene: ["Por qué viene esta agua", "viene"], numeros: ["Los números de la curva", "gnumeros"], afluentes: ["Los afluentes, uno por uno", "gafl"], represas: ["Represas y caudales", "grep"],
+    lluvias: ["Lluvias que llegan", "glluvia"], elnino: ["El Niño y las crecidas pasadas", "gnino"], noticias: ["En las noticias", "gnoti"], fuentes: ["De dónde sale cada dato", "tfue"] };
+  let devolver = [], despues = null;
+  const abierta = () => $("hoja").open || $("mini").open;
+  function mostrar(d) { $("tip").hidden = true; history.pushState({ panel: 1 }, ""); document.documentElement.classList.add("con-panel"); d.showModal(); d.scrollTop = 0; }
+  function hoja(k) {
+    const c = C(), n = nodo(c.id), cu = $("hcuerpo"), [t, ...ids] = HOJAS[k];
+    $("htit").textContent = t; cu.innerHTML = ""; $("hoja").classList.toggle("ancha", !!cu && ["afluentes", "represas", "lluvias", "elnino"].includes(k));
+    if (k === "hacer") cu.innerHTML = `<div class="facil">${facil(n)}</div><p class="nota">${n.drainage?.status ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
+    else if (k === "ina") cu.innerHTML = `<p>${esc(c.outlook.text)}</p><p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}. <a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a></p>${c.ina ? `<p>Las alturas que calcula el INA, publicadas el ${dia(c.ina.issued_at)}, están en “Ver los números”.</p>` : ""}`;
+    if (k === "numeros") cu.innerHTML = `<h3>La curva completa</h3><div class="curva"><svg id="curva2" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo2" class="tip" hidden></div></div><ul class="ley" id="ley2"></ul>`;
+    for (const id of ids) { const el = $(id), hueco = document.createComment(id); el.replaceWith(hueco); cu.append(el); devolver.push(() => hueco.replaceWith(el)); }
+    if (k === "numeros") $("gnumeros").open = true;
+    mostrar($("hoja"));
+    if (k === "numeros") $("ley2").innerHTML = curva($("curva2"), $("cinfo2"), true) || "";
+  }
+  /** Ventanita del mapa: lo justo, sin tapar la pantalla. */
+  function mini(id) {
+    const n = nodo(id), c = E.cities.find((x) => x.id === id), m = n.main, r = c && ritmo(c.observed), [a, k] = r ? rumbo(r.cm) : deTexto(n.trend), p = n.provenance[0], dam = n.type === "dam";
+    const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "", que = r ? porDia(r) : !n.trend ? "" : dam ? (n.trend === "sube" ? "suelta más agua que el día anterior" : n.trend === "baja" ? "suelta menos agua que el día anterior" : "suelta lo mismo que el día anterior") : m.delta_24h_m != null ? `${cm(m.delta_24h_m)} en un día` : "";
+    $("mtit").textContent = n.name.split(" (")[0];
+    $("mcuerpo").innerHTML = `${v ? `<p class="mv"><strong>${v}</strong>${que ? `<b class="${k}">${a} ${que}</b>` : ""}</p>` : `<p>${id === "confluencia" ? "Acá se juntan el Paraná y el Paraguay." : "Sin dato."}</p>`}${c && sobre(c, m.level_m) ? `<p>${sobre(c, m.level_m)}</p>` : n.status === "record" ? `<p><strong>${ESTADO.record}</strong></p>` : ""}
+      ${p ? `<p class="nota">Medido el ${dia(p.observed_at)}${r ? ` · promedio de ${r.n} días` : ""}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>` : ""}<div class="bt">${c && id !== ciudad ? `<button type="button" class="ab lleno" data-ciudad="${id}">Ver esta ciudad</button>` : ""}<button type="button" class="ab" data-ver="${id}">Ver detalle</button></div>`;
+    mostrar($("mini"));
+  }
+  /** Cierra la ventana y, si hace falta, sigue con otra cosa cuando el historial ya volvió atrás. */
+  const cerrarVentana = (luego = null) => { despues = luego; ($("hoja").open ? $("hoja") : $("mini")).close(); };
+  for (const id of ["hoja", "mini"]) {
+    $(id).addEventListener("close", () => {
+      devolver.forEach((f) => f()); devolver = []; document.documentElement.classList.remove("con-panel");
+      if (id === "hoja") $("hcuerpo").innerHTML = "";
+      pintar(); // por si llegaron datos nuevos o se giró el teléfono con la ventana abierta
+      if (volverA) /** @type {any} */ (document.querySelector(volverA))?.focus({ preventScroll: true });
+      if (history.state?.panel) history.back(); else { despues?.(); despues = null; }
+    });
+    $(id).addEventListener("click", (e) => { const t = /** @type {any} */ (e.target), d = t.closest("[data-ciudad],[data-ver]")?.dataset;
+      if (t === $(id) || t.closest(".xx")) cerrarVentana();
+      else if (d?.ciudad) cerrarVentana(() => { history.replaceState(null, "", `#${d.ciudad}`); elegir(d.ciudad); setTimeout(() => { $("cciu").focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "instant" }); }, 60); }); // después de que el navegador vuelve a su lugar
+      else if (d?.ver) cerrarVentana(() => abrir(d.ver, "ruta")); });
+  }
+  let volverA = "";
+  document.querySelector("main").addEventListener("click", (e) => { const d = /** @type {any} */ (e.target).closest("[data-hoja],[data-mini]")?.dataset;
+    if (d?.hoja) { volverA = `[data-hoja="${d.hoja}"]`; hoja(d.hoja); } else if (d?.mini) { volverA = `[data-mini="${d.mini}"]`; mini(d.mini); } });
+  $("cciu").addEventListener("change", (e) => { const id = /** @type {any} */ (e.target).value; history.replaceState(null, "", `#${id}`); elegir(id); });
+  /** En el teléfono cada fila de una tabla ancha se lee como una ficha: el nombre de la columna va al lado del dato. */
+  const fichas = () => document.querySelectorAll("#afl,#lluvia,#trep,#comp").forEach((t) => { const h = [...t.querySelectorAll("thead th")].map((x) => x.textContent); t.querySelectorAll("tbody tr").forEach((f) => [...f.querySelectorAll("td")].forEach((x, i) => { x.dataset.t = i ? h[i] : ""; })); });
 
   // ------------------------------------------------------------ detalle
   const TABS = [["facil", "Resumen de situación"], ["tecnico", "Técnico"], ["fuentes", "Fuentes"]];
@@ -432,11 +568,14 @@
     return true;
   }
   const cerrar = () => { if (ocultar() && history.state?.panel) history.back(); };
-  addEventListener("popstate", ocultar);
+  addEventListener("popstate", () => {
+    if (abierta()) cerrarVentana(); // Atrás del teléfono
+    else { const f = despues; despues = null; ocultar(); f?.(); }
+  });
 
   const M = $("mapa"), de = (e) => e.target.closest?.(".nodo")?.getAttribute("data-id");
-  M.addEventListener("click", (e) => { const id = de(e); if (id) abrir(id, "mapa"); });
-  M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(id, "mapa"); } });
+  M.addEventListener("click", (e) => { const id = de(e); if (!id) return; volverA = `#mapa [data-id="${id}"]`; mini(id); });
+  M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); volverA = `#mapa [data-id="${id}"]`; mini(id); } });
   M.addEventListener("pointermove", (e) => {
     const n = e.pointerType !== "touch" && E?.nodes.find((x) => x.id === de(e)), t = $("tip");
     t.hidden = !n; if (!n) return;
@@ -446,29 +585,22 @@
     t.style.left = `${Math.min(e.clientX + 14, innerWidth - 260)}px`; t.style.top = `${Math.min(e.clientY + 14, innerHeight - 90)}px`;
   });
   M.addEventListener("pointerleave", () => { $("tip").hidden = true; });
-  for (const x of ["viene", "hoy"]) $(x).addEventListener("click", (e) => { const id = e.target.closest("[data-ver]")?.dataset.ver; if (id) abrir(id, x); });
+  for (const x of ["viene", "hoy"]) $(x).addEventListener("click", (e) => { if (abierta()) return; const id = e.target.closest("[data-ver]")?.dataset.ver; if (id) abrir(id, x); });
   function elegir(id, foco) {
     if (!E?.cities.some((c) => c.id === id)) return;
     ciudad = id; try { localStorage.setItem("ciudad", id); } catch {}
     pintar(); if (foco) $(`c-${id}`)?.focus({ preventScroll: true });
   }
   $("ciudades").addEventListener("click", (e) => { const id = e.target.dataset.ciudad; if (id) { history.replaceState(null, "", `#${id}`); elegir(id, true); } });
-  // El menú lleva a la sección sin borrar la ciudad de la dirección
-  document.querySelector("nav").addEventListener("click", (e) => {
-    const s = $(/** @type {any} */ (e.target).hash?.slice(1));
-    if (!s || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault(); history.replaceState(history.state, "", `#${ciudad}`);
-    s.tabIndex = -1; s.focus({ preventScroll: true }); s.scrollIntoView();
-  });
   // En celular, "Hoy" y "Qué pasará" van primero (README, sección 5). Se mueven de verdad, no con CSS,
   // para que el lector de pantalla y el teclado sigan el mismo orden que se ve.
-  const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)"), [izq, der] = document.querySelectorAll("main>.col");
+  const [izq, der] = document.querySelectorAll("main>.col");
   const ordenar = () => {
-    const enlace = (h) => /** @type {any} */ (document.querySelector(`nav a[href="#${h}"]`));
-    if (cel.matches) { izq.prepend($("ahora"), $("pronostico")); enlace("ruta").before(enlace("pronostico")); }
-    else { der.prepend($("ahora")); $("elnino").before($("pronostico")); enlace("ruta").after(enlace("pronostico")); }
+    document.body.classList.toggle("movil", cel.matches);
+    if (cel.matches) { izq.prepend($("ahora"), $("pronostico"), $("cviene"), $("clluvias")); izq.parentElement.append($("cmas")); }
+    else { izq.prepend($("ahora"), $("ruta"), $("cmas")); der.prepend($("pronostico"), $("cviene")); der.after($("clluvias")); }
   };
-  cel.onchange = ordenar; ordenar();
+  cel.onchange = () => { ordenar(); if (E && !abierta()) pintar(); }; ordenar(); // al girar el teléfono no se recarga: sigue la misma ciudad y la ventana abierta
   // Las tablas anchas avisan que siguen al costado, solo cuando no entran
   const avisar = new ResizeObserver((es) => es.forEach(({ target: t }) => { const c = t.closest(".scroll"); c.previousElementSibling.hidden = c.scrollWidth <= c.clientWidth + 1; }));
   document.querySelectorAll(".scroll").forEach((c) => { avisar.observe(c); avisar.observe(c.firstElementChild); });
@@ -495,11 +627,11 @@
   pintarPausa();
   requestAnimationFrame(cuadro);
 
-  function pintar() { cabecera(); mapa(); lluvias(); curva(); afluentes(); represas(); if (sel) detalle(); }
+  function pintar() { cabecera(); mapa(); lluvias(); curva(); afluentes(); represas(); fichas(); if (!abierta()) vista(); if (sel) detalle(); }
   let primera = true;
   function recibir(j) {
     const cambio = j.generated_at !== E?.generated_at;
-    E = j; document.body.classList.remove("sin-datos");
+    E = j; document.body.classList.remove("sin-datos"); document.body.classList.add("listo");
     if (primera) { primera = false; let g = location.hash.slice(1); try { if (!E.cities.some((c) => c.id === g)) g = localStorage.getItem("ciudad") || ""; } catch {} if (E.cities.some((c) => c.id === g)) ciudad = g; }
     const foco = document.activeElement?.id;
     pintar(); if (cambio) prepararAgua();
@@ -518,11 +650,11 @@
     clearTimeout(fin); pidiendo = false;
     if (j) { try { localStorage.setItem("estado14", JSON.stringify(j)); } catch {} copia = ""; return recibir(j); }
     copia = "fallo";
-    if (E) return cabecera();
+    if (E) { cabecera(); if (!abierta()) vista(); return; }
     document.body.classList.add("sin-datos");
     $("chips").innerHTML = `<div class="avisorec"><strong>No pudimos cargar los datos. Revisá la señal.</strong><br>Si hay peligro, llamá a emergencias. ${$("tel").innerHTML}</div>${REINTENTAR}`;
   }
-  $("chips").addEventListener("click", (e) => { if (e.target.id === "reintentar") { e.target.textContent = "Buscando…"; cargar(); } });
+  for (const x of ["chips", "senal"]) $(x).addEventListener("click", (e) => { if (e.target.id === "reintentar") { e.target.textContent = "Buscando…"; cargar(); } });
   addEventListener("online", cargar);
   // Mientras llega lo nuevo se muestra enseguida la última copia guardada en el teléfono, con su fecha
   try { const j = JSON.parse(localStorage.getItem("estado14") || "null"); if (j) { copia = "buscando"; recibir(j); } } catch { E = null; copia = ""; }
