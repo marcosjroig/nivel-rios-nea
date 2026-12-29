@@ -176,7 +176,7 @@ La separación más grande es la de Corrientes, bajar de la marca: dijo 51 y pas
 - En Clorinda, bajar de la marca, la mejora es de 18 %. En Formosa la cuenta anterior no se podía calcular (pedía 5 temporadas): la comparación que vale ahí es contra la frecuencia histórica.
 - Con el Paraguay alto, bajar un metro mejora 6 a 8 %, y bajar de la marca en Paso de la Patria empeora 1 %.
 - Casi todo lo que se gana contra la frecuencia histórica es hasta el día 30 o 45. A 90 y 120 días, en el Paraná, da casi lo mismo.
-- Con el río a más de un metro por debajo de la marca, bajar un metro empata con la cuenta anterior (entre 2 % peor y 3 % mejor).
+- Con el río a más de un metro por debajo de la marca, bajar un metro empata con la cuenta anterior (entre 4 % peor y 2 % mejor).
 
 **Las fechas,** donde se conocen los 120 días siguientes. Entre paréntesis, las temporadas:
 
