@@ -160,8 +160,9 @@ def test_clorinda_con_el_rio_alto_usa_lo_que_aprendio_de_dias_altos():
     assert a["only_high"] and a == b and not k["only_high"]  # Asunción copia los cambios de Clorinda
     bajar = estado(lambda i: [p.__setitem__(1, p[1] - 6) for p in i["series"]["h_clorinda"]["points"]])
     assert not ciudad(bajar, "clorinda")["fall"]["certainty"]["learned"]["only_high"]
-    sin = ciudad(estado(lambda i: i["series"].pop("h_corrientes")), "clorinda")
-    assert sin["fall"]["certainty"]["learned"]["fallback"] and "menos precisa" in sin["own"]["notice"]
+    sin = {k: v for k, v in INS["series"].items() if k != "h_corrientes"}  # si falta un vecino, manda el respaldo
+    x = Cuenca(copy.deepcopy(INS), sin, HOY).sendas("clorinda")
+    assert x["model"] == "respaldo" and "menos precisa" in x["notice"]
 
 
 def test_se_explica_como_aprende_la_cuenta():

@@ -64,6 +64,8 @@ Corrientes, en los mismos días desde 2000, en cm:
 | Itatí, sobre 6,5 m | 19,0 → 10,6 | 42,8 → 27,5 | 80,4 → 62,0 | 95,3 → 80,9 |
 | Clorinda, sobre 6 m | 8,5 → 4,2 | 19,5 → 10,2 | 36,9 → 22,5 | 67,2 → 53,0 |
 
+En Clorinda la comparación es de antes de sumar la cuenta de río alto, que baja un poco más el error (ver "La parte que aprende sola").
+
 En Formosa, a 7 días: 7,1 → 5,3. A 45 días la cuenta nueva es **peor** en Corrientes (61,6 → 66,6). Es otra razón para no mostrar una altura después del día 30.
 
 Error de la cuenta de hoy en todos los días sobre la marca de evacuación, desde 1981 (Formosa desde 2006, y con los días a menos de un metro de la marca):
@@ -71,19 +73,19 @@ Error de la cuenta de hoy en todos los días sobre la marca de evacuación, desd
 | Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
 |---|---|---|---|---|---|
 | 1 | 3 | 3 | 4 | 2 | 2 |
-| 3 | 7 | 9 | 11 | 5 | 4 |
-| 7 | 18 | 20 | 30 | 12 | 9 |
-| 10 | 28 | 34 | 49 | 19 | 15 |
-| 14 | 45 | 48 | 66 | 28 | 17 |
-| 16 | 49 | 49 | 72 | 33 | 21 |
-| 30 | 76 | 76 | 78 | 53 | 63 |
+| 3 | 7 | 9 | 11 | 4 | 4 |
+| 7 | 18 | 20 | 30 | 11 | 9 |
+| 10 | 28 | 34 | 49 | 17 | 15 |
+| 14 | 45 | 48 | 66 | 26 | 17 |
+| 16 | 49 | 49 | 72 | 31 | 21 |
+| 30 | 76 | 76 | 78 | 50 | 63 |
 | Días probados | 523 | 539 | 354 | 1.912 | 539 |
 | Temporadas | 12 | 15 | 13 | 23 | 8 |
 
-**Corrección.** Una versión anterior de este documento daba 55 cm como error de Clorinda a 7 días en esta crecida. Ese número era sin el tope de 3 desvíos, pero el programa lo aplicaba también a lo que ya había subido el río: lo publicado erraba más. El tope quedó solo para la lluvia. En Clorinda, en esta crecida, aplicarlo también al río lleva el error a 7 días de 52 a 62 cm.
+**Corrección.** Una versión anterior de este documento daba 55 cm como error de Clorinda a 7 días en esta crecida. Ese número era sin el tope de 3 desvíos, pero el programa lo aplicaba también a lo que ya había subido el río: lo publicado erraba más. El tope quedó solo para la lluvia. En Clorinda, en esta crecida, aplicarlo también al río lleva el error a 7 días de 47 a 65 cm.
 
 ### Por qué queda corta en esta crecida
-A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 45 cm a 7 días y 138 a 14. El Paraguay sube como nunca se midió desde 1981. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
+A 7 días, en esta crecida, erró 25 cm en Corrientes y 47 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 38 cm a 7 días y 123 a 14. El Paraguay sube como nunca se midió desde 1981. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
 
 ## Cuánto acierta
 `scripts/medir_certeza.py` escribe `data/certeza.json`. Tarda cerca de un minuto.
@@ -101,8 +103,8 @@ A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es so
 | Itatí | Todos | 81 % | 78 % | 79 % | 80 % |
 | Itatí | Con el Paraguay alto | 82 % | 82 % | 80 % | 66 % |
 | Itatí | Esta crecida | 69 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 84 % | 82 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 46 % | 21 % | 0 % | sin medir |
+| Clorinda | Todos | 84 % | 83 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 37 % | 23 % | 0 % | sin medir |
 | Formosa | Todos | 88 % | 76 % | 74 % | 80 % |
 | Formosa | Esta crecida | 63 % | 33 % | sin medir | sin medir |
 
@@ -119,8 +121,8 @@ Sale de los errores del nivel más bajo alcanzado hasta cada día. "Dijo" y "pas
 | Paso de la Patria | Baja de la marca | dijo 20, pasó 16 | dijo 50, pasó 55 | dijo 87, pasó 89 | 619 | 16 |
 | Itatí | Baja un metro | dijo 20, pasó 26 | dijo 50, pasó 55 | dijo 85, pasó 91 | 863 | 21 |
 | Itatí | Baja de la marca | dijo 21, pasó 24 | dijo 49, pasó 55 | dijo 87, pasó 91 | 441 | 14 |
-| Clorinda | Baja un metro | dijo 20, pasó 29 | dijo 48, pasó 55 | dijo 75, pasó 85 | 3710 | 34 |
-| Clorinda | Baja de la marca | dijo 21, pasó 23 | dijo 51, pasó 52 | dijo 78, pasó 76 | 2151 | 25 |
+| Clorinda | Baja un metro | dijo 19, pasó 29 | dijo 48, pasó 56 | dijo 76, pasó 85 | 3710 | 34 |
+| Clorinda | Baja de la marca | dijo 22, pasó 29 | dijo 50, pasó 51 | dijo 80, pasó 81 | 2151 | 25 |
 
 En las cuatro ciudades se separan 15 puntos o menos. Con chances bajas suele quedarse corta: pasa un poco más seguido que lo que dice. En los cuatro El Niño fuertes, en Corrientes, bajar un metro: dijo 32 y pasó 31; bajar de la marca: dijo 53 y pasó 51. En esta crecida: 38 y 38; 65 y 71. En Formosa hay 1 o 2 temporadas por grupo: no se muestra.
 
@@ -139,9 +141,91 @@ O sea: más angosto y acierta más. Con el río sobre 7 m, la mitad del ancho qu
 
 En la réplica de la cuenta anterior, los días 1 a 7 usan solo la parte de lluvia, no la mezcla con caudales.
 
+## La parte que aprende sola
+Es lo que en inglés se llama *machine learning*. Acá es sencillo: la computadora mira miles de días pasados, compara lo que se sabía ese día con lo que hizo el río después, y ajusta cuánto pesa cada dato. No opina ni entiende el río: repite lo que vio.
+
+**Qué miró.** Corrientes: 6.241 días de 44 temporadas desde 1981. Paso de la Patria 5.813, Itatí 4.007, Clorinda 10.225 (5.124 con el río alto), Formosa 1.854 desde 2006.
+
+**De dónde sale cada dato**
+
+| Dato | Fuente | Atraso |
+|---|---|---|
+| Altura de los ríos | INA, una por día desde 1981 | 1 día |
+| Lluvia que cayó | NASA POWER, por satélite, desde 1981 | unos días; se completa con Open-Meteo |
+| Lluvia prevista | Open-Meteo, hasta 16 días | del día |
+| El Niño | NOAA, índice ONI | unos 50 días, y la prueba lo respeta |
+
+### Cómo se probó cada cuenta
+`scripts/aprendizaje_banco.py`. Todas pasan por la misma prueba:
+- Se saca la temporada que se examina **y las dos vecinas**.
+- Lo que cada cuenta tenga para elegir se elige sin ver esa temporada.
+- No se conoce la lluvia que venía. Se repite con la lluvia que **se preveía** ese día.
+- Cada temporada pesa igual. "Ruido" es que, al cambiar al azar qué temporadas entran, la mejora no aparece en 9 de cada 10 sorteos.
+
+**Corrientes, sobre 6 m** (1255 días, 27 temporadas). Error en cm. Entre paréntesis, si la diferencia es mayor que el ruido:
+
+| Cuenta | 7 días | 16 días | 30 días | Esta crecida, a 7 y 16 días |
+|---|---|---|---|---|
+| Suponer que el río no se mueve | 53,8 | 101,3 | 142,9 | 60 y 118 |
+| **La cuenta común** | 16,8 | 44,5 | 64,3 | 25 y 86 |
+| La misma, eligiendo cuánto frenar | 16,6 | 44,4 | 64,5 | 25 y 85 |
+| Descarta datos que no aportan (elastic net) | 16,5 | 43,1 (mejor) | 63,5 | 26 y 92 |
+| **Aprende solo de días altos** | 17,1 | 44,5 | 64,3 | 28 y 86 |
+| Árboles de decisión (boosting) | 18,0 | 45,6 | 72,2 (peor) | 32 y 112 |
+| La común más árboles sobre su error | 16,5 | 44,5 | 65,9 | 26 y 99 |
+| Días parecidos (proceso gaussiano) | 15,6 (mejor) | 46,3 | 69,0 | 27 y 103 |
+| Red neuronal chica | 17,4 | 45,5 | 64,3 | 26 y 104 |
+
+**Clorinda, sobre 5 m** (3686 días, 33 temporadas). Error en cm. Entre paréntesis, si la diferencia es mayor que el ruido:
+
+| Cuenta | 7 días | 16 días | 30 días | Esta crecida, a 7 y 16 días |
+|---|---|---|---|---|
+| Suponer que el río no se mueve | 23,5 | 54,8 | 97,8 | 135 y 316 |
+| **La cuenta común** | 12,6 | 33,0 | 64,1 | 52 y 200 |
+| La misma, eligiendo cuánto frenar | 12,6 | 32,8 | 63,8 | 52 y 201 |
+| Descarta datos que no aportan (elastic net) | 12,5 | 32,5 | 63,6 | 56 y 204 |
+| **Aprende solo de días altos** | 12,3 (mejor) | 30,9 (mejor) | 60,8 (mejor) | 47 y 181 |
+| Árboles de decisión (boosting) | 12,2 | 31,7 | 63,6 | 69 y 231 |
+| La común más árboles sobre su error | 12,0 (mejor) | 31,2 (mejor) | 61,7 | 58 y 222 |
+| Días parecidos (proceso gaussiano) | 12,2 | 31,2 | 62,2 | 56 y 199 |
+| Red neuronal chica | 12,7 | 33,0 | 65,0 | 64 y 215 |
+
+En Corrientes, "solo días altos" da casi igual que la común porque la prueba, al poder elegir, casi siempre siguió con todos los días. Obligándola a usar solo los altos, erra más.
+
+### Qué quedó y qué no
+- **Quedó** la cuenta de río alto **en Clorinda**, y en Asunción, que la copia. Hasta 3 días da lo mismo; desde 7 gana. En 1982/83, 1997/98 y 2015/16 queda pareja. En esta crecida, a 7 días, de 52 a 47 cm; a 16, de 200 a 181: sigue quedando muy corta.
+- Es una mejora chica: 2 % a 7 días y 6 % a 16. Con la lluvia que se preveía (9 temporadas) mejora parecido, de 18,3 a 17,8 cm a 10 días, pero ahí no se distingue del ruido.
+- El porcentaje de Clorinda en esta crecida, del día 1 al 7, bajó de 46 a 37 % aunque erra menos: el margen quedó más angosto y la realidad cayó afuera más veces. Se muestra igual.
+- Se eligió entre ocho cuentas mirando estos mismos años: la mejora real puede ser algo menor que la medida. Hay que volver a medirla cuando termine esta crecida.
+- **No quedó** la de río alto en Corrientes, Paso de la Patria, Itatí ni Formosa: a 30 días erra entre 5 y 12 cm más.
+- **No quedaron** los árboles, los vecinos parecidos, la red ni las mezclas. En Corrientes algunas ganan 1 o 2 cm a 7 o 10 días y después pierden, sobre todo con el río sobre 7 m: a 16 días los días parecidos erran 59 cm y la común 49. En 1982/83, a 30 días, los árboles erraron 112 cm y los días parecidos 164; la común, 102. No saben estirar lo aprendido a un río más alto que el que vieron. En Clorinda la mezcla con árboles también gana un poco, pero en esta crecida erra más (58 contra 47 cm a 7 días).
+- **Por qué no alcanza con un motor más grande:** hay miles de días, pero solo 12 temporadas sobre 7 m en Corrientes. Lo que más falta es saber la lluvia que viene: con ella el error a 30 días bajaría de 66 a 44 cm.
+
+### Datos que se buscaron para mejorarla
+| Fuente | Qué es | Resultado |
+|---|---|---|
+| NOAA GEFS, pronósticos guardados | La lluvia que se preveía cada día, 2000 a 2019 y desde 2023. Público | **Sirve para probar.** Muestra que usar la lluvia prevista baja el error (sección siguiente) |
+| ONS, caudales de ríos | Iguazú, Tibagi, Chopim, Ivaí, Piquirí y otros, por día. Datos abiertos, 1 o 2 días de atraso | No baja el error: igual o hasta 2,6 cm peor a 21 y 30 días |
+| ERA5 | Lluvia de un modelo europeo, a 1 grado, hasta enero de 2023 | No baja el error; en Clorinda empeora |
+| Pluviómetros de NOAA (GHCN-Daily) | 38 útiles cerca de los afluentes. Dominio público | Casi todos se cortan en agosto de 2025: solo sirven para controlar |
+| Pluviómetros de NOAA (GSOD) | Resumen diario mundial | Sin datos de 2026 en la copia pública |
+| CMORPH y PERSIANN | Lluvia por satélite | Salen con meses de atraso: no sirven para el día |
+| INA, más estaciones | Confluencia, Andresito, Isla del Cerrito | Empiezan en 2006: muy pocas crecidas |
+
+**Lo que haría falta,** por orden: alturas del Paraguay río arriba de Pilcomayo (Concepción, Porto Murtinho, Ladário), pluviómetros al día en Paraguay, y caudal de sus afluentes.
+
+### Problemas encontrados en los datos
+- Corrientes tiene 37 días sin lectura desde 1981 (26 en enero de 2010); Clorinda, 319; Formosa, 99 desde 2006. Los huecos largos no se completan.
+- Había saltos de 1 m de un solo día en Clorinda (2002, 2006, 2008) y Formosa (2008, 2009, 2012): errores de carga, ya borrados.
+- La lluvia de la NASA en Paraguay, comparada con ERA5, sube desde 2001 por cambios de satélite. No se corrigió: ninguna de las dos es la verdad.
+- Los 236 mm del 19/12/2026 en el centro de Paraguay parecen exagerados: cuatro pronósticos de la NOAA daban entre 38 y 85. Llovió fuerte, pero no hay un pluviómetro publicado para saber cuánto.
+
+### Cuándo rehacerla
+Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar_historia.py`, `bajar_alturas.py`, `calibrar_lluvia.py`, `medir_certeza.py`, y las pruebas. No lo hace el programa solo: un dato malo podría torcer la cuenta sin que nadie lo vea.
+
 ## La lluvia prevista
 - La de Open-Meteo llega al día 16 en los 14 afluentes.
-- **Ayuda.** Con pronósticos guardados de 2000 a 2019 (GEFS, el modelo de la NOAA; 519 días altos y 10 temporadas en Corrientes), usarla baja el error de 15,7 a 14,3 cm a 7 días, de 30,8 a 25,7 a 10 y de 44,0 a 33,0 a 14. En Clorinda, de 13,4 a 12,2 a 7 días y de 20,1 a 18,3 a 10. Con Corrientes sobre 7 m no mejora.
+- **Ayuda.** Con pronósticos guardados de 2000 a 2019 (`scripts/aprendizaje_prevista.py`; GEFS, el modelo de la NOAA; 519 días altos y 10 temporadas en Corrientes), usarla baja el error de 15,7 a 14,3 cm a 7 días, de 30,8 a 25,7 a 10 y de 44,0 a 33,0 a 14. En Clorinda, de 13,4 a 12,2 a 7 días y de 20,1 a 18,3 a 10. Con Corrientes sobre 7 m no mejora.
 - **Hasta dónde acierta.** La correlación con lo que llovió es de 0,55 a 0,8 en la primera semana, de 0,1 a 0,45 entre los días 8 y 11, y casi nula desde el 12.
 - Acercarla a lo típico a medida que pasan los días no bajó el error. Se deja como viene.
 - **Dato dudoso.** El 19/12/2026, en el centro de Paraguay, la NASA marca 236 mm y Open-Meteo 29. Cambiar uno por otro mueve Corrientes 2 cm o menos, Clorinda 4 o menos y Formosa 8 a 30 días. Se deja el de siempre y se avisa.

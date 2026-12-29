@@ -157,7 +157,9 @@ def aprende(c):
     miro = (f"La computadora miró {exacto(a['days'])} días de {a['seasons']} temporadas desde {a['from']}, con el río en {CIUDADES[ref]} a menos de {num(mod['aprende_rio_alto_m'] if a['only_high'] else REGLAS['probado_desde_m_bajo_evacuacion']).rstrip('0').rstrip(',')} m de la marca de evacuación, o más alto. "
             "De ahí aprendió qué hizo el río en los días siguientes. ")
     solo = "Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. " if a["only_high"] else ""
-    probo = (f"Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por {z['error_cm']['7']} cm en promedio. "
+    x = ((z["this_flood"] or {}).get("tests") or {}).get("7")
+    ahora = f"; en esta crecida, por {x['error']} cm" if x and x["error"] > z["error_cm"]["7"] else ""
+    probo = (f"Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por {z['error_cm']['7']} cm en promedio{ahora}. "
              "No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.")
     return {"text": miro + solo + probo,
             "steps": [f"Mira cuánto cambió el río en {CIUDADES[ref]} en los últimos 14 días" + (f", y también {'en ' + lista(otros)}." if not a["fallback"] else ". Hoy no usa los puertos vecinos, porque falta alguna lectura."),

@@ -8,7 +8,7 @@ Reglas, las mismas para todas:
   4. Cada temporada pesa igual. La diferencia se vuelve a sortear por temporadas para saber si es real o casualidad.
 La crecida de nov-dic de 2026 va aparte y no entra en ningún ajuste.
 
-Uso: aprendizaje_banco.py [--prevista] [cuenta,cuenta...]   Necesita numpy, pandas, scikit-learn y lightgbm.
+Uso: aprendizaje_banco.py [--prevista] [--plazos=7,16,30] [cuenta,cuenta...]   Necesita numpy, pandas, scikit-learn y lightgbm.
 Agrega sus resultados a data/aprendizaje_banco.json. Entre 1 y 20 minutos por cuenta.
 """
 import json
@@ -95,7 +95,7 @@ def red(o, X, y, w, t, h, li):
     """Red neuronal chica: promedio de tres."""
     from sklearn.neural_network import MLPRegressor
     e, s, q = escala(X), y.std(), np.r_[np.arange(0, len(y), 3), np.flatnonzero(w > 1)[::2]]
-    ms = [MLPRegressor(hidden_layer_sizes=(8,), alpha=o, max_iter=40, random_state=i, learning_rate_init=.003).fit(e(X[q]), y[q] / s) for i in range(3)]
+    ms = [MLPRegressor(hidden_layer_sizes=(8,), alpha=o, max_iter=30, random_state=i, learning_rate_init=.003).fit(e(X[q]), y[q] / s) for i in range(3)]
     return lambda V: np.mean([m.predict(e(V)) for m in ms], axis=0) * s
 
 
@@ -161,10 +161,11 @@ def comparar(s, base):
 def main():
     con = "--prevista" in sys.argv
     pedidas = [x for a in sys.argv[1:] if a[0] != "-" for x in a.split(",")] or list(CUENTAS)
+    plazos = next(([int(k) for k in a[9:].split(",")] for a in sys.argv if a.startswith("--plazos=")), PLAZOS)
     futura, archivo = prevista() if con else C.tipica, C.D / "aprendizaje_banco.json"
     todo = json.loads(archivo.read_text("utf-8")) if archivo.exists() else {"nota": "Generado por scripts/aprendizaje_banco.py. Error medio en cm; cada temporada pesa igual. dif: contra la cuenta actual, y entre qué valores está con 90 % de seguridad"}
     sal = todo.setdefault("con_lluvia_prevista" if con else "sin_saber_la_lluvia", {})
-    lista = [(c, k, n) for c in ("corrientes", "clorinda") for n in dict.fromkeys(["actual", *pedidas]) for k in PLAZOS]
+    lista = [(c, k, n) for c in ("corrientes", "clorinda") for n in dict.fromkeys(["actual", *pedidas]) for k in plazos]
     R = dict(zip(lista, Parallel(3, batch_size=1)(delayed(probar)(c, k, n, futura) for c, k, n in lista)))
     for (c, k, n), P in list(R.items()):
         if n == "actual":
@@ -176,10 +177,10 @@ def main():
             x[zona] = {"cm": round(float(s.mean()), 1), "temporadas": len(s), "dias": dias, "dif": comparar(s, base), "nov_dic_2026": hoy, **{a: round(float(s[b])) for a, b in FUERTES.items() if b in s}}
             if zona == "alto" and n != "actual":
                 x["gana_en"] = round(100 * float((s < base).mean()))
-    archivo.write_text(json.dumps(todo, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    archivo.write_text(json.dumps(todo, ensure_ascii=False) + "\n", "utf-8")
     for c in sal:
         for n in dict.fromkeys(["queda_igual", "actual", *pedidas]):
-            print(c, n, *(f"| {k}d {v['alto']['cm']} {v['alto']['dif']} sobre {v['sobre_evacuacion']['cm']} 2026 {v['alto']['nov_dic_2026']}" for k, v in sal[c][n].items()), flush=True)
+            print(c, n, *(f"| {k}d {v['alto']['cm']} {v['alto']['dif']} sobre {v['sobre_evacuacion']['cm']} 2026 {v['alto']['nov_dic_2026']}" for k, v in sal[c].get(n, {}).items()), flush=True)
 
 
 if __name__ == "__main__":

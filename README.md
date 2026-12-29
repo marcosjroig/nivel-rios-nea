@@ -107,6 +107,10 @@ Son ventanas orientativas, no horas exactas.
 - **Una por ciudad:** Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa.
 - **Qué mira:** cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia de los afluentes (caída y por caer), la época del año y El Niño.
 - **De qué aprende:** de lo que pasó en los días de río alto desde 1981 (Formosa, desde 2006).
+- **Cómo aprende:** la computadora mira qué pasó después de cada uno de esos días y ajusta cuánto pesa cada dato. Después se prueba en temporadas que no vio.
+- **Clorinda con el río alto** (a menos de 1,5 m de la marca, o más alto): usa solo lo aprendido en días así, 5.124 días de 38 temporadas. En la prueba erró menos: 33 → 31 cm a 16 días. En las demás ciudades esa idea erró más y no se usa.
+- **Cuentas más complicadas:** se probaron árboles, vecinos parecidos y una red chica. Ninguna ganó en forma pareja, así que no están. Los números están en [docs/METODO.md](docs/METODO.md#la-parte-que-aprende-sola).
+- **Cuándo se rehace:** una vez por año, después de la crecida. No se reentrena sola.
 - **Si un puerto vecino no contesta,** entra una cuenta de respaldo con su propio error medido.
 - **Lluvia más rara que `tope_dato_raro`:** cuenta como ese tope. A lo que ya subió el río no se le pone tope.
 
@@ -228,6 +232,8 @@ pip install numpy pandas
 python scripts/calibrar_lluvia.py   # ajusta las cuentas; escribe data/modelo_lluvia.json
 python scripts/medir_certeza.py     # mide errores, porcentajes y chances; escribe data/certeza.json
 python scripts/comparar_cuentas.py  # compara la cuenta con sus variantes; no escribe nada
+pip install scikit-learn lightgbm
+python scripts/aprendizaje_banco.py # compara cuentas más complicadas; escribe data/aprendizaje_banco.json
 ```
 
 ### En línea, gratis
@@ -256,6 +262,8 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
 | `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
 | `data/certeza.json` | Cuánto erró y cuánto acertó la cuenta, con días y temporadas |
+| `data/aprendizaje_banco.json` | Cuánto erró cada cuenta que se probó, con días y temporadas |
+| `data/aprendizaje_prevista.json` | La lluvia que se preveía en 606 días de río alto (NOAA GEFS), solo para probar |
 | `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
 | `data/noticias.json` | Alturas de prensa cargadas a mano |
@@ -271,6 +279,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
 | `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
+| `scripts/aprendizaje_banco.py`, `aprendizaje_prevista.py` | Prueban otras cuentas y bajan pronósticos viejos de lluvia |
 | `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
 | **Página y pruebas** | |
 | `web/` | HTML, SVG, canvas y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |
@@ -284,16 +293,16 @@ Error medio en cm con el río sobre la marca de evacuación, probado en otros a�
 | Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
 |---|---|---|---|---|---|
 | 1 | 3 | 3 | 4 | 2 | 2 |
-| 3 | 7 | 9 | 11 | 5 | 4 |
-| 7 | 18 | 20 | 30 | 12 | 9 |
-| 10 | 28 | 34 | 49 | 19 | 15 |
-| 14 | 45 | 48 | 66 | 28 | 17 |
-| 16 | 49 | 49 | 72 | 33 | 21 |
-| 30 | 76 | 76 | 78 | 53 | 63 |
+| 3 | 7 | 9 | 11 | 4 | 4 |
+| 7 | 18 | 20 | 30 | 11 | 9 |
+| 10 | 28 | 34 | 49 | 17 | 15 |
+| 14 | 45 | 48 | 66 | 26 | 17 |
+| 16 | 49 | 49 | 72 | 31 | 21 |
+| 30 | 76 | 76 | 78 | 50 | 63 |
 | Días probados | 523 | 539 | 354 | 1.912 | 539 |
 | Temporadas | 12 | 15 | 13 | 23 | 8 |
 
-En esta crecida, a 7 días, erró más: 25 cm en Corrientes, 27 en Formosa y 52 en Clorinda. El Paraguay subió más de lo que daba la cuenta.
+En esta crecida, a 7 días, erró más: 25 cm en Corrientes, 27 en Formosa y 47 en Clorinda. El Paraguay subió más de lo que daba la cuenta.
 
 ### Cuánto acierta
 En qué parte de los casos la realidad cayó dentro del margen. El número que se ve en la página es el más bajo que corresponde.
@@ -309,8 +318,8 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 | Itatí | Todos | 81 % | 78 % | 79 % | 80 % |
 | Itatí | Con el Paraguay alto | 82 % | 82 % | 80 % | 66 % |
 | Itatí | Esta crecida | 69 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 84 % | 82 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 46 % | 21 % | 0 % | sin medir |
+| Clorinda | Todos | 84 % | 83 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 37 % | 23 % | 0 % | sin medir |
 | Formosa | Todos | 88 % | 76 % | 74 % | 80 % |
 | Formosa | Esta crecida | 63 % | 33 % | sin medir | sin medir |
 
@@ -334,7 +343,8 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 **Datos**
 - Lectura automática de Asunción.
 - Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
-- Lluvia oficial de pluviómetros (SMN, INA, DMH) para controlar la de satélite.
+- Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de satélite. Los de la NOAA casi se cortan en agosto de 2025.
+- **Alturas del Paraguay más arriba:** Concepción (DMH) y Porto Murtinho o Ladário (ANA). Es lo que más falta para Clorinda, Formosa y Asunción: hoy no hay ninguna escala río arriba de Pilcomayo.
 - Turbinado y vertido de Yacyretá por separado.
 - Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.
 - Noticias: GDELT rechaza consultas seguidas. Consultarlo menos o usar otra fuente gratuita.
