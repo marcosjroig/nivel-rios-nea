@@ -4,7 +4,7 @@ Tablero gratuito y de código abierto sobre los ríos Paraná y Paraguay en el l
 
 **Página:** https://marcosjroig.github.io/nivel-rios-nea/
 
-> **Aviso.** No reemplaza los partes ni las alertas oficiales de Prefectura Naval Argentina, INA, EBY o Defensa Civil. Las estimaciones son orientativas y pueden fallar. No tomar decisiones de evacuación con esta página: seguir siempre a Defensa Civil.
+> **Aviso.** No reemplaza los partes ni las alertas oficiales de Prefectura Naval Argentina, INA, EBY o Defensa Civil. Las estimaciones son orientativas y pueden fallar. Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103. En Paraguay: 911.
 
 Este README junta todas las reglas del proyecto. Hay otros dos documentos:
 - **[REGLAS.md](REGLAS.md): la configuración que lee el programa.** Los números se cambian ahí, no acá.
@@ -28,7 +28,7 @@ Si este README no coincide con `REGLAS.md` en un cálculo o en un número, manda
 
 ## 1. Reglas del proyecto
 - Es gratuito, abierto y comunitario. No puede depender de servicios pagos.
-- El aviso de arriba tiene que estar siempre en la página y en este README.
+- El aviso de arriba tiene que estar siempre en la página y en este README, con el teléfono de emergencias. Los teléfonos salen de una fuente oficial, anotada en `REGLAS.md`.
 - No se inventan datos ni fechas. Si algo falta, se dice qué falta.
 - No se dice que algo funciona si no se lo vio funcionar.
 - Todo tiene que poder auditarse: los datos, las reglas y el código están en este repositorio.
@@ -51,8 +51,8 @@ Prefectura se usó en la carga inicial. No se consulta desde GitHub porque su si
 ### Qué se hace con ellos
 1. **Orden de confianza:** primero la medición o el parte oficial, después el cálculo propio, al final la prensa.
 2. **Trazabilidad:** todo dato lleva su tipo de fuente, su hora y su confianza.
-3. **Dato viejo:** a las 36 horas se marca como viejo, pero se sigue mostrando. No son 24 porque el INA publica una lectura por día.
-4. **Si una fuente falla,** se usa su último dato válido, con su fecha original y un aviso. La pantalla nunca queda en blanco.
+3. **Dato viejo:** a las 36 horas (`dato_viejo_horas`) se marca como viejo, con su fecha, en todos los lugares donde aparece. Se sigue mostrando. No son 24 porque el INA publica una lectura por día.
+4. **Si una fuente falla,** se usa su último dato válido, con su fecha original. Si entra en la cuenta, se avisa arriba cuál falló y de qué fecha es el dato; si no, como las noticias, se dice solo en Fuentes. La pantalla nunca queda en blanco.
 5. **Cada puerto tiene su propio cero.** Nunca se suman ni se comparan alturas de puertos distintos. Entre puertos se comparan caudales (m³/s) o cambios de altura.
 6. **Formosa, Clorinda y Asunción** son escalas distintas. Sus lecturas no se mezclan.
 7. **El agua va siempre aguas abajo.** Lo que pasa arriba se compara con lo de abajo corrido por los días de viaje.
@@ -151,10 +151,10 @@ Se usa la primera situación que se cumpla:
 |---|---|
 | La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
 | Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." |
-| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos del nivel de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
+| Está normal, a más de 1 m de evacuación | "El río está quieto y lejos de la marca de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" |
 
-Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
+Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre la marca de evacuación por más de cuatro meses".
 
 ### Redacción
 - Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
@@ -167,7 +167,9 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - Si el rango es ancho (`rango_ancho_dias`), va primero el rango y después la fecha más probable.
 - El motivo de que baje más lento se dice una sola vez.
 - Se escribe "Río Paraguay, en Clorinda" cuando es agua que viene de arriba, no "Clorinda" a secas.
-- El texto nunca dice que ya pasó el peligro.
+- El texto nunca dice que ya pasó el peligro. Tampoco "sale de evacuación", que parece una orden: se dice "baja de la marca de evacuación (7 m)", con la altura de cada ciudad.
+- Junto a la altura va cuándo se midió. Los cambios llevan las fechas de las lecturas, no "desde ayer".
+- Cada dato dice de dónde sale: "Medido", "Satélite y modelos", "Cálculo nuestro", "Dicho por el INA" o "Dicho por la prensa".
 
 ## 5. Reglas de diseño
 - **No se cambian** la gráfica, el mapa animado, los colores ni el orden de la página. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
@@ -177,7 +179,7 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - Cada punto del mapa se abre con clic, Enter o Espacio, y se cierra con Esc o clic afuera.
 - El panel tiene **3 pestañas**: **Resumen de situación**, **Técnico** y **Fuentes**. En la página nunca se usa la palabra "Fácil".
 - La curva tiene que mostrar cuándo baja, no solo la subida.
-- Siempre se ve la antigüedad de la última lectura, y un aviso si alguna fuente falló.
+- Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.
 
 ## 6. Reglas para cambiar algo
@@ -278,7 +280,7 @@ Error medio en cm de la cuenta de lluvia e historia, probada en días de río al
 
 En la crecida de noviembre y diciembre de 2026, a 7 días, la cuenta quedó corta 17 cm en promedio en Corrientes. En Formosa la cuenta de 7 días tuvo un error típico de 18 cm en crecidas, y en diciembre de 2026 quedó corta 30 cm en promedio.
 
-### Cuánto erra la fecha de salida de evacuación
+### Cuánto erra la fecha de bajar de la marca de evacuación
 Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En Corrientes **no se volvió a medir** con la cuenta nueva afluente por afluente: ese número es de la cuenta anterior.
 
 ### Lo que hay que decir siempre
@@ -296,7 +298,7 @@ Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En C
 **Cálculo**
 - Sumar el agua afluente por afluente en m³/s y compararla con lo medido en Clorinda y Yacyretá.
 - Sumar la lluvia a los días 1 a 7 de Formosa.
-- Volver a medir el error de la fecha de salida con la cuenta nueva.
+- Volver a medir el error de la fecha de bajar de la marca de evacuación con la cuenta nueva.
 - Buscar si se puede anticipar que el río casi no baje en 30 días, como en 1982 y 2015. Hoy eso solo estira el rango.
 - Historial propio para Itatí, Paso de la Patria y Asunción.
 
@@ -310,7 +312,6 @@ Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En C
 - Enlace al documento municipal con la altura a la que fallan los desagües de Corrientes.
 
 **Programa y textos**
-- Que el programa lea `dato_viejo_horas` de `REGLAS.md`. Hoy las 36 horas están fijas en `scripts/estado.py`, así que cambiarlo en `REGLAS.md` no alcanza.
 - `grupo_que_explica` está en `REGLAS.md`, pero el programa todavía no lo usa.
 - La tabla de afluentes tiene fijos en `web/app.js` los límites de "más" y "menos que lo normal". Tendrían que salir de `lluvia_comparada`.
 - La tabla y la lista de afluentes muestran en Formosa, Clorinda y Asunción todos los del Paraguay, también el Tebicuary, que desemboca unos 45 km más abajo de Formosa. Falta decidir cuáles mostrar en cada ciudad.

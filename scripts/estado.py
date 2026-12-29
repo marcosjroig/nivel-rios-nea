@@ -9,13 +9,14 @@ import bajada
 import cuenca as cu
 import motor as m
 import porque
-from textos import explicar, punto_alto, ya_baja
+from reglas import REGLAS
+from textos import aviso_fallas, explicar, punto_alto, ya_baja
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
-TTL_H = 36  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
+TTL_H = REGLAS["dato_viejo_horas"]  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
 
 FUENTES = {
-    "ina_a5": ("INA, API de series (a5)", "api", "https://alerta.ina.gob.ar/a5/secciones", "alta"),
+    "ina_a5": ("INA, alturas y caudales medidos", "api", "https://alerta.ina.gob.ar/a5/secciones", "alta"),
     "ina_prono": ("INA, pronóstico oficial del Paraná", "parte_oficial", "https://www.ina.gob.ar/alerta/", "alta"),
     "ina_reporte": ("INA, reporte diario", "parte_oficial", "https://alerta.ina.gob.ar/a5/diario/reporte_diario", "alta"),
     "ons": ("ONS Brasil, datos abiertos de embalses", "api", "https://dados.ons.org.br/", "alta"),
@@ -23,14 +24,15 @@ FUENTES = {
     "infobae": ("Infobae, 27/12/2026", "noticia", "https://www.infobae.com/america/america-latina/2026/12/27/la-crecida-del-rio-paraguay-sigue-fuera-de-control-supero-su-maximo-historico-y-preven-que-llegue-a-970-metros-en-asuncion/", "baja"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
-    "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "api", "https://power.larc.nasa.gov/", "media"),
+    "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "modelo", "https://power.larc.nasa.gov/", "media"),
     "noaa": ("NOAA, índice de El Niño (ONI)", "parte_oficial", "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php", "alta"),
     "gdelt": ("GDELT, buscador de noticias (solo contexto)", "noticia", "https://www.gdeltproject.org/", "baja"),
-    "open_meteo": ("Open-Meteo, lluvia estimada por modelos", "api", "https://open-meteo.com/", "media"),
+    "open_meteo": ("Open-Meteo, lluvia estimada por modelos", "modelo", "https://open-meteo.com/", "media"),
     "estimacion": ("Cálculo propio (REGLAS.md)", "estimacion", None, "media"),
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
+PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
 # id, nombre, tipo, serie de altura, serie de caudal, alerta, evacuación
@@ -113,9 +115,9 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                     fila("d24", "Cambio en 24 h", d24, "m", src, t),
                     fila("d72", "Cambio en 72 h", d72, "m", src, t)]
             if ev is not None:
-                tec += [fila("alert", "Nivel de alerta", al, "m", "ina_reporte", t or ahora), fila("evac", "Nivel de evacuación", ev, "m", "ina_reporte", t or ahora)]
+                tec += [fila("alert", "Nivel de alerta", al, "m", "ina_reporte", t or ahora), fila("evac", "Marca de evacuación", ev, "m", "ina_reporte", t or ahora)]
             tec.append(fila("datum", "Cero de la escala sobre el nivel del mar", meta.get("datum_masl"), "m", "ina_a5", t,
-                            note=None if meta.get("datum_masl") else "Lo completa la API del INA cuando lo publica."))
+                            note=None if meta.get("datum_masl") else "Lo completa el INA cuando lo publica."))
             if sh in cal["quantiles"]:
                 tec.append(fila("pct", "Días desde 2000 que estuvieron más bajos" if nid != "formosa" else "Días desde 2006 que estuvieron más bajos",
                                 m.percentil(h, cal["quantiles"][sh]), "%", "estimacion", t, 1))
@@ -280,6 +282,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         elif serie in cal["quantiles"]:
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
         propio, baja = _proyeccion(c, S, cortos, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), base["nino"]["active"], lluvia_rio, base["compare"])
+        pais = PAIS.get(c["id"], "Argentina")
         texto = (out or {}).get("cities", {}).get(c["id"])
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
@@ -288,6 +291,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                          "record": {"level_m": rec, "already": bool(rec and obs and obs[-1]["level_m"] >= rec), "own_estimate_date": cruza,
                                     "own_estimate_range": [temprano, tarde] if cruza else None},
                          "ina": ins.get("forecast_ina") if c["id"] == "corrientes" else None,
+                         "emergency": {"country": pais, "phone": REGLAS["emergencias"][pais]["telefono"], "who": REGLAS["emergencias"][pais]["avisa"]},
                          "outlook": {"text": texto, "at": out["at"], "source": out["source"]} if texto else None, "references": ref})
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
@@ -298,16 +302,22 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                     "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
+    usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
+    usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}
+    if (ins.get("lluvia_afluentes") or {}).get("medida"):
+        usadas.add("nasa_power")
+    if (ins.get("lluvia_afluentes") or {}).get("prevista"):
+        usadas.add("open_meteo")
     cor = nodos[-1]
     u = m.ultimo(S.get("h_corrientes"))
     return {
         "schema_version": "1.2", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo,
         "headline": {"station": "corrientes", "level_m": niv, "delta_24h_m": cor["main"]["delta_24h_m"], "channel_status": cor["status"],
                      "drainage_status": cor.get("drainage", {}).get("status"), "observed_at": u[0].isoformat(timespec="minutes") if u else None, "ttl_h": TTL_H},
-        "sources": {k: {"name": v[0], "kind": v[1], "url": v[2], "confidence": v[3]} for k, v in FUENTES.items()},
+        "sources": {k: {"name": v[0], "kind": v[1], "url": v[2], "confidence": v[3]} for k, v in FUENTES.items() if k in usadas},
         "nodes": nodos, "rain_matrix": matriz,
         "cities": ciudades, "basin": base,
-        "fetch_log": registro or [],
+        "fetch_log": registro or [], "fetch_warning": aviso_fallas(registro),
     }
 
 

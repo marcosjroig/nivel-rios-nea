@@ -11,11 +11,19 @@
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
   const horas = (s) => (Date.now() - +new Date(s)) / 36e5;
   const hace = (s) => { const h = horas(s); return h < 1 ? "hace menos de 1 h" : h < 48 ? `hace ${Math.round(h)} h` : `hace ${Math.round(h / 24)} días`; };
-  const KIND = { api: "API", parte_oficial: "Parte oficial", noticia: "Noticia", estimacion: "Estimación", muestra: "Muestra", sin_dato: "Sin dato" };
+  const KIND = { api: "Medido", modelo: "Satélite y modelos", mixto: "Medido; lluvia por satélite", parte_oficial: "Dicho por el INA", noticia: "Dicho por la prensa", estimacion: "Cálculo nuestro", muestra: "Muestra", sin_dato: "Sin dato" };
   const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
-  const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Desagües: reflujo posible", reflujo_con_lluvia: "Desagües: reflujo y lluvia", sin_dato: "Desagües: sin dato" };
+  const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Puede salir agua por las alcantarillas", reflujo_con_lluvia: "Puede salir agua por las alcantarillas, más si llueve", sin_dato: "Desagües: sin dato" };
   const TEND = { sube: "▲", baja: "▼", estable: "＝" };
-  const badge = (k) => `<span class="b ${esc(k)}">${esc(KIND[k] || k)}</span>`;
+  const QUIEN = { noaa: "Dicho por la NOAA", municipio: "Dicho por el Municipio", prefectura: "Dicho por Prefectura" };
+  const badge = (k, fuente = "") => `<span class="b ${esc(k)}">${esc(QUIEN[fuente] || KIND[k] || k)}</span>`;
+  // Se vuelve a mirar en el navegador: una página abierta puede quedar vieja
+  const viejo = (n) => n.stale || horas(n.provenance[0]?.observed_at) > E.headline.ttl_h;
+  const esViejo = (n) => (viejo(n) && n.provenance[0] ? `Dato viejo (${hora(n.provenance[0].observed_at).slice(0, 5)})` : viejo(n) ? "Dato viejo" : "");
+  const hoyAR = () => new Date().toLocaleDateString("en-CA", { timeZone: TZ });
+  /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa trae el día. */
+  const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
+    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)} a las ${h} h`}; ahora puede estar distinto.`; };
   const grave = (n) => n.status === "evacuacion" || n.status === "record";
 
   /** @type {any} */ let E = null;
@@ -49,15 +57,15 @@
       const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
       const d = m.delta_24h_m != null ? cm(m.delta_24h_m) : m.delta_24h_m3s != null ? signo(m.delta_24h_m3s, 0) : "";
       const vert = n.technical.find((f) => f.key === "q_spill")?.value;
-      const extra = n.id === "confluencia" ? "Se juntan los dos ríos" : dam ? (vert ? "Vertedero abierto" : "Vertedero: sin dato") : rojo ? ESTADO[n.status] : n.stale ? "Dato viejo" : "";
+      const extra = n.id === "confluencia" ? "Se juntan los dos ríos" : dam ? (vert ? "Vertedero abierto" : "Vertedero: sin dato") : rojo ? ESTADO[n.status] : "";
       const L = (cls, t, dy) => (t ? `<tspan class="${cls}" x="${p.tx}" dy="${dy}">${t}</tspan>` : "");
       const flecha = n.trend && n.trend !== "estable" ? `<tspan class="${n.trend}">${TEND[n.trend]}</tspan>` : TEND[n.trend] || "";
       const forma = dam ? `<rect class="pdam" x="${p.x - 45}" y="${p.y - 29}" width="90" height="66" rx="8"/>`
         : rojo ? `<circle class="aro" cx="${p.x}" cy="${p.y}" r="${R * 1.75}"/><circle class="pt rojo" cx="${p.x}" cy="${p.y}" r="${R}"/>`
         : `<circle class="pt" cx="${p.x}" cy="${p.y}" r="${R}"/>`;
-      return `<g class="nodo${sel === n.id ? " sel" : ""}" role="button" tabindex="0" data-id="${n.id}" aria-label="${esc(`${n.name}. ${v} ${d}. ${ESTADO[n.status]}. Ver detalle`)}">
+      return `<g class="nodo${sel === n.id ? " sel" : ""}" role="button" tabindex="0" data-id="${n.id}" aria-label="${esc(`${n.name}. ${v} ${d}. ${ESTADO[n.status]}. ${esViejo(n)} Ver detalle`)}">
         <circle cx="${p.x}" cy="${p.y}" r="38" fill="transparent"/>${forma}
-        <text class="lab" x="${p.tx}" y="${p.ty}" text-anchor="${p.a}">${L("n", esc(n.name.split(" (")[0].replace(" Paraná-Paraguay", "")), 0)}${L("v", v && `${v} ${flecha} <tspan class="d${dam ? " dd" : ""}">${d && `(${d})`}</tspan>`, "1.25em")}${L("m", esc(extra), "1.25em")}</text></g>`;
+        <text class="lab" x="${p.tx}" y="${p.ty}" text-anchor="${p.a}">${L("n", esc(n.name.split(" (")[0].replace(" Paraná-Paraguay", "")), 0)}${L("v", v && `${v} ${flecha} <tspan class="d${dam ? " dd" : ""}">${d && `(${d})`}</tspan>`, "1.25em")}${L("m", esc(extra), "1.25em")}${L("m vj", esc(esViejo(n)), "1.25em")}</text></g>`;
     }).join("");
     const presas = E.nodes.filter((n) => n.type === "dam" && PUNTOS[n.id]).map((n) => `<use href="#presa" x="${PUNTOS[n.id].x}" y="${PUNTOS[n.id].y}"/>`).join("");
     const chorros = [-24, -8, 8, 24].map((x) => `<path d="M${x - 5.5} -6C${x - 5.5} 6 ${x - 7} 14 ${x - 7} 25H${x + 7}C${x + 7} 14 ${x + 5.5} 6 ${x + 5.5} -6Z" fill="url(#gchorro)"/>`).join("");
@@ -183,21 +191,24 @@
 
   // ------------------------------------------------------------ paneles
   function cabecera() {
+    const em = C().emergency; // qué teléfono: REGLAS.md
+    if (em) $("avisa").textContent = em.who;
+    if (em) $("tel").innerHTML = `En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.`;
     const c = C(), n = nodo(c.id), p = n.provenance[0], est = grave(n) ? "rojo" : n.status === "alerta" ? "ambar" : "";
-    const modo = { inicial: "Carga inicial", parcial: "Algunas fuentes fallaron", respaldo: "Respaldo por fallo de fuente" }[E.mode];
+    const modo = E.fetch_warning || (E.mode === "respaldo" ? "No pudimos actualizar. Mostramos los últimos datos guardados." : ""), deHoy = p?.observed_at.slice(0, 10) === hoyAR();
     $("titulo").textContent = `Cómo viene el río en ${c.name}`;
-    $("thoy").textContent = `${c.name} hoy`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = `Lluvias que llegan a ${c.name}`; $("tcur").textContent = `Qué pasará en ${c.name}`;
+    $("thoy").textContent = deHoy ? `${c.name} hoy` : `${c.name}: última altura medida`; $("tviene").textContent = "Lo que viene de río arriba"; $("tlluvia").textContent = `Lluvias que llegan a ${c.name}`; $("tcur").textContent = `Qué pasará en ${c.name}`;
     $("ciudades").innerHTML = E.cities.map((x) => `<button type="button" id="c-${x.id}" data-ciudad="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.name)}</button>`).join("");
     $("chips").innerHTML = `<span class="chip ${est}">${n.status === "sin_umbral" ? `${num(n.main.level_m)} m` : `${esc(ESTADO[n.status])} (${num(n.main.level_m)} m)`}</span>
-      <span class="chip ${n.stale ? "ambar" : ""}">Última lectura ${esc(p ? hace(p.observed_at) : "sin dato")}</span>${modo ? `<span class="chip ambar">${modo}</span>` : ""}`;
+      <span class="chip ${viejo(n) ? "ambar" : ""}">Última lectura ${esc(p ? hace(p.observed_at) : "sin dato")}</span>${modo ? `<span class="chip ambar">${esc(modo)}</span>` : ""}`;
     const dr = n.drainage?.status;
-    $("hoy").innerHTML = `<div class="hoy"><div class="gran">${num(n.main.level_m)} m</div><div class="chips"><span class="chip ${est}">Río: ${esc(ESTADO[n.status].toLowerCase())}</span>${dr ? `<span class="chip ${/reflujo/.test(dr) ? "rojo" : dr === "atencion" ? "ambar" : ""}">${esc(DREN[dr])}</span>` : ""}</div></div>
-      ${n.easy.slice(0, 2).map((x) => `<p>${esc(x.text)}</p>`).join("")}<p><button type="button" class="mas" data-ver="${n.id}">Ver qué puede pasar y qué hacer</button></p><p class="nota">${badge(n.main.source)} Lectura del ${hora(p?.observed_at)}. ${dr ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
+    $("hoy").innerHTML = `<div class="hoy"><div class="gran">${num(n.main.level_m)} m</div><div class="chips"><span class="chip ${est}">Río: ${esc(ESTADO[n.status].toLowerCase())}</span>${dr ? `<span class="chip ${/reflujo/.test(dr) ? "rojo" : dr === "atencion" ? "ambar" : ""}">${esc(DREN[dr])}</span>` : ""}</div></div>${p ? `<p><strong>${medido(p)}</strong></p>` : ""}
+      ${n.easy.slice(0, 2).map((x) => `<p>${esc(x.text)}</p>`).join("")}<p><button type="button" class="mas" data-ver="${n.id}">Ver qué puede pasar y qué hacer</button></p><p class="nota">${badge(n.main.source)} ${dr ? "El río y los desagües se miran por separado: puede salir agua por una alcantarilla sin que el río desborde." : "No tenemos la altura a la que empiezan a fallar los desagües de esta ciudad."}</p>`;
     const V = { sube: ["▲", "tr"], baja: ["▼", "tv"], estable: ["＝", ""] };
     $("viene").innerHTML = `<p>${esc(c.intro)}</p><div class="viene">` + c.upstream.map((u) => {
       const x = nodo(u.node), m = x.main, dam = x.type === "dam", [f, k] = V[x.trend] || ["", ""];
       const v = dam || (u.node === "iguazu" && m.flow_m3s) ? `${num(m.flow_m3s, 0)} m³/s` : m.level_m == null ? "sin dato" : `${num(m.level_m)} m`;
-      return `<button type="button" data-ver="${u.node}"><strong>${["clorinda", "asuncion"].includes(u.node) ? "Río Paraguay, en " : ""}${esc(x.name.split(" (")[0])}</strong><span>${v} <b class="${k}">${u.node === "iguazu" ? "" : f}</b> <span class="mu">${u.node !== "iguazu" && x.trend ? { sube: "sube", baja: "baja", estable: "estable" }[x.trend] : ""}</span></span><span>llega ${ventana(u.lag_h)}${u.basis === "supuesto" ? ' <span class="mu">(aprox.)</span>' : ""}</span></button>`;
+      return `<button type="button" data-ver="${u.node}"><strong>${["clorinda", "asuncion"].includes(u.node) ? "Río Paraguay, en " : ""}${esc(x.name.split(" (")[0])}</strong><span>${v} <b class="${k}">${u.node === "iguazu" ? "" : f}</b> <span class="mu">${u.node !== "iguazu" && x.trend ? { sube: "sube", baja: "baja", estable: "estable" }[x.trend] : ""}</span>${viejo(x) ? ` <span class="b viejo">${esViejo(x)}</span>` : ""}</span><span>llega ${ventana(u.lag_h)}${u.basis === "supuesto" ? ' <span class="mu">(aprox.)</span>' : ""}</span></button>`;
     }).join("") + "</div>" + caja(c.why.upstream);
   }
 
@@ -228,7 +239,7 @@
     const linea = (a) => a.map((p, i) => `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(p.level_m).toFixed(1)}`).join("");
     let s = "";
     for (let v = lo; v <= hi; v += salto) s += `<path d="M${m.l} ${Y(v)}H${W - m.r}" stroke="#e3eaf1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v} m</text>`;
-    for (const r of f.references) s += `<path d="M${m.l} ${Y(r.level_m)}H${W - m.r}" stroke="${r.label === "Evacuación" ? "#c62f2f" : "#6b7f93"}" stroke-dasharray="5 4"/><text x="${m.l + 6}" y="${Y(r.level_m) - 5}">${esc(r.label)}: ${num(r.level_m)} m</text>`;
+    for (const r of f.references) s += `<path d="M${m.l} ${Y(r.level_m)}H${W - m.r}" stroke="${r.label === "Evacuación" ? "#c62f2f" : "#6b7f93"}" stroke-dasharray="5 4"/><text x="${m.l + 6}" y="${Y(r.level_m) - 5}">${r.label === "Evacuación" ? "Marca de evacuación" : esc(r.label)}: ${num(r.level_m)} m</text>`;
     const paso = Math.ceil((t1 - t0) / (W / 58));
     for (let t = t0; t <= t1; t += paso) { const d = new Date(t * 864e5).toISOString(); s += `<text x="${X(d)}" y="${H - 8}" text-anchor="middle">${dia(d)}</text>`; }
     if (own.length) {
@@ -247,7 +258,7 @@
     }
     s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m el ${dia(u.date)}</text><path id="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
     svg.innerHTML = s;
-    const todos = [...obs.map((p) => ({ ...p, q: "Medido (INA)" })), ...own.map((p) => ({ ...p, q: `Estimación propia, ${p.phase}` })), ...ina.map((p) => ({ ...p, q: "Pronóstico INA" }))];
+    const todos = [...obs.map((p) => ({ ...p, q: "Medido (INA)" })), ...own.map((p) => ({ ...p, q: `Cálculo nuestro, ${p.phase}` })), ...ina.map((p) => ({ ...p, q: "Pronóstico INA" }))];
     const txt = (p) => `${num(p.level_m)} m${p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}`;
     svg.onpointermove = (e) => {
       const x = e.clientX - svg.getBoundingClientRect().left, c = todos.reduce((a, b) => (Math.abs(X(b.date) - x) < Math.abs(X(a.date) - x) ? b : a)), px = X(c.date);
@@ -269,7 +280,7 @@
     const pk = caida?.peak;
     $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${dia(pk.from)} al ${dia(pk.to)}`, pk.falling ? "" : `unos ${num(pk.level_m)} m${pk.falls && pk.falls[0] < pk.falls[1] ? `; bajaría desde el ${dia(pk.falls[0])}, o desde el ${dia(pk.falls[1])} según el INA` : ""}`)
       + hito("Baja un metro", ...cuando(caida.minus_1m))
-      + (caida.below_evac ? hito("Sale de evacuación", ...cuando(caida.below_evac)) : "");
+      + (caida.below_evac ? hito(`Baja de la marca de evacuación (${evac.level_m.toLocaleString("es-AR")} m)`, ...cuando(caida.below_evac)) : "");
     const [res, ...det] = f.why.curve;
     $("porque").innerHTML = res ? `<div class="pq"><strong>Por qué decimos esto</strong> ${badge(res.kind)}<p>${esc(res.text)}</p>${det.length ? `<details><summary>Ver la explicación completa</summary>${det.map((x) => `<p><strong>${esc(x.title)}.</strong> ${esc(x.text)} ${badge(x.kind)}</p>`).join("")}</details>` : ""}</div>` : "";
     $("leycurva").innerHTML = `<li><i class="i"></i>Medido</li>` + (own.length ? `<li><i class="i s"></i>Subida</li><li><i class="i t"></i>Meseta</li><li><i class="i v"></i>Bajada</li>` : "") + (ina.length ? `<li><i class="i d"></i>INA, emitido el ${dia(f.ina.issued_at)}</li>` : "") + (own.length ? `<li><i class="i g"></i>Rango de fechas</li><li class="mu">Sombra: margen de altura</li>` : "");
@@ -286,7 +297,7 @@
     const veces = (r) => (r == null ? "" : r >= 1.15 ? `<b class="tr">${num(r, 1)} veces lo normal</b>` : r <= 0.85 ? `<b class="tv">${num(r, 1)} veces lo normal</b>` : "normal");
     const mm = (x) => (x ? `${num(x.mm, 0)} mm<br><span class="mu">${veces(x.ratio)}</span>` : "sin dato");
     let rio = "";
-    $("afl").innerHTML = `<thead><tr><th>Afluente</th><th>Lluvia en 30 días</th><th>Se espera en 7 días</th><th>Caudal hoy</th><th>Cómo viene</th></tr></thead><tbody>` + t.map((x) => {
+    $("afl").innerHTML = `<thead><tr><th>Afluente</th><th>Lluvia en 30 días</th><th>Se espera en 7 días</th><th>Último caudal</th><th>Cómo viene</th></tr></thead><tbody>` + t.map((x) => {
       const corte = x.river !== rio ? `<tr class="corte"><th colspan="5">${(rio = x.river) === "parana" ? "Van al Paraná" : "Van al Paraguay"}</th></tr>` : "", [f, k] = APORTE[x.contribution] || ["sin dato", "mu"];
       return `${corte}<tr><td><strong>${esc(x.name)}</strong></td><td>${mm(x.last30)}</td><td>${mm(x.next7)}</td><td>${x.flow_m3s == null ? '<span class="mu">sin medición</span>' : `${num(x.flow_m3s, 0)} m³/s`}</td><td><b class="${k}">${f}</b></td></tr>`;
     }).join("") + "</tbody>";
@@ -312,8 +323,8 @@
     }).join("") + "</tbody>";
     $("pqrep").innerHTML = caja(E.basin.why_dams);
     const fallas = E.fetch_log.filter((r) => !r.ok);
-    $("tfue").innerHTML = Object.values(E.sources).map((s) => `<div class="dato"><div><span>${s.url ? `<a href="${esc(s.url)}">${esc(s.name)}</a>` : esc(s.name)}</span>${badge(s.kind)}</div><p class="nota">Confianza ${esc(s.confidence)}</p></div>`).join("")
-      + (fallas.length ? `<div class="dato"><strong>Fuentes que fallaron en la última actualización</strong><p class="nota">${fallas.map((r) => esc(r.name)).join(", ")}. Se muestra su último dato válido.</p></div>` : "");
+    $("tfue").innerHTML = Object.entries(E.sources).map(([k, s]) => `<div class="dato"><div><span>${s.url ? `<a href="${esc(s.url)}">${esc(s.name)}</a>` : esc(s.name)}</span>${badge(s.kind, k)}</div><p class="nota">Confianza ${esc(s.confidence)}</p></div>`).join("")
+      + (fallas.length ? `<div class="dato"><strong>Fuentes que fallaron en la última actualización</strong><p class="nota">${fallas.map((r) => `${esc(r.what || r.name)} (${esc(r.org || "")})${r.last ? `: se usa el último dato válido, del ${dia(r.last)}` : ""}`).join("<br>")}</p></div>` : "");
   }
 
   // ------------------------------------------------------------ detalle
@@ -330,9 +341,9 @@
     c.innerHTML = tab === "facil" ? facil(n) : tab === "tecnico" ? tecnico(n) : fuentes(n);
   }
   const facil = (n) => n.easy.map((x) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}${x.kind === "estimacion" ? ` ${badge(x.kind)}` : ""}</p>`).join("")
-    + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${hora(n.provenance[0].observed_at)}` : "Sin lecturas"}${n.stale ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
+    + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${hora(n.provenance[0].observed_at)}` : "Sin lecturas"}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
   const dato = (f) => `<div class="dato"><div><span>${esc(f.label)}</span><strong>${f.value == null ? "sin dato" : `${/^d(\d|v)/.test(f.key) ? signo(f.value, f.decimals) : num(f.value, f.decimals)} ${esc(f.unit)}`}</strong></div>
-    <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind)} ${hora(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
+    <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind, f.source)} ${hora(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
   function tecnico(n) {
     const b = n.hydrology_balance;
     let s = n.technical.map(dato).join("");
@@ -344,15 +355,15 @@
     } else if (b.missing_sensors.length) s += `<h3>Balance</h3><p>No se calcula: falta ${esc(b.missing_sensors.join(", "))}.</p>`;
     if (n.id === "corrientes") {
       s += `<h3>Curva altura-caudal e histéresis</h3><p>Se usa la curva única que publica el INA. En una crecida real, a la misma altura pasa más agua cuando el río sube que cuando baja (histéresis), y esa diferencia no está incluida.</p>
-        <h3>Lluvia y tiempo de llegada</h3>` + E.rain_matrix.filter((r) => r.lag_by_city.corrientes).map((r) => `<div class="dato"><div><span>${esc(r.name)}</span><strong>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</strong></div>
-        <p class="nota">${badge(r.kind)} Índice de humedad previa (API): ${num(r.api_mm, 0)} mm · llega ${ventana(r.lag_by_city.corrientes)}${r.runoff ? ` · escurre ${num(r.runoff[0] * 100, 0)} a ${num(r.runoff[1] * 100, 0)}% · ΔQ ${num(r.impact_dq_m3s[0], 0)} a ${num(r.impact_dq_m3s[1], 0)} m³/s` : ""}</p></div>`).join("");
+        <h3>Lluvia y tiempo de llegada</h3><p>El índice de humedad previa (API, por su nombre en inglés) estima cuánta lluvia todavía guarda el suelo: suma la de los días anteriores, y la más vieja cuenta menos. Si es alto, más lluvia corre hacia el río.</p>` + E.rain_matrix.filter((r) => r.lag_by_city.corrientes).map((r) => `<div class="dato"><div><span>${esc(r.name)}</span><strong>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</strong></div>
+        <p class="nota">${badge(r.kind)} Índice de humedad previa: ${num(r.api_mm, 0)} mm · llega ${ventana(r.lag_by_city.corrientes)}${r.runoff ? ` · escurre ${num(r.runoff[0] * 100, 0)} a ${num(r.runoff[1] * 100, 0)}% · ΔQ ${num(r.impact_dq_m3s[0], 0)} a ${num(r.impact_dq_m3s[1], 0)} m³/s` : ""}</p></div>`).join("");
     }
     return s || "<p>Sin datos técnicos para este punto.</p>";
   }
   const NOM = { h: "Altura", q: "Caudal" };
   const fuentes = (n) => n.provenance.map((p) => `<div class="dato"><div><span>${NOM[p.data[0]]}: ${p.url ? `<a href="${esc(p.url)}">${esc(p.source_name)}</a>` : esc(p.source_name)}</span>${badge(p.mode)}</div>
     <p class="nota">Serie ${esc(p.data)} · medido ${hora(p.observed_at)} · capturado ${hora(p.captured_at)} · demora ${num(p.publication_lag_h, 1)} h · confianza ${esc(p.confidence)}${p.stale ? ' · <span class="b viejo">Dato viejo</span>' : ""}</p>${p.notes ? `<p class="nota">${esc(p.notes)}</p>` : ""}</div>`).join("")
-    + (n.drainage ? `<div class="dato"><div><span>Cota de reflujo de ${esc(n.drainage.place)}: ${esc(E.sources.municipio.name)}</span>${badge("noticia")}</div><p class="nota">Confianza ${esc(E.sources.municipio.confidence)}</p></div>` : "")
+    + (n.drainage ? `<div class="dato"><div><span>Cota de reflujo de ${esc(n.drainage.place)}: ${esc(E.sources.municipio.name)}</span>${badge("noticia", "municipio")}</div><p class="nota">Confianza ${esc(E.sources.municipio.confidence)}</p></div>` : "")
     + `<p class="nota">Para auditar: <a href="data/estado_parana.json">estado_parana.json</a> tiene todos los valores de esta pantalla.</p>`;
 
   function abrir(id) {
@@ -425,7 +436,7 @@
     }
     let j = E;
     if (!j) try { j = JSON.parse(localStorage.getItem("estado12") || "null"); } catch {}
-    if (j) recibir({ ...j, mode: "respaldo" }); else $("chips").innerHTML = `<span class="chip ambar">No se pudieron cargar los datos. Abrí el sitio desde un servidor, no como archivo suelto.</span>`;
+    if (j) recibir({ ...j, mode: "respaldo", fetch_warning: null }); else $("chips").innerHTML = `<span class="chip ambar">No se pudieron cargar los datos. Abrí el sitio desde un servidor, no como archivo suelto.</span>`;
   }
   new ResizeObserver(() => E && curva()).observe($("curva"));
   new ResizeObserver(() => pintarAgua(0)).observe(cv);
