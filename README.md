@@ -194,7 +194,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 - Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
 - Cada punto del mapa se abre con clic, Enter o Espacio, y se cierra con Esc o clic afuera.
 - El panel ("Ver detalle", desde la ventanita del mapa) tiene **3 pestañas**: **Resumen de situación**, **Técnico** y **Fuentes**. En la página nunca se usa la palabra "Fácil".
-- La curva tiene que mostrar cuándo baja, no solo la subida. **Dos barras verdes punteadas** marcan desde cuándo empezaría a bajar y desde cuándo, como pronto, habría un metro menos (qué es cada una: `REGLAS.md`, sección 3). Sus carteles van en una franja arriba del dibujo.
+- La curva tiene que mostrar cuándo baja, no solo la subida. **Dos barras verdes punteadas** marcan cuándo dejaría de subir y cuándo empezaría a bajar (qué es cada una: `REGLAS.md`, sección 3). Sus carteles van en una franja arriba del dibujo.
 - **Las ventanas** se cierran con la X, tocando afuera, con Esc y con el botón Atrás del teléfono, y se vuelve al botón de donde se abrieron, sin mover la página. La del mapa es chica: altura, cuánto cambia, cuándo se midió y dos botones.
 - Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.

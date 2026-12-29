@@ -64,10 +64,10 @@ def test_lo_que_nunca_se_esconde_en_el_celular():
 
 
 def test_las_dos_barras_son_verdad_en_las_siete_ciudades():
-    """Barra 1: el primer día que la curva pinta como bajada. Barra 2: lo más pronto que habría un metro menos. Las dos salen de `fall`."""
+    """Barra 1: empieza el punto más alto. Barra 2: el primer día que la curva pinta como bajada. Las dos salen de `fall.peak`."""
     f = JS[JS.index("function barras("):JS.index("function curva(")]
-    assert "k.peak.falls?.[0]" in f and "k.minus_1m?.early" in f and "T(x.date) <= fin" in f and "!f.fall.stable" in f
-    assert "Bajaría desde el" in f and "como pronto" in f
+    assert "k.peak.falls?.[0]" in f and "k.peak.from" in f and "T(x.date) <= fin" in f and "!f.fall.stable" in f
+    assert "Dejaría de subir" in f and "Empezaría a bajar" in f and "minus_1m" not in f
     e = est.construir(json.loads((RAIZ / "tests/insumos_prueba.json").read_text("utf-8")), json.loads((RAIZ / "data/calibracion.json").read_text("utf-8")),
                       datetime.fromisoformat("2026-12-29T10:26:00-03:00"))
     assert len(e["cities"]) == 7
@@ -78,8 +78,7 @@ def test_las_dos_barras_son_verdad_en_las_siete_ciudades():
             continue
         if not k["peak"]["falling"] and k["peak"]["falls"]:
             assert k["peak"]["falls"][0] == next(p["date"] for p in pts if p["phase"] == "bajada")
-        if k["minus_1m"]["early"]:
-            assert pts[0]["date"] <= k["minus_1m"]["early"] <= pts[-1]["date"]
+            assert c["observed"][-1]["date"] <= k["peak"]["from"] < k["peak"]["falls"][0] <= pts[-1]["date"]
 
 
 def test_el_verde_es_solo_para_la_marca_de_evacuacion():

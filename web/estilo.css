@@ -80,7 +80,7 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 
 .nw{white-space:nowrap}
 /* las dos barras punteadas de la curva */
-.barra{stroke:#1b7f47;stroke-width:2.5;stroke-dasharray:2 5;stroke-linecap:round;fill:none}.curva text.ref{paint-order:stroke;stroke:#fff;stroke-width:4px}.barra.dos{stroke-width:1.75;stroke-opacity:.75}.curva text.barrat{fill:#0d5730;font-weight:700;font-size:14px}
+.barra{stroke:#1b7f47;stroke-width:2.5;stroke-dasharray:2 5;stroke-linecap:round;fill:none}.curva text.ref{paint-order:stroke;stroke:#fff;stroke-width:4px}.curva text.barrat{fill:#0d5730;font-weight:700;font-size:14px}
 
 /* vista corta: el dato a la vista, el texto en ventanas. "nuevo" es lo corto; "guardado", lo que se abre con un botón */
 main .guardado{display:none}

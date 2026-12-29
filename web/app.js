@@ -255,14 +255,14 @@
       + "El tiempo de llegada es una ventana orientativa, no una hora exacta. " + (cor ? "Los cm salen de pasar la lluvia a caudal y usar solo la curva de Corrientes; no se suman entre filas, porque parte de esa agua ya está en el río." : "");
   }
 
-  /** Las dos barras punteadas. 1: el primer día que la curva pinta como bajada. 2: lo más pronto que podría haber un metro menos.
-   *  Salen de `fall`. Si una fecha no existe o no entra en la curva, esa barra no se dibuja (REGLAS.md, sección 3). */
+  /** Las dos barras punteadas. 1: cuándo dejaría de subir (empieza el punto más alto). 2: el primer día que la curva pinta como bajada.
+   *  Salen de `fall.peak`. Si una fecha no existe o no entra en la curva, esa barra no se dibuja (REGLAS.md, sección 3). */
   function barras(f, fin) {
     const k = f.fall && !f.fall.stable ? f.fall : null, u = f.observed[f.observed.length - 1];
     if (!k || !u) return [];
-    const baja = k.peak.falls?.[0], menos = k.minus_1m?.early;
-    return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : baja && { date: baja, t: `Bajaría desde el ${dia(baja)}`, corto: `Bajaría: ${dia(baja)}` },
-      menos && menos > u.date && { date: menos, t: `1 metro menos: como pronto ${dia(menos)}`, corto: `1 m menos: como pronto ${dia(menos)}`, menos: true }].filter((x) => x && T(x.date) <= fin);
+    const tope = k.peak.from, baja = k.peak.falls?.[0];
+    return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : tope && { date: tope, t: `Dejaría de subir: ${dia(tope)}` },
+      !k.peak.falling && baja && { date: baja, t: `Empezaría a bajar: ${dia(baja)}`, dos: true }].filter((x) => x && T(x.date) <= fin);
   }
   /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
   function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {
@@ -300,13 +300,13 @@
     }
     // Cada barra lleva su cartel en la franja de arriba, uno por renglón: no pisan el dibujo ni se pisan entre ellos
     ba.forEach((b, i) => { const x = X(b.date), y = 14 + 21 * (ba.length - 1 - i);
-      s += `<path class="barra${b.menos ? " dos" : ""}" d="M${x} ${b.menos ? y + 6 : y - 12}V${H - m.b}"/><text class="barrat${b.menos ? " dos" : ""}" x="${b.menos ? x : x - 7}" y="${y}" text-anchor="${b.menos ? "middle" : "end"}">${b.t}</text>`; });
+      s += `<path class="barra${b.dos ? " dos" : ""}" d="M${x} ${b.dos ? y + 6 : y - 12}V${H - m.b}"/><text class="barrat${b.dos ? " dos" : ""}" x="${b.dos ? x : x - 7}" y="${y}" text-anchor="${b.dos ? "middle" : "end"}">${b.t}</text>`; });
     s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${!corta ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
     svg.innerHTML = s;
-    // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se acorta
+    // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se corre
     for (const t of /** @type {any} */ (svg.querySelectorAll(".barrat"))) {
-      if (t.classList.contains("dos")) { if (t.getBBox().width > W) t.textContent = ba.find((b) => b.menos).corto; const b = t.getBBox(); t.setAttribute("x", +t.getAttribute("x") + Math.max(0, -b.x) - Math.max(0, b.x + b.width - W)); }
-      else if (t.getBBox().x < 0) { t.textContent = ba[0].corto || ba[0].t; const b = t.getBBox(); if (b.x < 0) t.setAttribute("x", +t.getAttribute("x") - b.x); }
+      if (t.classList.contains("dos")) { const b = t.getBBox(); t.setAttribute("x", +t.getAttribute("x") + Math.max(0, -b.x) - Math.max(0, b.x + b.width - W)); }
+      else if (t.getBBox().x < 0) { const b = t.getBBox(); if (b.x < 0) t.setAttribute("x", +t.getAttribute("x") - b.x); }
     }
     const choca = (b, o) => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height;
     // Los nombres de las líneas de referencia van donde menos cosas tapan: a la izquierda o a la derecha, arriba o abajo de su línea
@@ -457,7 +457,7 @@
     const LL = E.rain_matrix.filter((x) => x.next3_mm != null), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
     const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${suya(x) ? "yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
     const lista = (t, xs) => (xs.length ? `<div><h4>${t}</h4><ul class="llu">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
-    $("notabarras").textContent = barras(c, Infinity).length ? "Las barras verdes son fechas estimadas: abajo está cuánto puede tardar cada una." : "";
+    $("notabarras").textContent = barras(c, Infinity).length ? "Las barras verdes son fechas estimadas: abajo dice cuánto puede tardar en bajar." : "";
     $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("En las ciudades del NEA", LL.filter((x) => x.local)) + lista("Río arriba", LL.filter((x) => !x.local)) + "</div>" : "<p>Sin dato de lluvia.</p>") + `<p class="nota">Mucha: ${LLUVIA_MUCHA} mm o más en 3 días. Algo: desde ${LLUVIA_ALGO} mm. Satélite y modelos, no pluviómetros; no medimos cuánto acierta en cada lugar.</p><div class="bt">${abre("lluvias", "Cuánto subiría el río")}</div>`;
     $("mas1").innerHTML = abre("elnino", "El Niño y otras crecidas") + (E.basin.news.length ? abre("noticias", "Noticias") : "") + abre("fuentes", "De dónde sale cada dato");
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;

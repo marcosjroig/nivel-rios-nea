@@ -111,9 +111,9 @@ Reglas de redacción:
 
 Lo que se ve primero (vista corta):
 - **Los cm por día** del recuadro grande son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Al lado se dice "promedio de 3 días". Si da 0, "casi quieto". Si faltan lecturas, se dice.
-- **Las dos barras punteadas de la curva.** La primera marca el primer día que la curva pinta como bajada ("Bajaría desde el 4/1"): es la misma fecha de las tarjetas (`fall.peak.falls`). La segunda marca lo más pronto que podría haber un metro menos ("como pronto", `fall.minus_1m.early`): es el borde temprano, **no lo más probable**, y la fila de abajo dice cuánto podría tardar y con qué chance.
-  - Se eligió "un metro menos" y no la marca de evacuación porque existe en todas las ciudades con curva de bajada; de la marca, Formosa y Clorinda no tienen fecha dentro de los 30 días y Asunción no tiene marca.
-  - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, la primera va en la última altura medida y dice "Ya está bajando".
+- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de la tarjeta "Punto más alto".
+  - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
+  - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
 - **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
 - **Afluentes:** "más agua", "menos agua" o "igual" es lo mismo que "crece", "afloja" o "igual" de la tabla. Se dice cuántos tienen caudal medido y cuáles salen de la lluvia.
