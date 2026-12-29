@@ -14,7 +14,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 1. **Hasta dónde se habla.** Lo pidió el dueño de la página y manda sobre lo demás:
    - **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y en qué parte de los casos acertó. La lluvia prevista llega hasta el día 16, pero acierta bien solo la primera semana.
    - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro (los bordes se redondean hacia afuera, para que el porcentaje siga valiendo), y la chance de que casi no baje si se pudo medir.
-   - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
+   - **Después del día 30:** no se dibuja la curva. Para "bajó un metro" y "bajó de la marca" sí se da una **fecha estimada, siempre con su rango y con cuánto se cumplió**, mirando hasta el día 120. Lo pidió el dueño: "más de un mes" no alcanza. Ver "La fecha estimada".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
    En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
    **Clorinda y Formosa** miran además el río Paraguay más arriba (`paraguay`: Concepción, Rosario y Asunción, de la DMH). Se sumaron porque bajan el error; Alberdi se probó y no lo baja.
@@ -58,9 +58,26 @@ Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el ag
 4. **Se ve siempre,** sin tocar nada, en las tarjetas, también en el celular. Si no se pudo medir, la tarjeta dice "sin %" y por qué.
 5. Tres casos: una **medición** no lleva porcentaje; un **cálculo probado** lo lleva; un **cálculo que no se pudo probar** lo dice, sin inventar un número.
 6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen se abre hasta cubrir esos errores. Y a más días crece por lo menos en proporción, hasta el día 14 (`esta_crecida_hasta_dia`): si a 3 días erró 40 cm, a 6 no puede decir menos de 80.
-7. **La chance de una fecha** ("4 de cada 10") sale de cuánto erró la cuenta en ese mismo plazo. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
-8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
+7. **La chance de una fecha** ("4 de cada 10") sale de simular muchos caminos del río y contar en cuántos ya bajó. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
+8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, el rango sigue igual, hasta el día 120, y se dice cuánto se cumplieron rangos así.
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
+
+### La fecha estimada
+Para "habrá bajado 1 metro" y "bajará de la marca de evacuación". Campo `estimate` de la página, cuenta en `scripts/fechas.py`.
+1. **Se simulan cientos de caminos del río.** Cada uno es la cuenta de hoy más un error que la cuenta cometió, de punta a punta, en un día de otro año. Así entran las lluvias que nadie esperaba y las bajadas lentas que pasaron de verdad. Cada temporada pesa igual.
+2. **La fecha es el día en que la mitad de los caminos ya bajó.** El rango va desde que bajó 1 de cada 10 hasta que bajaron 9 de cada 10.
+3. **No contradice a la curva.** Si la curva dibujada cruza esa altura, la fecha es ese día. Si no la cruza, la fecha cae después del dibujo. La marca nunca va antes que el metro si está más abajo.
+4. **Hay tres formas de decirla:**
+   - con rango entero: "hacia el 10 de febrero, entre el 12 de enero y el 22 de marzo";
+   - sin final, si el rango pasa de los 120 días que se miran: "como pronto el …, y puede tardar más de cuatro meses";
+   - sin fecha, si en 120 días no baja ni la mitad de los caminos: "después del …", con la chance de que pase antes si se pudo medir.
+5. **Qué tan segura es:** cuántas de cada 10 veces la fecha real cayó en el rango. Vale el número más bajo entre todos los años, el Paraguay alto y los El Niño fuertes. Con menos de 8 de cada 10 se dice "poco segura".
+6. **Con el río más alto que en todos los años probados** (hoy Formosa, Clorinda y Asunción) se da la fecha, pero se dice que no hay con qué comprobarla. Nunca un número que no se midió.
+
+**Qué es el puntaje de Brier.** Es la nota de las chances. Si dijimos "7 de cada 10" y pasó, erramos por 0,3; si no pasó, por 0,7. Ese error se multiplica por sí mismo y se promedia: 0 es perfecto, y decir siempre "5 de cada 10" da 0,25. Cuanto más bajo, mejor. Se mira junto con otra pregunta: cuando decimos 7 de cada 10, ¿pasa 7 de cada 10?
+- Una cuenta de chances nueva entra solo si baja el Brier en temporadas que no vio. Se mide con `scripts/medir_fechas.py`, que compara con la cuenta anterior y con decir siempre lo que pasó en promedio.
+- Los días de una misma crecida no son casos distintos: se cuentan las temporadas.
+- **En qué días se toma la nota** (`dias_de_la_chance`): 7, 14, 21, 30, 45, 60, 75, 90 y 120. Antes esa lista también armaba la chance, y por eso tenía el 10 y el 16. Ahora la chance se simula día por día y la lista es solo para tomar nota: se sacaron esos dos para que las dos primeras semanas no pesen de más, y se sumaron 75, 90 y 120.
 
 ### La frase de cada ciudad
 En computadora va debajo de las tres fechas; en celular, en la "i" de la curva (en Posadas, que no tiene fechas, a la vista). Es lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
@@ -96,7 +113,7 @@ El resumen cambia según la situación. Se usa la primera que se cumpla:
 - "Seguiría bajando" solo se escribe si el río ya está bajando. Si está quieto: "Podría bajar un poco". Si no: "Debería frenar".
 - Después van los cm por día de cada tramo, con su principio y su fin: "entre tal y tal fecha bajaría unos X cm por día". El motivo de que baje más lento se dice **una sola vez**.
 - El ritmo por día se dice solo dentro de los 16 días de pronóstico.
-- Cierra con una de tres frases: "entre tal y tal fecha"; "como pronto, hacia tal fecha", con la chance a 30 días; o "probablemente siga sobre la marca de evacuación por más de un mes", con la chance de que baje antes.
+- Cierra con una de tres frases: "entre tal y tal fecha", si el rango entra en 30 días; "hacia tal fecha: entre tal y tal", con la chance a 30 días; o "en más de la mitad de los caminos que simulamos sigue sobre la marca hasta después de tal fecha".
 - **No se llama bajada a un tramo que sube,** y la primera fecha del rango es la misma en la tarjeta y en la explicación.
 - En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca. La marca se midió en 5 días seguidos, así que se compara con los 5 días seguidos más lluviosos del pronóstico, no con los 7. Si el río ya sube, se dice "podría seguir subiendo", no "volver a subir".
 - **Cuándo está en su punto más alto y cuándo empieza a bajar** se lee siempre de la curva dibujada: el punto más alto es el tramo de meseta (a 10 cm o menos del máximo) y la bajada empieza el primer día de color bajada. Las tarjetas y los textos usan esas mismas fechas. Si el INA espera la bajada para más tarde, se dan las dos fechas y se dice cuál es de quién.
@@ -226,6 +243,7 @@ Seguridad y claridad para el vecino:
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
 - En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 4 de cada 10 veces en Clorinda y 1 de cada 10 en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
+- **En los El Niño fuertes las fechas fallan más.** Son 3 crecidas completas (1983, 1998 y 2016): en el Paraná el rango acertó 5 o 6 de cada 10 veces, y cuando falló el río casi siempre bajó más tarde.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
 
@@ -233,8 +251,9 @@ Seguridad y claridad para el vecino:
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
-3. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
-4. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-5. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+3. `python scripts/medir_fechas.py`, que vuelve a medir las fechas estimadas (Brier) y guarda los errores con que se simula.
+4. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
+5. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+6. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

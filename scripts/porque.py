@@ -213,6 +213,7 @@ def por_fecha(f):
     if not s:
         return None
     g = f["certainty"]["chance"]["groups"]["4-6"]
+    s.append("La fecha estimada es el día en que esa chance llega a la mitad. Su acierto es el más bajo entre todos los años, el Paraguay alto y los El Niño fuertes.")
     return " ".join(s) + f" Lo probamos en otros años: cuando la cuenta dijo unas {round(g['said'] / 10)} de cada 10, pasó {round(g['happened'] / 10)} de cada 10 ({exacto(g['days'])} días de {g['seasons']} temporadas)."
 
 

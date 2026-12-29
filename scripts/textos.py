@@ -124,7 +124,7 @@ def plazo(k, evac):
         s = f" {que} hacia el {fecha(e['date'])}: " + (entre(e["from"], e["to"]) if e["to"] else f"como pronto el {fecha(e['from'])}, y puede tardar más de cuatro meses")
         return s + (f". La chance de que pase en los próximos 30 días es de {de_cada_10(n)}." if n is not None else ". Es una estimación poco segura." if "no hay con qué" in e["sure"] or "poco segura" in e["sure"] else ".")
     if e:
-        return f" {'Seguiría sobre la marca de evacuación' if evac else 'Bajar un metro llevaría'} hasta después del {fecha(e['from'])}, aunque no es seguro."
+        return f" En más de la mitad de los caminos que simulamos {'sigue sobre la marca de evacuación' if evac else 'no baja un metro'} hasta después del {fecha(e['from'])}, aunque no hay cómo asegurarlo."
     return " Todavía no se puede estimar cuándo."
 
 

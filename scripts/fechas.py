@@ -91,11 +91,10 @@ def bloque(hoy: date, ch, dias, seguro, sin=None):
         return {"date": None, "from": dia(fin), "to": None, "sure": antes}
     if sin:
         return {"date": dia(d), "from": dia(a), "to": None if z is None else dia(z), "sure": sin}
-    n, g, tarde = seguro
+    n, _, tarde = seguro
     if n is None:
-        s = "sin medir: pasó muy pocas veces para saber cuánto acierta"
+        s = "sin medir: pasó muy pocas veces"
     else:
-        s = f"rangos así acertaron {n or 'menos de 1'} de cada 10 veces" + {"all": "", "high_paraguay": " con el Paraguay alto", "strong_nino": " en los El Niño fuertes"}[g]
-        s = ("poco segura: " if n < REGLAS["frase"]["segura_desde"] else "") + s
-        s += ", y cuando falló casi siempre bajó más tarde" if tarde and n < REGLAS["frase"]["segura_desde"] else ""
+        poco = n < REGLAS["frase"]["segura_desde"]
+        s = ("poco segura: " if poco else "") + f"acertó {n or 'menos de 1'} de cada 10" + (", suele bajar más tarde" if poco and tarde else "")
     return {"date": dia(d), "from": dia(a), "to": None if z is None else dia(z), "sure": s}

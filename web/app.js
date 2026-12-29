@@ -293,7 +293,7 @@
     // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se corre
     for (const t of /** @type {any} */ (svg.querySelectorAll(".barrat"))) {
       if (t.classList.contains("dos")) { const b = t.getBBox(); t.setAttribute("x", +t.getAttribute("x") + Math.max(0, -b.x) - Math.max(0, b.x + b.width - W)); }
-      else if (t.getBBox().x < 0) { const b = t.getBBox(); if (b.x < 0) t.setAttribute("x", +t.getAttribute("x") - b.x); }
+      else if (t.getBBox().x < 0) { const b = t.getBBox(); if (b.x < 0) t.setAttribute("x", +t.getAttribute("x") - b.x); const r = /** @type {any} */ (t.previousElementSibling); r.setAttribute("d", r.getAttribute("d").replace(/^M(\S+) \S+V/, `M$1 ${+t.getAttribute("y") + 6}V`)); } // si no entra al costado, la barra empieza debajo del cartel
     }
     const choca = (b, o) => b.x < o.x + o.width && o.x < b.x + b.width && b.y < o.y + o.height && o.y < b.y + b.height;
     // Los nombres de las líneas de referencia van donde menos cosas tapan: a la izquierda o a la derecha, arriba o abajo de su línea
@@ -342,13 +342,13 @@
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
     // Cuándo: la fecha estimada con su rango (scripts/fechas.py). Nunca una fecha sola (REGLAS.md, sección 3)
-    const cuando = (k) => { const e = k.estimate, seg = esc(e?.sure || k.sure || "sin %");
+    const mayus = (t) => esc(t[0].toUpperCase() + t.slice(1)), cuando = (k) => { const e = k.estimate, seg = mayus(e?.sure || k.sure || "sin %");
       if (!e?.from) return ["todavía no se puede decir", "", seg];
       if (!e.date) return [`después del ${fecha(e.from)}`, "", seg];
-      return [`hacia el ${fecha(e.date)}`, e.to ? `Entre el ${fecha(e.from)} y el ${fecha(e.to)}` : `Como pronto el ${fecha(e.from)}; puede tardar más de cuatro meses`, seg]; };
-    const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong>${n ? `<span class="mu">${n}</span>` : ""}<b>${una(c)}</b></div>`;
-    const pk = caida?.peak, dicho = new Set(), una = (t) => { const k = t.split(". ")[0], ya = cel.matches && dicho.has(k); dicho.add(k); return ya && t.startsWith("sin %:") ? "sin %, por lo mismo" : t; }; // en celular la misma razón no se repite en cada fila
-    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m`, esc(pk.sure))
+      return [`hacia el ${fecha(e.date)}`, e.to ? `Entre el ${fecha(e.from)} y el ${fecha(e.to)}` : `Desde el ${fecha(e.from)}, o más tarde: puede pasar los cuatro meses`, seg]; };
+    const hito = (t, v, n, c, marca = "") => `<div${marca}><span>${t}</span><strong>${v}</strong>${n ? `<span class="mu">${n}</span>` : ""}<b>${c}</b></div>`;
+    const pk = caida?.peak;
+    $("hitos").innerHTML = !caida ? "" : hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m`, mayus(pk.sure))
       + hito(`Cuándo habrá bajado 1 metro desde su punto más alto <span class="nw">(a ${num(pk.level_m - 1)} m)</span>`, ...cuando(caida.minus_1m))
       + (caida.below_evac ? hito(`Cuándo habrá bajado de la marca de evacuación <span class="nw">(${evac.level_m.toLocaleString("es-AR")} m)</span>`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
     const [res, ...det] = f.why.curve;
@@ -471,7 +471,7 @@
       // El caudal del Paraguay es el mismo del reparto: el que se publica para Clorinda da de más con el río alto (REGLAS.md, "La contraprueba")
       if (py && bal && ["corrientes", "paso_patria"].includes(c.id)) {
         const m = bal.paraguay.m3s, d = bal.change?.parts.find((p) => p.id === "paraguay")?.m3s;
-        return { id: "formosa", mide: "paraguay", q: m, nombre: "Paraguay", lugar: "calculado con la altura de Formosa", llega: viaje.clorinda, va: d == null ? null : Math.abs(d) <= CAMBIO_CAUDAL * (m - d) ? "estable" : d > 0 ? "sube" : "baja", plazo: "en 7 días", cuanta: num(m, 0), at: bal.date };
+        return { id: "formosa", mide: "paraguay", q: m, nombre: "Paraguay", lugar: "calculado con Formosa", llega: viaje.clorinda, va: d == null ? null : Math.abs(d) <= CAMBIO_CAUDAL * (m - d) ? "estable" : d > 0 ? "sube" : "baja", plazo: "en 7 días", cuanta: num(m, 0), at: bal.date };
       }
       return { id, q, llega: viaje[id], nombre: igu ? "Iguazú, en Andresito" : dam ? x.name : `Paraguay, en ${x.name.split(" (")[0]}`, va: igu && q != null ? x.main.flow_trend : x.trend, plazo: "en 1 día",
         cuanta: q != null ? num(q, 0) : x.main.level_m == null ? "sin dato" : `<small>altura: ${num(x.main.level_m)} m</small>`, at: x.provenance.find((p) => p.data[0] === (q != null ? "q" : "h"))?.observed_at }; });
