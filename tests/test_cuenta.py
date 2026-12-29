@@ -343,6 +343,15 @@ def test_cada_ciudad_tiene_una_frase_con_su_acierto():
         assert f["of_10"] is None or f["of_10"] >= 8 or "poco segura" in f["sure"]
 
 
+def test_si_ninguna_frase_llega_va_la_que_mas_se_cumplio():
+    hoy = date(2026, 12, 28)
+    p = [{"date": "2027-01-04", "low_m": 11.08, "high_m": 11.67, "pct": 10}] * 7
+    x = {"max_days": 30, "pct": 77, "seasons": 4, "tested_14_days_or_more": None}
+    f = frase.elegir(hoy, 10.4, 8.3, p, {"early": None}, x)
+    assert f["kind"] == "sigue_sobre_la_marca" and f["of_10"] == 7 and f["sure"].startswith("Es poco segura: se cumplió 7 de cada 10") and "solo 4 temporadas" in f["sure"]
+    assert frase.elegir(hoy, 10.4, 8.3, [{**p[0], "pct": 80}] * 7, {"early": None}, x)["kind"] == "altura_a_7_dias"
+
+
 def test_la_frase_no_contradice_la_tarjeta():
     for c in estado()["cities"]:
         f, k = c["fall"]["phrase"], c["fall"].get("below_evac")

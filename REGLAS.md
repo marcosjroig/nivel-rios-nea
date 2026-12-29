@@ -52,7 +52,7 @@ Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede deci
 2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
 
 - El acierto se mide en temporadas que la cuenta no vio. Vale el más bajo entre todos los años, el Paraguay alto, los El Niño fuertes y esta crecida, y se redondea para abajo.
-- Si ninguna llega a 8 de cada 10, va la segunda con su acierto real y "es poco segura". Si se probó en pocas temporadas, se dice en cuántas.
+- Si ninguna llega a 8 de cada 10, va la que más se cumplió, con su acierto real y "es poco segura". Si se probó en pocas temporadas, se dice en cuántas.
 - No se dice un plazo más largo que los probados. No se ensancha la frase para que acierte más.
 
 ## 3. Cómo se escribe el "por qué"
@@ -184,7 +184,7 @@ Seguridad y claridad para el vecino:
 ## 5. Límites que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
-- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda y en Formosa. Por eso ahí no hay porcentaje para las fechas.
+- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 4 de cada 10 veces en Clorinda y 1 de cada 10 en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.

@@ -73,12 +73,12 @@ Error de la cuenta de hoy en todos los días sobre la marca de evacuación, desd
 | Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
 |---|---|---|---|---|---|
 | 1 | 3 | 3 | 4 | 2 | 2 |
-| 3 | 7 | 9 | 11 | 4 | 4 |
-| 7 | 18 | 20 | 30 | 11 | 9 |
-| 10 | 28 | 34 | 49 | 17 | 15 |
-| 14 | 45 | 48 | 66 | 26 | 17 |
-| 16 | 49 | 49 | 72 | 31 | 21 |
-| 30 | 76 | 76 | 78 | 50 | 63 |
+| 3 | 7 | 9 | 11 | 4 | 3 |
+| 7 | 18 | 20 | 30 | 7 | 8 |
+| 10 | 28 | 34 | 49 | 10 | 10 |
+| 14 | 45 | 48 | 66 | 16 | 12 |
+| 16 | 49 | 49 | 72 | 20 | 14 |
+| 30 | 76 | 76 | 78 | 36 | 50 |
 | Días probados | 523 | 539 | 354 | 1.912 | 539 |
 | Temporadas | 12 | 15 | 13 | 23 | 8 |
 
@@ -252,7 +252,28 @@ En Corrientes, "solo días altos" da casi igual que la común porque la prueba, 
 | CMORPH y PERSIANN | Lluvia por satélite | Salen con meses de atraso: no sirven para el día |
 | INA, más estaciones | Confluencia, Andresito, Isla del Cerrito | Empiezan en 2006: muy pocas crecidas |
 
-**Lo que haría falta,** por orden: alturas del Paraguay río arriba de Pilcomayo (Concepción, Porto Murtinho, Ladário), pluviómetros al día en Paraguay, y caudal de sus afluentes.
+**Lo que haría falta,** por orden: pluviómetros al día en Paraguay, caudal de sus afluentes, y probar Porto Murtinho y Ladário.
+
+### El Paraguay río arriba (29/12/2026)
+La DMH de Paraguay publica una altura por día. Se bajaron Concepción, Rosario y Asunción desde 1981, y Alberdi, que empieza en 1988. Error medio en cm, cada temporada pesa igual, sin mirar la temporada que se prueba ni las vecinas, con el río sobre la marca o a menos de un metro. Entre paréntesis, esta crecida:
+
+| Clorinda (3.724 días, 34 temporadas) | 3 días | 7 días | 14 días | 30 días |
+|---|---|---|---|---|
+| Cuenta anterior | 5,1 (14) | 12,3 (47) | 26,9 (149) | 61,5 |
+| Con Concepción | 3,9 (15) | 8,2 (36) | 17,4 (97) | 45,1 |
+| **Con Concepción, Asunción y Rosario** | **3,5 (13)** | **7,5 (34)** | **16,7 (95)** | **44,6** |
+
+| Formosa (539 días, 8 temporadas) | 3 días | 7 días | 14 días | 30 días |
+|---|---|---|---|---|
+| Cuenta anterior | 2,9 (9) | 6,3 (27) | 17,0 | 62,8 |
+| **Con Concepción, Asunción y Rosario** | **2,8 (7)** | **5,7 (24)** | **11,6** | **49,7** |
+
+- En Clorinda mejora en casi todas las temporadas: 33 de 33 a 7 y a 14 días, 27 de 33 a 30. En Formosa son solo 7 temporadas: a 3 días da lo mismo.
+- **Alberdi no entró:** solo, en Clorinda erra igual o más.
+- **Control:** con las alturas de Concepción y Asunción un día atrasadas, en Clorinda a 7 días erra 8,1 y a 14, 17,6. La mejora no depende de tener el dato del mismo día.
+- **En esta crecida sigue quedando corta:** 34 cm de error a 7 días y 95 a 14, casi todo porque el río subió más.
+- Se eligió mirando estos mismos años: la mejora real puede ser algo menor.
+- Si falta un puerto, se vuelve a la cuenta anterior, con su propio acierto medido.
 
 ### Problemas encontrados en los datos
 - Corrientes tiene 37 días sin lectura desde 1981 (26 en enero de 2010); Clorinda, 319; Formosa, 99 desde 2006. Los huecos largos no se completan.
