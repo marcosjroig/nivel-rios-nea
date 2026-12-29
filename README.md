@@ -180,19 +180,26 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 
 ## 5. Reglas de diseño
 - **No se cambian** la gráfica, el mapa animado, los colores ni el orden de la página. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
-- **Única excepción de orden, aprobada por el dueño el 29/12/2026:** en celular, "Hoy" y "Qué pasará" van primero, antes del mapa, los afluentes, las represas y las fuentes. En computadora el orden no cambia. Las secciones se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
+- **La vista de celular es otra, pedida por el dueño el 29/12/2026:** primero el dato, el texto detrás de botones. "Entre cantidad preferimos claridad."
+  1. Ciudad. 2. Recuadro grande con la altura, la flecha y los cm por día; es rojo solo si el río está sobre la marca. 3. Qué hacer, el teléfono y que la página no ordena evacuar. 4. La curva, con sus fechas y su % o "sin %". 5. Lo que viene de río arriba y los afluentes. 6. La lluvia prevista. 7. El mapa. 8. El resto, en botones.
+  - Se detecta sola (`cel` en `app.js`): celular parado, acostado y tableta parada. Una tableta acostada ve la versión de computadora. Al girar se reacomoda sin recargar.
+  - Las secciones se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
+  - **Nada se borra:** lo que se saca de la vista (`guardado`) está en una ventana (`HOJAS`). No se repite: es el mismo cuadro, prestado.
+  - Nunca se esconde: el % de acierto, el rango de fechas, cuándo se midió, "Dato viejo", el récord, una fuente que falló, el teléfono y que la página no ordena evacuar.
+  - Tiene que entrar en 320, 360, 390 y 430 px, y acostado, también con la letra un 30 % más grande.
 - **Rojo solo para problemas.** Las flechas de agua son celestes.
 - El agua animada va siempre aguas abajo. Nunca se da vuelta una flecha para mostrar que el río sube.
 - Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
 - Cada punto del mapa se abre con clic, Enter o Espacio, y se cierra con Esc o clic afuera.
 - El panel tiene **3 pestañas**: **Resumen de situación**, **Técnico** y **Fuentes**. En la página nunca se usa la palabra "Fácil".
-- La curva tiene que mostrar cuándo baja, no solo la subida.
+- La curva tiene que mostrar cuándo baja, no solo la subida. **Dos barras verdes punteadas** marcan desde cuándo empezaría a bajar y desde cuándo, como pronto, habría un metro menos (qué es cada una: `REGLAS.md`, sección 3). Sus carteles van en una franja arriba del dibujo.
+- **Las ventanas** se cierran con la X, tocando afuera, con Esc y con el botón Atrás del teléfono, y se vuelve al botón de donde se abrieron, sin mover la página. La del mapa es chica: altura, cuánto cambia, cuándo se midió y dos botones.
 - Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.
 - **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no tapa la línea, no va debajo del dedo ni sale de la pantalla: aparece al pie de la gráfica o justo encima. Deslizar hacia arriba mueve la página.
 - **Los carteles de la curva** no se cortan ni se pisan. Si uno no entra, se mueve el texto, nunca el dibujo.
 - **El panel:** la X se ve siempre; el botón Atrás del teléfono lo cierra; al cerrar se vuelve al botón de donde se abrió, sin mover la página. En celular la animación se detiene mientras el panel tapa el mapa.
-- **Si una tabla no entra,** un aviso dice que sigue hacia el costado.
+- **Si una tabla no entra,** un aviso dice que sigue hacia el costado. En celular cada fila de una tabla ancha se lee como una ficha.
 - **Para tocar con el dedo:** botones de 44 px de alto y enlaces de 24 como mínimo. El mapa queda como está.
 - **Si la señal es mala:** la letra de internet no frena la página. Se muestra enseguida la última copia guardada, con su fecha, y a los 20 segundos se deja de esperar. Si no hay copia, se dice "Revisá la señal", con un botón para reintentar y los teléfonos de emergencias.
 - El menú no borra la ciudad de la dirección, y el título de la pestaña la nombra.

@@ -24,8 +24,8 @@
   </nav>
 </header>
 <p class="aviso" id="aviso"><strong>No reemplaza los partes ni las alertas oficiales</strong> de Prefectura Naval, INA, EBY o Defensa Civil. <strong>Esta página no ordena evacuar.</strong> Si <span id="avisa">Defensa Civil</span> te avisa o ves que el agua se acerca, salí. <span id="tel">En Argentina: <a href="tel:103">103</a>. En Paraguay: <a href="tel:911">911</a>.</span></p>
-<div id="cel"></div>
 <main>
+  <div class="nuevo donde"><h1>Nivel de los Ríos NEA</h1><select id="cciu" aria-label="Elegí tu ciudad"></select><div id="senal" class="senal" hidden></div></div>
   <div class="col">
   <section id="ruta" class="card mapa">
     <div class="ch"><h2>Mapa del río</h2><button id="pausa" type="button" aria-pressed="false">Pausar animación</button></div>
@@ -35,15 +35,15 @@
       <li><i class="halo-l"></i>Sobre la marca de evacuación</li><li><i class="des-l"></i>Agua fuera del cauce</li><li class="mu">Tocá un punto para ver el detalle</li><li class="mu">Cada ciudad mide desde su propio cero: los metros de una no se comparan con los de otra</li>
     </ul>
   </section>
-  <section class="card" id="afluentes">
+  <section class="card guardado" id="afluentes">
     <div class="ch"><h2 id="tafl">Los afluentes</h2></div>
-    <div class="cb"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Lluvia y caudal de los afluentes"><table id="afl"></table></div><div id="pqafl"></div><p class="nota" id="notaafl"></p></div>
+    <div class="cb" id="gafl"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Lluvia y caudal de los afluentes"><table id="afl"></table></div><div id="pqafl"></div><p class="nota" id="notaafl"></p></div>
   </section>
-  <section class="card" id="represas">
+  <section class="card guardado" id="represas">
     <div class="ch"><h2>Represas y caudales</h2></div>
-    <div class="cb"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Represas y caudales"><table id="trep"></table></div><div id="pqrep"></div></div>
+    <div class="cb" id="grep"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Represas y caudales"><table id="trep"></table></div><div id="pqrep"></div></div>
   </section>
-  <section class="card" id="fuentes">
+  <section class="card guardado" id="fuentes">
     <div class="ch"><h2>De dónde sale cada dato</h2></div>
     <div class="cb"><div id="tfue"></div></div>
   </section>
@@ -51,34 +51,40 @@
   <div class="col">
     <section class="card" id="ahora">
       <div class="ch"><h2 id="thoy">Hoy</h2></div>
-      <div class="cb" id="hoy"></div>
+      <div class="nuevo alto" id="alto" aria-live="polite"></div><div class="nuevo peligro" id="peligro"></div>
+      <div class="cb guardado" id="hoy"></div>
     </section>
-    <section class="card">
+    <section class="card" id="cviene">
       <div class="ch"><h2 id="tviene">Lo que viene de río arriba</h2></div>
-      <div class="cb" id="viene"></div>
+      <div class="cb nuevo" id="agua1"></div>
+      <div class="cb guardado" id="viene"></div>
     </section>
     <section class="card" id="clluvias">
       <div class="ch"><h2 id="tlluvia">Lluvias y tiempo de llegada</h2></div>
-      <div class="cb"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Matriz de lluvias"><table id="lluvia"></table></div><div id="pqlluvia"></div><p class="nota" id="notalluvia"></p></div>
+      <div class="cb nuevo" id="lluvia1"></div>
+      <div class="cb guardado" id="glluvia"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Matriz de lluvias"><table id="lluvia"></table></div><div id="pqlluvia"></div><p class="nota" id="notalluvia"></p></div>
     </section>
     <section class="card" id="pronostico">
       <div class="ch"><h2 id="tcur">Qué pasará</h2></div>
-      <div class="cb"><div id="hitos"></div><p id="lectura"></p><div class="curva"><svg id="curva" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo" class="tip" hidden></div></div>
+      <div class="cb"><div class="guardado"><p id="lectura"></p></div><div class="curva"><svg id="curva" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo" class="tip" hidden></div></div>
         <ul class="ley" id="leycurva"></ul>
-        <div id="porque"></div>
-        <details><summary>Ver los números</summary><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll"><table id="tcurva"></table></div></details></div>
+        <p class="nuevo nota" id="notabarras"></p>
+        <div id="hitos"></div><p class="nuevo" id="frase"></p>
+        <div class="nuevo bt" id="btcurva"></div>
+        <div class="guardado"><div id="porque"></div></div>
+        <div class="guardado"><details id="gnumeros"><summary>Ver los números</summary><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll"><table id="tcurva"></table></div></details></div></div>
     </section>
-    <section class="card" id="elnino">
+    <section class="card guardado" id="elnino">
       <div class="ch"><h2>El Niño y las crecidas pasadas</h2></div>
-      <div class="cb"><div id="nino"></div><h3>Este El Niño contra los otros fuertes</h3><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Comparación con otros años de El Niño"><table id="comp"></table></div><div id="pqcomp"></div><p class="nota">Lluvia desde el 1 de octubre hasta esta fecha de cada año.</p></div>
+      <div class="cb" id="gnino"><div id="nino"></div><h3>Este El Niño contra los otros fuertes</h3><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Comparación con otros años de El Niño"><table id="comp"></table></div><div id="pqcomp"></div><p class="nota">Lluvia desde el 1 de octubre hasta esta fecha de cada año.</p></div>
     </section>
-    <section class="card" id="cnoti" hidden>
+    <section class="card guardado" id="cnoti" hidden>
       <div class="ch"><h2>En las noticias</h2></div>
-      <div class="cb"><ul id="noti"></ul><p class="nota">Se buscan solas y no las revisamos. No cambian ningún cálculo.</p></div>
+      <div class="cb" id="gnoti"><ul id="noti"></ul><p class="nota">Se buscan solas y no las revisamos. No cambian ningún cálculo.</p></div>
     </section>
   </div>
+  <div class="nuevo mas1"><div class="bt" id="mas1"></div><p class="nota" id="pagina"></p></div>
 </main>
-<div id="pie"></div>
 <footer>Código abierto y gratuito, por el honor. Datos: INA, ONS Brasil, NASA, NOAA y Open-Meteo. <a href="https://github.com/marcosjroig/nivel-rios-nea/blob/main/REGLAS.md">Reglas con las que calculamos</a>.</footer>
 <dialog id="hoja" aria-labelledby="htit"><div class="hcab"><h2 id="htit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="hcuerpo"></div></dialog>
 <dialog id="mini" aria-labelledby="mtit"><div class="hcab"><h2 id="mtit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="mcuerpo"></div></dialog>

@@ -108,6 +108,16 @@ Reglas de redacción:
 - **"Sobre la marca de evacuación"** va entero en los carteles y en la leyenda. Solo en las etiquetas del mapa se acorta a "Sobre evacuación", porque el texto entero pisa el dibujo.
 - **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
+Lo que se ve primero (vista corta):
+- **Los cm por día** del recuadro grande son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. Al lado se dice "promedio de 3 días". Si da 0, "casi quieto". Si faltan lecturas, se dice.
+- **Las dos barras punteadas de la curva.** La primera marca el primer día que la curva pinta como bajada ("Bajaría desde el 4/1"): es la misma fecha de las tarjetas (`fall.peak.falls`). La segunda marca lo más pronto que podría haber un metro menos ("como pronto", `fall.minus_1m.early`): es el borde temprano, **no lo más probable**, y la fila de abajo dice cuánto podría tardar y con qué chance.
+  - Se eligió "un metro menos" y no la marca de evacuación porque existe en todas las ciudades con curva de bajada; de la marca, Formosa y Clorinda no tienen fecha dentro de los 30 días y Asunción no tiene marca.
+  - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, la primera va en la última altura medida y dice "Ya está bajando".
+  - Posadas no lleva barras: la altura la maneja la represa.
+- **Lluvia prevista en 3 días** (`lluvia_3_dias_mm`): "poca" si son menos de 15 mm, "algo" de 15 a 49 y "mucha" desde 50. Es una ayuda para leer los milímetros, no una alerta.
+- **Afluentes:** "más agua", "menos agua" o "igual" es lo mismo que "crece", "afloja" o "igual" de la tabla. Se dice cuántos tienen caudal medido y cuáles salen de la lluvia.
+- **En celular la curva muestra** los últimos `dias_curva_celular` días medidos, la marca de evacuación y el máximo. Los rombos del INA, el promedio y el mes entero están en "Ver los números".
+
 Seguridad y claridad para el vecino:
 - **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.
 - **De dónde salen los teléfonos** (revisados el 29/12/2026). Un teléfono solo se cambia o se agrega con una fuente oficial:
@@ -167,6 +177,7 @@ Seguridad y claridad para el vecino:
   "pronostico_dias": 16,
   "horizonte_maximo_dias": 30,
   "casi_no_baja_m": 0.5,
+  "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
