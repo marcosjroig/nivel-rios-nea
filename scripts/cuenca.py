@@ -178,7 +178,7 @@ class Cuenca:
                 x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])
                 q = "con" if nino else "sin"
                 clima, fac = self.modelo["climate_mm_day"][q], {**self.modelo["scenario_factors"][q], "normal": 1.0}
-                s = {n: W.trayectoria(h[ciudad][-1], x, mod, lambda g, k, f=f: W.futura(viene[g], clima[g], dia, k, f), REGLAS["tope_dato_raro"]) for n, f in fac.items()}
+                s = {n: W.trayectoria(h[ciudad][-1], x, mod, lambda g, k, f=f: W.futura(viene[g], clima[g], dia, k, f), REGLAS["tope_dato_raro"], REGLAS["suavizar_dias"]) for n, f in fac.items()}
                 t = list(zip(s["poca"], s["normal"], s["mucha"]))
                 s = {"poca": [min(v) for v in t], "normal": s["normal"], "mucha": [max(v) for v in t]}
                 aviso = []

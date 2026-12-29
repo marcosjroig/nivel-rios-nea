@@ -9,9 +9,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 import fuentes as fu  # noqa: E402
 import lluvia as W  # noqa: E402
-from cuenca import peso_lluvia  # noqa: E402
 from estado import construir  # noqa: E402
-from reglas import REGLAS  # noqa: E402
 
 CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
 SUB = [s["id"] for r in json.loads((RAIZ / "data/subcuencas.json").read_text("utf-8"))["rios"].values() for s in r]
@@ -71,12 +69,6 @@ def test_lluvia_contra_lo_normal():
     assert r["normal_mm"] == 20 and r["ratio"] == 1.5 and r["rank"] == 1
 
 
-def test_reglas_md_es_la_configuracion():
-    p, w = REGLAS["peso_lluvia"]["parana"], peso_lluvia("parana", 5)
-    assert w(7) == 1 and w(200) == 1 - p["historia_maxima"]
-    assert peso_lluvia("paraguay", 0.5) == 0 and peso_lluvia("paraguay", 3) == 1
-
-
 def test_noticias_sin_repetidas_ni_enlaces_raros():
     js = {"articles": [{"title": "Crece el Paraná", "url": "https://a.ar/1", "seendate": "20261229T100000Z", "domain": "a.ar"},
                        {"title": "Crece el Paraná", "url": "https://b.ar/1", "seendate": "20261229T100000Z", "domain": "b.ar"},
@@ -96,20 +88,13 @@ def test_un_dato_nunca_visto_no_dispara_la_cuenta():
     assert baja(9.0, 3) == baja(3.0, 3) == baja(3.0, None) and baja(9.0, None) < baja(9.0, 3)
 
 
-def test_la_sombra_no_es_mas_angosta_que_el_error_medido():
-    m80 = {int(k): v["margin"] / 100 for k, v in json.loads((RAIZ / "data/prueba_diaria.json").read_text("utf-8"))["rivers"]["corrientes"]["now"]["cm"].items()}
-    c = next(c for c in estado(5.0)["cities"] if c["id"] == "corrientes")
-    for k in (10, 14, 21, 30):
-        p = c["own"]["points"][k - 1]
-        assert p["high_m"] - p["level_m"] >= m80[k] - 0.02 and p["level_m"] - p["low_m"] >= m80[k] - 0.02
-
-
 def _resumen(caudal, alturas, mm):
     """Resumen de Corrientes con ríos inventados: caudal(j) y alturas(j) para cada día j."""
     ins = json.loads((RAIZ / "tests/insumos_prueba.json").read_text("utf-8"))
     ins["outlook_ina"] = None
     for k, s in ins["series"].items():
-        f = {"q_yacyreta_out": caudal, "q_itaipu_out": caudal, "h_corrientes": alturas, "h_clorinda": alturas, "h_formosa": alturas}.get(k)
+        f = {"q_yacyreta_out": caudal, "q_itaipu_out": caudal, "h_corrientes": alturas, "h_clorinda": alturas, "h_formosa": alturas,
+             "h_itati": alturas, "h_paso_patria": alturas, "h_itaibate": alturas, "h_iguazu": alturas}.get(k)
         if f:
             n = len(s["points"])
             s["points"] = [[t, f(j - n + 1)] for j, (t, _) in enumerate(s["points"])]

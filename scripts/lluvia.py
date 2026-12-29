@@ -77,7 +77,12 @@ def sin_tope(c):
     return c.startswith("d:") or c == "cst"
 
 
-def trayectoria(h0, x, modelo, fut, tope=None):
+def suavizar(pts, cuales):
+    """Cada plazo se calcula por separado y la curva quedaba con serruchos que no son del río. En esos días se promedia con la recta entre los plazos vecinos."""
+    return [(k, v if k not in cuales else (v + pts[j - 1][1] + (pts[j + 1][1] - pts[j - 1][1]) * (k - pts[j - 1][0]) / (pts[j + 1][0] - pts[j - 1][0])) / 2) for j, (k, v) in enumerate(pts)]
+
+
+def trayectoria(h0, x, modelo, fut, tope=None, suaves=()):
     """Altura para cada día 0..120. fut(grupo, k) -> mm esperados.
     tope: un dato más raro que 'tope' desvíos cuenta como 'tope'. La cuenta no puede saber qué pasa con algo que nunca vio."""
     pts = [(0, h0)]
@@ -87,7 +92,7 @@ def trayectoria(h0, x, modelo, fut, tope=None):
             z = ((fut(c[2:], k) if c.startswith("f:") else x[c]) - mu) / sd
             v += b * (z if tope is None or sin_tope(c) else max(-tope, min(tope, z)))
         pts.append((k, h0 + v))
-    return por_dia(sorted(pts))
+    return por_dia(suavizar(sorted(pts), suaves))
 
 
 def por_dia(pts):

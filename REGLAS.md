@@ -64,6 +64,18 @@ Reglas de redacción:
 - Si no hay datos para un rango honesto, no se da la fecha. Por eso una segunda subida se avisa sin día.
 - Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
 - El texto no reemplaza a Defensa Civil ni dice que ya pasó el peligro.
+- **Todo "sube" o "baja" dice en cuánto tiempo.** De una represa se dice "suelta menos agua que el día anterior"; "que ayer", solo si la lectura es de hoy. Si suelta lo mismo que hace 7 días pero en 3 días cambió 3 % o más, se dicen las dos cosas.
+- **Primero la lluvia que viene ahora, después lo que pasó otras veces,** aclarando "en otras crecidas, no en esta".
+- **"Donde más llovió"** se refiere a las cuencas que le mandan agua a la ciudad. La lluvia de la ciudad va aparte, con sus milímetros.
+- **Más o menos lluvia que lo normal:** los límites son siempre los de `lluvia_comparada`, en los textos y en la tabla de afluentes.
+- **Posadas:** cuánto se movió el lago sale de las lecturas del último mes, con el mínimo y el máximo, y se compara con su altura habitual. No se dice "altura de siempre" ni se da un movimiento fijo.
+- **Dos mediciones del mismo río** llevan el lugar de cada una. El Iguazú se mide en la represa Salto Caxias (ONS) y en Andresito (INA); la flecha que va al lado de un caudal es la del caudal, no la de la altura del puerto (cambio de 3 % o más en un día).
+- **Metros de ciudades distintas:** donde se ven juntos, se aclara que cada ciudad mide desde su propio cero.
+- **Si los datos de un río contradicen la idea general sobre El Niño,** se dice con los números y se aclara que no sabemos por qué.
+- **Días sobre evacuación de otros años:** los 180 días siguientes, sin contar el de partida.
+- **Si el INA y nuestra cuenta no bajan el mismo día,** se dice que son dos cálculos distintos.
+- **"Sobre la marca de evacuación"** va entero en los carteles y en la leyenda. Solo en las etiquetas del mapa se acorta a "Sobre evacuación", porque el texto entero pisa el dibujo.
+- **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
 Seguridad y claridad para el vecino:
 - **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.
@@ -85,12 +97,13 @@ Seguridad y claridad para el vecino:
   "modelo": {
     "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
-    "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.5},
+    "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["parana_medio", "parana_alto"], "evac_m": 7.5},
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
   "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "maximo_pct": 95},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120],
+  "suavizar_dias": [21, 30, 45],
   "probado_desde_m_bajo_evacuacion": 3,
   "hueco_maximo_dias": 4,
   "salto_imposible_m": {"iguazu": 10, "otros": 1.5},

@@ -115,10 +115,12 @@ def juntar(rios, partes):
     return out
 
 
-def estable(hoy: date, h0, banda7, banda30, dias=30):
-    """Posadas: el lago no hace crecidas. Se muestra la altura de hoy con cuánto suele moverse."""
+def estable(hoy: date, h0, margen_cm, dias=30):
+    """Posadas: el lago no hace crecidas. Se muestra la altura de hoy con cuánto suele moverse. margen_cm: {día: cm}."""
+    t = {0: 0, **{int(k): v / 100 for k, v in margen_cm.items()}}
     pts = []
     for d in range(1, dias + 1):
-        b = banda7 * (d / 7) ** 0.5 if d <= 7 else banda7 + (banda30 - banda7) * (d - 7) / 23
+        a, z = max(k for k in t if k < d), min(k for k in t if k >= d)
+        b = t[a] + (t[z] - t[a]) * (d - a) / (z - a)
         pts.append({"date": (hoy + timedelta(days=d)).isoformat(), "level_m": h0, "low_m": round(h0 - b, 2), "high_m": round(h0 + b, 2), "phase": "meseta"})
     return pts

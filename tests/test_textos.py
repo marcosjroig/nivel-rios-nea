@@ -51,7 +51,7 @@ REAL = estado()
 
 def quieto_bajo(h, dq=0, dh=0.0):
     return {"q_yacyreta_out": lambda j: 18000 + dq * j, "q_itaipu_out": lambda j: 18000 + dq * j,
-            **{"h_" + k: lambda j: h + dh * j for k in ("corrientes", "clorinda", "formosa")}}
+            **{"h_" + k: lambda j: h + dh * j for k in ("corrientes", "clorinda", "formosa", "itati", "paso_patria", "itaibate", "iguazu")}}
 
 
 @pytest.mark.parametrize("i", CIUDADES)

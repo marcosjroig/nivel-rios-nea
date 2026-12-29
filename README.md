@@ -78,7 +78,7 @@ Los números entre paréntesis en `letra de código` son nombres de la configura
 - **Represas:** lo que sale es lo turbinado más lo vertido. Lo que entra y no sale queda en el lago.
 - **Agua sin medir:** se calcula por descarte, lo que sale menos lo que entra, siempre con su margen. Si falta una entrada, no se calcula. Si no cierra, se avisa.
 - **De caudal a altura:** solo con la curva del INA para Corrientes. Fuera de esa curva se avisa que el valor está extrapolado.
-- **De lluvia a centímetros:** se pasa primero a caudal, según cuánta agua ya tenía el suelo. Los cm no se suman entre cuencas, porque parte de esa agua ya está en el río. Con el Paraguay muy crecido se marca "alta incertidumbre".
+- **De lluvia a centímetros:** se pasa primero a caudal, según cuánta agua ya tenía el suelo. Los cm no se suman entre cuencas, porque parte de esa agua ya está en el río. Con el Paraguay muy crecido se avisa "es un cálculo aproximado".
 
 | Hasta Corrientes, desde | Días | Origen |
 |---|---|---|
@@ -158,7 +158,8 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 
 ### Redacción
 - Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
-- Todo número lleva unidad y con qué se compara.
+- Todo número lleva unidad y con qué se compara. Todo "sube" o "baja" dice en cuánto tiempo.
+- Primero la lluvia que viene ahora; después lo que pasó en otras crecidas.
 - "Bajaría", nunca "va a bajar".
 - Ninguna fecha va sola: lleva su rango. Si no hay datos para un rango honesto, no se da la fecha.
 - Las tarjetas, la curva y los textos empiezan a bajar el mismo día: el primero que la curva pinta como bajada. Si el INA espera otra fecha, se dan las dos.
@@ -313,7 +314,6 @@ Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En C
 
 **Programa y textos**
 - `grupo_que_explica` está en `REGLAS.md`, pero el programa todavía no lo usa.
-- La tabla de afluentes tiene fijos en `web/app.js` los límites de "más" y "menos que lo normal". Tendrían que salir de `lluvia_comparada`.
 - La tabla y la lista de afluentes muestran en Formosa, Clorinda y Asunción todos los del Paraguay, también el Tebicuary, que desemboca unos 45 km más abajo de Formosa. Falta decidir cuáles mostrar en cada ciudad.
 
 **Más adelante**

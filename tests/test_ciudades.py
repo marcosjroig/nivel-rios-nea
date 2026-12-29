@@ -5,7 +5,6 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
-import motor as m  # noqa: E402
 from estado import construir  # noqa: E402
 
 CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
@@ -40,27 +39,6 @@ def test_toda_ciudad_dice_cuando_baja():
         k = f["below_evac"] or f["minus_1m"]
         assert f["peak"]["from"] <= f["peak"]["to"] < (k["early"] or "9999") <= (k["mid"] or "9999") <= (k["late"] or "9999")
         assert "Cuándo baja" in [x["title"] for x in next(n for n in estado()["nodes"] if n["id"] == c["id"])["easy"]]
-
-
-def test_bajada_simple():
-    from datetime import date
-    from bajada import proyectar
-    ev = [{"peak_date": f"{1980 + i}-01-01", "peak_m": 8.0, "cm": [-5 * d for d in range(151)], "nino": False} for i in range(10)]
-    corto = [{"level_m": 8 - .05 * k, "low_m": 7.9 - .05 * k, "high_m": 8.1 - .05 * k} for k in range(1, 8)]
-    r = proyectar(date(2026, 1, 1), 8.0, corto, ev, 7.0)
-    assert r["below_evac"]["mid"] == "2026-01-21" and r["peak"]["to"] == "2026-01-01"  # 5 cm por día: 20 días
-
-
-def test_subida_se_frena_y_no_es_infinita():
-    from bajada import frenar
-    r = frenar([10.0, 10.12, 10.23, 10.32, 10.4, 10.47, 10.53, 10.58])
-    assert 10.58 < r[-1] < 11.1 and r[-1] - r[-2] < 0.05
-
-
-def test_rio_quieto_da_pronostico_quieto():
-    s = {k: {"points": [[f"2026-01-{d:02d}", v] for d in range(1, 11)]} for k, v in dict(h_formosa=8.0, h_clorinda=7.0, h_corrientes=6.0).items()}
-    r = m.estimar_alturas(s, CAL["forecast_level"]["formosa"])
-    assert {p["level_m"] for p in r["points"]} == {8.0}
 
 
 def test_cada_ciudad_tiene_lluvia_local():

@@ -9,9 +9,9 @@ import bajada
 import cuenca as cu
 import motor as m
 import porque
-from certeza import MEDIDA, SIN, Certeza, redondo
+from certeza import MEDIDA, Certeza, redondo
 from reglas import REGLAS
-from textos import CIUDADES, aviso_fallas, explicar, punto_alto, ya_baja
+from textos import CIUDADES, aviso_fallas, explicar, lago, punto_alto, ya_baja
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
 TTL_H = REGLAS["dato_viejo_horas"]  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
@@ -33,6 +33,8 @@ FUENTES = {
     "muestra": ("Dato de muestra, no real", "muestra", None, "baja"),
 }
 
+# Dónde mide la ONS cada afluente de Brasil (fuentes.ONS_AFLUENTES): no es el mismo punto que mide el INA
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
@@ -229,6 +231,9 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                 "flow_ratio": round(q / _p50(cal, ref), 2) if q and ref else None,
                 "easy_summary": " ".join(facil) or "No hay lecturas recientes de este punto.",
                 "technical": tec, "hydrology_balance": bal, "provenance": prov}
+        if nid == "iguazu" and uq:  # se muestra su caudal: la tendencia tiene que ser la del caudal, no la de la altura del puerto
+            dq = m.delta(S[sq], 24)
+            nodo["main"]["flow_trend"] = None if dq is None else "sube" if dq >= 0.03 * q else "baja" if dq <= -0.03 * q else "estable"
         if nid == "corrientes":
             nodo["drainage"] = {"status": des if h is not None else "sin_dato", "reflux_level_m": COTA_REFLUJO, "place": "Mendoza y Costanera", "source": "municipio"}
         nodos.append(nodo)
@@ -253,7 +258,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             elif niv is not None:
                 im = m.impacto_lluvia(r["last5_mm"], api, reg, curva, niv)
                 f.update(impact_cm=im["dh_cm"], impact_dq_m3s=im["dq_m3s"], runoff=im["runoff"],
-                         impact_note="Alta incertidumbre, no lineal: el Paraguay crecido frena la salida" if tapon else "Orientativo")
+                         impact_note="Es un cálculo aproximado: el Paraguay crecido frena la salida" if tapon else "Orientativo")
         matriz.append(f)
 
     # --- una vista por ciudad
@@ -267,7 +272,12 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     sendas = {r: cuenca.sendas(r) for r in REGLAS["modelo"]}
     base = {"groups": {g: cuenca.grupo(g) for g in cu.W.GRUPOS}, "tributaries": cuenca.tabla(), "nino": cuenca.nino(crecidas),
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
-            "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": cu.REGLAS["rango_ancho_dias"]}
+            "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
+    for t in base["tributaries"]:
+        t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
+    for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
+        for f in x["strong"]:
+            f["days_over"] -= f["level_m"] >= x["evac_m"]
     for c in cal["cities"]:
         serie = "h_" + c["id"]
         obs = [{"date": a[:10], "level_m": v} for a, v in (S.get(serie) or {}).get("points", [])][-31:]
@@ -279,7 +289,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             ref.append({"label": "Promedio de diciembre", "level_m": cal["december_mean_m"], "source": "estimacion"})
         elif serie in cal["quantiles"]:
             ref.append({"label": "Altura habitual", "level_m": _p50(cal, serie), "source": "estimacion"})
-        propio, baja = _proyeccion(c, S, sendas, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]))
+        propio, baja = _proyeccion(c, S, sendas, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), _p50(cal, serie) if serie in cal["quantiles"] else None)
         pais = PAIS.get(c["id"], "Argentina")
         texto = (out or {}).get("cities", {}).get(c["id"])
         rec = c["max"][1] if c["max"] else None
@@ -294,6 +304,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
         n["easy_summary"] = " ".join(x["text"] for x in n["easy"][:2])
+    base["why_days"] = {r: porque.dias_nino(base["nino"], r) for r in base["compare"]}
     imp = cu.leer("impacto_afluentes.json")
     for c in ciudades:
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
@@ -319,19 +330,20 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     }
 
 
-def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial):
+def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     """Curva, sombra y fechas de una ciudad. Asunción no tiene cuenta propia: copia los CAMBIOS de Clorinda, alineados por fecha."""
     i, u, f = c["id"], m.ultimo(S.get("h_" + c["id"])), c["fall"]
     if not u:
         return {"points": [], "missing": ["altura de " + c["name"]], "notice": None}, None
     hoy, h0 = u[0].astimezone(m.ART).date(), u[1]
     if not f["events"]:
-        lago = MEDIDA[i]
-        pts = bajada.estable(hoy, h0, f["band_7"], f["band_30"])
-        ks = sorted(int(k) for k in lago["levels"])
+        x = MEDIDA[i]
+        pts = bajada.estable(hoy, h0, x["margin_cm"])
+        ks = sorted(int(k) for k in x["levels"])
         for d, p in enumerate(pts, 1):
-            p["pct"] = redondo(lago["levels"][str(next(k for k in ks if k >= d))]["pct"])
-        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "basis": f["basis"], "certainty": {"measured": True, "days": lago["days"], "seasons": lago["seasons"]}}
+            k = str(next(k for k in ks if k >= d))
+            p["pct"] = redondo(min(x["levels"][k]["pct"], x["this_flood"][k]["pct"]))
+        return {"points": pts, "missing": [], "notice": None}, {"stable": True, "basis": f["basis"], "lake": lago(S["h_" + i], habitual), "certainty": {"measured": True, "days": x["days"], "seasons": x["seasons"]}}
     ref = i if i in REGLAS["modelo"] else f["like"]
     s = sendas.get(ref)
     if not s:
@@ -354,7 +366,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial):
     r = bajada.proyectar(hoy, h0, paths, cert, evac, pico_oficial)
     niv = r["peak"]["level_m"]
     r["peak"] = {**punto_alto(r["points"], hoy.isoformat(), h0, niv, pico_oficial, f["like"] or i, ya_baja(S["h_" + i], niv - h0)), "top_m": r["peak"]["top_m"], "pct": r["peak"]["pct"],
-                 "sure": f"{r['peak']['pct']} % seguro de que no pasa de {num(r['peak']['top_m'])} m" if r["peak"]["pct"] else SIN[cert.motivo] if cert.motivo else "sin %: pasó muy pocas veces para medirlo"}
+                 "sure": f"{r['peak']['pct']} % seguro de que no pasa de {num(r['peak']['top_m'])} m" if r["peak"]["pct"] else cert.sin() if cert.motivo else "sin %: pasó muy pocas veces para medirlo"}
     x, al = MEDIDA[ref][s["model"]]["situations"], cu.leer("alturas_historicas.json")
     ini, serie = date.fromisoformat(al["from"]), al["levels"][otro[2:]]
     de = lambda e: serie[k] if 0 <= (k := (date.fromisoformat(e["peak_date"]) - ini).days) < len(serie) else None  # noqa: E731

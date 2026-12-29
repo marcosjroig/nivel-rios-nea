@@ -35,6 +35,7 @@ def caminos(m, cuales, dias):
         aj, V = C.Ajuste(m, cuales, k), C.cuentas(m, cuales, k, C.tipica).values[n]
         for t in np.unique(a):
             P[a == t, j] = C.estimar(V[a == t], cuales, aj.sin((t - 1, t, t + 1)))
+    P = np.array([v for _, v in W.suavizar(list(zip(KS, P.T)), REGLAS["suavizar_dias"])]).T
     h = C.H[m["propio"]].values[n]
     return np.array([h[i] + np.interp(DIAS, [0, *KS], [0, *P[i]]) for i in range(len(n))])
 
@@ -86,6 +87,18 @@ def margenes(E, t, bajo, alto):
     return -np.interp(DIAS, [0, *KS], [0, *q[:, 0]]), np.interp(DIAS, [0, *KS], [0, *q[:, 1]])
 
 
+def de_esta_crecida(E, dia, hoy):
+    """Margen (abajo, arriba) por plazo con los errores de la misma crecida que ya se podían comprobar el día 'hoy'. E y dia: errores y fechas de esa crecida."""
+    b, a = [0.0], [0.0]
+    for k in KS:
+        e = E[dia + k <= hoy, k - 1]
+        e = e[np.isfinite(e)]
+        x = np.quantile(e, (.1, .9)) if len(e) >= R["dias_minimos_esta_crecida"] and k <= R["esta_crecida_hasta_dia"] else (0, 0)
+        b.append(min(b[-1], float(x[0])))
+        a.append(max(a[-1], float(x[1])))
+    return b, a
+
+
 def picos(P, Y, h0):
     """(altura del punto más alto estimado, su día, altura del punto más alto real) en los 30 días siguientes."""
     p = P[:, :30].max(1)
@@ -94,9 +107,9 @@ def picos(P, Y, h0):
     return np.maximum(p, h0), np.where(p > h0, P[:, :30].argmax(1) + 1, 0), np.where(vale, np.maximum(real, h0), np.nan)
 
 
-def probar(P, Y, h0, t, evac, ancho, solo):
+def probar(P, Y, h0, t, dia, evac, ancho, casos_aparte):
     """Certeza de una situación: el margen de cada temporada sale de las otras. ancho: qué parte de los errores entra en el margen.
-    Devuelve la certeza de todos los días, la de los días marcados en 'solo' y, para cada día y plazo, si cayó dentro."""
+    Devuelve la certeza de todos los días, la de cada caso aparte y, para cada día y plazo, si cayó dentro."""
     lado = (1 - ancho) / 2
     E = Y - P
     lo, hi, extra = np.empty_like(P), np.empty_like(P), np.empty(len(P))
@@ -105,6 +118,10 @@ def probar(P, Y, h0, t, evac, ancho, solo):
         otros, yo = abs(t - a) > 1, t == a
         b, c = margenes(E[otros], t[otros], lado, 1 - lado)
         lo[yo], hi[yo] = P[yo] + b, P[yo] + c
+        if yo.sum() > R["dias_minimos_esta_crecida"]:  # y nunca más angosto que lo que ya erró en la misma crecida, como en la página
+            for n in np.flatnonzero(yo):
+                x, z = (np.interp(DIAS, [0, *KS], v) for v in de_esta_crecida(E[yo], dia[yo], dia[n]))
+                lo[n], hi[n] = np.minimum(lo[n], P[n] + x), np.maximum(hi[n], P[n] + z)
         extra[yo] = max(0, cuantiles((real_pico - pico)[otros], t[otros], (R["punto_mas_alto"],))[0])
     en = np.where(np.isfinite(Y), (Y >= lo - .005) & (Y <= hi + .005), np.nan)
     pasa = np.where(np.isfinite(real_pico), real_pico <= pico + extra + .005, np.nan)
@@ -122,7 +139,7 @@ def probar(P, Y, h0, t, evac, ancho, solo):
             e = por_temporada(c["error"][q], t[q])
             o[n] = {k: certeza(c[k][q], t[q]) for k in ("between", "not_before", "by_mid")} | {"error_days": round(float(e.mean())) if len(e) else None}
         return o
-    return resumir(np.ones(len(P), bool)), resumir(solo) if solo.any() else None, en
+    return resumir(np.ones(len(P), bool)), {n: resumir(q) for n, q in casos_aparte.items() if q.any()}, en
 
 
 def medir(ciudad, m, cuales, csv=None):
@@ -130,6 +147,7 @@ def medir(ciudad, m, cuales, csv=None):
     V = C.matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1)
     dias = (V & (y > evac - REGLAS["probado_desde_m_bajo_evacuacion"])).values
     P, Y, h0, t = caminos(m, cuales, dias), realidad(y, dias), y.values[dias], C.ANIO[dias]
+    n = np.flatnonzero(dias)
     paraguay = C.H["clorinda"].values[dias] >= C.MODELO["clorinda"]["evac_m"] if m.get("frenado") else np.zeros(len(P), bool)
     if csv:
         pd.concat([pd.DataFrame({"fecha": y.index[dias].date, "altura_hoy": h0.round(2), "plazo": k, "predicho_m": P[:, k - 1].round(3), "real_m": Y[:, k - 1].round(3)}) for k in KS]).to_csv(csv, index=False)
@@ -142,7 +160,7 @@ def medir(ciudad, m, cuales, csv=None):
             q = clase <= 1
         E = Y[q] - P[q]
         for ancho in np.arange(R["objetivo"], .97, .02):  # se abre hasta que, sin mirar cada temporada, acierte lo que dice
-            c, py, en = probar(P[q], Y[q], h0[q], t[q], evac, ancho, paraguay[q])
+            c, aparte, en = probar(P[q], Y[q], h0[q], t[q], n[q], evac, ancho, {"high_paraguay": paraguay[q], "this_flood": t[q] == ESTA})
             if np.mean([c["levels"][str(k)]["pct"] for k in (7, 14, 30)]) >= 100 * R["objetivo"] - 1:
                 break
         lado = (1 - ancho) / 2
@@ -155,29 +173,32 @@ def medir(ciudad, m, cuales, csv=None):
                                 "error_cm": {k: {n: v[n] for n in ("error", "bias")} for k, v in como(todo).items()},
                                 "margin_cm": {str(k): [round(100 * float(b[k - 1])), round(100 * float(a[k - 1]))] for k in KS},
                                 "peak_extra_cm": max(0, round(100 * float(cuantiles(real - pico, t[q], (R["punto_mas_alto"],))[0]))),
-                                "certainty": c, "with_high_paraguay": py if ciudad != "clorinda" else None,
+                                "certainty": c, "apart": aparte,
                                 "years": {n: {k: v for k, v in como(z).items() if int(k) <= 30} for n, z in (("1982/83", t[q] == 1983), ("1997/98", t[q] == 1998), ("2015/16", t[q] == 2016), ("ahora", t[q] == ESTA), ("antes de 2001", t[q] < 2001)) if z.any()} if j == 0 else None}
     q = (t == ESTA) & (clase <= 1)
     if q.any():  # esta crecida: el margen que se muestra nunca es más angosto que lo que la cuenta erró en ella
-        E, b, a = (Y - P)[q], [0.0], [0.0]
-        for k in KS:
-            e = E[:, k - 1][np.isfinite(E[:, k - 1])]
-            x = (np.quantile(e, (.1, .9)) if len(e) >= R["dias_minimos_esta_crecida"] and k <= R["esta_crecida_hasta_dia"] else (0, 0))
-            b.append(min(b[-1], float(x[0])))
-            a.append(max(a[-1], float(x[1])))
+        E = (Y - P)[q]
+        b, a = de_esta_crecida(E, n[q], len(y))
         out["this_flood"] = {"season": ESTA, "from": str(y.index[dias][q][0].date()), "to": str(y.index[-1].date()), "margin_cm": {str(k): [round(100 * b[j + 1]), round(100 * a[j + 1])] for j, k in enumerate(KS)},
                              "tests": {str(k): {"days": int(np.isfinite(E[:, k - 1]).sum()), "error": round(100 * float(np.nanmean(abs(E[:, k - 1])))), "bias": -round(100 * float(np.nanmean(E[:, k - 1])))} for k in VER if np.isfinite(E[:, k - 1]).sum() >= R["dias_minimos_esta_crecida"]}}
     return out
 
 
 def lago():
-    """Posadas: la altura de hoy se mantiene, con el margen que se muestra. Se mide desde 2012, con el lago ya en su cota."""
-    f = next(c["fall"] for c in C.leer("calibracion.json")["cities"] if c["id"] == "posadas")
+    """Posadas: la altura de hoy se mantiene, con el margen de lo que cambió el lago otras veces. Se mide desde 2012, con el lago ya en su cota."""
     y = C.H["posadas"].loc["2012":]
     t = C.ANIO[C.H.index.get_indexer(y.index)]
-    ban = lambda d: f["band_7"] * (d / 7) ** .5 if d <= 7 else f["band_7"] + (f["band_30"] - f["band_7"]) * (d - 7) / 23  # noqa: E731
-    return {"levels": {str(k): certeza(np.where((y.shift(-k) - y).notna(), abs(y.shift(-k) - y) <= ban(k) + .005, np.nan), t) for k in (3, 7, 14, 30)},
-            "from": "2012-01-01", "days": int(y.notna().sum()), "seasons": len(np.unique(t))}
+    out = {"from": "2012-01-01", "days": int(y.notna().sum()), "seasons": len(np.unique(t)), "margin_cm": {}, "levels": {}, "this_flood": {}}
+    for k in VER:
+        e = abs(y.shift(-k) - y).values
+        dentro = np.full(len(e), np.nan)
+        for a in np.unique(t):  # el margen de cada temporada sale de las otras
+            q = (t == a) & np.isfinite(e)
+            dentro[q] = e[q] <= cuantiles(e[abs(t - a) > 1], t[abs(t - a) > 1], (R["objetivo"],))[0] + .005
+        ya = e[-60:][np.isfinite(e[-60:])]
+        out["margin_cm"][str(k)] = max([round(100 * float(max(cuantiles(e, t, (R["objetivo"],))[0], np.quantile(ya, .8)))), *out["margin_cm"].values()])  # ni más angosto que lo de los últimos 60 días
+        out["levels"][str(k)], out["this_flood"][str(k)] = certeza(dentro, t), certeza(dentro[-60:], t[-60:])
+    return out
 
 
 def main():
@@ -192,15 +213,16 @@ def main():
             for s, v in x["situations"].items():
                 print(f"{ciudad} {n} {s}: {v['days']} días, {v['seasons']} temporadas, ancho {v['width']}, más alto probado {x['highest_m']}\n   error y sesgo", {k: (v["error_cm"][str(k)]["error"], v["error_cm"][str(k)]["bias"]) for k in VER + (60,)},
                       "margen", {k: v["margin_cm"][str(k)] for k in VER}, "pico +", v["peak_extra_cm"])
-                for q in ("certainty", "with_high_paraguay"):
-                    if c := v[q]:
+                for q, c in ({"todo": v["certainty"]} | v["apart"]).items():
+                    if c["levels"]["3"]:
                         print("  ", q, {k: f(c["levels"][str(k)]) for k in VER + (60,)}, "pico", f(c["peak"]), *(f"| {k}: entre fechas {f(c[k]['between'])}, no antes {f(c[k]['not_before'])}, ya para el medio {f(c[k]['by_mid'])}, error {c[k]['error_days']} d" for k in ("minus_1m", "below_evac")))
                 for a, z in (v["years"] or {}).items():
                     print("   solo", a, {k: (z[str(k)]["error"], z[str(k)]["bias"], z[str(k)]["pct"], z[str(k)]["days"]) for k in VER})
             print("   esta crecida:", {k: x["this_flood"][k] for k in ("margin_cm", "tests")} if "this_flood" in x else None)
             sys.stdout.flush()
     sal["rivers"]["posadas"] = lago()
-    print("posadas", {k: v["pct"] for k, v in sal["rivers"]["posadas"]["levels"].items()})
+    x = sal["rivers"]["posadas"]
+    print("posadas: margen", x["margin_cm"], *(f"{n} { {k: v['pct'] for k, v in x[n].items()} }" for n in ("levels", "this_flood")))
     (C.D / "certeza.json").write_text(json.dumps(sal, ensure_ascii=False) + "\n", "utf-8")
 
 
