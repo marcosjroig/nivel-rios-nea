@@ -12,6 +12,7 @@
     "rain_matrix",
     "cities",
     "fetch_log",
+    "fetch_warning",
     "basin"
   ],
   "properties": {
@@ -92,7 +93,8 @@
           "references",
           "record",
           "fall",
-          "why"
+          "why",
+          "emergency"
         ]
       }
     },
@@ -170,7 +172,8 @@
         "parte_oficial",
         "noticia",
         "estimacion",
-        "muestra"
+        "muestra",
+        "modelo"
       ]
     },
     "confidence": {
@@ -424,6 +427,7 @@
             "noticia",
             "estimacion",
             "muestra",
+            "modelo",
             "sin_dato"
           ]
         },

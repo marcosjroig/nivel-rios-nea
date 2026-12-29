@@ -119,14 +119,14 @@ def test_la_causa_es_un_rio_que_llega_a_la_ciudad(i):
 def test_el_cuadro_de_el_nino_no_contradice_la_fecha():
     for t in REAL["basin"]["why_compare"].values():
         assert "lo prudente es esperar" not in t
-        assert "no es otra fecha de salida" in t and "por primera vez" in t
+        assert "no es otra fecha para bajar de la marca" in t and "por primera vez" in t
 
 
 # ---- ríos inventados
 def test_quieto_solo_si_casi_no_cambio_en_una_semana():
     assert "quieto" in resumen(estado(4.0, quieto_bajo(3.5)), "corrientes")
     s = resumen(estado(0.0, quieto_bajo(5.5, dq=-300, dh=.05)), "corrientes")
-    assert "quieto" not in s and "subió 35 cm en 7 días" in s and "nivel de evacuación" in s, s
+    assert "quieto" not in s and "subió 35 cm en 7 días" in s and "marca de evacuación" in s, s
 
 
 def test_no_dice_que_seguiria_bajando_si_no_esta_bajando():

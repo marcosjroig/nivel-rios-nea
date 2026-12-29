@@ -1,6 +1,6 @@
 {
  "schema_version": "1.2",
- "generated_at": "2026-12-29T10:26-03:00",
+ "generated_at": "2026-12-29T10:36-03:00",
  "mode": "inicial",
  "headline": {
   "station": "corrientes",
@@ -13,7 +13,7 @@
  },
  "sources": {
   "ina_a5": {
-   "name": "INA, API de series (a5)",
+   "name": "INA, alturas y caudales medidos",
    "kind": "api",
    "url": "https://alerta.ina.gob.ar/a5/secciones",
    "confidence": "alta"
@@ -36,22 +36,10 @@
    "url": "https://dados.ons.org.br/",
    "confidence": "alta"
   },
-  "prefectura": {
-   "name": "Prefectura Naval Argentina, altura de los ríos",
-   "kind": "parte_oficial",
-   "url": "https://contenidosweb.prefecturanaval.gob.ar/alturas/",
-   "confidence": "alta"
-  },
   "infobae": {
    "name": "Infobae, 27/12/2026",
    "kind": "noticia",
    "url": "https://www.infobae.com/america/america-latina/2026/12/27/la-crecida-del-rio-paraguay-sigue-fuera-de-control-supero-su-maximo-historico-y-preven-que-llegue-a-970-metros-en-asuncion/",
-   "confidence": "baja"
-  },
-  "noticia": {
-   "name": "Noticia cargada a mano",
-   "kind": "noticia",
-   "url": null,
    "confidence": "baja"
   },
   "municipio": {
@@ -62,7 +50,7 @@
   },
   "nasa_power": {
    "name": "NASA POWER, lluvia diaria por satélite desde 1981",
-   "kind": "api",
+   "kind": "modelo",
    "url": "https://power.larc.nasa.gov/",
    "confidence": "media"
   },
@@ -80,7 +68,7 @@
   },
   "open_meteo": {
    "name": "Open-Meteo, lluvia estimada por modelos",
-   "kind": "api",
+   "kind": "modelo",
    "url": "https://open-meteo.com/",
    "confidence": "media"
   },
@@ -89,12 +77,6 @@
    "kind": "estimacion",
    "url": null,
    "confidence": "media"
-  },
-  "muestra": {
-   "name": "Dato de muestra, no real",
-   "kind": "muestra",
-   "url": null,
-   "confidence": "baja"
   }
  },
  "nodes": [
@@ -113,7 +95,7 @@
     "source": "api"
    },
    "flow_ratio": 2.88,
-   "easy_summary": "Itaipú está soltando agua como para llenar unas 11 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero ayer soltaba más: está aflojando. Toda el agua que cae en esa parte de Brasil baja hacia la represa. Las turbinas usan solo una parte. El resto pasa por el vertedero, que es la compuerta grande. La represa no fabrica agua: deja pasar la que le llega, y guarda muy poca.",
+   "easy_summary": "Itaipú está soltando agua como para llenar unas 11 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero el día anterior soltaba más: venía aflojando. Toda el agua que cae en esa parte de Brasil baja hacia la represa. Las turbinas usan solo una parte. El resto pasa por el vertedero, que es la compuerta grande. La represa no fabrica agua: deja pasar la que le llega, y guarda muy poca.",
    "technical": [
     {
      "key": "q_in",
@@ -226,7 +208,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "Itaipú está soltando agua como para llenar unas 11 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero ayer soltaba más: está aflojando.",
+     "text": "Itaipú está soltando agua como para llenar unas 11 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero el día anterior soltaba más: venía aflojando.",
      "kind": null
     },
     {
@@ -256,7 +238,7 @@
     "source": "api"
    },
    "flow_ratio": 1.02,
-   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido. En una semana bajó casi cuatro metros. El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: Itaipú suelta tanta agua que le tapa la salida al Iguazú y lo hace subir en la desembocadura.",
+   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 bajó 120 cm: venía bajando muy rápido. En una semana bajó casi cuatro metros. El Iguazú en sí está tranquilo, con agua como en un día común. Lo que lo mantiene alto en el puerto es el Paraná: Itaipú suelta tanta agua que le tapa la salida al Iguazú y lo hace subir en la desembocadura.",
    "technical": [
     {
      "key": "level",
@@ -308,7 +290,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 28,
      "unit": "m",
      "decimals": 2,
@@ -328,7 +310,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     },
     {
      "key": "flow",
@@ -355,7 +337,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -367,7 +349,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -381,7 +363,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer bajó 120 cm: está bajando muy rápido. En una semana bajó casi cuatro metros.",
+     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 bajó 120 cm: venía bajando muy rápido. En una semana bajó casi cuatro metros.",
      "kind": null
     },
     {
@@ -416,7 +398,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está dentro de lo habitual para este lugar. Desde ayer bajó 5 cm: está bajando de a poco. En una semana subió casi medio metro. Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso cambia poco aunque el Paraná venga crecido.",
+   "easy_summary": "El río está dentro de lo habitual para este lugar. Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro. Posadas está sobre el lago de la represa Yacyretá. Ahí la altura la decide más la represa, abriendo o cerrando, que la cantidad de agua que trae el río. Por eso cambia poco aunque el Paraná venga crecido.",
    "technical": [
     {
      "key": "level",
@@ -464,7 +446,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     },
     {
      "key": "pct",
@@ -493,7 +475,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -507,7 +489,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está dentro de lo habitual para este lugar. Desde ayer bajó 5 cm: está bajando de a poco. En una semana subió casi medio metro.",
+     "text": "El río está dentro de lo habitual para este lugar. Entre el 27 y el 28/12 bajó 5 cm: venía bajando de a poco. En una semana subió casi medio metro.",
      "kind": null
     },
     {
@@ -542,7 +524,7 @@
     "source": "api"
    },
    "flow_ratio": 2.74,
-   "easy_summary": "Yacyretá está soltando agua como para llenar unas 14 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero ayer soltaba más: está aflojando. Yacyretá recibe casi toda su agua de Itaipú y del Iguazú, más unos 4.100 m³/s de lluvias y arroyos de Misiones y Paraguay. Casi todo lo que entra, sale: su lago es chico para una crecida como esta.",
+   "easy_summary": "Yacyretá está soltando agua como para llenar unas 14 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero el día anterior soltaba más: venía aflojando. Yacyretá recibe casi toda su agua de Itaipú y del Iguazú, más unos 4.100 m³/s de lluvias y arroyos de Misiones y Paraguay. Casi todo lo que entra, sale: su lago es chico para una crecida como esta.",
    "technical": [
     {
      "key": "q_in",
@@ -631,7 +613,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -643,7 +625,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -657,7 +639,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "Yacyretá está soltando agua como para llenar unas 14 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero ayer soltaba más: está aflojando.",
+     "text": "Yacyretá está soltando agua como para llenar unas 14 piletas olímpicas por segundo. Es casi 3 veces lo de un día común. Pero el día anterior soltaba más: venía aflojando.",
      "kind": null
     },
     {
@@ -687,7 +669,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: un metro y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 4 cm: sigue creciendo muy despacio. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más.",
+   "easy_summary": "El río está muy alto: un metro y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más.",
    "technical": [
     {
      "key": "level",
@@ -739,7 +721,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 7.5,
      "unit": "m",
      "decimals": 2,
@@ -776,7 +758,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -790,7 +772,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: un metro y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 4 cm: sigue creciendo muy despacio.",
+     "text": "El río está muy alto: un metro y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio.",
      "kind": null
     },
     {
@@ -800,7 +782,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 23 de enero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 14 de febrero.",
+     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Bajaría de la marca de evacuación, como pronto, hacia el 23 de enero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 14 de febrero.",
      "kind": "estimacion"
     },
     {
@@ -830,7 +812,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco. En una semana subió 26 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+   "easy_summary": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 6 cm: venía creciendo de a poco. En una semana subió 26 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
    "technical": [
     {
      "key": "level",
@@ -882,7 +864,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 7,
      "unit": "m",
      "decimals": 2,
@@ -902,7 +884,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     }
    ],
    "hydrology_balance": {
@@ -919,7 +901,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -933,7 +915,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Desde ayer subió 6 cm: sigue creciendo de a poco. En una semana subió 26 cm.",
+     "text": "El río está muy alto: casi dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. Entre el 27 y el 28/12 subió 6 cm: venía creciendo de a poco. En una semana subió 26 cm.",
      "kind": null
     },
     {
@@ -943,7 +925,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 3 de marzo. Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada.",
+     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Bajaría de la marca de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 3 de marzo. Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada.",
      "kind": "estimacion"
     },
     {
@@ -1021,7 +1003,7 @@
      "kind": "api",
      "at": "2026-12-27T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     }
    ],
    "hydrology_balance": {
@@ -1072,7 +1054,7 @@
     },
     {
      "title": "Qué hacer",
-     "text": "Si vivís cerca de la costa o en una zona baja, prepará hoy un bolso con documentos, remedios, agua y cargador, y arreglá a dónde irías. No cruces calles con agua, ni a pie ni en auto: puede haber pozos, alcantarillas abiertas o cables con corriente. Si te piden que salgas, salí enseguida.",
+     "text": "Si vivís cerca de la costa o en una zona baja, prepará hoy un bolso con documentos, remedios, agua y cargador, y arreglá a dónde irías. No cruces calles con agua, ni a pie ni en auto: puede haber pozos, alcantarillas abiertas o cables con corriente. Si te piden que salgas, salí enseguida. En Paraguay, el teléfono de emergencias es el 911.",
      "kind": null
     }
    ]
@@ -1092,7 +1074,7 @@
     "source": "api"
    },
    "flow_ratio": 4.88,
-   "easy_summary": "El río está muy alto: más de tres metros y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 8 cm: sigue creciendo de a poco. En una semana subió más de medio metro. El agua baja por el río Paraguay desde el norte. Lo que pasa en Asunción llega acá en 1 a 3 días. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
+   "easy_summary": "El río está muy alto: más de tres metros y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 8 cm: venía creciendo de a poco. En una semana subió más de medio metro. El agua baja por el río Paraguay desde el norte. Lo que pasa en Asunción llega acá en 1 a 3 días. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
    "technical": [
     {
      "key": "level",
@@ -1144,7 +1126,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 6.0,
      "unit": "m",
      "decimals": 2,
@@ -1164,7 +1146,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     },
     {
      "key": "pct",
@@ -1203,7 +1185,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1215,7 +1197,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1229,7 +1211,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: más de tres metros y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 8 cm: sigue creciendo de a poco. En una semana subió más de medio metro.",
+     "text": "El río está muy alto: más de tres metros y medio por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 8 cm: venía creciendo de a poco. En una semana subió más de medio metro.",
      "kind": null
     },
     {
@@ -1239,7 +1221,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Estaría cerca de su punto más alto entre el 3 y el 12 de enero, y después empezaría a bajar. Habría bajado un metro entre el 23 de enero y el 16 de marzo. Lo que decide es cuánto llueva. Por lo que vemos, seguiría sobre el nivel de evacuación por más de cuatro meses.",
+     "text": "Estaría cerca de su punto más alto entre el 3 y el 12 de enero, y después empezaría a bajar. Habría bajado un metro entre el 23 de enero y el 16 de marzo. Lo que decide es cuánto llueva. Por lo que vemos, seguiría sobre la marca de evacuación por más de cuatro meses.",
      "kind": "estimacion"
     },
     {
@@ -1269,7 +1251,7 @@
     "source": "api"
    },
    "flow_ratio": null,
-   "easy_summary": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 12 cm: sigue creciendo rápido. En una semana subió casi un metro y medio. El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y ahí sigue subiendo. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
+   "easy_summary": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 12 cm: venía creciendo rápido. En una semana subió casi un metro y medio. El agua baja por el río Paraguay desde el norte. Lo que pasa en Clorinda y Asunción llega acá en 1 a 3 días, y ahí sigue subiendo. Además, el Paraná viene alto y frena la salida del Paraguay, como un embudo tapado. Las represas de Itaipú y Yacyretá no mandan agua para acá.",
    "technical": [
     {
      "key": "level",
@@ -1321,7 +1303,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 8.3,
      "unit": "m",
      "decimals": 2,
@@ -1341,7 +1323,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     },
     {
      "key": "pct",
@@ -1370,7 +1352,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1384,7 +1366,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 12 cm: sigue creciendo rápido. En una semana subió casi un metro y medio.",
+     "text": "El río está muy alto: más de dos metros por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 12 cm: venía creciendo rápido. En una semana subió casi un metro y medio.",
      "kind": null
     },
     {
@@ -1394,7 +1376,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Estaría cerca de su punto más alto entre el 6 y el 12 de enero, y después empezaría a bajar. Habría bajado un metro entre el 24 de enero y el 18 de marzo. Lo que decide es cuánto llueva. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 25 de abril. Si llueve lo típico, tardaría más de cuatro meses.",
+     "text": "Estaría cerca de su punto más alto entre el 6 y el 12 de enero, y después empezaría a bajar. Habría bajado un metro entre el 24 de enero y el 18 de marzo. Lo que decide es cuánto llueva. Bajaría de la marca de evacuación, como pronto, hacia el 25 de abril. Si llueve lo típico, tardaría más de cuatro meses.",
      "kind": "estimacion"
     },
     {
@@ -1463,7 +1445,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1475,7 +1457,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1514,7 +1496,7 @@
     "source": "api"
    },
    "flow_ratio": 2.3,
-   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 4 cm: sigue creciendo muy despacio. En una semana subió 28 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
+   "easy_summary": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio. En una semana subió 28 cm. Está llegando ahora el agua que Yacyretá soltó hace unos 3 días, cuando había abierto más. El Paraguay también está creciendo, y al juntarse los ríos frena la salida del Paraná.",
    "technical": [
     {
      "key": "level",
@@ -1566,7 +1548,7 @@
     },
     {
      "key": "evac",
-     "label": "Nivel de evacuación",
+     "label": "Marca de evacuación",
      "value": 7.0,
      "unit": "m",
      "decimals": 2,
@@ -1586,7 +1568,7 @@
      "kind": "api",
      "at": "2026-12-28T00:00-03:00",
      "confidence": "sin_dato",
-     "note": "Lo completa la API del INA cuando lo publica."
+     "note": "Lo completa el INA cuando lo publica."
     },
     {
      "key": "pct",
@@ -1663,7 +1645,7 @@
    "provenance": [
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1675,7 +1657,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1687,7 +1669,7 @@
     },
     {
      "mode": "api",
-     "source_name": "INA, API de series (a5)",
+     "source_name": "INA, alturas y caudales medidos",
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
@@ -1707,7 +1689,7 @@
    "easy": [
     {
      "title": "Qué está pasando",
-     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo que hoy. Desde ayer subió 4 cm: sigue creciendo muy despacio. En una semana subió 28 cm.",
+     "text": "El río está muy alto: más de un metro por encima de la marca en la que se recomienda evacuar las zonas bajas. En los últimos 20 años, 99 de cada 100 días estuvo más bajo. Entre el 27 y el 28/12 subió 4 cm: venía creciendo muy despacio. En una semana subió 28 cm.",
      "kind": null
     },
     {
@@ -1722,7 +1704,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 25 de enero. Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada.",
+     "text": "El río ya está cerca de su punto más alto. Empezaría a bajar entre el 1 de enero, según nuestra cuenta, y el 4 de enero, según lo que espera el INA en Corrientes. Bajaría de la marca de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses. Si llueve lo típico, sería hacia el 25 de enero. Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada.",
      "kind": "estimacion"
     },
     {
@@ -1770,7 +1752,7 @@
     10
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 43,
@@ -1815,7 +1797,7 @@
     20
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 51,
@@ -1860,7 +1842,7 @@
     5
    ],
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 57,
@@ -1890,7 +1872,7 @@
    "trend": "aumenta",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 64,
@@ -1912,7 +1894,7 @@
    "trend": "afloja",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 50,
@@ -1934,7 +1916,7 @@
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 73,
@@ -1956,7 +1938,7 @@
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 67,
@@ -1978,7 +1960,7 @@
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 59,
@@ -2000,7 +1982,7 @@
    "trend": "aumenta",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 44,
@@ -2022,7 +2004,7 @@
    "trend": "aumenta",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
-   "kind": "api",
+   "kind": "modelo",
    "confidence": "media",
    "at": "2026-12-29T10:09-03:00",
    "api_mm": 42,
@@ -2597,6 +2579,11 @@
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
     "captured_at": "2026-12-29T10:09-03:00"
    },
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que el río oscile cerca del pico o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
     "at": "2026-12-28T00:00-03:00",
@@ -2623,18 +2610,18 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 19 de enero; si llueve mucho puede tardar más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Lo que llega por el Paraná",
       "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que llega por el Paraguay",
       "text": "En Clorinda subió 74 cm en 7 días. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -2653,7 +2640,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -3289,6 +3276,11 @@
     "own_estimate_range": null
    },
    "ina": null,
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que Yacyretá siga largando menos agua durante unos 4 días. En el tramo de Corrientes prevé que el río quede cerca del pico 3 a 7 días y después baje de a poco.",
     "at": "2026-12-28T00:00-03:00",
@@ -3305,18 +3297,18 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 3 a 4 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 3 de febrero; si llueve mucho puede tardar más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Lo que llega por el Paraná",
       "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que llega por el Paraguay",
       "text": "En Clorinda subió 74 cm en 7 días. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -3335,7 +3327,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -3894,6 +3886,11 @@
     "own_estimate_range": null
    },
    "ina": null,
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que Yacyretá siga largando menos agua durante unos 4 días. El reporte no trae una previsión propia para Itatí.",
     "at": "2026-12-28T00:00-03:00",
@@ -3910,13 +3907,13 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 2 a 3 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque en un año de El Niño suele seguir lloviendo. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 23 de enero; si llueve mucho puede tardar más de cuatro meses.",
+      "text": "El río está cerca de su punto más alto. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s, y esa agua es la que llega acá en unos 2 a 3 días. Entre el 1 y el 21 de enero bajaría unos 5 cm por día. Entre el 22 de enero y el 11 de febrero bajaría unos 2 cm por día, porque en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 23 de enero; si llueve mucho puede tardar más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Lo que llega por el Paraná",
       "text": "Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. Más arriba, Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 733 mm desde el 1 de octubre. Lo normal son 475. Es el 2.º más lluvioso de los 46 años con datos.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -3935,7 +3932,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 338 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 25 cm a 7 días, 49 cm a 14 días y 59 cm a 30 días. En 11 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. El peor caso fue 1982/83, con un El Niño fuerte: el río tardó más de cinco meses. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -4320,6 +4317,11 @@
     "own_estimate_range": null
    },
    "ina": null,
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que a Yacyretá entre menos agua durante unos 4 días, con un posible repunte chico por lluvias. El reporte no trae una previsión propia para Posadas.",
     "at": "2026-12-28T00:00-03:00",
@@ -5538,6 +5540,11 @@
     ]
    },
    "ina": null,
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que el Paraguay siga subiendo unos 7 días, cada vez más despacio, y que pueda acercarse al récord de 1982/83 o superarlo. Estima que empezará a frenarse hacia el 4 de enero.",
     "at": "2026-12-28T00:00-03:00",
@@ -5564,13 +5571,13 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río puede crecer unos 75 cm más, porque en la cuenca media del Paraguay llovieron 730 mm desde el 1 de octubre, contra 435 normales. Entre el 13 de enero y el 2 de febrero bajaría unos 5 cm por día. Entre el 3 y el 23 de febrero bajaría unos 1 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Volvería a estar bajo el nivel de evacuación, como pronto, hacia el 25 de abril. Si llueve lo típico, tardaría más de cuatro meses.",
+      "text": "El río puede crecer unos 75 cm más, porque en la cuenca media del Paraguay llovieron 730 mm desde el 1 de octubre, contra 435 normales. Entre el 13 de enero y el 2 de febrero bajaría unos 5 cm por día. Entre el 3 y el 23 de febrero bajaría unos 1 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Bajaría de la marca de evacuación, como pronto, hacia el 25 de abril. Si llueve lo típico, tardaría más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Por qué está tan alto",
       "text": "En 7 días subió 134 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -5589,7 +5596,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -7490,6 +7497,11 @@
     ]
    },
    "ina": null,
+   "emergency": {
+    "country": "Argentina",
+    "phone": "103",
+    "who": "Defensa Civil"
+   },
    "outlook": {
     "text": "El INA espera que el río empiece a llegar a su pico en Puerto Pilcomayo en el corto plazo, y que siga muy por encima de lo normal.",
     "at": "2026-12-28T00:00-03:00",
@@ -7516,13 +7528,13 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río puede crecer unos 36 cm más, porque en la cuenca media del Paraguay llovieron 730 mm desde el 1 de octubre, contra 435 normales. Entre el 13 de enero y el 2 de febrero bajaría unos 5 cm por día. Entre el 3 y el 23 de febrero bajaría unos 1 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Por lo que vemos, seguiría sobre el nivel de evacuación por más de cuatro meses.",
+      "text": "El río puede crecer unos 36 cm más, porque en la cuenca media del Paraguay llovieron 730 mm desde el 1 de octubre, contra 435 normales. Entre el 13 de enero y el 2 de febrero bajaría unos 5 cm por día. Entre el 3 y el 23 de febrero bajaría unos 1 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo. Por lo que vemos, seguiría sobre la marca de evacuación por más de cuatro meses.",
       "kind": "estimacion"
      },
      {
       "title": "Por qué está tan alto",
       "text": "En 7 días subió 74 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -7541,7 +7553,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -8002,6 +8014,11 @@
     "own_estimate_range": null
    },
    "ina": null,
+   "emergency": {
+    "country": "Paraguay",
+    "phone": "911",
+    "who": "la Secretaría de Emergencia Nacional (SEN)"
+   },
    "outlook": null,
    "references": [],
    "why": {
@@ -8014,7 +8031,7 @@
      {
       "title": "Por qué está tan alto",
       "text": "En 7 días subió 91 cm. En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 730 mm desde el 1 de octubre. Lo normal son 435. Es lo más lluvioso de los 46 años con datos. En el Pantanal, más arriba, llovió parecido a lo normal: el agua viene sobre todo de los afluentes de abajo.",
-      "kind": "api"
+      "kind": "mixto"
      },
      {
       "title": "Lo que falta caer",
@@ -8033,7 +8050,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de salida de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
+      "text": "Probamos la cuenta en 3700 días de río alto de otros años, como si no supiéramos el final. En promedio le erró por 21 cm a 7 días, 42 cm a 14 días y 81 cm a 30 días. En 22 crecidas, la fecha de bajar de la marca de evacuación falló por unas 3 semanas. Por eso damos un rango y no un día fijo.",
       "kind": "estimacion"
      }
     ],
@@ -8746,11 +8763,12 @@
   "rain_at": "2026-12-29T10:09-03:00",
   "wide_days": 21,
   "why_compare": {
-   "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 44 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha de salida: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
-   "clorinda": "El año más parecido es 2015. A esta fecha habían caído 673 mm en la cuenca media del Paraguay; ahora cayeron 730: 57 mm más. El río en Clorinda está 134 cm más alto que ese día. Aquella vez, 30 días después estaba 97 cm más bajo, y pasó 158 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha de salida: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Sin El Niño, a esta fecha el río está en promedio en 2,74 m y pasa 8 días sobre evacuación en los seis meses siguientes."
+   "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 44 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
+   "clorinda": "El año más parecido es 2015. A esta fecha habían caído 673 mm en la cuenca media del Paraguay; ahora cayeron 730: 57 mm más. El río en Clorinda está 134 cm más alto que ese día. Aquella vez, 30 días después estaba 97 cm más bajo, y pasó 158 de los 180 días siguientes sobre evacuación, sumando las veces que bajó de esa marca y la volvió a pasar. Ahora hay más agua que entonces: podría pasar tantos días sobre evacuación como aquella vez, o más. Esto no es otra fecha para bajar de la marca: acá sumamos todos los días sobre evacuación de un solo año. El cuadro «Qué pasará» estima cuándo bajaría de esa marca por primera vez, y después el río puede volver a pasarla. Sin El Niño, a esta fecha el río está en promedio en 2,74 m y pasa 8 días sobre evacuación en los seis meses siguientes."
   },
   "why_dams": "Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (18.100 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
- "fetch_log": []
+ "fetch_log": [],
+ "fetch_warning": null
 }

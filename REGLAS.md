@@ -29,7 +29,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
 
-1. **Qué hace el río hoy.** "Desde ayer subió 4 cm."
+1. **Qué hace el río hoy.** "Entre el 27 y el 28/12 subió 4 cm." Siempre con las fechas de las lecturas, nunca "desde ayer": la última puede ser de hace dos días.
 2. **Por qué, un paso arriba.** "Por el Paraná viene menos agua: Yacyretá bajó de X a Y."
 3. **Por qué, dos pasos arriba.** "El Paraguay crece porque en su cuenca media llovieron X mm desde el 1 de octubre; lo normal son Y."
 4. **Qué viene.** Lluvia prevista para 7 días, contra lo normal.
@@ -44,17 +44,17 @@ El resumen cambia según la situación. Se usa la primera que se cumpla:
 |---|---|
 | La cuenta da 3 cm más o más | "El río puede crecer unos X cm más, porque…" |
 | Bajó 5 cm o más en 7 días (`texto_bajando_m`) | "El río ya está bajando: X cm en 7 días." y "Seguiría bajando porque…" |
-| Está normal, a más de 1 m de evacuación | Si cambió menos de 5 cm en 7 días (`texto_bajando_m`): "El río está quieto y lejos del nivel de evacuación." Si subió más: "El río subió X cm en 7 días, pero está lejos del nivel de evacuación." No se habla de cuándo sale. |
+| Está normal, a más de 1 m de evacuación | Si cambió menos de 5 cm en 7 días (`texto_bajando_m`): "El río está quieto y lejos de la marca de evacuación." Si subió más: "El río subió X cm en 7 días, pero está lejos de la marca de evacuación." No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" y "Debería frenar porque…" |
 
 - "Seguiría bajando" solo se escribe si el río ya está bajando. Si está quieto: "Podría bajar un poco". Si no: "Debería frenar".
 - Después van los cm por día de cada tramo, con su principio y su fin: "entre tal y tal fecha bajaría unos X cm por día". El motivo de que baje más lento se dice **una sola vez**.
-- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; "como pronto tal fecha, y si llueve lo típico tardaría más de cuatro meses"; o "seguiría sobre evacuación por más de cuatro meses".
+- Cierra con el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; "como pronto tal fecha, y si llueve lo típico tardaría más de cuatro meses"; o "seguiría sobre la marca de evacuación por más de cuatro meses".
 - En los afluentes se cuenta qué hizo el río otras veces cuando llovió muy fuerte en los que más pesan (`impacto_afluente`), y se compara con la lluvia que se espera ahí: comparable (80 % o más), alcanza para frenar la bajada (40 % o más) o poca. La marca se midió en 5 días seguidos, así que se compara con los 5 días seguidos más lluviosos del pronóstico, no con los 7. Si el río ya sube, se dice "podría seguir subiendo", no "volver a subir".
 - **Cuándo está en su punto más alto y cuándo empieza a bajar** se lee siempre de la curva dibujada: el punto más alto es el tramo de meseta (a 10 cm o menos del máximo) y la bajada empieza el primer día de color bajada. Las tarjetas y los textos usan esas mismas fechas. Si el INA espera la bajada para más tarde, se dan las dos fechas y se dice cuál es de quién.
 - **La causa que se nombra tiene que ser un río que llega a esa ciudad.** A Itatí y a Posadas no les llega el Paraguay; a Formosa, Clorinda y Asunción no les llega el Paraná. Si no hay una causa medida, no se nombra ninguna.
 - **La lluvia que ya cayó:** "todavía no se ve en el río" solo si tarda 5 días o más en llegar. Si tarda menos, una parte ya puede haber llegado.
-- **El Niño:** los días sobre evacuación de un año pasado son la suma de seis meses, no una fecha de salida. Se aclara al lado, porque la cuenta de la ciudad estima la primera vez que bajaría de esa marca.
+- **El Niño:** los días sobre evacuación de un año pasado son la suma de seis meses, no una fecha para bajar de la marca. Se aclara al lado, porque la cuenta de la ciudad estima la primera vez que bajaría de esa marca.
 
 Reglas de redacción:
 - Castellano simple. Nada de "residuo", "percentil", "aforo" ni "datum".
@@ -64,6 +64,19 @@ Reglas de redacción:
 - Si no hay datos para un rango honesto, no se da la fecha. Por eso una segunda subida se avisa sin día.
 - Si el rango es ancho (`rango_ancho_dias`), se muestra primero el rango y después la fecha más probable.
 - El texto no reemplaza a Defensa Civil ni dice que ya pasó el peligro.
+
+Seguridad y claridad para el vecino:
+- **Qué hacer y a quién llamar va en el aviso de arriba:** "Esta página no ordena evacuar. Si Defensa Civil te avisa o ves que el agua se acerca, salí. En Argentina: 103." El teléfono se puede tocar para llamar y cambia con la ciudad (`emergencias`). El aviso también dice siempre que la página no reemplaza a los organismos oficiales.
+- **De dónde salen los teléfonos** (revisados el 29/12/2026). Un teléfono solo se cambia o se agrega con una fuente oficial:
+  - Argentina, 103, Defensa Civil: [ENACOM, números especiales](https://www.enacom.gob.ar/numeros-especiales_p811), [Corrientes](https://seguridad.corrientes.gob.ar/home/direccion-de-defensa-civil), [Formosa](https://www.formosa.gob.ar/defensacivil) y [Misiones](http://www.proteccioncivil.misiones.gob.ar/index.php/telefonos-para-emergencias/).
+  - Paraguay, 911, número único de emergencias en todo el país: [Ley 4739](https://www.bacn.gov.py/leyes-paraguayas/3143/crea-el-sistema-911-de-atencion-despacho-y-seguimiento-de-comunicaciones-de-emergencias).
+- **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y en la tarjeta va la altura de esa ciudad: "Baja de la marca de evacuación (7 m)".
+- **De dónde sale cada dato, en palabras del vecino:** "Medido", "Satélite y modelos" (la lluvia), "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
+- **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
+- **Cuándo se midió va al lado de la altura:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El título dice "hoy" solo si la lectura es de hoy.
+- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa y en "Lo que viene de río arriba". Ningún otro texto lo tapa.
+- **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes.
+- **En la lista de fuentes** van solo las que se usan en ese momento.
 
 ## 4. Configuración (la lee el programa)
 ```json
@@ -93,6 +106,7 @@ Reglas de redacción:
   "volver_a_subir_m": 0.3,
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
+  "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},
   "grupo_que_explica": {"paraguay": "paraguay_medio", "parana": "parana_medio"},
   "nombres_grupos": {
     "paraguay_medio": "la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco)",

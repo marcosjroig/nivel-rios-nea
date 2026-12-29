@@ -124,7 +124,7 @@ def test_el_resumen_se_adapta_a_cada_situacion():
     normal = _resumen(lambda j: 12000, lambda j: 3.5, 4.0)
     assert "puede crecer" in sube and "ya está bajando" not in sube
     assert "ya está bajando" in baja and "punto más alto" not in baja and "Debería frenar" not in baja
-    assert "punto más alto" not in normal and "lejos del nivel de evacuación" in normal
+    assert "punto más alto" not in normal and "lejos de la marca de evacuación" in normal
 
 
 def test_el_resumen_no_repite_el_motivo_y_da_rango():
@@ -132,4 +132,4 @@ def test_el_resumen_no_repite_el_motivo_y_da_rango():
         t = c["why"]["curve"][0]["text"]
         assert t.count("se vacía despacio") <= 1 and t.count("suele seguir lloviendo") <= 1
         if c["fall"].get("below_evac"):
-            assert "nivel de evacuación" in t
+            assert "marca de evacuación" in t

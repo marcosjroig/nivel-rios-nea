@@ -12,16 +12,21 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fuentes as fu  # noqa: E402
 from estado import construir  # noqa: E402
-from motor import ART  # noqa: E402
+from motor import ART, ultimo  # noqa: E402
+from textos import CIUDADES  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
+# Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
+NO_ENTRAN = ("Noticias", "INA pronóstico", "INA h_iguazu")
+NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
+           "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
 
 def leer(p, defecto=None):
@@ -49,15 +54,19 @@ def actualizar(ins, cal, ahora):
     """Intenta cada fuente por separado. Devuelve el registro de lo que anduvo y lo que no."""
     reg, sello = [], ahora.isoformat(timespec="minutes")
 
-    def intentar(nombre, fn, ok, claves):
+    def ult(*claves):  # fecha del último dato guardado de esas series
+        return min((ultimo(ins["series"][k])[0].astimezone(ART).date().isoformat() for k in claves if ultimo(ins["series"].get(k))), default=None)
+
+    def intentar(nombre, fn, ok, claves, org, que, ultima):
+        info = {"org": org, "what": que, "used": nombre not in NO_ENTRAN}
         try:
             ok(fn())
-            reg.append({"name": nombre, "ok": True, "error": None})
+            reg.append({"name": nombre, "ok": True, "error": None, **info, "last": ultima()})
         except Exception as e:
             for k in claves:
                 if k in ins["series"]:
                     ins["series"][k]["error"] = f"Último dato válido; falló la fuente: {str(e)[:160]}"
-            reg.append({"name": nombre, "ok": False, "error": str(e)[:200]})
+            reg.append({"name": nombre, "ok": False, "error": str(e)[:200], **info, "last": ultima()})
 
     def serie(k):
         def f(r):
@@ -68,28 +77,37 @@ def actualizar(ins, cal, ahora):
         return f
 
     for k in fu.INA_DIARIAS:
-        intentar(f"INA {k}", lambda k=k: fu.ina_diaria(k), serie(k), [k])
+        intentar(f"INA {k}", lambda k=k: fu.ina_diaria(k), serie(k), [k], "INA", NOMBRES[k], lambda k=k: ult(k))
     for k in fu.INA_ESTACIONES:
         def ok(r, k=k):
             serie(k)(r)
             ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
-        intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k])
-    intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"])
-    intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [])
+        intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
+    intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))
+    intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal de los afluentes de Brasil",
+             lambda: ult(*(k for k in ins["series"] if k.startswith("q_af_"))))
+    def emitido(i):  # el pronóstico guardado trae 16 días desde que se emitió
+        d = af["prevista"].get(i)
+        return (date.fromisoformat(max(d)) - timedelta(days=15)).isoformat() if d else None
+
     af = ins.setdefault("lluvia_afluentes", {"medida": {}, "prevista": {}, "medida_at": None})
     vieja = not af["medida_at"] or (ahora - datetime.fromisoformat(af["medida_at"])).total_seconds() > 20 * 3600
     for sub in (s for r in leer(DATA / "subcuencas.json")["rios"].values() for s in r):
-        intentar(f"Pronóstico de lluvia {sub['id']}", lambda s=sub: fu.lluvia_prevista(s), lambda d, s=sub: af["prevista"].update({s["id"]: d}), [])
+        intentar(f"Pronóstico de lluvia {sub['id']}", lambda s=sub: fu.lluvia_prevista(s), lambda d, s=sub: af["prevista"].update({s["id"]: d}), [], "Open-Meteo", f"lluvia prevista en {sub['name']}",
+                 lambda s=sub: emitido(s["id"]))
         if vieja:  # la NASA publica una vez por día
-            intentar(f"Lluvia medida {sub['id']}", lambda s=sub: fu.lluvia_medida(s), lambda d, s=sub: af["medida"].update({s["id"]: d}), [])
+            intentar(f"Lluvia medida {sub['id']}", lambda s=sub: fu.lluvia_medida(s), lambda d, s=sub: af["medida"].update({s["id"]: d}), [], "NASA", f"lluvia caída en {sub['name']}",
+                     lambda s=sub: max(af["medida"].get(s["id"]) or [None]))
     if vieja and af["medida"]:
         af["medida_at"] = sello
     af["prevista_at"] = sello if af["prevista"] else af.get("prevista_at")
-    intentar("Noticias", fu.noticias, lambda r: ins.update(noticias=r), [])
-    intentar("INA pronóstico", fu.ina_pronostico, lambda r: ins.update(forecast_ina={**r, "captured_at": sello}), [])
+    intentar("Noticias", fu.noticias, lambda r: ins.update(noticias=r), [], "GDELT", "noticias", lambda: max((x["date"] for x in ins.get("noticias") or []), default=None))
+    intentar("INA pronóstico", fu.ina_pronostico, lambda r: ins.update(forecast_ina={**r, "captured_at": sello}), [], "INA", "pronóstico oficial de Corrientes",
+             lambda: ((ins.get("forecast_ina") or {}).get("issued_at") or "")[:10] or None)
     for reg_ll in cal["rain"]["regions"]:
         intentar(f"Lluvia {reg_ll['id']}", lambda r=reg_ll: fu.lluvia(r),
-                 lambda d, r=reg_ll: ins["rain"].update({r["id"]: {**d, "captured_at": sello}}), [])
+                 lambda d, r=reg_ll: ins["rain"].update({r["id"]: {**d, "captured_at": sello}}), [], "Open-Meteo", f"lluvia en {reg_ll['name']}",
+                 lambda r=reg_ll: (ins["rain"].get(r["id"]) or {}).get("captured_at", "")[:10] or None)
     # Respaldo de baja confianza: noticias cargadas a mano, solo donde no hay fuente oficial
     for n in leer(DATA / "noticias.json", []):
         s = ins["series"].get(n["series"])
@@ -124,8 +142,9 @@ def main():
         reg, modo = [], "inicial"
     else:
         reg = actualizar(ins, cal, ahora)
-        bien = sum(r["ok"] for r in reg)
-        modo = "en_vivo" if bien == len(reg) else "parcial" if bien else "respaldo"
+        cuenta = [r for r in reg if r["used"]]
+        bien = sum(r["ok"] for r in cuenta)
+        modo = "en_vivo" if bien == len(cuenta) else "parcial" if bien else "respaldo"
     nuevo = construir(ins, cal, ahora, modo, reg)
     validar(nuevo)
     anterior = leer(DATA / "estado_parana.json")
