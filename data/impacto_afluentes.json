@@ -225,16 +225,16 @@
    "rose_pct": 53
   },
   "tiete": {
-   "up_m3s": 1100.0,
-   "cases": 85,
-   "cm": 23,
-   "days": 14,
-   "rose_pct": 55
+   "up_m3s": 1000.0,
+   "cases": 60,
+   "cm": 27,
+   "days": 18,
+   "rose_pct": 58
   },
   "paranapanema": {
    "up_m3s": 2300.0,
    "cases": 43,
-   "cm": 64,
+   "cm": 71,
    "days": 15,
    "rose_pct": 72
   },

@@ -266,8 +266,9 @@ def parse_ons(texto, embalse="ITAIPU", ultimos=45):
 
 
 # Última represa de cada afluente brasileño: lo que sale de ahí es lo que el afluente entrega al Paraná.
-# Porto Primavera es del Paraná mismo, la última antes de Itaipú: ya trae adentro el Paranaíba, el Grande y el Tietê, y no se suma con ellos
-ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "TRES IRMAOS", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS", "porto_primavera": "PORTO PRIMAVERA"}
+# Porto Primavera es del Paraná mismo, la última antes de Itaipú: ya trae adentro el Paranaíba, el Grande y el Tietê, y no se suma con ellos.
+# El Tietê se mide en Nova Avanhandava: en Três Irmãos, la siguiente, un canal lleva parte del agua a Ilha Solteira
+ONS_AFLUENTES = {"paranaiba": "SAO SIMAO", "grande": "A. VERMELHA", "tiete": "N. AVANHANDAVA", "paranapanema": "ROSANA", "iguazu": "SALTO CAXIAS", "porto_primavera": "PORTO PRIMAVERA"}
 _ons = {}
 
 
