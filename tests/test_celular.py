@@ -135,7 +135,7 @@ def test_las_ventanas_se_cierran_de_cuatro_maneras():
 
 def test_en_computadora_la_distribucion_es_la_de_siempre():
     assert "<nav" not in HTML
-    assert 'izq.append($("ahora"), $("ruta")); der.append($("pronostico"), $("cviene")); der.after($("clluvias"))' in JS
+    assert 'izq.append($("ahora"), $("ruta"), $("clluvias")); der.append($("pronostico"), $("cviene"))' in JS
 
 
 def test_la_letra_de_internet_no_frena_la_pagina():

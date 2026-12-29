@@ -163,7 +163,7 @@ Reglas de redacción:
 - **En la leyenda de la curva:** rombo, lo que calcula el INA; zona gris, el río puede andar por ahí.
 
 Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computadora):
-- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora la altura y el mapa van a la izquierda, la curva y lo que viene a la derecha, y la lluvia abajo.
+- **El orden, y nada más:** altura, mapa del río, curva con sus tres datos, "Lo que viene de río arriba" y lluvia de 3 días. En computadora van a la izquierda la altura, el mapa y la lluvia; a la derecha, la curva y lo que viene.
 - **El cuadro de la altura es corto:** a la vista van solo la altura, la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, cuándo se midió, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
 - **Las tres fechas** van completas, con el año: "28-12-2026 → 03-01-2027". Los títulos se entienden solos: "Punto más alto", "Cuándo habrá bajado 1 metro desde su punto más alto (a 7,35 m)" y "Cuándo habrá bajado de la marca de evacuación (7 m)". El metro se cuenta desde el punto más alto calculado.
 - **En las dos últimas** va la fecha estimada bien grande, y abajo entre qué fechas y qué tan segura es (`estimate`). Una fecha sin rango no se muestra. Qué tan segura es va siempre a la vista y tan legible como la fecha. Sin final: "o más tarde". Sin fecha: "después del…". Si no se probó: "todavía no se puede decir".
