@@ -1,4 +1,4 @@
-"""Pestaña "Resumen": explica en palabras comunes qué pasa, por qué, qué puede venir y qué hacer.
+"""Pestaña "Resumen de situación": explica en palabras comunes qué pasa, por qué, qué puede venir y qué hacer.
 
 Todo sale de los datos del momento. Si un dato falta, esa frase no se escribe.
 """
