@@ -107,6 +107,7 @@ Son ventanas orientativas, no horas exactas.
 - **Una por ciudad:** Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa.
 - **Qué mira:** cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia de los afluentes (caída y por caer), la época del año y El Niño.
 - **De qué aprende:** de lo que pasó en los días de río alto desde 1981 (Formosa, desde 2006).
+- **Clorinda, con el río alto,** usa una cuenta que aprendió solo de días así (`aprende_rio_alto_m`): erró menos.
 - **Si un puerto vecino no contesta,** entra una cuenta de respaldo con su propio error medido.
 - **Lluvia más rara que `tope_dato_raro`:** cuenta como ese tope. A lo que ya subió el río no se le pone tope.
 
@@ -287,16 +288,16 @@ Error medio en cm con el río sobre la marca de evacuación, probado en otros a�
 | Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
 |---|---|---|---|---|---|
 | 1 | 3 | 3 | 4 | 2 | 2 |
-| 3 | 7 | 9 | 11 | 5 | 4 |
-| 7 | 18 | 20 | 30 | 12 | 9 |
-| 10 | 28 | 34 | 49 | 19 | 15 |
-| 14 | 45 | 48 | 66 | 28 | 17 |
-| 16 | 49 | 49 | 72 | 33 | 21 |
-| 30 | 76 | 76 | 78 | 53 | 63 |
+| 3 | 7 | 9 | 11 | 4 | 4 |
+| 7 | 18 | 20 | 30 | 11 | 9 |
+| 10 | 28 | 34 | 49 | 17 | 15 |
+| 14 | 45 | 48 | 66 | 26 | 17 |
+| 16 | 49 | 49 | 72 | 31 | 21 |
+| 30 | 76 | 76 | 78 | 50 | 63 |
 | Días probados | 523 | 539 | 354 | 1.912 | 539 |
 | Temporadas | 12 | 15 | 13 | 23 | 8 |
 
-En esta crecida, a 7 días, erró más: 25 cm en Corrientes, 27 en Formosa y 52 en Clorinda. El Paraguay subió más de lo que daba la cuenta.
+En esta crecida, a 7 días, erró más: 25 cm en Corrientes, 27 en Formosa y 47 en Clorinda. El Paraguay subió más de lo que daba la cuenta.
 
 ### Cuánto acierta
 En qué parte de los casos la realidad cayó dentro del margen. El número que se ve en la página es el más bajo que corresponde.
@@ -312,8 +313,8 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 | Itatí | Todos | 83 % | 78 % | 80 % | 80 % |
 | Itatí | Con el Paraguay alto | 85 % | 83 % | 80 % | 66 % |
 | Itatí | Esta crecida | 73 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 86 % | 84 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 61 % | 44 % | 0 % | sin medir |
+| Clorinda | Todos | 86 % | 85 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 58 % | 49 % | 0 % | sin medir |
 | Formosa | Todos | 87 % | 80 % | 73 % | 80 % |
 | Formosa | Esta crecida | 58 % | 33 % | sin medir | sin medir |
 

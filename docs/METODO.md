@@ -71,19 +71,31 @@ Error de la cuenta de hoy en todos los días sobre la marca de evacuación, desd
 | Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
 |---|---|---|---|---|---|
 | 1 | 3 | 3 | 4 | 2 | 2 |
-| 3 | 7 | 9 | 11 | 5 | 4 |
-| 7 | 18 | 20 | 30 | 12 | 9 |
-| 10 | 28 | 34 | 49 | 19 | 15 |
-| 14 | 45 | 48 | 66 | 28 | 17 |
-| 16 | 49 | 49 | 72 | 33 | 21 |
-| 30 | 76 | 76 | 78 | 53 | 63 |
+| 3 | 7 | 9 | 11 | 4 | 4 |
+| 7 | 18 | 20 | 30 | 11 | 9 |
+| 10 | 28 | 34 | 49 | 17 | 15 |
+| 14 | 45 | 48 | 66 | 26 | 17 |
+| 16 | 49 | 49 | 72 | 31 | 21 |
+| 30 | 76 | 76 | 78 | 50 | 63 |
 | Días probados | 523 | 539 | 354 | 1.912 | 539 |
 | Temporadas | 12 | 15 | 13 | 23 | 8 |
 
-**Corrección.** Una versión anterior de este documento daba 55 cm como error de Clorinda a 7 días en esta crecida. Ese número era sin el tope de 3 desvíos, pero el programa lo aplicaba también a lo que ya había subido el río: lo publicado erraba más. El tope quedó solo para la lluvia. En Clorinda, en esta crecida, aplicarlo también al río lleva el error a 7 días de 52 a 62 cm.
+**Corrección.** Una versión anterior de este documento daba 55 cm como error de Clorinda a 7 días en esta crecida. Ese número era sin el tope de 3 desvíos, pero el programa lo aplicaba también a lo que ya había subido el río: lo publicado erraba más. El tope quedó solo para la lluvia. En Clorinda, en esta crecida, aplicarlo también al río lleva el error a 7 días de 47 a 65 cm.
+
+### Clorinda: aprender solo de días de río alto
+Con el río a menos de 1,5 m de la marca, o más alto, la cuenta de Clorinda aprende solo de días así. El corte de 1,5 m lo elige la prueba sin ver la temporada que se examina (`scripts/aprendizaje_banco.py`). Error en 3.724 días de 34 temporadas:
+
+| Días | Con todos los días | Solo con río alto | En esta crecida |
+|---|---|---|---|
+| 3 | 5,1 | 5,1 | 15 → 14 |
+| 7 | 12,7 | 12,3 | 52 → 47 |
+| 14 | 28,4 | 26,9 | 166 → 149 |
+| 30 | 64,5 | 61,5 | sin casos |
+
+En las otras cuatro ciudades se probó y no baja el error (Formosa, a 14 días: de 17,0 a 21,2). No se usa.
 
 ### Por qué queda corta en esta crecida
-A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 45 cm a 7 días y 138 a 14. En Clorinda el río ya pasó el máximo de 1983. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
+A 7 días, en esta crecida, erró 25 cm en Corrientes y 47 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 38 cm a 7 días y 123 a 14. En Clorinda el río ya pasó el máximo de 1983. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
 
 ## Cuánto acierta
 `scripts/medir_certeza.py` escribe `data/certeza.json`. Tarda cerca de un minuto.
@@ -101,8 +113,8 @@ A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es so
 | Itatí | Todos | 83 % | 78 % | 80 % | 80 % |
 | Itatí | Con el Paraguay alto | 85 % | 83 % | 80 % | 66 % |
 | Itatí | Esta crecida | 73 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 86 % | 84 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 61 % | 44 % | 0 % | sin medir |
+| Clorinda | Todos | 86 % | 85 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 58 % | 49 % | 0 % | sin medir |
 | Formosa | Todos | 87 % | 80 % | 73 % | 80 % |
 | Formosa | Esta crecida | 58 % | 33 % | sin medir | sin medir |
 
@@ -113,10 +125,10 @@ A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es so
 | Corrientes | 48 → 56 % | 90 → 85 % | 58 → 63 cm |
 | Paso de la Patria | 72 → 91 % | 77 → 96 % | 70 → 73 cm |
 | Itatí | 83 → 83 % | 89 → 89 % | 107 → 110 cm |
-| Clorinda | 21 → 36 % | 0 → 29 % | 40 → 45 cm |
+| Clorinda | 21 → 29 % | 0 → 29 % | 40 → 45 cm |
 | Formosa | 29 → 29 % | sin casos | 45 → 50 cm |
 
-En los otros años el acierto sigue cerca de 80 %. En Formosa, a 7 días, el margen de hoy ya cubre los errores medidos (hasta 46 cm hacia arriba en 9 de cada 10 de los 7 días comprobados). Acertó pocas veces porque los errores fueron creciendo y cada día solo se conocían los anteriores. Abrirlo hasta el error más grande se probó y no subía ese acierto.
+La fila de Clorinda ya tiene también la cuenta que aprende solo con el río alto. En los otros años el acierto sigue cerca de 80 %. En Formosa, a 7 días, el margen de hoy ya cubre los errores medidos (hasta 46 cm hacia arriba en 9 de cada 10 de los 7 días comprobados). Acertó pocas veces porque los errores fueron creciendo y cada día solo se conocían los anteriores. Abrirlo hasta el error más grande se probó y no subía ese acierto.
 
 El porcentaje de la página es el menor de los que corresponden, redondeado para abajo. Son pocas temporadas: en Corrientes, a 30 días, el 79 % puede estar entre 69 y 89. Lo peor fue 1982/83: a 30 días acertó 54 % en Corrientes y 24 % en Paso de la Patria, y el río quedó más alto que lo calculado.
 
@@ -131,8 +143,8 @@ Sale de los errores del nivel más bajo alcanzado hasta cada día. "Dijo" y "pas
 | Paso de la Patria | Baja de la marca | dijo 20, pasó 16 | dijo 50, pasó 55 | dijo 87, pasó 89 | 619 | 16 |
 | Itatí | Baja un metro | dijo 20, pasó 26 | dijo 50, pasó 55 | dijo 85, pasó 91 | 863 | 21 |
 | Itatí | Baja de la marca | dijo 21, pasó 24 | dijo 49, pasó 55 | dijo 87, pasó 91 | 441 | 14 |
-| Clorinda | Baja un metro | dijo 20, pasó 29 | dijo 48, pasó 55 | dijo 75, pasó 85 | 3710 | 34 |
-| Clorinda | Baja de la marca | dijo 21, pasó 23 | dijo 51, pasó 52 | dijo 78, pasó 76 | 2151 | 25 |
+| Clorinda | Baja un metro | dijo 19, pasó 29 | dijo 48, pasó 56 | dijo 76, pasó 85 | 3710 | 34 |
+| Clorinda | Baja de la marca | dijo 22, pasó 29 | dijo 50, pasó 51 | dijo 80, pasó 81 | 2187 | 25 |
 
 En las cuatro ciudades se separan 15 puntos o menos. Con chances bajas suele quedarse corta: pasa un poco más seguido que lo que dice. En los cuatro El Niño fuertes, en Corrientes, bajar un metro: dijo 32 y pasó 31; bajar de la marca: dijo 53 y pasó 51. En esta crecida: 38 y 38; 65 y 71. En Formosa hay 1 o 2 temporadas por grupo: no se muestra.
 
@@ -146,7 +158,7 @@ En las cuatro ciudades se separan 15 puntos o menos. Con chances bajas suele que
 | Corrientes | 95 % (8) | 92 % (5) | 91 % (4) | 100 % (1) | 262 |
 | Paso de la Patria | 94 % (8) | 91 % (5) | 92 % (4) | 100 % (1) | 295 |
 | Itatí | 80 % (7) | 76 % (6) | 65 % (4) | 100 % (1) | 129 |
-| Clorinda | 87 % (20) | — | 87 % (3) | — | 1554 |
+| Clorinda | 87 % (20) | — | 87 % (3) | — | 1563 |
 | Formosa | 85 % (4) | — | 94 % (1) | — | 185 |
 
 - En Corrientes la frase abarca 12 días en promedio, y 23 en Clorinda.

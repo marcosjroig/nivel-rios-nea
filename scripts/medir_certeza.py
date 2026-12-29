@@ -31,15 +31,21 @@ VER = (3, 7, 14, 16, 30)
 
 
 def caminos(m, cuales, dias):
-    """Altura estimada para los 60 días siguientes a cada día de 'dias' (filas), sin mirar su temporada ni las vecinas."""
+    """Altura estimada para los 60 días siguientes a cada día de 'dias' (filas), sin mirar su temporada ni las vecinas.
+    Igual que la página: con el río alto usa la cuenta que aprendió solo de días así, si la ciudad la tiene."""
     n, a = np.flatnonzero(dias), C.ANIO[dias]
+    h = C.H[m["propio"]].values[n]
+    alto = np.array([W.solo_rio_alto(m, x) for x in h]) & (cuales == W.nombres(m))
     P = np.full((len(n), len(KS)), np.nan)
     for j, k in enumerate(KS):
-        aj, V = C.Ajuste(m, cuales, k), C.cuentas(m, cuales, k, C.tipica).values[n]
-        for t in np.unique(a):
-            P[a == t, j] = C.estimar(V[a == t], cuales, aj.sin((t - 1, t, t + 1)))
+        V = C.cuentas(m, cuales, k, C.tipica).values[n]
+        for cual, desde in ((~alto, None), (alto, m.get("aprende_rio_alto_m"))):
+            if cual.any():
+                aj = C.Ajuste(m, cuales, k, desde)
+                for t in np.unique(a[cual]):
+                    q = cual & (a == t)
+                    P[q, j] = C.estimar(V[q], cuales, aj.sin((t - 1, t, t + 1)))
     P = np.array([v for _, v in W.suavizar(list(zip(KS, P.T)), REGLAS["suavizar_dias"])]).T
-    h = C.H[m["propio"]].values[n]
     return np.array([h[i] + np.interp(DIAS, [0, *KS], [0, *P[i]]) for i in range(len(n))])
 
 

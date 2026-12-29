@@ -16,6 +16,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
    - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro (los bordes se redondean hacia afuera, para que el porcentaje siga valiendo), y la chance de que casi no baje si se pudo medir.
    - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
+   En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
 3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. **Posadas** no lleva pronóstico: la altura la maneja la represa.
 4. **Respaldo:** si a un puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
 5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
@@ -128,7 +129,7 @@ Seguridad y claridad para el vecino:
     "corrientes": {"propio": "corrientes", "puertos": ["itaibate", "itati", "paso_patria", "iguazu"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "paso_patria": {"propio": "paso_patria", "puertos": ["itaibate", "itati", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["paraguay_medio", "parana_medio", "parana_alto"], "evac_m": 7.0},
     "itati": {"propio": "itati", "puertos": ["itaibate", "paso_patria", "iguazu", "corrientes"], "niveles": ["clorinda", "iguazu"], "frenado": "clorinda", "lluvia": ["parana_medio", "parana_alto"], "evac_m": 7.5},
-    "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0},
+    "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
   "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 10, 14, 16, 21, 30, 45, 60], "fechas_de_la_chance": [16, 30, 60], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
@@ -167,7 +168,7 @@ Seguridad y claridad para el vecino:
 ## 5. Límites que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
-- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 3 de cada 10 veces en Clorinda y 2 en Formosa. Por eso ahí no hay porcentaje para las fechas.
+- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda y en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.

@@ -20,6 +20,10 @@ def variantes(ciudad):
     yield "la de la página", m, {}
     yield "sabiendo la lluvia que iba a caer", m, {"lluvia": C.cayo}
     yield "sin puertos vecinos (respaldo)", m, {"respaldo": True}
+    if "aprende_rio_alto_m" in m:
+        yield "aprendida con todos los días, no solo altos", {x: v for x, v in m.items() if x != "aprende_rio_alto_m"}, {}
+    else:
+        yield "aprendida solo con días de río alto", otra(aprende_rio_alto_m=1.5), {}
     yield "sin lluvia de los afluentes", otra(lluvia=[]), {}
     if m.get("frenado"):
         yield "sin el freno entre los dos ríos", otra(frenado=None), {}

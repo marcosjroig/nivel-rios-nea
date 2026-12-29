@@ -33,6 +33,11 @@ def nombres(m, respaldo=False):
     return x + ["oni", "cst"] + [f"f:{g}" for g in m["lluvia"]]
 
 
+def solo_rio_alto(m, h0):
+    """¿Con esta altura toca la cuenta que aprendió solo de días de río alto? Tiene las mismas variables que la principal."""
+    return "aprende_rio_alto_m" in m and h0 > m["evac_m"] - m["aprende_rio_alto_m"]
+
+
 def media_areal(por_afluente, areas, grupo):
     """Lluvia diaria de un grupo: promedio pesado por la superficie de cada afluente."""
     ids = [i for i in GRUPOS[grupo] if i in por_afluente]
