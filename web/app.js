@@ -375,6 +375,93 @@
       + (fallas.length ? `<div class="dato"><strong>Fuentes que fallaron en la última actualización</strong><p class="nota">${fallas.map((r) => `${esc(r.what || r.name)} (${esc(r.org || "")})${r.last ? `: se usa el último dato válido, del ${dia(r.last)}` : ""}`).join("<br>")}</p></div>` : "");
   }
 
+  // ------------------------------------------------------------ celular: lo básico a la vista, el texto en ventanas (README, sección 5)
+  const DIA = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  /** cm por día, promedio de los últimos 3 días medidos. */
+  function ritmo(obs) {
+    const u = obs[obs.length - 1], a = obs.filter((p) => u && DIA(p.date) <= DIA(u.date) - 3).pop();
+    if (!a || DIA(u.date) - DIA(a.date) > 6) return null;
+    const n = DIA(u.date) - DIA(a.date);
+    return { cm: Math.round(((u.level_m - a.level_m) * 100) / n), dias: n };
+  }
+  const rumbo = (v) => (v == null ? ["", "", "sin dato"] : v > 0 ? ["▲", "tr", "sube"] : v < 0 ? ["▼", "tv", "baja"] : ["＝", "", "quieto"]);
+  function dibujo(f, tipo) {
+    const u = f.observed[f.observed.length - 1]; if (!u) return "";
+    const ev = f.references.find((r) => r.label === "Evacuación"), COL = { subida: "#c62f2f", meseta: "#d98a00", bajada: "#1b7f47" }, W = 358;
+    if (tipo === "B") { // cinco momentos, como el pronóstico del tiempo
+      const fin = DIA(u.date), en = (k) => f.own.points.find((p) => DIA(p.date) === fin + k);
+      const cs = [[u, "Última", 0], ...[3, 7, 14].map((k) => [en(k), `${k} días`, k])].filter(([p]) => p);
+      return `<div class="cc">${cs.map(([p, t], i) => { const d = i ? p.level_m - cs[i - 1][0].level_m : 0, [a, k] = rumbo(Math.abs(d) < .05 ? 0 : d);
+        return `<div class="${ev && p.level_m >= ev.level_m ? "so" : ""}"><span>${i ? `En ${t}` : "Medido"}</span><span>${dia(p.date)}</span><strong>${num(p.level_m, i ? 1 : 2)}</strong><b class="${k}">${i ? a : "hoy"}</b>${i ? `<small>${num(p.low_m, 1)} a ${num(p.high_m, 1)}</small>` : "<small>metros</small>"}</div>`; }).join("")}</div>${ev ? `<p class="nota">En rosa: sobre la marca de evacuación (${num(ev.level_m)} m).</p>` : ""}`;
+    }
+    const chico = tipo === "A", obs = f.observed.slice(chico ? -11 : -15), own = f.own.points.filter((p) => p.forecast !== false).slice(0, chico ? 14 : 16);
+    const H = chico ? 200 : 230, l = 10, r = chico ? 10 : 34, t = 34, b = 26, xs = [...obs, ...own], t0 = DIA(xs[0].date), t1 = DIA(xs[xs.length - 1].date);
+    const vs = xs.flatMap((p) => (chico ? [p.level_m] : [p.level_m, p.low_m ?? p.level_m, p.high_m ?? p.level_m])).concat(ev ? [ev.level_m] : []), lo = Math.min(...vs) - .35, hi = Math.max(...vs) + .15;
+    const X = (s) => l + ((DIA(s) - t0) / (t1 - t0)) * (W - l - r), Y = (v) => t + ((hi - v) / (hi - lo)) * (H - t - b), P = (a) => a.map((p, i) => `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(p.level_m).toFixed(1)}`).join("");
+    let s = "";
+    if (!chico && own.length) { const z = [{ date: u.date, low_m: u.level_m, high_m: u.level_m }, ...own]; s += `<path d="${z.map((p, i) => `${i ? "L" : "M"}${X(p.date)} ${Y(p.high_m)}`).join("")}${z.slice().reverse().map((p) => `L${X(p.date)} ${Y(p.low_m)}`).join("")}Z" fill="#7f93a8" opacity=".22"/>`; }
+    s += `<path d="${P(obs)}L${X(u.date)} ${H - b}L${X(obs[0].date)} ${H - b}Z" fill="#5b9fd0" opacity=".25"/>`;
+    if (ev) s += `<path d="M${l} ${Y(ev.level_m)}H${W - r}" stroke="#c62f2f" stroke-dasharray="6 4" stroke-width="1.5"/><text x="${l + 2}" y="${Y(ev.level_m) + 16}" class="ro">Evacuación ${num(ev.level_m, 1)} m</text>`;
+    s += `<path d="${P(obs)}" fill="none" stroke="#22405f" stroke-width="3.5"/>`;
+    [u, ...own].forEach((p, i, a) => { if (i) s += `<path d="${P([a[i - 1], p])}" stroke="${COL[p.phase]}" stroke-width="4.5" stroke-linecap="round"/>`; });
+    const xu = X(u.date);
+    s += `<path d="M${xu} ${t - 8}V${H - b}" stroke="#22405f" stroke-opacity=".35"/><circle cx="${xu}" cy="${Y(u.level_m)}" r="6" fill="#22405f" stroke="#fff" stroke-width="2"/><text x="${xu - 8}" y="16" text-anchor="end" class="hoyt">${num(u.level_m)} m</text><text x="${xu + 8}" y="16" class="gr">lo que vendría →</text>`;
+    const z = own[own.length - 1];
+    if (z) s += `<circle cx="${X(z.date)}" cy="${Y(z.level_m)}" r="5" fill="${COL[z.phase]}"/><text x="${W - r}" y="${Y(z.level_m) - 12}" text-anchor="end" class="fin">${num(z.level_m, 1)} m</text>`;
+    for (const [p, a] of [[xs[0], "start"], [u, "middle"], ...(own.length > 9 ? [[own[6], "middle"]] : []), ...(z ? [[z, "end"]] : [])]) s += `<text x="${X(p.date)}" y="${H - 6}" text-anchor="${a}">${dia(p.date)}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Altura del río: medida y estimada">${s}</svg>`;
+  }
+  const MM = (v) => (v == null ? "" : v >= 50 ? "mucha" : v >= 15 ? "algo" : "poca"); // límites: REGLAS.md
+  function celular() {
+    const c = C(), n = nodo(c.id), p = n.provenance[0], ev = c.references.find((r) => r.label === "Evacuación"), r = ritmo(c.observed), [fl, , palabra] = rumbo(r?.cm);
+    const d = ev ? n.main.level_m - ev.level_m : null, rojo = grave(n) ? "rojo" : n.status === "alerta" ? "ambar" : "azul", tipo = new URLSearchParams(location.search).get("g") || "A";
+    const hito = (t, v, q) => `<li><span>${t}</span><span><strong>${v}</strong><small>${esc(q)}</small></span></li>`, f = c.fall && !c.fall.stable ? c.fall : null;
+    const cuando = (k) => (k.when === "no" ? "más de un mes" : k.when === "quizas" ? "quizás en 30 días" : `${dia(k.early)} al ${dia(k.late)}`);
+    const seg = (k) => (k.chance != null ? `antes de 30 días: ${k.chance || "menos de 1"} de cada 10` : k.sure.replace(/\. A 7 días.*/, ""));
+    const hitos = f ? `<ul class="ch3">${f.peak ? hito(f.peak.falling ? "Ya está bajando" : "Punto más alto", f.peak.falling ? "" : `${num(f.peak.level_m, 1)} m`, f.peak.falling ? "" : `${dia(f.peak.from)} al ${dia(f.peak.to)}${f.peak.pct ? ` · ${f.peak.pct} % seguro` : " · sin % medido"}`) : ""}${f.minus_1m ? hito("Bajar un metro", cuando(f.minus_1m), seg(f.minus_1m)) : ""}${f.below_evac ? hito("Salir de la marca de evacuación", cuando(f.below_evac), seg(f.below_evac)) : ""}</ul>` : "";
+    const filas = c.upstream.map((u) => { const x = nodo(u.node), igu = u.node === "iguazu" && x.main.flow_m3s != null, agua = x.type === "dam" || igu, t = igu ? x.main.flow_trend : x.trend, [a, k] = rumbo(t === "sube" ? 1 : t === "baja" ? -1 : 0);
+      return `<button type="button" data-mini="${u.node}"><span>${["clorinda", "asuncion"].includes(u.node) ? "Río Paraguay" : esc(x.name.split(" (")[0])}</span><b class="${k}">${a} ${agua ? (t === "sube" ? "manda más agua" : t === "baja" ? "manda menos agua" : "manda lo mismo") : t === "sube" ? "sigue subiendo" : t === "baja" ? "está bajando" : "está quieto"}</b></button>`; }).join("");
+    const af = E.basin.tributaries.filter((x) => x.reaches.includes(c.id)), G = [["menos", "▼ Traen menos agua", "tv"], ["más", "▲ Traen más agua", "tr"], ["igual", "＝ Siguen igual", ""]].map(([k, t, q]) => [t, q, af.filter((x) => x.contribution === k)]);
+    const lado = G[0][2].length > G[1][2].length ? ["▼", "tv", "La mayoría está aflojando"] : G[1][2].length > G[0][2].length ? ["▲", "tr", "La mayoría trae más agua"] : ["＝", "", "Unos traen más y otros menos"];
+    const RL = E.rain_matrix.filter((x) => x.next3_mm != null), max = Math.max(60, ...RL.map((x) => x.next3_mm));
+    const NOMB = { alto_parana: "Alto Paraná", iguazu: "Iguazú", paraguay: "Río Paraguay", local: "Corrientes" };
+    const lluvia = (x) => `<li class="${x.lag_by_city[c.id] && x.local ? "yo" : ""}"><span>${esc(NOMB[x.id] || x.name.replace("Local ", ""))}</span><i style="width:${Math.max(3, (x.next3_mm / max) * 100)}%"></i><b>${num(x.next3_mm, 0)} mm</b><em>${MM(x.next3_mm)}</em></li>`;
+    const orden = (a, b) => Number(!!b.lag_by_city[c.id]) - Number(!!a.lag_by_city[c.id]) || b.next3_mm - a.next3_mm;
+    $("cel").innerHTML = `<label class="donde"><span>Mi ciudad</span><select id="cciu">${E.cities.map((x) => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+      <section class="hoyc ${rojo}"><div class="fila"><div><span>Altura del río</span><strong class="gran">${num(n.main.level_m)} m</strong></div><div class="fle"><b>${fl}</b><span>${r ? `${palabra === "quieto" ? "casi quieto" : `${palabra} ${Math.abs(r.cm)} cm por día`}` : "sin dato"}</span></div></div>
+        ${d != null ? `<p><strong>${num(Math.abs(d))} m por ${d >= 0 ? "encima" : "debajo"}</strong> de la marca de evacuación</p>` : c.record.already ? `<p><strong>Récord:</strong> pasó el máximo de 1983 (${num(c.record.level_m)} m)</p>` : ""}
+        <small>${p ? `Medido el ${dia(p.observed_at)}` : ""}${r ? ` · promedio de los últimos ${r.dias} días` : ""}${copia ? " · sin datos nuevos" : ""}</small></section>
+      <p class="tel">¿Peligro? Llamá al <a href="tel:${esc(c.emergency.phone)}">${esc(c.emergency.phone)}</a><small>Esta página no ordena evacuar</small></p>
+      <section class="tj"><h2>Qué haría el río</h2>${dibujo(c, tipo)}${hitos}<div class="bt"><button data-hoja="porque">¿Por qué?</button><button data-hoja="ina">Qué dice el INA</button><button data-hoja="numeros">Ver más</button></div></section>
+      ${filas || af.length ? `<section class="tj"><h2>El agua que llega</h2>${filas ? `<div class="rios">${filas}</div>` : ""}<p class="res"><b class="${lado[1]}">${lado[0]}</b> <strong>${lado[2]}</strong><small>${af.length} afluentes, contra una semana atrás</small></p>${G.filter((g) => g[2].length).map(([t, q, x]) => `<div class="gr"><b class="${q}">${t} (${x.length})</b><p>${x.map((y) => `<span>${esc(y.name.split(" (")[0])}</span>`).join("")}</p></div>`).join("")}<div class="bt"><button data-hoja="afluentes">Ver detalle</button><button data-hoja="represas">Represas</button></div></section>` : ""}
+      <section class="tj"><h2>Lluvia: próximos 3 días</h2><h3>En la región</h3><ul class="llu">${RL.filter((x) => x.local).sort(orden).map(lluvia).join("")}</ul><h3>Río arriba</h3><ul class="llu">${RL.filter((x) => !x.local).sort((a, b) => b.next3_mm - a.next3_mm).map(lluvia).join("")}</ul><div class="bt"><button data-hoja="lluvias">¿Cuánto sube el río?</button></div></section>`;
+    $("pie").innerHTML = `<div class="bt"><button data-ver="${c.id}">Qué hacer</button><button data-hoja="elnino">El Niño</button><button data-hoja="fuentes">Fuentes</button></div><p class="nota">No reemplaza las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil. Página actualizada el ${aLas(E.generated_at)}.</p>`;
+  }
+  /** Ventana con texto: usa los mismos cuadros de la computadora, sin repetir nada. */
+  let hojaAbierta = null;
+  function hoja(k) {
+    const c = C(), caja = $("hoja"), cu = $("hcuerpo"), T = { porque: `Por qué: ${c.name}`, ina: "Qué dice el INA", numeros: "Los números y la curva completa", afluentes: "Los afluentes", represas: "Represas y caudales", lluvias: "Lluvias que llegan", elnino: "El Niño", fuentes: "De dónde sale cada dato" };
+    $("htit").textContent = T[k]; cu.innerHTML = "";
+    if (k === "porque") cu.innerHTML = c.why.curve.map((x) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>`).join("");
+    else if (k === "ina") cu.innerHTML = c.outlook ? `<p>${esc(c.outlook.text)}</p><p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}</p><p><a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte completo</a></p>` : "<p>El INA no publica un reporte para esta ciudad.</p>";
+    else { const el = $({ numeros: "pronostico", lluvias: "clluvias" }[k] || k), marca = document.createComment(k); el.replaceWith(marca); cu.append(el); hojaAbierta = () => marca.replaceWith(el); }
+    caja.showModal(); caja.scrollTop = 0; if (k === "numeros") curva();
+  }
+  /** Ventanita al tocar un punto: lo justo, sin tapar la pantalla. */
+  function mini(id) {
+    const n = nodo(id), c = E.cities.find((x) => x.id === id), m = n.main, r = c && ritmo(c.observed), [a, k, w] = r ? rumbo(r.cm) : rumbo(n.trend === "sube" ? 1 : n.trend === "baja" ? -1 : 0), ev = c?.references.find((x) => x.label === "Evacuación"), p = n.provenance[0];
+    const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
+    $("mtit").textContent = n.name.split(" (")[0];
+    $("mcuerpo").innerHTML = `${v ? `<p class="mv"><strong>${v}</strong> <b class="${k}">${a} ${r ? (w === "quieto" ? "quieto" : `${w} ${Math.abs(r.cm)} cm por día`) : n.type === "dam" ? (w === "sube" ? "suelta más agua" : w === "baja" ? "suelta menos agua" : "suelta lo mismo") : w}</b></p>` : ""}${ev ? `<p>${num(Math.abs(m.level_m - ev.level_m))} m por ${m.level_m >= ev.level_m ? "encima" : "debajo"} de la marca de evacuación</p>` : c ? "" : `<p>${esc(n.easy[0]?.text.split(". ")[0] || "")}.</p>`}${p ? `<p class="nota">Medido el ${dia(p.observed_at)}</p>` : ""}<div class="bt">${c && id !== ciudad ? `<button data-ciudad="${id}">Ver esta ciudad</button>` : ""}<button data-ver="${id}">Más detalle</button></div>`;
+    $("mini").showModal();
+  }
+  $("hoja").addEventListener("close", () => { hojaAbierta?.(); hojaAbierta = null; });
+  for (const x of ["hoja", "mini"]) $(x).addEventListener("click", (e) => { const t = /** @type {any} */ (e.target), d = t.closest("[data-ciudad],[data-ver]");
+    if (t === $(x) || t.closest(".xx")) return $(x).close();
+    if (!d) return; $(x).close(); if (d.dataset.ciudad) { history.replaceState(null, "", `#${d.dataset.ciudad}`); elegir(d.dataset.ciudad); scrollTo(0, 0); } else abrir(d.dataset.ver, "mapa"); });
+  for (const x of ["cel", "pie"]) $(x).addEventListener("click", (e) => { const d = /** @type {any} */ (e.target).closest("button")?.dataset; if (d?.hoja) hoja(d.hoja); else if (d?.mini) mini(d.mini); else if (d?.ver) abrir(d.ver, x); });
+  $("cel").addEventListener("change", (e) => { const id = /** @type {any} */ (e.target).value; history.replaceState(null, "", `#${id}`); elegir(id); $("cciu").focus({ preventScroll: true }); });
+
   // ------------------------------------------------------------ detalle
   const TABS = [["facil", "Resumen de situación"], ["tecnico", "Técnico"], ["fuentes", "Fuentes"]];
   function detalle() {
@@ -435,7 +522,7 @@
   addEventListener("popstate", ocultar);
 
   const M = $("mapa"), de = (e) => e.target.closest?.(".nodo")?.getAttribute("data-id");
-  M.addEventListener("click", (e) => { const id = de(e); if (id) abrir(id, "mapa"); });
+  M.addEventListener("click", (e) => { const id = de(e); if (id) (cel.matches ? mini(id) : abrir(id, "mapa")); });
   M.addEventListener("keydown", (e) => { const id = de(e); if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(id, "mapa"); } });
   M.addEventListener("pointermove", (e) => {
     const n = e.pointerType !== "touch" && E?.nodes.find((x) => x.id === de(e)), t = $("tip");
@@ -462,11 +549,10 @@
   });
   // En celular, "Hoy" y "Qué pasará" van primero (README, sección 5). Se mueven de verdad, no con CSS,
   // para que el lector de pantalla y el teclado sigan el mismo orden que se ve.
-  const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)"), [izq, der] = document.querySelectorAll("main>.col");
+  const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)");
   const ordenar = () => {
-    const enlace = (h) => /** @type {any} */ (document.querySelector(`nav a[href="#${h}"]`));
-    if (cel.matches) { izq.prepend($("ahora"), $("pronostico")); enlace("ruta").before(enlace("pronostico")); }
-    else { der.prepend($("ahora")); $("elnino").before($("pronostico")); enlace("ruta").after(enlace("pronostico")); }
+    document.body.classList.toggle("movil", cel.matches);
+    if (cel.matches && E) pintar();
   };
   cel.onchange = ordenar; ordenar();
   // Las tablas anchas avisan que siguen al costado, solo cuando no entran
@@ -495,7 +581,7 @@
   pintarPausa();
   requestAnimationFrame(cuadro);
 
-  function pintar() { cabecera(); mapa(); lluvias(); curva(); afluentes(); represas(); if (sel) detalle(); }
+  function pintar() { if (cel.matches && !hojaAbierta) celular(); cabecera(); mapa(); lluvias(); curva(); afluentes(); represas(); if (sel) detalle(); }
   let primera = true;
   function recibir(j) {
     const cambio = j.generated_at !== E?.generated_at;

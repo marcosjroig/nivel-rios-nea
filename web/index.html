@@ -24,6 +24,7 @@
   </nav>
 </header>
 <p class="aviso" id="aviso"><strong>No reemplaza los partes ni las alertas oficiales</strong> de Prefectura Naval, INA, EBY o Defensa Civil. <strong>Esta página no ordena evacuar.</strong> Si <span id="avisa">Defensa Civil</span> te avisa o ves que el agua se acerca, salí. <span id="tel">En Argentina: <a href="tel:103">103</a>. En Paraguay: <a href="tel:911">911</a>.</span></p>
+<div id="cel"></div>
 <main>
   <div class="col">
   <section id="ruta" class="card mapa">
@@ -56,7 +57,7 @@
       <div class="ch"><h2 id="tviene">Lo que viene de río arriba</h2></div>
       <div class="cb" id="viene"></div>
     </section>
-    <section class="card">
+    <section class="card" id="clluvias">
       <div class="ch"><h2 id="tlluvia">Lluvias y tiempo de llegada</h2></div>
       <div class="cb"><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Matriz de lluvias"><table id="lluvia"></table></div><div id="pqlluvia"></div><p class="nota" id="notalluvia"></p></div>
     </section>
@@ -77,7 +78,10 @@
     </section>
   </div>
 </main>
+<div id="pie"></div>
 <footer>Código abierto y gratuito, por el honor. Datos: INA, ONS Brasil, NASA, NOAA y Open-Meteo. <a href="https://github.com/marcosjroig/nivel-rios-nea/blob/main/REGLAS.md">Reglas con las que calculamos</a>.</footer>
+<dialog id="hoja" aria-labelledby="htit"><div class="hcab"><h2 id="htit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="hcuerpo"></div></dialog>
+<dialog id="mini" aria-labelledby="mtit"><div class="hcab"><h2 id="mtit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="mcuerpo"></div></dialog>
 <div id="tip" class="tip" hidden></div>
 <div id="fondo" hidden></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-labelledby="ptit" hidden tabindex="-1">
