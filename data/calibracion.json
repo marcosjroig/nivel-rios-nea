@@ -681,18 +681,9 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      72,
-      144
-     ],
-     "paso_patria": [
-      72,
-      144
-     ],
-     "itati": [
-      48,
-      120
-     ],
+     "corrientes": null,
+     "paso_patria": null,
+     "itati": null,
      "posadas": [
       24,
       72
@@ -728,18 +719,9 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      72,
-      168
-     ],
-     "paso_patria": [
-      72,
-      168
-     ],
-     "itati": [
-      72,
-      120
-     ],
+     "corrientes": null,
+     "paso_patria": null,
+     "itati": null,
      "posadas": [
       24,
       72
@@ -775,22 +757,10 @@
      ]
     ],
     "lag_by_city": {
-     "corrientes": [
-      168,
-      240
-     ],
-     "formosa": [
-      48,
-      168
-     ],
-     "clorinda": [
-      24,
-      120
-     ],
-     "asuncion": [
-      24,
-      120
-     ]
+     "corrientes": null,
+     "formosa": null,
+     "clorinda": null,
+     "asuncion": null
     }
    },
    {
@@ -977,7 +947,7 @@
      "basis": "medido"
     }
    ],
-   "max": null,
+   "max": ["Máximo (1983)", 9.54],
    "intro": "Paso de la Patria está justo antes de que se junten los ríos. Le llega el agua del Paraná, y el Paraguay crecido la frena.",
    "fall": {
     "events": [
@@ -1005,7 +975,7 @@
      "node": "iguazu"
     }
    ],
-   "max": null,
+   "max": ["Máximo (1983)", 10.13],
    "intro": "A Itatí le llega solo agua del Paraná: lo que suelta Yacyretá más las lluvias de la zona.",
    "fall": {
     "events": [
