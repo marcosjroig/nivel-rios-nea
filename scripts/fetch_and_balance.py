@@ -24,7 +24,7 @@ from textos import CIUDADES  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
-NO_ENTRAN = ("Noticias", "INA pronóstico")
+NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
            "q_clorinda": "caudal del Paraguay", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
@@ -83,6 +83,7 @@ def actualizar(ins, cal, ahora):
             serie(k)(r)
             ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
         intentar(f"INA {k}", lambda k=k: fu.ina_estacion(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
+    intentar("DMH Asunción", fu.dmh_asuncion, serie("h_asuncion"), ["h_asuncion"], "DMH", NOMBRES["h_asuncion"], lambda: ult("h_asuncion"))
     intentar("ONS Itaipú", fu.ons_itaipu, lambda r: [serie(k)(v) for k, v in r.items()], ["q_itaipu_out", "q_itaipu_spill"], "ONS", "caudal de Itaipú", lambda: ult("q_itaipu_out"))
     intentar("ONS afluentes", fu.ons_afluentes, lambda r: [serie(k)(v) for k, v in r.items()], [], "ONS", "caudal de los afluentes de Brasil",
              lambda: ult(*(k for k in ins["series"] if k.startswith("q_af_"))))
@@ -102,6 +103,8 @@ def actualizar(ins, cal, ahora):
         af["medida_at"] = sello
     af["prevista_at"] = sello if af["prevista"] else af.get("prevista_at")
     intentar("Noticias", fu.noticias, lambda r: ins.update(noticias=r), [], "GDELT", "noticias", lambda: max((x["date"] for x in ins.get("noticias") or []), default=None))
+    intentar("INA reporte", fu.ina_reporte, lambda r: ins.update(outlook_ina={**r, "captured_at": sello}), [], "INA", "reporte diario: qué espera el INA",
+             lambda: ((ins.get("outlook_ina") or {}).get("at") or "")[:10] or None)
     intentar("INA pronóstico", fu.ina_pronostico, lambda r: ins.update(forecast_ina={**r, "captured_at": sello}), [], "INA", "pronóstico oficial de Corrientes",
              lambda: ((ins.get("forecast_ina") or {}).get("issued_at") or "")[:10] or None)
     for reg_ll in cal["rain"]["regions"]:
@@ -111,7 +114,7 @@ def actualizar(ins, cal, ahora):
     # Respaldo de baja confianza: noticias cargadas a mano, solo donde no hay fuente oficial
     for n in leer(DATA / "noticias.json", []):
         s = ins["series"].get(n["series"])
-        if n["series"] == "h_asuncion" or not s:
+        if not s or s["source"] == "noticia":
             ins["series"][n["series"]] = {**unir(s, {"points": [[n["at"], n["value"]]]}), "unit": "m", "source": "noticia",
                                           "url": n["url"], "captured_at": sello}
     return reg

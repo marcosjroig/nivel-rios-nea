@@ -48,8 +48,8 @@ def test_el_origen_de_cada_altura_sale_del_dato():
     nodos = {n["id"]: n for n in e["nodes"]}
     for c in e["cities"]:  # la página arma la etiqueta con esta fila
         p = next(p for p in nodos[c["id"]]["provenance"] if p["data"] == "h_" + c["id"])
-        assert (p["mode"] == "noticia") == (c["id"] == "asuncion")
-        assert p["source_name"].split(",")[0] == ("Infobae" if c["id"] == "asuncion" else "INA")
+        assert p["mode"] == "api"
+        assert p["source_name"].split(",")[0] == ("DMH Paraguay" if c["id"] == "asuncion" else "INA")
 
 
 def test_las_tablas_anchas_avisan_que_siguen():

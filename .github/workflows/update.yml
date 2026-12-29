@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - if: github.event_name != 'schedule' # las pruebas cuidan el código; la actualización de cada 3 horas solo cambia datos
+        run: python -m pytest -q
       - run: python scripts/fetch_and_balance.py
       - name: Guardar solo si cambió algo
         run: |

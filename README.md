@@ -44,7 +44,8 @@ Si este README no coincide con `REGLAS.md` en un cálculo o en un número, manda
 | NASA POWER | Lluvia caída, por día, desde 1981 | Media |
 | Open-Meteo | Lluvia prevista, hasta 16 días | Media |
 | GDELT | Noticias, solo como contexto | Baja |
-| Prensa cargada a mano | Una altura que ninguna fuente oficial da | Baja |
+| DMH Paraguay | Altura de Asunción, una por día | Alta |
+| INA, reporte diario | Qué espera el INA en cada tramo; se lee solo | Alta |
 
 Prefectura se usó en la carga inicial. No se consulta desde GitHub porque su sitio no responde a esos servidores.
 
@@ -57,7 +58,7 @@ Prefectura se usó en la carga inicial. No se consulta desde GitHub porque su si
 6. **Formosa, Clorinda y Asunción** son escalas distintas. Sus lecturas no se mezclan.
 7. **El agua va siempre aguas abajo.** Lo que pasa arriba se compara con lo de abajo corrido por los días de viaje.
 8. **Desborde y desagües son dos problemas.** El desborde se mira contra los niveles de alerta y evacuación del puerto. Los desagües, contra la altura a la que el río entra por las alcantarillas. La lluvia que cae en la ciudad carga los desagües; no se traduce a centímetros del río.
-9. **Las noticias nunca cambian un cálculo.** La única excepción es una altura de prensa cargada a mano donde no hay lectura oficial: es el punto de partida de esa ciudad, con confianza baja. Hoy pasa solo en Asunción.
+9. **Las noticias nunca cambian un cálculo.**
 10. **Los valores imposibles se descartan,** y cada escala se confirma contra el nombre de su estación cuando el INA lo informa.
 
 Para cargar una altura de prensa, agregar a [data/noticias.json](data/noticias.json):
@@ -214,7 +215,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 | Lluvia histórica, El Niño y caudales de Brasil ([historia.yml](.github/workflows/historia.yml)) | Una vez por mes |
 | Página ya abierta en el navegador | Vuelve a buscar los datos cada 10 minutos |
 
-La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si GitHub falla al publicar, prueba otra vez a los 30 segundos. Si las pruebas fallan, no publica. La calibración no se rehace sola: se corre a mano.
+La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si GitHub falla al publicar, prueba otra vez a los 30 segundos. Las pruebas corren cuando cambia el código, no en la actualización de cada 3 horas; si fallan, no publica. La calibración no se rehace sola: se corre a mano.
 
 ## 8. Probarlo y ponerlo en línea
 
@@ -269,7 +270,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/frase.json` | Cuántas veces se cumplió la frase de cada ciudad |
 | `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
-| `data/noticias.json` | Alturas de prensa cargadas a mano |
+| `data/noticias.json` | Alturas de prensa cargadas a mano. Hoy está vacío: solo se usa si se corta una fuente oficial |
 | `data/estaciones_ina.json` | Lista de escalas del INA en la cuenca |
 | **Programa** | |
 | `scripts/fetch_and_balance.py` | Entrada: baja, calcula, valida y guarda |
@@ -341,13 +342,12 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 **Cálculo**
 - Afluente por afluente en m³/s: se probó y no bajó el error. Hace falta caudal medido al día en los afluentes del Paraguay.
 - Buscar si se puede anticipar que el río casi no baje en 30 días, como en 1982 y 2015. Hoy se da la chance de que casi no baje, y se avisa que en los El Niño fuertes pasó más seguido.
-- Historial propio para Asunción.
+- Historial propio para Asunción: Paraguay publica una altura por día desde 1904 (unas 44.900). Falta bajarla y medir la cuenta.
 
 **Datos**
-- Lectura automática de Asunción.
 - Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
 - Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de satélite. Los de la NOAA casi se cortan en agosto de 2025.
-- **Alturas del Paraguay más arriba:** Concepción (DMH) y Porto Murtinho o Ladário (ANA). Es lo que más falta para Clorinda, Formosa y Asunción: hoy no hay ninguna escala río arriba de Pilcomayo.
+- **Alturas del Paraguay más arriba:** Concepción, Rosario, Porto Murtinho y Ladário. La DMH de Paraguay las publica todos los días; falta sumarlas a la cuenta y ver si baja el error. Es lo que más falta para Clorinda, Formosa y Asunción: hoy no hay ninguna escala río arriba de Pilcomayo.
 - Turbinado y vertido de Yacyretá por separado.
 - Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.
 - Noticias: GDELT rechaza consultas seguidas. Consultarlo menos o usar otra fuente gratuita.

@@ -23,7 +23,7 @@ FUENTES = {
     "ina_reporte": ("INA, reporte diario", "parte_oficial", "https://alerta.ina.gob.ar/a5/diario/reporte_diario", "alta"),
     "ons": ("ONS Brasil, datos abiertos de embalses", "api", "https://dados.ons.org.br/", "alta"),
     "prefectura": ("Prefectura Naval Argentina, altura de los ríos", "parte_oficial", "https://contenidosweb.prefecturanaval.gob.ar/alturas/", "alta"),
-    "infobae": ("Infobae, 27/12/2026", "noticia", "https://www.infobae.com/america/america-latina/2026/12/27/la-crecida-del-rio-paraguay-sigue-fuera-de-control-supero-su-maximo-historico-y-preven-que-llegue-a-970-metros-en-asuncion/", "baja"),
+    "dmh": ("DMH Paraguay, altura del río medida", "api", "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php", "alta"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
     "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "modelo", "https://power.larc.nasa.gov/", "media"),
@@ -175,8 +175,10 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             facil.append("El Iguazú trae " + ("más agua que lo habitual." if r > 1.3 else "menos agua que lo habitual." if r < .7 else "un caudal cercano al habitual.")
                          + " La escala de Puerto Iguazú también siente lo que larga Itaipú: por eso puede marcar alto aunque el Iguazú esté tranquilo.")
         if nid == "asuncion" and h is not None:
-            estado = "record" if h > 9.0 else estado
-            facil.append("Según la prensa es récord histórico. Todavía no hay lectura automática para esta ciudad.")
+            tope = next(c["max"][1] for c in cal["cities"] if c["id"] == nid)
+            if h > tope:
+                estado = "record"
+                facil.append(f"Es la altura más alta medida acá desde 1904. El récord anterior era de {num(tope)} m, en 1983.")
         if nid == "formosa":
             facil.append("Es una escala distinta a la de Clorinda: los metros de una y otra no se comparan.")
         if nid == "corrientes" and h is not None:
@@ -264,9 +266,9 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
 
     # --- una vista por ciudad
     por_id = {n["id"]: n for n in nodos}
-    out = ins.get("outlook_ina")
+    out, viejo = ins.get("outlook_ina"), None
     if out and m.vencido(m.parse_t(out["at"]), ahora, 96):
-        out = None  # un texto de hace más de 4 días ya no orienta
+        viejo, out = out, None  # un texto de hace más de 4 días ya no orienta: se avisa y queda el enlace
     ciudades = []
     ult = m.ultimo(S.get("h_corrientes"))
     cuenca = cu.Cuenca(ins, S, ult[0].astimezone(m.ART).date() if ult else ahora.date())
@@ -293,6 +295,9 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         propio, baja = _proyeccion(c, S, sendas, crecidas, ev, (out or {}).get("peak", {}).get(c["fall"]["like"] or c["id"]), _p50(cal, serie) if serie in cal["quantiles"] else None)
         pais = PAIS.get(c["id"], "Argentina")
         texto = (out or {}).get("cities", {}).get(c["id"])
+        parte = out
+        if viejo and c["id"] in viejo["cities"]:
+            parte, texto = viejo, "No tenemos un reporte nuevo del INA. El último que leímos ya es viejo."
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": c["upstream"], "observed": obs,
@@ -301,7 +306,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                                     "own_estimate_range": [temprano, tarde] if cruza else None},
                          "ina": ins.get("forecast_ina") if c["id"] == "corrientes" else None,
                          "emergency": {"country": pais, "phone": REGLAS["emergencias"][pais]["telefono"], "who": REGLAS["emergencias"][pais]["avisa"]},
-                         "outlook": {"text": texto, "at": out["at"], "source": out["source"]} if texto else None, "references": ref})
+                         "outlook": {"text": texto, "at": parte["at"], "source": parte["source"]} if texto else None, "references": ref})
     for n in nodos:  # la explicación usa el estado completo: causas, viajes y pronóstico
         n["easy"] = explicar(n, por_id, {c["id"]: c for c in ciudades}, S, cal)
         n["easy_summary"] = " ".join(x["text"] for x in n["easy"][:2])
@@ -352,12 +357,15 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     paths = s["paths"]
     if ref != i:  # la lectura puede ser de otro día que la del vecino: se suma también lo que el vecino ya cambió desde entonces
         n = (s["from"] - hoy).days
-        antes = m.valor_en(S["h_" + ref], u[0], 24)
-        if antes is None or n < 0:
+        if -3 <= n < 0:  # esta lectura es más nueva: se copian los cambios del vecino desde ese día en adelante
+            paths = {k: [h0 + x - v[-n] for x in v[-n:]] for k, v in paths.items()}
+        antes = m.valor_en(S["h_" + ref], u[0], 24) if n >= 0 else None
+        if n < -3 or (n >= 0 and antes is None):
             return {"points": [], "missing": [f"altura de {CIUDADES[ref]} del mismo día"], "notice": None}, None
-        ya = [m.valor_en(S["h_" + ref], u[0] + timedelta(days=k), 24) for k in range(n)]
-        ya = [antes if v is None else v for v in ya]
-        paths = {k: [h0 + x - antes for x in ya + v] for k, v in paths.items()}
+        if n >= 0:
+            ya = [m.valor_en(S["h_" + ref], u[0] + timedelta(days=k), 24) for k in range(n)]
+            ya = [antes if v is None else v for v in ya]
+            paths = {k: [h0 + x - antes for x in ya + v] for k, v in paths.items()}
     otro = "h_corrientes" if i in ("formosa", "clorinda", "asuncion") else "h_clorinda"
     uo, up = m.ultimo(S.get(otro)), m.ultimo(S.get("h_clorinda"))
     alto = i not in ("formosa", "clorinda", "asuncion") and bool(up and up[1] >= REGLAS["modelo"]["clorinda"]["evac_m"])

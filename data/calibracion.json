@@ -1219,7 +1219,7 @@
    "id": "asuncion",
    "name": "Asunción",
    "upstream": [],
-   "max": null,
+   "max": ["Máximo anterior (1983)", 9.01],
    "intro": "A Asunción le llega el agua del Paraguay desde el norte y el Pantanal, que viaja lento: las crecidas duran semanas.",
    "fall": {
     "events": [

@@ -2278,18 +2278,191 @@
   },
   "h_asuncion": {
    "unit": "m",
-   "source": "infobae",
-   "captured_at": "2026-12-27T19:24-03:00",
+   "source": "dmh",
+   "url": "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218",
    "points": [
+    [
+     "2026-11-15",
+     1.81
+    ],
+    [
+     "2026-11-16",
+     1.76
+    ],
+    [
+     "2026-11-17",
+     1.71
+    ],
+    [
+     "2026-11-18",
+     1.73
+    ],
+    [
+     "2026-11-19",
+     1.74
+    ],
+    [
+     "2026-11-20",
+     1.77
+    ],
+    [
+     "2026-11-21",
+     1.83
+    ],
+    [
+     "2026-11-22",
+     1.89
+    ],
+    [
+     "2026-11-23",
+     2.05
+    ],
+    [
+     "2026-11-24",
+     2.23
+    ],
+    [
+     "2026-11-25",
+     2.55
+    ],
+    [
+     "2026-11-26",
+     2.82
+    ],
+    [
+     "2026-11-27",
+     3.07
+    ],
+    [
+     "2026-11-28",
+     3.33
+    ],
+    [
+     "2026-11-29",
+     3.55
+    ],
+    [
+     "2026-11-30",
+     3.76
+    ],
+    [
+     "2026-12-01",
+     3.96
+    ],
+    [
+     "2026-12-02",
+     4.25
+    ],
+    [
+     "2026-12-03",
+     4.53
+    ],
+    [
+     "2026-12-04",
+     4.75
+    ],
+    [
+     "2026-12-05",
+     4.94
+    ],
+    [
+     "2026-12-06",
+     5.12
+    ],
+    [
+     "2026-12-07",
+     5.32
+    ],
+    [
+     "2026-12-08",
+     5.5
+    ],
+    [
+     "2026-12-09",
+     5.73
+    ],
+    [
+     "2026-12-10",
+     5.87
+    ],
+    [
+     "2026-12-11",
+     6.08
+    ],
+    [
+     "2026-12-12",
+     6.38
+    ],
+    [
+     "2026-12-13",
+     6.63
+    ],
+    [
+     "2026-12-14",
+     6.82
+    ],
+    [
+     "2026-12-15",
+     7.1
+    ],
+    [
+     "2026-12-16",
+     7.3
+    ],
+    [
+     "2026-12-17",
+     7.5
+    ],
+    [
+     "2026-12-18",
+     7.7
+    ],
+    [
+     "2026-12-19",
+     8.07
+    ],
     [
      "2026-12-20",
      8.26
     ],
     [
+     "2026-12-21",
+     8.5
+    ],
+    [
+     "2026-12-22",
+     8.68
+    ],
+    [
+     "2026-12-23",
+     8.82
+    ],
+    [
+     "2026-12-24",
+     8.94
+    ],
+    [
+     "2026-12-25",
+     9.01
+    ],
+    [
+     "2026-12-26",
+     9.09
+    ],
+    [
      "2026-12-27",
      9.17
+    ],
+    [
+     "2026-12-28",
+     9.23
+    ],
+    [
+     "2026-12-29",
+     9.29
     ]
-   ]
+   ],
+   "captured_at": "2026-12-29T12:20-03:00"
   },
   "q_itaipu_in": {
    "unit": "m3/s",
@@ -4078,19 +4251,19 @@
  "outlook_ina": {
   "at": "2026-12-28T00:00-03:00",
   "source": "ina_reporte",
-  "captured_at": "2026-12-29T05:03-03:00",
   "cities": {
-   "corrientes": "El INA espera que el río oscile cerca del pico o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
-   "paso_patria": "El INA espera que Yacyretá siga largando menos agua durante unos 4 días. En el tramo de Corrientes prevé que el río quede cerca del pico 3 a 7 días y después baje de a poco.",
+   "corrientes": "El INA espera que el río quede cerca del punto más alto o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
    "itati": "El INA espera que Yacyretá siga largando menos agua durante unos 4 días. El reporte no trae una previsión propia para Itatí.",
-   "posadas": "El INA espera que a Yacyretá entre menos agua durante unos 4 días, con un posible repunte chico por lluvias. El reporte no trae una previsión propia para Posadas.",
-   "formosa": "El INA espera que el Paraguay siga subiendo unos 7 días, cada vez más despacio, y que pueda acercarse al récord de 1982/83 o superarlo. Estima que empezará a frenarse hacia el 4 de enero.",
-   "clorinda": "El INA espera que el río empiece a llegar a su pico en Puerto Pilcomayo en el corto plazo, y que siga muy por encima de lo normal."
+   "posadas": "El INA espera que a Yacyretá entre menos agua durante unos 4 días, con un posible repunte por lluvias. El reporte no trae una previsión propia para Posadas.",
+   "paso_patria": "El INA espera que Yacyretá siga largando menos agua durante unos 4 días. En el tramo de Corrientes, el INA espera que el río quede cerca del punto más alto o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
+   "formosa": "El INA espera que el Paraguay siga subiendo durante unos 7 días, cada vez más despacio, y que pueda acercarse a su récord o superarlo. Dice que podría empezar a frenarse hacia el 4 de enero.",
+   "clorinda": "El INA espera que el Paraguay llegue a su punto más alto en Puerto Pilcomayo en los próximos días."
   },
   "peak": {
    "corrientes": "2027-01-04",
    "formosa": "2027-01-04"
-  }
+  },
+  "captured_at": "2026-12-29T12:20-03:00"
  },
  "lluvia_afluentes": {
   "medida": {

@@ -17,7 +17,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
    - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
    En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
-3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. **Posadas** no lleva pronóstico: la altura la maneja la represa.
+3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. La altura es la oficial de Paraguay (DMH); si es más nueva que la de Clorinda, se copian los cambios desde ese día. **Posadas** no lleva pronóstico: la altura la maneja la represa.
 4. **Respaldo:** si a un puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
 5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
 6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
@@ -119,8 +119,16 @@ Seguridad y claridad para el vecino:
 - **Cuándo se midió va al lado de la altura:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El título dice "hoy" solo si la lectura es de hoy.
 - **Cuándo se actualizó la página** va al lado de cuándo se midió: son dos cosas distintas.
 - **Junto a la altura del cartel de arriba** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
+- **Ningún dato que cambia se carga a mano.** Todo se busca solo cada 3 horas, también lo que dice el INA y la altura de Asunción. Si una fuente falla, queda el último dato con su fecha.
+- **"El INA espera que…" sale del reporte diario del INA** (`scripts/reporte_ina.py`), con reglas fijas:
+    - Usa solo las frases sobre los próximos días y solo las del tramo de esa ciudad.
+    - Reconoce si sube, baja, está cerca del pico o quieto, por cuántos días, y si sigue sobre evacuación.
+    - Si una frase no se entiende con seguridad (dice "no", o sube y baja a la vez), se cita entre comillas. Nunca se interpreta.
+    - La fecha del pico oficial sale solo si el reporte la dice, o si dice "cerca del pico durante N días y después baja".
+    - Lleva la fecha y el enlace al reporte. A los 4 días sin uno nuevo, se avisa que es viejo. No cambia nuestra cuenta.
+- **Las pruebas nunca leen los datos del día.** Usan datos guardados en `tests/`. Si no, un dato nuevo frenaría la página.
 - **El récord se avisa en "Hoy",** además de en "Qué pasará". Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
-- **La etiqueta de cada altura sale del origen de ese dato,** en la curva, su leyenda y su tabla: "Medido (INA)" o "Dicho por la prensa (Infobae)". Nunca se escribe fija.
+- **La etiqueta de cada altura sale del origen de ese dato,** en la curva, su leyenda y su tabla: "Medido (INA)" o "Medido (DMH Paraguay)". Nunca se escribe fija.
 - **"Ver los números"** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
 - **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
 - **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.

@@ -22,9 +22,9 @@
   const viejo = (n) => n.stale || horas(n.provenance[0]?.observed_at) > E.headline.ttl_h;
   const esViejo = (n) => (viejo(n) && n.provenance[0] ? `Dato viejo (${hora(n.provenance[0].observed_at).slice(0, 5)})` : viejo(n) ? "Dato viejo" : "");
   const hoyAR = () => new Date().toLocaleDateString("en-CA", { timeZone: TZ });
-  /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa trae el día. */
+  /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa y Paraguay dan solo el día. */
   const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
-    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)} a las ${h} h`}; ahora puede estar distinto.`; };
+    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${p.source_name.startsWith("DMH") ? "" : ` a las ${h} h`}`}; ahora puede estar distinto.`; };
   const grave = (n) => n.status === "evacuacion" || n.status === "record";
 
   /** @type {any} */ let E = null;
@@ -202,8 +202,7 @@
     const rec = c.record, [r0, r1] = rec.own_estimate_range || [];
     const cruce = !r0 ? "en los próximos días" : r1 && r1 !== r0 ? `entre el ${dia(r0)} y el ${dia(r1)}` : r1 ? "en los próximos días" : `desde el ${dia(r0)}, aunque también puede no llegar`;
     const t = rec.already ? `<strong>Ya superó el máximo de 1983 (${num(rec.level_m)} m).</strong>`
-      : rec.own_estimate_date ? `<strong>El río podría pasar el récord de 1983 (${num(rec.level_m)} m) ${cruce}.</strong> Es una estimación, no una alerta oficial: seguí a Defensa Civil.`
-      : n.status === "record" ? "<strong>Ya superó el máximo histórico, según la prensa.</strong>" : "";
+      : rec.own_estimate_date ? `<strong>El río podría pasar el récord de 1983 (${num(rec.level_m)} m) ${cruce}.</strong> Es una estimación, no una alerta oficial: seguí a Defensa Civil.` : "";
     return t && `<span class="avisorec" style="display:block">${t}</span>`;
   }
   /** De dónde sale la altura de esta ciudad: lo dice su propia serie, no la página. */
@@ -313,7 +312,7 @@
        $("cinfo").hidden = true; svg.querySelector("#cruz").setAttribute("d", ""); };
     $("lectura").innerHTML = avisoRecord(f, nodo(f.id))
       + (f.fall?.phrase ? `<strong>${esc(f.fall.phrase.text)}</strong> ${esc(f.fall.phrase.sure)} ${badge("estimacion")}<br>` : "")
-      + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">${hora(f.outlook.at)}</span><br>` : "")
+      + (f.outlook ? `${esc(f.outlook.text)} ${badge("parte_oficial")} <span class="mu">Reporte del ${dia(f.outlook.at.slice(0, 10))}</span>. <a href="${esc(E.sources[f.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a><br>` : "")
       + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar el ${dia(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")

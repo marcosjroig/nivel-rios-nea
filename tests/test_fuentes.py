@@ -132,7 +132,7 @@ def test_corrida_completa_con_red_simulada(monkeypatch):
 
     monkeypatch.setattr(fu, "bajar", bajar)
     reg = fb.actualizar(ins, cal, AHORA)
-    assert all(r["ok"] for r in reg if r["name"].startswith("INA ") and r["name"] != "INA pronóstico"), reg
+    assert all(r["ok"] for r in reg if r["name"].startswith("INA ") and r["name"] not in ("INA pronóstico", "INA reporte")), reg
     e = construir(ins, cal, AHORA, "parcial", reg)
     fb.validar(e)
     assert e["headline"]["level_m"] == 8.0 and ins["meta"]["itati"]["evac_m"] == 7.0

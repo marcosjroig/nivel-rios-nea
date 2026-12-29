@@ -20,7 +20,7 @@ from estado import construir  # noqa: E402
 from reglas import REGLAS  # noqa: E402
 
 CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
-INS = json.loads((RAIZ / "data/insumos.json").read_text("utf-8"))
+INS = json.loads((RAIZ / "tests/insumos_cuenta.json").read_text("utf-8"))  # nunca los datos del día: las pruebas corren antes de cada actualización
 MODELO = json.loads((RAIZ / "data/modelo_lluvia.json").read_text("utf-8"))
 HOY = m.parse_t(INS["series"]["h_corrientes"]["points"][-1][0]).astimezone(m.ART).date()
 
@@ -97,6 +97,26 @@ def test_asuncion_se_alinea_con_clorinda_por_fecha():
     en = {p["date"]: p["level_m"] for p in c["own"]["points"]}
     p = next(p for p in a["own"]["points"] if p["date"] in en and p["date"] > HOY.isoformat())
     assert abs((p["level_m"] - desde["level_m"]) - (en[p["date"]] - ser[desde["date"]])) < 0.03
+
+
+def test_asuncion_con_lectura_mas_nueva_que_clorinda_no_pierde_la_cuenta():
+    """Paraguay publica antes que el INA: se copian los cambios de Clorinda desde ese día en adelante."""
+    ins = copy.deepcopy(INS)
+    s = ins["series"]["h_asuncion"]
+    s["points"] = [["2026-12-28", 9.23], ["2026-12-29", 9.29]]
+    e = construir(ins, CAL, datetime.fromisoformat("2026-12-29T11:00:00-03:00"))
+    a, c = ciudad(e, "asuncion"), ciudad(e, "clorinda")
+    en = {p["date"]: p["level_m"] for p in c["own"]["points"]}
+    assert len(a["own"]["points"]) >= 28 and a["fall"]
+    for p in a["own"]["points"][:7]:
+        assert abs((p["level_m"] - 9.29) - (en[p["date"]] - en["2026-12-29"])) < 0.03
+
+
+def test_ninguna_prueba_depende_de_los_datos_del_dia():
+    """Las pruebas corren antes de publicar: si leyeran los datos del día, un dato nuevo frenaría la página."""
+    for f in (RAIZ / "tests").glob("test_*.py"):
+        t = f.read_text("utf-8")
+        assert not re.search(r"data\W+(insumos|estado_parana|noticias)\.json\W+\.?read", t), f.name
 
 
 def test_nada_llega_despues_del_horizonte_probado():
@@ -269,7 +289,7 @@ def test_parte_y_decimos():
 
 def test_quien_copia_del_vecino_no_afirma_una_certeza():
     c = ciudad(estado(), "asuncion")
-    assert all(p["pct"] is None for p in c["own"]["points"]) and "faltan años medidos" in c["fall"]["peak"]["sure"]
+    assert all(p["pct"] is None for p in c["own"]["points"]) and "todavía no medimos" in c["fall"]["peak"]["sure"]
 
 
 def test_la_certeza_dice_cuantos_casos_y_temporadas():
@@ -329,7 +349,7 @@ def test_el_margen_de_esta_crecida_crece_por_lo_menos_en_proporcion():
 
 def test_los_cm_por_dia_salen_de_la_curva():
     MES = {"diciembre": 12, "enero": 1}
-    for c in json.loads((RAIZ / "data" / "estado_parana.json").read_text("utf-8"))["cities"]:
+    for c in estado()["cities"]:
         pts = {p["date"]: p["level_m"] for p in c["own"]["points"]} | {o["date"]: o["level_m"] for o in c["observed"]}
         for d1, m1, d2, m2, cm in re.findall(r"Entre el (\d+) (?:de (\w+) )?y el (\d+) de (\w+) bajaría unos (\d+) cm por día", c["why"]["curve"][0]["text"]):
             anio = lambda x: 2026 if MES[x] == 12 else 2027  # noqa: E731

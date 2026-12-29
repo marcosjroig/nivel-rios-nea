@@ -2,17 +2,21 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import reporte_ina
 from motor import ART
 
 UA = {"User-Agent": "nivel-rios-nea (proyecto comunitario sin fines de lucro)", "Accept": "*/*"}
 A5 = "https://alerta.ina.gob.ar/a5"
 WFS = ("https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature"
        "&typeName=public2:last_prono_public_by_var&outputFormat=application/json")
+REPORTE = A5 + "/diario/reporte_diario"
+DMH = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php?code=2000086218"
 ONS = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_{y}.csv"
 METEO = "https://api.open-meteo.com/v1/forecast"
 
@@ -119,6 +123,30 @@ def parse_pronostico(js, estacion="Corrientes"):
         if pts:
             return {"issued_at": _iso(p["fecha_emision"]), "points": pts, "source": "ina_prono", "url": WFS}
     raise ValueError(f"no hay pronóstico del INA para {estacion}")
+
+
+def parse_dmh(pagina, localidad, lo, hi):
+    """Tabla 'Niveles observados' de la Dirección de Meteorología e Hidrología de Paraguay: una altura por día, sin hora."""
+    if not re.search(r"Localidad:\s*" + re.escape(localidad) + r"\s*<", pagina):
+        raise ValueError(f"la página de Paraguay no es la de {localidad}")
+    pts = {f"{a}-{m}-{d}": float(v.replace(",", ".")) for d, m, a, v in
+           re.findall(r"(\d\d)-(\d\d)-(\d{4})\s*(?:<[^>]+>\s*)+(-?\d+[.,]\d+)\s*m\b", pagina)}
+    pts = {k: v for k, v in pts.items() if lo <= v <= hi}
+    if not pts:
+        raise ValueError(f"Paraguay no publicó alturas de {localidad}")
+    return pts
+
+
+def dmh_asuncion(paginas=3):
+    """Trae 15 días por página: alcanza con 3 para el último mes y medio."""
+    pts = {}
+    for n in range(1, paginas + 1):
+        pts.update(parse_dmh(bajar(f"{DMH}&page={n}").decode("utf-8", "replace"), "Asunción", -3, 13))
+    return {"unit": "m", "source": "dmh", "url": DMH, "points": [list(x) for x in sorted(pts.items())]}
+
+
+def ina_reporte():
+    return reporte_ina.leer(bajar(REPORTE).decode("utf-8", "replace"))
 
 
 def ina_pronostico():
