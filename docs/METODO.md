@@ -435,7 +435,7 @@ En Corrientes, "solo días altos" da casi igual que la común porque la prueba, 
 | Fuente | Qué es | Resultado |
 |---|---|---|
 | NOAA GEFS, pronósticos guardados | La lluvia que se preveía cada día, 2000 a 2019 y desde 2023. Público | **Sirve para probar.** Muestra que usar la lluvia prevista baja el error (sección siguiente) |
-| ONS, caudales de ríos | Iguazú, Tibagi, Chopim, Ivaí, Piquirí y otros, por día. Datos abiertos, 1 o 2 días de atraso | No baja el error: igual o hasta 2,6 cm peor a 21 y 30 días |
+| ONS, caudales de ríos | Iguazú, Tibagi, Chopim, Ivaí, Piquirí y otros, por día. Datos abiertos, 1 o 2 días de atraso | De a uno, no baja el error: igual o hasta 2,6 cm peor a 21 y 30 días. Sumados y solo de 5 a 14 días, sirve en Itatí |
 | ERA5 | Lluvia de un modelo europeo, a 1 grado, hasta enero de 2023 | No baja el error; en Clorinda empeora |
 | Pluviómetros de NOAA (GHCN-Daily) | 38 útiles cerca de los afluentes. Dominio público | Casi todos se cortan en agosto de 2025: solo sirven para controlar |
 | Pluviómetros de NOAA (GSOD) | Resumen diario mundial | Sin datos de 2026 en la copia pública |
@@ -465,6 +465,32 @@ La DMH de Paraguay publica una altura por día. Se bajaron Concepción, Rosario 
 - Se eligió mirando estos mismos años: la mejora real puede ser algo menor.
 - Si falta un puerto, se vuelve a la cuenta anterior, con su propio acierto medido.
 
+### Itatí y los caudales de Brasil (29/12/2026)
+De 5 a 14 días, la altura de Itatí es el promedio de dos cuentas: la de siempre y otra igual que además mira dos caudales, en miles de m³/s y con 2 días de atraso (la ONS publica lo de ayer a las 17 h):
+- **q_arriba** = Porto Primavera + Rosana (Paranapanema).
+- **q_medio** = Ivaí + Piquirí + Ivinhema + Amambai + Iguatemi.
+
+Error medio en cm desde 2000, sin mirar la temporada ni las vecinas; cada temporada pesa igual. Antes → después:
+
+| Con el río... | Días y temporadas | 5 días | 7 días | 10 días | 14 días |
+|---|---|---|---|---|---|
+| **Itatí**, a menos de 1 m de la marca o más alto | 272 y 9 | 19,5 → **16,2** | 29,3 → **25,0** | 43,6 → **38,0** | 56,1 → **52,7** |
+| **Itatí**, sobre la marca | | 22,6 → **18,6** | 36,7 → **31,8** | 51,7 → **44,8** | 63,1 → **61,1** |
+| Corrientes, a menos de 1 m o más alto | 381 y 12 | 10,7 → 10,7 | 17,7 → 16,3 | 29,2 → 26,6 | 41,2 → 40,1 |
+| Corrientes, sobre la marca | | 9,8 → 11,4 | 14,6 → 14,6 | 24,8 → 25,9 | 46,4 → 46,8 |
+| Paso de la Patria, a menos de 1 m o más alto | 393 | 13,5 → 13,0 | 22,7 → 21,1 | 37,7 → 35,2 | 49,7 → 49,3 |
+| Paso de la Patria, sobre la marca | | 10,8 → 10,9 | 18,1 → 18,1 | 27,8 → 28,3 | 43,4 → 42,1 |
+
+- **Entra solo en Itatí.** En las otras dos no gana cuando el río está sobre la marca, que es cuando importa. En Itatí gana en 8 de 9 temporadas. En esta crecida: 35 → 32 cm a 7 días y 73 → 69 a 14.
+- **Contando también los años sin caudales** (desde 1981, 868 días), que es lo que muestra `comparar_cuentas.py`: 26,2 → 24,4 a 7 días y 56,7 → 55,4 a 14.
+- **No es casualidad del método:** con los caudales de dos años antes no gana (29,3 → 29,9 a 7 días). Con un día más de atraso gana algo menos (26,0).
+- **La mejora se sostiene eligiendo a ciegas.** Para cada temporada se eligió la forma (qué caudales, cuenta entera o mitad y mitad, o no usarlos) mirando solo las otras. Itatí a 5, 7, 10 y 14 días: 19,5 / 29,3 / 43,6 / 56,1 → 15,8 / 22,0 / 34,3 / 54,0; sobre la marca, 22,6 / 36,7 / 51,7 / 63,1 → 20,2 / 27,5 / 38,7 / 60,2. A 7 días gana en 8 de 9 temporadas. En ninguna se eligió dejar los caudales afuera. A 14 días la ganancia es chica: gana en 4 de 9.
+- **La misma prueba en las otras dos:** Corrientes sobre la marca no gana (14,6 → 14,7 a 7 días y 24,8 → 25,9 a 10). Paso de la Patria gana poco (18,1 → 16,8 a 7 días, 27,8 → 27,6 a 10): queda para revisar.
+- **Con cuidado:** a ciegas casi siempre salía elegida la cuenta entera, con Itaipú y el Iguazú además de los ríos de arriba. Quedó la de mitad y mitad, que gana menos a 7 días pero se aparta menos de la cuenta de siempre. Son 9 temporadas. La historia de la ONS puede tener correcciones que el dato del día no tiene.
+- **Desde el día 16 no se usan:** a 30 días empeoraba entre 8 y 18 cm, porque desde 2000 hay menos crecidas para aprender.
+- **Si falta alguno de los siete caudales,** queda la cuenta de siempre y la página lo avisa.
+- **Posadas:** no cambia nada (9,2 → 9,1 cm a 7 días). El lago manda.
+
 ### Problemas encontrados en los datos
 - Corrientes tiene 37 días sin lectura desde 1981 (26 en enero de 2010); Clorinda, 319; Formosa, 99 desde 2006. Los huecos largos no se completan.
 - Había saltos de 1 m de un solo día en Clorinda (2002, 2006, 2008) y Formosa (2008, 2009, 2012): errores de carga, ya borrados.
@@ -482,12 +508,61 @@ Una vez por año, después de la crecida (julio), o si cambia una fuente: `bajar
 - **Dato dudoso.** El 19/12/2026, en el centro de Paraguay, la NASA marca 236 mm y Open-Meteo 29. Cambiar uno por otro mueve Corrientes 2 cm o menos, Clorinda 4 o menos y Formosa 8 a 30 días. Se deja el de siempre y se avisa.
 - La lluvia de la NASA en el alto Pilcomayo cae de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite. No se comparan esos años con los de ahora.
 
+## El Alto Paraná
+`scripts/medir_alto_parana.py` mide todo esto con la ONS desde 2000 y lo guarda en `data/alto_parana.json`. `scripts/alto_parana.py` lo usa cada día.
+
+### Las fuentes
+| Dato | Control | Resultado |
+|---|---|---|
+| Itaipú (ONS) | Lo que sale = turbinas + vertido todos los días; sin huecos en 27 años. Itaipú informó unos seis días con más de 30.000 m³/s entrando en diciembre | Confiable |
+| Rosana, Salto Caxias, Piquirí (ONS) | Contra la telemetría por hora de la ANA, 28 días de diciembre: difieren 0,3 %, 0,8 % y 0,1 %. Corriendo un día la comparación, entre 8 y 21 %: las fechas están bien | Confiable. Es la misma medición por otro camino, no otra medición |
+| Porto Primavera (ONS) | Con Rosana, contra Porto São José, estación de río más abajo: 1.093 días, 5,5 % de diferencia y 3,5 % de más | Confiable |
+| Salto Caxias por todo el Iguazú | Contra las Cataratas, 28 días: 26 % | Con reparos: entre medio entra agua y pasa tiempo |
+| São Simão, Água Vermelha | El número está bien, pero con Três Irmãos son 42 % de lo que entra a Itaipú, y 34 % con más de 18.000 | Con reparos: no explican una crecida |
+| Três Irmãos por el Tietê | Comparte agua por un canal con Ilha Solteira. El 27/12/2026: 952 m³/s, contra 2.987 en Nova Avanhandava. "Más" o "menos agua" a 7 días da distinto 61 % de los días | No servía: desde el 29/12/2026 se usa Nova Avanhandava |
+
+La ONS publica cada día hacia las 17 h lo del día anterior. "Defluente" es lo que sale y es la que se usa; "natural" es un cálculo de lo que pasaría sin represas y no sirve acá.
+
+### De dónde viene lo que entra a Itaipú
+| | Todos los días | 15.000 a 20.000 m³/s | Más de 20.000 | Diciembre de 2026 |
+|---|---|---|---|---|
+| Porto Primavera | 62 % | 50 % | 58 % | 38 % |
+| Paranapanema (Rosana) | 13 % | 15 % | 16 % | 18 % |
+| Ivaí | 7 % | 10 % | 10 % | 12 % |
+| Piquirí | 5 % | 8 % | 6 % | 8 % |
+| Ivinhema, Amambai e Iguatemi | 6 % | 7 % | 7 % | 12 % |
+| Sin medir | 7 % | 10 % | 5 % | 12 % |
+| **Error de la suma, m³/s** | 375 (3,5 %) | 790 (4,6 %) | 1.103 (4,9 %) | 807 (3,6 %) |
+
+Porto Primavera ya trae el Paranaíba, el Grande y el Tietê: no se suman otra vez. Lo que no se mide se calcula con el Ivaí, el Piquirí y los del sur. El margen que se muestra es 5,3 % con el río bajo y 7 % con más de 14.000 m³/s, y acierta 8 de cada 10 veces en temporadas no vistas. Lo que entra a Itaipú y lo que sale difieren 883 m³/s por día; en diciembre de 2026, 1.260: es agua que guarda o suelta.
+
+**Viaje hasta Itaipú, en días** (entre paréntesis, con el río alto): Porto Primavera y Rosana 2, de 1 a 4 (2, con cola de 5 a 8, porque el valle se inunda); Ivaí 1, de 1 a 3 (0 a 5); Piquirí 0 a 1 (0 a 2); los del sur 0 a 5.
+
+### Las represas
+Lugar libre el 28/12/2026, en hm³: Paranaíba 20.903, Grande 6.404, Paranapanema 3.088, Ilha Solteira 2.670, Tietê 2.097, Itaipú 1.053, Iguazú 784, Porto Primavera 404. Guardar 1.000 hm³ en un día saca 11.574 m³/s: Itaipú y Porto Primavera juntas llenan todo su lugar en unas 16 horas del caudal de ese día. **No pueden frenar una crecida así.** Lo grande está al norte, donde esta vez no se juntó el agua. Mirar cuánto están llenas no adelanta mejor a Itaipú (a 5 días, 1.385 contra 1.356 m³/s de error).
+
+### Itaipú unos días antes
+Error medio de lo que soltaría, en m³/s, en temporadas no vistas: suponer que sigue igual / mirar solo Itaipú / mirar los ríos:
+
+| Itaipú suelta hoy | 3 días | 5 días | 7 días | 10 días |
+|---|---|---|---|---|
+| Más de 12.000 (1.905 días) | 1.393 / 1.272 / **1.071** | 1.807 / 1.639 / **1.486** | 2.118 / 1.966 / **1.806** | 2.560 / 2.336 / **2.271** |
+| Más de 18.000 (341 días) | 1.573 / 1.459 / **1.252** | 2.299 / 2.169 / **1.836** | 2.957 / 2.811 / **2.484** | 3.750 / 3.490 / **3.326** |
+
+Se muestra a 7 días, con margen de 21,5 % con el río alto. A 14 días ya casi no agrega. **No ve venir la lluvia que no cayó:** el 15/12/2026 daba 22.400 m³/s para el 22, y fueron 31.051.
+
+### Lo que falta y lo dudoso
+Mismas funciones que la contraprueba. Itaipú escondida se deduce con Puerto Iguazú y los ríos de arriba con 709 m³/s de error (3,4 %) cuando pasan más de 18.000; solo con Puerto Iguazú, 1.139. Falsas alarmas: 0,7 % de los días en Itaipú y en Porto Primavera. Ve un dato 30 % más bajo en 86 y 76 de cada 100 casos, y uno 15 % más bajo casi nunca. Del Ivaí, el Piquirí y el Paranapanema solo se avisa si falta el dato o es imposible.
+
+**No se pudo leer:** el boletín hidrológico de Itaipú (itaipudigital.sharepoint.com, bloqueado); hidrologia.itaipu.gov.br y jie.itaipu.gov.br no responden; www.simepar.br no permite lecturas automáticas.
+
 ## Lo que se probó y no se puso
 `python scripts/comparar_cuentas.py` repite las que se pueden cambiar con un parámetro (menos de un minuto). Las demás se probaron una vez, al hacer la cuenta.
 
 | Qué | Resultado |
 |---|---|
-| Caudales de la ONS, Itaipú y Yacyretá en la cuenta | No baja el error cuando ya están los puertos vecinos |
+| Caudales de Itaipú, el Iguazú y Yacyretá en la cuenta | No baja el error cuando ya están los puertos vecinos |
+| Caudales de los ríos que van a Itaipú, en Corrientes y Paso de la Patria | Con el río sobre la marca no baja el error. En Itatí sí: ver "Itatí y los caudales de Brasil" |
 | Lluvia de cada afluente por separado | No baja el error contra la lluvia por grupos |
 | Afluente por afluente en m³/s, con embalses y retardo | No baja el error |
 | Estimar el caudal y pasarlo a altura | No baja el error |
@@ -539,8 +614,8 @@ Por caudal oficial (ONS, desde 2000), subidas de 5 días (2 % mayores):
 | Itaipú | 4900 m³/s | 116 cm a 6 días (93 %) |
 | Paranaíba | 1800 m³/s | 22 cm a 17 días (57 %) |
 | Grande | 1500 m³/s | 19 cm a 16 días (53 %) |
-| Tietê | 1100 m³/s | 23 cm a 14 días (55 %) |
-| Paranapanema | 2300 m³/s | 64 cm a 15 días (72 %) |
+| Tietê | 1000 m³/s | 27 cm a 18 días (58 %) |
+| Paranapanema | 2300 m³/s | 71 cm a 15 días (72 %) |
 | Iguazú | 3700 m³/s | 102 cm a 9 días (86 %) |
 
 Con 50 a 60 % de los casos el resultado casi no se distingue de la casualidad.

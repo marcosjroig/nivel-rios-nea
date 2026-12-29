@@ -22,6 +22,10 @@ ll, al = leer("lluvia_historica.json"), leer("alturas_historicas.json")
 areas = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
 A = pd.DataFrame(al["levels"], index=pd.date_range(al["from"], periods=len(al["levels"]["corrientes"])), dtype=float)  # tal como se midió
 H = pd.DataFrame({c: A[c].interpolate(limit=REGLAS["hueco_maximo_dias"], limit_area="inside") for c in A})
+_q = leer("caudales_historicos.json")
+_q = pd.DataFrame(_q["flow"], index=pd.date_range(_q["from"], periods=len(_q["flow"]["itaipu"])), dtype=float)
+for _k, _v in W.CAUDALES.items():  # miles de m3/s, con el atraso con que se publican
+    H[_k] = (_q[_v].sum(axis=1, skipna=False).interpolate(limit=REGLAS["hueco_maximo_dias"], limit_area="inside") / 1000).shift(REGLAS["atraso_caudales_dias"]).reindex(H.index)
 L = pd.DataFrame(ll["rain"], index=pd.date_range(ll["from"], periods=len(ll["rain"]["iguazu"])), dtype=float).reindex(H.index)
 G = pd.DataFrame({g: (L[i] * [areas[x] for x in i]).sum(axis=1, skipna=False) / sum(areas[x] for x in i) for g, i in W.GRUPOS.items()})
 LLUVIA = pd.concat([G, L[[i for i in L if i not in G]]], axis=1)
@@ -53,6 +57,15 @@ def matriz(cuales):
         elif c == "cst":
             X[c] = 1.0
     return pd.DataFrame(X, index=H.index)
+
+
+def completos(cuales):
+    """Días con todos los datos de la cuenta. Los caudales pueden faltar (empiezan en 2000): esos días la página usa la cuenta sin ellos, y se mide igual."""
+    return matriz([c for c in cuales if not c.startswith("f:") and not usa_caudal(c)]).notna().all(axis=1)
+
+
+def usa_caudal(c):
+    return any(q in W.CAUDALES for q in c.split(":"))
 
 
 def cayo(g, k):
@@ -129,12 +142,13 @@ def factores():
     return out
 
 
-def ejemplo(m, cuales, hs):
+def ejemplo(m, cuales, hs, otra=None):
     """Un día alto de 2016 con la altura que da la cuenta en cada plazo: las pruebas lo rehacen sin numpy y tiene que dar lo mismo."""
     y = H[m["propio"]].where(matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1))
     dia = y.loc["2015-07":"2016-06"].idxmax()
     n = H.index.get_loc(dia)
-    v = [estimar(cuentas(m, cuales, k, tipica).values[n:n + 1], cuales, a)[0] for k, a in hs.items()]
+    da = lambda c, k, a: estimar(cuentas(m, c, k, tipica).values[n:n + 1], c, a)[0]  # noqa: E731
+    v = [da(cuales, k, a) if not otra or k not in otra else (da(cuales, k, a) + da(W.con_caudales(m), k, otra[k])) / 2 for k, a in hs.items()]
     return {"date": str(dia.date()), "oni": round(float(ONI.iloc[n]), 6), "nino": bool(NINO.iloc[n]), "change_m": [round(float(x), 4) for x in v]}
 
 
@@ -146,7 +160,7 @@ def main():
     for ciudad, m in MODELO.items():
         sal["rivers"][ciudad] = {}
         alto = m.get("aprende_rio_alto_m")
-        casos = [(n, c, None) for n, c in W.opciones(m)]
+        casos = [(n, c, None) for n, c in W.opciones(m) if n != "con_caudales"]
         for nombre, cuales, desde in casos + [(W.ALTO[n], c, alto) for n, c, _ in casos if alto and n in W.ALTO]:
             hs, crudo = {}, {}
             for k in KS:
@@ -156,6 +170,12 @@ def main():
                 if k == 7:
                     miro = {"days": aj.n, "seasons": len(aj.t), "from": aj.desde, "only_high": bool(desde)}
             sal["rivers"][ciudad][nombre] = {"features": cuales, "horizons": hs, "learned": miro, "example": ejemplo(m, cuales, crudo)}
+            if nombre == "principal":
+                base = crudo
+        if m.get("caudales"):  # la principal, promediada en algunos plazos con la que además mira los caudales
+            otra = {k: Ajuste(m, W.con_caudales(m), k).sin() for k in m["caudales"]}
+            p = sal["rivers"][ciudad]["principal"]
+            sal["rivers"][ciudad]["con_caudales"] = {**p, "features": W.con_caudales(m), "half": {str(k): {"coef": r(b, 5), "mean": r(mu, 4), "sd": r(sd, 4)} for k, (mu, sd, b) in otra.items()}, "example": ejemplo(m, W.nombres(m), base, otra)}
         print(ciudad, len(W.nombres(m)), "variables; respaldo", len(W.nombres(m, True)))
     (D / "modelo_lluvia.json").write_text(json.dumps(sal, ensure_ascii=False), "utf-8")
 

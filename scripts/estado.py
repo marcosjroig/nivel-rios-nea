@@ -5,6 +5,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import alto_parana
 import bajada
 import contraprueba
 import frase
@@ -38,7 +39,7 @@ FUENTES = {
 }
 
 # Dónde se mide cada afluente (fuentes.ONS_AFLUENTES y ANA_ESTACIONES): no es el mismo punto que mide el INA
-MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Três Irmãos", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho", "ivai_piquiri": "sus últimos puestos"}
+MEDIDO_EN = {"paranaiba": "São Simão", "grande": "Água Vermelha", "tiete": "Nova Avanhandava", "paranapanema": "Rosana", "iguazu": "Salto Caxias", "pantanal": "Porto Murtinho", "ivai_piquiri": "sus últimos puestos"}
 PAIS = {"asuncion": "Paraguay"}  # el resto está en Argentina
 COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corrientes
 
@@ -324,6 +325,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                     "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["balance"] = contraprueba.seguro(S)
+    base["upper_parana"] = alto_parana.seguro(S)
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
     usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}
@@ -393,7 +395,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
                       "error_cm": {k: cert.s["error_cm"][k]["error"] for k in ("3", "7", "14", "30")}, "high_paraguay": alto, "this_flood": cert.ahora,
                       "blocks": {k: v for k in cert.s["certainty"]["blocks"] if (v := cert.pct("blocks", k))}, "chance": cert.chance["below_evac" if r["below_evac"] else "minus_1m"],
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
-    r["certainty"]["learned"] = {**s["learned"], "fallback": s["model"] == "respaldo", "paraguay": s["model"] == "principal" and bool(REGLAS["modelo"][ref].get("paraguay"))}
+    r["certainty"]["learned"] = {**s["learned"], "fallback": s["model"] == "respaldo", "flows": s["model"] == "con_caudales", "paraguay": s["model"] == "principal" and bool(REGLAS["modelo"][ref].get("paraguay"))}
     pts = r.pop("points")
     r["phrase"] = frase.elegir(hoy, h0, evac, pts, r["below_evac"], frase.MEDIDA[ref][s["model"]] if ref == i else None)
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}

@@ -114,7 +114,7 @@ def resumen(detalle, q, t, ch, antes, frec, paso, real, d, a, z, da, entera):
 
 def medir(ciudad, m, cuales):
     y, evac = C.H[m["propio"]], m["evac_m"]
-    dias = (C.matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1) & (y > evac - REGLAS["probado_desde_m_bajo_evacuacion"])).values
+    dias = (C.completos(cuales) & (y > evac - REGLAS["probado_desde_m_bajo_evacuacion"])).values
     P, Y, h, t = M.caminos(m, cuales, dias), M.realidad(y, dias), y.values[dias], C.ANIO[dias]
     paraguay = C.H["clorinda"].values[dias] >= C.MODELO["clorinda"]["evac_m"] if m.get("frenado") else np.zeros(len(P), bool)
     pico, d0, _ = M.picos(P, Y, h)

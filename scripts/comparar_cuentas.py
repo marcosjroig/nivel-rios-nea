@@ -34,6 +34,10 @@ def variantes(ciudad):
     yield "sin suavizar la curva", m, {"suaves": []}
     if ciudad in ("clorinda", "formosa"):
         yield "con el Tebicuary", otra(lluvia=["paraguay_medio", "pantanal"]), {}
+    if m.get("caudales"):
+        yield "sin los caudales de Brasil", {k: v for k, v in m.items() if k != "caudales"}, {}
+    elif ciudad in ("corrientes", "paso_patria"):
+        yield "con los caudales de Brasil", otra(caudales=C.MODELO["itati"]["caudales"]), {}
     if ciudad == "itati":
         yield "con la lluvia del Paraguay", otra(lluvia=["paraguay_medio", *m["lluvia"]]), {}
 
@@ -56,7 +60,7 @@ def main():
 
         for nombre, v, op in casos:
             W.sin_tope, REGLAS["suavizar_dias"], C.tipica = op.get("libre", LIBRE), op.get("suaves", suaves), op.get("lluvia", tipica)
-            fila(nombre, M.caminos(v, W.nombres(v, op.get("respaldo", False)), d))
+            fila(nombre, M.caminos(v, W.nombres(v, True) if op.get("respaldo") else W.opciones(v)[0][1], d))
         W.sin_tope, REGLAS["suavizar_dias"], C.tipica = LIBRE, suaves, tipica
         fila("suponer que el río no se mueve", np.repeat(h, Y.shape[1], 1))
 

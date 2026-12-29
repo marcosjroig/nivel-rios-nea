@@ -33,6 +33,7 @@ VER = (3, 7, 14, 16, 30)
 def caminos(m, cuales, dias):
     """Altura estimada para los 120 días siguientes a cada día de 'dias' (filas), sin mirar su temporada ni las vecinas.
     Igual que la página: con el río alto usa la cuenta que aprendió solo de días así, si la ciudad la tiene."""
+    caudal, cuales = any(map(C.usa_caudal, cuales)), [c for c in cuales if not C.usa_caudal(c)]
     n, a = np.flatnonzero(dias), C.ANIO[dias]
     h = C.H[m["propio"]].values[n]
     alto = np.array([W.solo_rio_alto(m, x) for x in h]) & (cuales != W.nombres(m, True))
@@ -45,6 +46,12 @@ def caminos(m, cuales, dias):
                 for t in np.unique(a[cual]):
                     q = cual & (a == t)
                     P[q, j] = C.estimar(V[q], cuales, aj.sin((t - 1, t, t + 1)))
+        if caudal and k in m["caudales"]:  # mitad y mitad con la que mira los caudales; antes de 2000 no hay
+            todas = W.con_caudales(m)
+            V, aj = C.cuentas(m, todas, k, C.tipica).values[n], C.Ajuste(m, todas, k)
+            for t in np.unique(a):
+                q = (a == t) & np.isfinite(V).all(1)
+                P[q, j] = (P[q, j] + C.estimar(V[q], todas, aj.sin((t - 1, t, t + 1)))) / 2
     P = np.array([v for _, v in W.suavizar(list(zip(KS, P.T)), REGLAS["suavizar_dias"])]).T
     return np.array([h[i] + np.interp(DIAS, [0, *KS], [0, *P[i]]) for i in range(len(n))])
 
@@ -248,7 +255,7 @@ def calibrada(ch, paso, t, paraguay):
 
 def medir(ciudad, m, cuales, csv=None):
     y, evac = C.H[m["propio"]], m["evac_m"]
-    V = C.matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1)
+    V = C.completos(cuales)
     dias = (V & (y > evac - REGLAS["probado_desde_m_bajo_evacuacion"])).values
     P, Y, h0, t = caminos(m, cuales, dias), realidad(y, dias), y.values[dias], C.ANIO[dias]
     n = np.flatnonzero(dias)

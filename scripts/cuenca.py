@@ -133,7 +133,12 @@ class Cuenca:
 
     # -------------------------------------------------- la altura que viene
     def alturas(self, puerto, dia):
-        """Últimos 15 días de un puerto hasta 'dia', con los huecos cortos completados. None si no alcanza."""
+        """Últimos 15 días de un puerto hasta 'dia', con los huecos cortos completados. None si no alcanza. Un caudal (lluvia.CAUDALES) va en miles de m3/s y con su atraso."""
+        if puerto in W.CAUDALES:
+            q = [{t[:10]: x for t, x in (self.S.get(W.CLAVE[k]) or {}).get("points", [])} for k in W.CAUDALES[puerto]]
+            fe = [(dia - timedelta(days=k + REGLAS["atraso_caudales_dias"])).isoformat() for k in range(18, -1, -1)]
+            v = W.rellenar([sum(x[f] for x in q) / 1000 if all(x.get(f) is not None for x in q) else None for f in fe], REGLAS["hueco_maximo_dias"])[-15:]
+            return None if None in v else v
         d = {m.parse_t(t).astimezone(m.ART).date(): v for t, v in (self.S.get("h_" + puerto) or {}).get("points", [])}
         v = W.rellenar([d.get(dia - timedelta(days=k)) for k in range(18, -1, -1)], REGLAS["hueco_maximo_dias"])[-15:]
         return None if None in v else v
@@ -185,7 +190,9 @@ class Cuenca:
                 t = list(zip(s["poca"], s["normal"], s["mucha"]))
                 s = {"poca": [min(v) for v in t], "normal": s["normal"], "mucha": [max(v) for v in t]}
                 aviso = []
-                if cual != "principal":
+                if cual == "principal" and conf.get("caudales"):
+                    aviso.append(f"Faltan caudales recientes de Brasil: de {conf['caudales'][0]} a {conf['caudales'][-1]} días la cuenta es un poco menos precisa.")
+                if cual not in ("principal", "con_caudales"):
                     otros = conf.get("paraguay", []) + ([] if cual == "sin_paraguay" else conf["puertos"] + conf["niveles"])
                     sin = [p for p in dict.fromkeys(otros) if all(self.alturas(p, hoy - timedelta(days=k)) is None for k in range(REGLAS["atraso_maximo_dias"] + 1))]
                     aviso.append("Hoy la cuenta es menos precisa: faltan lecturas recientes de " + " y ".join(PUERTOS[p] for p in sin or otros) + ".")
