@@ -232,3 +232,9 @@ def test_la_certeza_dice_cuantos_casos_y_temporadas():
     for i in REGLAS["modelo"]:
         for s in ce.MEDIDA[i]["principal"]["situations"].values():
             assert s["days"] > 0 and s["seasons"] >= REGLAS["certeza"]["temporadas_minimas"], i
+
+
+def test_el_rango_redondeado_no_queda_mas_angosto_que_el_medido():
+    for v in (5.98, 6.24, 7.61, 8.57, 8.74):
+        assert bajada.medios(v, -1) <= v + .101 and bajada.medios(v, 1) >= v - .101
+    assert bajada.medios(5.98, -1) == 6 and bajada.medios(8.64, 1) == 9

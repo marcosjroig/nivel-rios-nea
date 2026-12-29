@@ -295,9 +295,9 @@
     }
     const medida = origen(nodo(f.id));
     const todos = [...obs.map((p) => ({ ...p, q: medida })), ...own.map((p) => ({ ...p, q: p.forecast ? `Cálculo nuestro, ${p.phase}` : "Lo que puede pasar" })), ...ina.map((p) => ({ ...p, q: "Pronóstico del INA" }))];
-    const medio = (v) => (Math.round(v * 2) / 2).toLocaleString("es-AR");
+    const medio = (v, borde) => (Math.round((v + .15 * borde) * 2) / 2).toLocaleString("es-AR");
     // Después del día 16 no se da una altura exacta: solo entre qué valores puede estar
-    const txt = (p) => `${p.forecast === false ? `entre ${medio(p.low_m)} y ${medio(p.high_m)} m` : `${num(p.level_m)} m`}${p.forecast !== false && p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}${p.pct ? `, ${p.pct} % seguro` : ""}`;
+    const txt = (p) => `${p.forecast === false ? `entre ${medio(p.low_m, -1)} y ${medio(p.high_m, 1)} m` : `${num(p.level_m)} m`}${p.forecast !== false && p.low_m != null ? ` (${num(p.low_m)} a ${num(p.high_m)})` : ""}${p.pct ? `, ${p.pct} % seguro` : ""}`;
     svg.onpointerdown = svg.onpointermove = (e) => {
       const caja = svg.getBoundingClientRect(), x = e.clientX - caja.left, c = todos.reduce((a, b) => (Math.abs(X(b.date) - x) < Math.abs(X(a.date) - x) ? b : a)), px = X(c.date);
       svg.querySelector("#cruz").setAttribute("d", `M${px} ${m.t}V${H - m.b}`);

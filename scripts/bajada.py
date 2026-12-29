@@ -92,14 +92,15 @@ def proyectar(hoy: date, h0, sendas, cert, evac, pico_oficial=None):
     p = cert.pct("peak")
     techo = round(h_pico + cert.s["peak_extra_cm"] / 100, 2) if p else None
     r["peak"] = {"level_m": round(h_pico, 2), "top_m": techo, "pct": p}
-    r["month"] = {"date": dia(tope), "poca": medios(sendas["poca"][tope]), "normal": medios(medio[tope]), "mucha": medios(sendas["mucha"][tope]), "low_m": medios(bajo[tope]), "high_m": medios(alto[tope]), "stays": cert.queda(h0, medio[tope]), "stays_strong": cert.chance["stays"]["strong_nino"] if cert.motivo is None else None}
+    r["month"] = {"date": dia(tope), "poca": medios(sendas["poca"][tope]), "normal": medios(medio[tope]), "mucha": medios(sendas["mucha"][tope]), "low_m": medios(bajo[tope], -1), "high_m": medios(alto[tope], 1), "stays": cert.queda(h0, medio[tope]), "stays_strong": cert.chance["stays"]["strong_nino"] if cert.motivo is None else None}
     r["points"] = puntos
     return r
 
 
-def medios(v):
-    """De medio en medio metro: más allá del pronóstico, una altura exacta engaña."""
-    return round(v * 2) / 2
+def medios(v, borde=0):
+    """De medio en medio metro: más allá del pronóstico, una altura exacta engaña.
+    Los bordes van hacia afuera, para que el porcentaje medido siga valiendo (se perdonan 10 cm)."""
+    return round((v + .15 * borde) * 2) / 2 if borde else round(v * 2) / 2
 
 
 def contexto(eventos, pico, otro_hoy=None, otro_de=lambda e: None):

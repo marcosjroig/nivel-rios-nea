@@ -13,7 +13,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 ## 2. Cómo se calcula
 1. **Hasta dónde se habla.** Lo pidió el dueño de la página y manda sobre lo demás:
    - **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y en qué parte de los casos acertó. La lluvia prevista llega hasta el día 16, pero acierta bien solo la primera semana.
-   - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro, y la chance de que casi no baje si se pudo medir.
+   - **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única. Se dan tres casos (llueve poco, lo normal o mucho), de medio en medio metro (los bordes se redondean hacia afuera, para que el porcentaje siga valiendo), y la chance de que casi no baje si se pudo medir.
    - **Después del día 30:** no se dibuja la curva ni se da una fecha. Se dice "más de un mes".
 2. **Una cuenta por ciudad** (`modelo`): Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa tienen la suya. Mira cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia caída en los afluentes y la que falta caer, la época del año y El Niño. Aprende de lo que pasó en todos los días de río alto desde 1981.
 3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. **Posadas** no lleva pronóstico: la altura la maneja la represa.
