@@ -1,0 +1,27 @@
+name: Bajar historia de lluvias y El Niño
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 2 * *" # una vez por mes
+  push:
+    paths: [scripts/bajar_historia.py, data/subcuencas.json]
+permissions:
+  contents: write
+concurrency:
+  group: datos
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/bajar_historia.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -qm "historia: lluvias por afluente y El Niño"
+          git pull --rebase && git push
