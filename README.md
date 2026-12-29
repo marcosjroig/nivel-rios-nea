@@ -132,7 +132,7 @@ Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y l
 El detalle está en [REGLAS.md, sección 2](REGLAS.md#2-cómo-se-calcula).
 
 ### Ciudades sin cuenta propia
-- **Asunción** copia los cambios esperados en Clorinda, nunca las alturas. No lleva porcentaje: faltan años medidos.
+- **Asunción** copia los cambios esperados en Clorinda, nunca las alturas. No lleva porcentaje: falta medir cuánto acierta.
 - **Posadas** no tiene pronóstico de crecida: está sobre el lago de Yacyretá y la altura la maneja la represa.
 
 ## 4. Reglas de texto

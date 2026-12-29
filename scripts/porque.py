@@ -126,7 +126,7 @@ def cuanto_creerle(c):
     if z["measured"]:
         s += "Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. " if z["high_paraguay"] else "Si en esta crecida acierta menos que en otros años, mostramos el número más bajo. "
     elif z["reason"] == "vecino":
-        s += f"Acá no damos un porcentaje: faltan años medidos para probarla. Copiamos lo que cambiaría el río en {de}, que está enfrente, y suponemos que acá cambia igual. "
+        s += f"Acá no damos un porcentaje: todavía no medimos cuánto acierta. Copiamos lo que cambiaría el río en {de}, que está enfrente, y suponemos que acá cambia igual. "
     elif z["reason"] == "alto":
         s += f"Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de {num(z['highest_tested_m'])} m. Para las alturas, contamos solo lo que acertó en esta crecida. "
     else:
