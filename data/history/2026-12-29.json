@@ -1,7 +1,7 @@
 {
  "schema_version": "1.2",
- "generated_at": "2026-12-29T10:05-03:00",
- "mode": "inicial",
+ "generated_at": "2026-12-29T10:09-03:00",
+ "mode": "parcial",
  "headline": {
   "station": "corrientes",
   "level_m": 8.27,
@@ -192,8 +192,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 57.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 58.1,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -204,8 +204,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 57.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 58.1,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -216,8 +216,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-27T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 57.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 58.1,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -359,8 +359,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -371,8 +371,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -497,8 +497,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -635,8 +635,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -647,8 +647,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -780,8 +780,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -923,8 +923,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1207,8 +1207,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1219,8 +1219,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1374,8 +1374,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1467,8 +1467,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1479,8 +1479,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1667,8 +1667,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1679,8 +1679,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1691,8 +1691,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-28T00:00-03:00",
-     "captured_at": "2026-12-29T09:41-03:00",
-     "publication_lag_h": 33.7,
+     "captured_at": "2026-12-29T10:09-03:00",
+     "publication_lag_h": 34.1,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1772,7 +1772,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 43,
    "stale": false,
    "impact_dq_m3s": [
@@ -1817,7 +1817,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 51,
    "stale": false,
    "impact_dq_m3s": [
@@ -1862,7 +1862,7 @@
    "impact_note": "Alta incertidumbre, no lineal: el Paraguay crecido frena la salida",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 57,
    "stale": false,
    "impact_dq_m3s": [
@@ -1892,7 +1892,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 64,
    "stale": false
   },
@@ -1914,7 +1914,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 50,
    "stale": false
   },
@@ -1936,7 +1936,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 73,
    "stale": false
   },
@@ -1958,7 +1958,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 67,
    "stale": false
   },
@@ -1980,7 +1980,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 59,
    "stale": false
   },
@@ -2002,7 +2002,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 44,
    "stale": false
   },
@@ -2024,7 +2024,7 @@
    "impact_note": "No sube el río: carga los desagües",
    "kind": "api",
    "confidence": "media",
-   "at": "2026-12-29T09:41-03:00",
+   "at": "2026-12-29T10:09-03:00",
    "api_mm": 42,
    "stale": false
   }
@@ -2588,7 +2588,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2026-12-29T09:41-03:00"
+    "captured_at": "2026-12-29T10:09-03:00"
    },
    "outlook": {
     "text": "El INA espera que el río oscile cerca del pico o suba apenas durante 3 a 7 días, y que después baje de a poco. Lo más probable es que siga sobre el nivel de evacuación durante los primeros diez días de enero.",
@@ -8680,7 +8680,7 @@
    }
   },
   "news": [],
-  "rain_at": "2026-12-29T09:41-03:00",
+  "rain_at": "2026-12-29T10:09-03:00",
   "wide_days": 21,
   "why_compare": {
    "corrientes": "El año más parecido es 2015. A esta fecha habían caído 716 mm en la cuenca media del Paraná; ahora cayeron 733: 17 mm más. El río en Corrientes está 95 cm más alto que ese día. Aquella vez, 30 días después estaba 5 cm más bajo, y pasó 44 de los 180 días siguientes sobre evacuación. Ahora hay más agua que entonces: lo prudente es esperar que tarde por lo menos eso. Mirando 45 años, cada 100 mm más de lluvia en esa cuenca vinieron con un río unos 97 cm más alto a esta fecha. Sin El Niño, a esta fecha el río está en promedio en 3,33 m y pasa 2 días sobre evacuación en los seis meses siguientes.",
@@ -8689,5 +8689,201 @@
   "why_dams": "Itaipú suelta casi lo mismo que hace 7 días: 28.600 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 37.200 a 34.200 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (18.100 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
- "fetch_log": []
+ "fetch_log": [
+  {
+   "name": "INA h_corrientes",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_formosa",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_posadas",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_yacyreta_out",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_yacyreta_in",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_andresito",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA q_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_itati",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_paso_patria",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "INA h_iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "ONS Itaipú",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "ONS afluentes",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia paranaiba",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia grande",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia tiete",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia paranapanema",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia ivai_piquiri",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia misiones",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia pantanal",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia norte_paraguay",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia chaco",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia asuncion_central",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia tebicuary",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia pilcomayo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Pronóstico de lluvia bermejo",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Noticias",
+   "ok": false,
+   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "name": "INA pronóstico",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia alto_parana",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia iguazu",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia paraguay",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_posadas",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_itati",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_paso_patria",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_formosa",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_clorinda",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "Lluvia local_asuncion",
+   "ok": true,
+   "error": null
+  }
+ ]
 }
