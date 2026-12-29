@@ -186,7 +186,7 @@
      8.27
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_formosa": {
    "unit": "m",
@@ -374,7 +374,7 @@
      10.4
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_clorinda": {
    "unit": "m",
@@ -562,7 +562,7 @@
      9.57
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_posadas": {
    "unit": "m",
@@ -750,7 +750,7 @@
      10.22
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_yacyreta_out": {
    "unit": "m3/s",
@@ -938,7 +938,7 @@
      34200.0
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_yacyreta_in": {
    "unit": "m3/s",
@@ -1126,7 +1126,7 @@
      34200.0
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_andresito": {
    "unit": "m3/s",
@@ -1314,7 +1314,7 @@
      1370.85
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_clorinda": {
    "unit": "m3/s",
@@ -1502,7 +1502,7 @@
      13495.6
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_itaipu_out": {
    "unit": "m3/s",
@@ -1688,9 +1688,13 @@
     [
      "2026-12-27",
      28639
+    ],
+    [
+     "2026-12-28",
+     26435
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_itaipu_spill": {
    "unit": "m3/s",
@@ -1876,9 +1880,13 @@
     [
      "2026-12-27",
      18080
+    ],
+    [
+     "2026-12-28",
+     15220
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_itati": {
    "unit": "m",
@@ -2010,7 +2018,7 @@
      8.99
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_paso_patria": {
    "unit": "m",
@@ -2142,7 +2150,7 @@
      8.87
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_iguazu": {
    "unit": "m",
@@ -2274,7 +2282,7 @@
      28.3
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_asuncion": {
    "unit": "m",
@@ -2462,7 +2470,7 @@
      9.29
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_itaipu_in": {
    "unit": "m3/s",
@@ -2648,9 +2656,13 @@
     [
      "2026-12-27",
      27103
+    ],
+    [
+     "2026-12-28",
+     25364
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_itaipu_turb": {
    "unit": "m3/s",
@@ -2836,9 +2848,13 @@
     [
      "2026-12-27",
      10559
+    ],
+    [
+     "2026-12-28",
+     11215
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_af_paranaiba": {
    "unit": "m3/s",
@@ -3024,9 +3040,13 @@
     [
      "2026-12-27",
      1437
+    ],
+    [
+     "2026-12-28",
+     1472
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_af_grande": {
    "unit": "m3/s",
@@ -3212,9 +3232,13 @@
     [
      "2026-12-27",
      1707
+    ],
+    [
+     "2026-12-28",
+     1809
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_af_tiete": {
    "unit": "m3/s",
@@ -3400,9 +3424,13 @@
     [
      "2026-12-27",
      952
+    ],
+    [
+     "2026-12-28",
+     1053
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_af_paranapanema": {
    "unit": "m3/s",
@@ -3588,9 +3616,13 @@
     [
      "2026-12-27",
      3174
+    ],
+    [
+     "2026-12-28",
+     3396
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "q_af_iguazu": {
    "unit": "m3/s",
@@ -3776,9 +3808,13 @@
     [
      "2026-12-27",
      1448
+    ],
+    [
+     "2026-12-28",
+     2693
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_itaibate": {
    "unit": "m",
@@ -3966,7 +4002,7 @@
      7.02
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_concepcion": {
    "unit": "m",
@@ -4154,7 +4190,7 @@
      9.4
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "h_rosario": {
    "unit": "m",
@@ -4342,7 +4378,7 @@
      9.25
     ]
    ],
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   }
  },
  "meta": {
@@ -4380,7 +4416,7 @@
   ],
   "source": "ina_prono",
   "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-  "captured_at": "2026-12-29T13:49-03:00"
+  "captured_at": "2026-12-29T16:00-03:00"
  },
  "rain": {
   "alto_parana": {
@@ -4405,7 +4441,7 @@
    "next3_mm": 20,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-24.3,-25.4,-26.6,-27.2&longitude=-54.0,-55.2,-54.9,-55.6&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "iguazu": {
    "daily_mm": [
@@ -4429,7 +4465,7 @@
    "next3_mm": 20,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.6,-26.0,-25.8,-25.6&longitude=-49.6,-51.2,-52.7,-54.2&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "paraguay": {
    "daily_mm": [
@@ -4453,7 +4489,7 @@
    "next3_mm": 25,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-23.4,-25.3,-26.2,-26.6&longitude=-57.4,-57.6,-58.2,-57.2&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local": {
    "daily_mm": [
@@ -4477,7 +4513,7 @@
    "next3_mm": 70,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.47,-27.4&longitude=-58.83,-58.3&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_posadas": {
    "daily_mm": [
@@ -4501,7 +4537,7 @@
    "next3_mm": 13,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.37&longitude=-55.9&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_itati": {
    "daily_mm": [
@@ -4525,7 +4561,7 @@
    "next3_mm": 59,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.27&longitude=-58.24&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_paso_patria": {
    "daily_mm": [
@@ -4549,7 +4585,7 @@
    "next3_mm": 58,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.32&longitude=-58.57&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_formosa": {
    "daily_mm": [
@@ -4573,7 +4609,7 @@
    "next3_mm": 20,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-26.18&longitude=-58.17&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_clorinda": {
    "daily_mm": [
@@ -4597,7 +4633,7 @@
    "next3_mm": 54,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.28&longitude=-57.72&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   },
   "local_asuncion": {
    "daily_mm": [
@@ -4621,7 +4657,7 @@
    "next3_mm": 52,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.28&longitude=-57.63&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-29T13:49-03:00"
+   "captured_at": "2026-12-29T16:00-03:00"
   }
  },
  "outlook_ina": {
@@ -4639,7 +4675,7 @@
    "corrientes": "2027-01-05",
    "formosa": "2027-01-04"
   },
-  "captured_at": "2026-12-29T13:49-03:00"
+  "captured_at": "2026-12-29T16:00-03:00"
  },
  "lluvia_afluentes": {
   "medida": {
@@ -6560,8 +6596,8 @@
     "2027-01-09": 11.5,
     "2027-01-10": 22.1,
     "2027-01-11": 21.1,
-    "2027-01-12": 29.8,
-    "2027-01-13": 15.0
+    "2027-01-12": 39.9,
+    "2027-01-13": 16.5
    },
    "grande": {
     "2026-12-19": 3.7,
@@ -6588,8 +6624,8 @@
     "2027-01-09": 14.5,
     "2027-01-10": 28.7,
     "2027-01-11": 19.0,
-    "2027-01-12": 8.2,
-    "2027-01-13": 40.0
+    "2027-01-12": 7.9,
+    "2027-01-13": 20.3
    },
    "tiete": {
     "2026-12-19": 8.0,
@@ -6616,8 +6652,8 @@
     "2027-01-09": 21.7,
     "2027-01-10": 25.0,
     "2027-01-11": 0.1,
-    "2027-01-12": 1.2,
-    "2027-01-13": 8.2
+    "2027-01-12": 0.7,
+    "2027-01-13": 1.4
    },
    "paranapanema": {
     "2026-12-19": 28.7,
@@ -6644,8 +6680,8 @@
     "2027-01-09": 15.5,
     "2027-01-10": 1.9,
     "2027-01-11": 0.0,
-    "2027-01-12": 0.1,
-    "2027-01-13": 0.5
+    "2027-01-12": 0.0,
+    "2027-01-13": 0.1
    },
    "ivai_piquiri": {
     "2026-12-19": 32.4,
@@ -6672,8 +6708,8 @@
     "2027-01-09": 5.9,
     "2027-01-10": 2.1,
     "2027-01-11": 1.7,
-    "2027-01-12": 0.2,
-    "2027-01-13": 2.9
+    "2027-01-12": 0.6,
+    "2027-01-13": 0.2
    },
    "iguazu": {
     "2026-12-19": 25.8,
@@ -6700,8 +6736,8 @@
     "2027-01-09": 5.0,
     "2027-01-10": 0.8,
     "2027-01-11": 0.8,
-    "2027-01-12": 1.2,
-    "2027-01-13": 1.3
+    "2027-01-12": 1.1,
+    "2027-01-13": 0.8
    },
    "misiones": {
     "2026-12-19": 26.0,
@@ -6729,7 +6765,7 @@
     "2027-01-10": 0.6,
     "2027-01-11": 6.1,
     "2027-01-12": 1.2,
-    "2027-01-13": 1.0
+    "2027-01-13": 2.9
    },
    "pantanal": {
     "2026-12-19": 1.2,
@@ -6756,8 +6792,8 @@
     "2027-01-09": 12.1,
     "2027-01-10": 9.6,
     "2027-01-11": 11.0,
-    "2027-01-12": 19.1,
-    "2027-01-13": 10.8
+    "2027-01-12": 11.7,
+    "2027-01-13": 16.6
    },
    "norte_paraguay": {
     "2026-12-19": 34.6,
@@ -6785,7 +6821,7 @@
     "2027-01-10": 1.5,
     "2027-01-11": 5.3,
     "2027-01-12": 1.3,
-    "2027-01-13": 6.6
+    "2027-01-13": 1.4
    },
    "chaco": {
     "2026-12-19": 24.6,
@@ -6813,7 +6849,7 @@
     "2027-01-10": 0.2,
     "2027-01-11": 0.6,
     "2027-01-12": 2.4,
-    "2027-01-13": 1.2
+    "2027-01-13": 0.0
    },
    "asuncion_central": {
     "2026-12-19": 29.1,
@@ -6841,7 +6877,7 @@
     "2027-01-10": 0.3,
     "2027-01-11": 1.2,
     "2027-01-12": 3.2,
-    "2027-01-13": 2.7
+    "2027-01-13": 2.4
    },
    "tebicuary": {
     "2026-12-19": 26.1,
@@ -6869,7 +6905,7 @@
     "2027-01-10": 0.0,
     "2027-01-11": 0.9,
     "2027-01-12": 1.6,
-    "2027-01-13": 0.8
+    "2027-01-13": 2.5
    },
    "pilcomayo": {
     "2026-12-19": 3.6,
@@ -6896,8 +6932,8 @@
     "2027-01-09": 2.5,
     "2027-01-10": 20.8,
     "2027-01-11": 52.2,
-    "2027-01-12": 3.9,
-    "2027-01-13": 1.1
+    "2027-01-12": 3.7,
+    "2027-01-13": 0.4
    },
    "bermejo": {
     "2026-12-19": 9.1,
@@ -6925,10 +6961,10 @@
     "2027-01-10": 20.8,
     "2027-01-11": 20.1,
     "2027-01-12": 2.6,
-    "2027-01-13": 0.7
+    "2027-01-13": 0.0
    }
   },
   "medida_at": "2026-12-29T09:41-03:00",
-  "prevista_at": "2026-12-29T13:49-03:00"
+  "prevista_at": "2026-12-29T16:00-03:00"
  }
 }
