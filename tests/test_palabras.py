@@ -63,7 +63,7 @@ def test_el_iguazu_dice_donde_se_mide_y_su_flecha_es_la_del_caudal(monkeypatch):
 def test_las_represas_dicen_el_plazo():
     # igual que hace una semana, pero con una suba en el medio
     e = estado(rios={"q_itaipu_out": lambda j: 28000 + (3800 if -6 <= j <= -3 else 0)})
-    t = ciudad(e, "corrientes")["why"]["curve"][1]["text"]
+    t = ciudad(e, "corrientes")["why"]["curve"][2]["text"]
     assert "casi lo mismo que hace 7 días: 28.000 m³/s, aunque en los últimos 3 días bajó 3.800 m³/s" in t
     crece = ciudad(estado(rios={"q_yacyreta_out": lambda j: 36000 + 400 * j, "h_clorinda": lambda j: 9.5 + .1 * j}), "corrientes")["why"]["curve"][0]["text"]
     assert "Yacyretá suelta más agua que hace 7 días" in crece and "el Paraguay sigue creciendo (70 cm en 7 días)" in crece
@@ -101,4 +101,4 @@ def test_palabras_del_vecino():
 
 @pytest.mark.parametrize("i", CIUDADES)
 def test_la_advertencia_se_dice_una_vez(i):
-    assert facil(REAL, i).count("más de cuatro meses") <= 1
+    assert facil(REAL, i).count("más de un mes") <= 1

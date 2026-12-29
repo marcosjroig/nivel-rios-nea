@@ -1,6 +1,7 @@
 """La cuenta de la altura y cuánto se le puede creer. Cada prueba sale de un error encontrado al revisar los cálculos."""
 import copy
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -109,7 +110,7 @@ def test_un_tramo_que_sube_no_se_llama_bajada():
     for c in estado()["cities"]:
         v = [c["observed"][-1]["level_m"]] + [p["level_m"] for p in c["own"]["points"]]
         for d, p in enumerate(c["own"]["points"], 1):
-            assert not (p["phase"] == "bajada" and d >= 21 and v[d] - v[d - 7] >= REGLAS["cambio_de_fase_m"]), (c["id"], p)
+            assert not (p["phase"] == "bajada" and d >= 8 and v[d] - v[d - 7] >= REGLAS["cambio_de_fase_m"]), (c["id"], p)
 
 
 def test_a_cada_ciudad_solo_la_lluvia_que_le_llega():
@@ -134,7 +135,7 @@ def test_las_tres_tarjetas_siempre_dicen_cuanto_creerles():
     for c in estado()["cities"]:
         for k in ("peak", "minus_1m", "below_evac"):
             if f := c["fall"].get(k):
-                assert ("% seguro" in f["sure"]) == (f["pct"] is not None) and (f["pct"] or f["sure"].startswith("sin %")), (c["id"], k)
+                assert ("% seguro" in f["sure"]) == (f["pct"] is not None) and re.match(r"\d+ % seguro|chance en 30 días: |sin %: ", f["sure"]), (c["id"], k)
 
 
 def test_nunca_se_dice_100_y_siempre_de_a_5():
@@ -153,7 +154,7 @@ def test_con_un_rio_nunca_visto_las_fechas_no_llevan_porcentaje():
 
 def test_con_el_rio_muy_bajo_no_se_afirma_nada():
     c = ce.Certeza("corrientes", "principal", 3.0, HOY, False)
-    assert c.motivo == "bajo" and c.altura(7) is None and "tan bajo" in c.fecha("minus_1m", {"early": "2027-01-01", "mid": None, "late": None})[1]
+    assert c.motivo == "bajo" and c.altura(7) is None and "tan bajo" in c.fecha("minus_1m", {"early": "2027-01-01", "mid": None, "late": None, "chance": None})[1]
 
 
 def test_el_porcentaje_no_es_mejor_que_lo_que_pasa_en_esta_crecida():
@@ -177,6 +178,51 @@ def test_la_sombra_no_es_mas_angosta_que_el_error_medido():
         assert p["level_m"] - p["low_m"] >= -x[str(k)][0] / 100 - .02 and p["high_m"] - p["level_m"] >= x[str(k)][1] / 100 - .02
 
 
+# ---------------------------------------------------------------- 16 días de pronóstico y 14 de lo que puede pasar
+def test_hasta_16_es_pronostico_y_despues_del_30_no_se_dice_nada():
+    for c in estado()["cities"]:
+        p = c["own"]["points"]
+        assert len(p) == 30 and [x["forecast"] for x in p] == [True] * 16 + [False] * 14
+        if c["fall"]["stable"]:
+            continue
+        fin = p[-1]["date"]
+        for k in (c["fall"]["minus_1m"], c["fall"]["below_evac"]):
+            if k:
+                assert all(d is None or d <= fin for d in (k["early"], k["mid"], k["late"])) and (k["when"] == "rango") == bool(k["late"])
+
+
+def test_lo_que_puede_pasar_no_da_altura_exacta_ni_fecha_unica():
+    for c in estado()["cities"]:
+        if c["fall"]["stable"]:
+            continue
+        b = next(x for x in c["why"]["curve"] if x["title"].startswith("Lo que puede pasar entre"))
+        assert "no es un pronóstico" in b["text"] and "llueve" in b["text"] or "llueva" in b["text"]
+        assert all(v[-1] in "05" for v in re.findall(r"\d+,\d+(?= m)", b["text"]))  # de medio en medio metro
+
+
+def test_la_chance_crece_con_los_dias_y_nunca_es_10_de_10():
+    for c in estado()["cities"]:
+        for k in ("minus_1m", "below_evac"):
+            v = [x["of_10"] for x in ((c["fall"].get(k) or {}).get("chances") or [])]
+            assert v == sorted(v) and all(0 <= x <= 9 for x in v)
+
+
+def test_la_chance_que_se_muestra_se_cumplio_en_otros_anios():
+    e = estado()
+    for i in ("corrientes", "paso_patria", "itati"):
+        assert ciudad(e, i)["fall"]["minus_1m"]["chances"]
+        for g in ce.MEDIDA[i]["principal"]["chance"]["minus_1m"]["groups"].values():
+            assert abs(g["said"] - g["happened"]) <= REGLAS["certeza"]["desvio_maximo_de_la_chance_pct"] and g["seasons"] >= REGLAS["certeza"]["temporadas_minimas"]
+    for i in ("formosa", "clorinda", "asuncion"):  # pocas temporadas, un río nunca visto o copia del vecino
+        assert not ciudad(e, i)["fall"]["minus_1m"]["chances"]
+
+
+def test_parte_y_decimos():
+    t = list(range(-10, 11))
+    assert ce.parte(t, -11) == 0 and ce.parte(t, 10) == 1 and abs(ce.parte(t, 0) - .5) < 1e-9
+    assert ce.decimos(.59) == 5 and ce.decimos(1) == 9 and ce.de_cada_10(0) == "menos de 1 de cada 10"
+
+
 def test_quien_copia_del_vecino_no_afirma_una_certeza():
     c = ciudad(estado(), "asuncion")
     assert all(p["pct"] is None for p in c["own"]["points"]) and "faltan años medidos" in c["fall"]["peak"]["sure"]
@@ -186,3 +232,9 @@ def test_la_certeza_dice_cuantos_casos_y_temporadas():
     for i in REGLAS["modelo"]:
         for s in ce.MEDIDA[i]["principal"]["situations"].values():
             assert s["days"] > 0 and s["seasons"] >= REGLAS["certeza"]["temporadas_minimas"], i
+
+
+def test_el_rango_redondeado_no_queda_mas_angosto_que_el_medido():
+    for v in (5.98, 6.24, 7.61, 8.57, 8.74):
+        assert bajada.medios(v, -1) <= v + .101 and bajada.medios(v, 1) >= v - .101
+    assert bajada.medios(5.98, -1) == 6 and bajada.medios(8.64, 1) == 9

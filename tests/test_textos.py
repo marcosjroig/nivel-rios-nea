@@ -64,7 +64,7 @@ def test_ninguna_fecha_estimada_va_sola(i):
         assert "Lo más probable" not in texto
         for f in re.split(r"(?<=[.!])\s", texto):
             if re.search(FECHA, f) and "desde el 1 de octubre" not in f:
-                assert re.search(r"[Ee]ntre el .* y el |como pronto|lo típico", f), f
+                assert re.search(r"[Ee]ntre el .* y el |como pronto|de cada 10", f), f
 
 
 def test_el_punto_mas_alto_de_clorinda_y_asuncion_tiene_rango():
@@ -80,11 +80,15 @@ def test_tarjeta_curva_y_textos_empiezan_a_bajar_el_mismo_dia(i):
         if c["fall"]["stable"]:
             continue
         pk, pts = c["fall"]["peak"], c["own"]["points"]
-        baja = next(p["date"] for p in pts if p["phase"] == "bajada")
+        baja = next((p["date"] for p in pts if p["phase"] == "bajada"), None)
+        if not baja:  # con mucha lluvia puede no bajar en 30 días
+            assert pk["falls"] is None
+            continue
         assert pk["to"] < baja and pk["falls"][0] == baja <= pk["falls"][1]
         assert all(p["phase"] == "meseta" for p in pts if pk["from"] <= p["date"] <= pk["to"])
         d = date.fromisoformat(baja).day
-        assert re.search(rf"Entre el {d} (?:de \w+ )?y el {FECHA} (?:bajaría|quedaría)", resumen(e, i)), resumen(e, i)
+        if baja <= pts[11]["date"]:  # el ritmo se dice solo dentro del pronóstico de 16 días
+            assert re.search(rf"Entre el {d} (?:de \w+ )?y el {FECHA} (?:bajaría|quedaría)", resumen(e, i)), resumen(e, i)
 
 
 def test_si_el_ina_espera_la_bajada_mas_tarde_se_dan_las_dos_fechas():

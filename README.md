@@ -98,35 +98,35 @@ Son ventanas orientativas, no horas exactas.
 - **"Crece" o "afloja":** manda el caudal de la última semana, si está medido. Si no, se compara la lluvia de estos días y la prevista con la de antes (`aporte_afluente`).
 - Lo que hizo el río otras veces cuando llovió fuerte en un afluente es **lo que pasó**, no cuánta agua puso ese afluente. Casi siempre llovía en varios a la vez.
 
-### Días 1 a 7
-- Se mezclan dos cuentas: los cambios medidos río arriba, y la lluvia caída y prevista con los afluentes.
-- Hasta el día 3 pesan igual. Después la segunda pesa cada vez más, y al día 7 vale sola (`corto_plazo`).
-- Si al día 7 el río todavía sube, la suba se prolonga frenándose, 10 días como máximo.
-- Formosa usa solo la primera cuenta.
+### Hasta dónde se habla
+- **Días 1 a 16, "Pronóstico"** (`pronostico_dias`): altura, margen y cuánto acertó en otros años.
+- **Días 17 a 30, "Lo que puede pasar"** (`horizonte_maximo_dias`): sin altura exacta ni fecha única, con tres casos: llueve poco, lo normal o mucho.
+- **Después del día 30:** ni curva ni fecha. Se dice "más de un mes".
 
-### Desde el día 8
-- **Historia:** cómo bajaron las crecidas de altura parecida. En un año de El Niño, las de El Niño cuentan triple (`peso_crecidas_nino`).
-- **Lluvia y afluentes:** qué pasó otras veces con esta altura, esta lluvia y este El Niño. En Corrientes es el promedio de dos cuentas: una con la lluvia de los 14 afluentes, y otra con la lluvia por grupos más el caudal de Itaipú y del Iguazú. Si falta el caudal, queda la primera sola.
-- **Cuánto pesa cada una en el Paraná:** la lluvia manda hasta el día 14. Después entra la historia de a poco, hasta 35 % desde el día 30 (`peso_lluvia`).
-- **En el Paraguay:** si la crecida es grande manda la lluvia; si es chica, la historia.
-- **Tope a lo nunca visto:** un dato más raro que `tope_dato_raro` cuenta como ese tope. La cuenta no puede saber qué pasa con algo que nunca vio.
+### La cuenta
+- **Una por ciudad:** Corrientes, Paso de la Patria, Itatí, Clorinda y Formosa.
+- **Qué mira:** cuánto cambió el río ahí y en los puertos cercanos, la altura del otro río, la lluvia de los afluentes (caída y por caer), la época del año y El Niño.
+- **De qué aprende:** de lo que pasó en los días de río alto desde 1981 (Formosa, desde 2006).
+- **Si un puerto vecino no contesta,** entra una cuenta de respaldo con su propio error medido.
+- **Lluvia más rara que `tope_dato_raro`:** cuenta como ese tope. A lo que ya subió el río no se le pone tope.
 
-### Escenarios de lluvia
-Primero se usa el pronóstico. Donde termina, hay tres escenarios sobre lo típico de El Niño en ese mes: **poca, normal y mucha** lluvia. "Poca" y "mucha" son los bordes entre los que cayeron 6 de cada 10 períodos de El Niño desde 1981.
+### Casos de lluvia
+Primero se usa la lluvia prevista, que llega al día 16. Después hay tres casos sobre lo típico de El Niño en ese mes: **poca, normal y mucha**. "Poca" y "mucha" son los bordes entre los que cayeron 6 de cada 10 períodos de El Niño desde 1981.
 
 ### El Niño
 Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y lo que hizo el río después. Siempre contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 
-### Márgenes y rango de fechas
-1. Ninguna fecha estimada va sola: lleva su rango.
-2. El rango nunca es más angosto que el error medido (`margen_minimo_dias`).
-3. En un año de El Niño, el final del rango no puede ser antes de lo que tardaron 8 de cada 10 crecidas de El Niño (`borde_lento_nino`). Tampoco antes del más rápido de los El Niño fuertes que a esta fecha ya tenían el río sobre evacuación.
-4. No se dan fechas a más de 120 días (`horizonte_maximo_dias`). Se dice que puede tardar más de cuatro meses.
-5. La sombra de la curva, desde el día 8, nunca es más angosta que el margen medido en otros años. En la prueba, 8 de cada 10 veces el río cayó dentro de ese margen.
+### Cuánto acierta
+1. **"80 % seguro"** quiere decir que, al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra.
+2. Se muestra el número más bajo entre todos los años, los días con el Paraguay alto y esta crecida.
+3. Se ve siempre en las tarjetas. Si no se pudo medir, dice "sin %" y por qué.
+4. La chance de una fecha ("4 de cada 10") se muestra solo si en otros años lo que dijo se pareció a lo que pasó.
+5. Ninguna fecha estimada va sola: lleva su rango. Si el final no entra en 30 días, no hay fecha.
+
+El detalle está en [REGLAS.md, sección 2](REGLAS.md#2-cómo-se-calcula).
 
 ### Ciudades sin cuenta propia
-- **Itatí y Paso de la Patria** copian los cambios esperados en Corrientes. **Asunción,** los de Clorinda. Se copian los cambios, nunca las alturas.
-- **Formosa** tiene cuenta propia los primeros 7 días. Después usa la lluvia calculada para Clorinda y las crecidas de los dos puertos.
+- **Asunción** copia los cambios esperados en Clorinda, nunca las alturas. No lleva porcentaje: faltan años medidos.
 - **Posadas** no tiene pronóstico de crecida: está sobre el lago de Yacyretá y la altura la maneja la represa.
 
 ## 4. Reglas de texto
@@ -154,7 +154,7 @@ Se usa la primera situación que se cumpla:
 | Está normal, a más de 1 m de evacuación | "El río está quieto y lejos de la marca de evacuación", si cambió menos de 5 cm en 7 días. Si subió más, se dice cuánto. No se habla de cuándo sale. |
 | El resto | "El río está cerca de su punto más alto, porque…" |
 
-Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "como pronto tal fecha, y si llueve mucho puede tardar más de cuatro meses"; o "seguiría sobre la marca de evacuación por más de cuatro meses".
+Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), la primera fecha posible con la chance a 30 días, o "probablemente siga sobre la marca de evacuación por más de un mes".
 
 ### Redacción
 - Castellano simple. Para el vecino, nada de "residuo", "percentil", "aforo" ni "datum". Lo técnico va en la pestaña Técnico.
@@ -183,7 +183,7 @@ Posadas tiene su propio texto. El cierre da el rango: "entre tal y tal fecha"; "
 - La curva tiene que mostrar cuándo baja, no solo la subida.
 - Siempre se ve la antigüedad de la última lectura, y un aviso si falló una fuente que entra en la cuenta.
 - Tiene que andar en computadora y en celular.
-- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no va debajo del dedo ni fuera de la pantalla. Deslizar hacia arriba mueve la página.
+- **En la curva, con el dedo:** tocar o arrastrar muestra el valor, que queda al soltar. El cartelito no tapa la línea, no va debajo del dedo ni sale de la pantalla: aparece al pie de la gráfica o justo encima. Deslizar hacia arriba mueve la página.
 - **Los carteles de la curva** no se cortan ni se pisan. Si uno no entra, se mueve el texto, nunca el dibujo.
 - **El panel:** la X se ve siempre; el botón Atrás del teléfono lo cierra; al cerrar se vuelve al botón de donde se abrió, sin mover la página. En celular la animación se detiene mientras el panel tapa el mapa.
 - **Si una tabla no entra,** un aviso dice que sigue hacia el costado.
@@ -225,9 +225,9 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 ### Medir el error, si se toca el cálculo
 ```
 pip install numpy pandas
-python scripts/calibrar_lluvia.py   # recalibra; escribe data/modelo_lluvia.json
-python scripts/backtest_diario.py   # prueba cada día de río alto; escribe data/prueba_diaria.json
-python scripts/backtest.py          # prueba la bajada solo con la historia
+python scripts/calibrar_lluvia.py   # ajusta las cuentas; escribe data/modelo_lluvia.json
+python scripts/medir_certeza.py     # mide errores, porcentajes y chances; escribe data/certeza.json
+python scripts/comparar_cuentas.py  # compara la cuenta con sus variantes; no escribe nada
 ```
 
 ### En línea, gratis
@@ -250,26 +250,28 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | **Datos** | |
 | `data/estado_parana.json` | Lo que muestra la página. Se valida con `schema/estado_parana.schema.json` |
 | `data/insumos.json` | Último dato válido de cada fuente; es el respaldo cuando una falla |
-| `data/calibracion.json` | Curva altura-caudal, tiempos de viaje, coeficientes y márgenes |
+| `data/calibracion.json` | Curva altura-caudal, tiempos de viaje, márgenes del balance y ciudades |
 | `data/modelo_lluvia.json` | Coeficientes de la cuenta de lluvia |
 | `data/subcuencas.json` | Los 14 afluentes, sus superficies y puntos de lluvia |
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
 | `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
-| `data/prueba_diaria.json`, `impacto_afluentes.json` | Errores medidos, y qué hizo el río cuando llovió en cada afluente |
+| `data/certeza.json` | Cuánto erró y cuánto acertó la cuenta, con días y temporadas |
+| `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
 | `data/noticias.json` | Alturas de prensa cargadas a mano |
 | `data/estaciones_ina.json` | Lista de escalas del INA en la cuenca |
 | **Programa** | |
 | `scripts/fetch_and_balance.py` | Entrada: baja, calcula, valida y guarda |
 | `scripts/fuentes.py` | Conectores, uno por fuente |
-| `scripts/motor.py` | Balances, curva altura-caudal, días 1 a 7 y alertas. Sin red |
+| `scripts/motor.py` | Balances, curva altura-caudal y alertas. Sin red |
 | `scripts/cuenca.py`, `lluvia.py` | Afluentes, El Niño y efecto de la lluvia |
-| `scripts/bajada.py` | Cuándo baja, con rango y escenarios |
+| `scripts/bajada.py` | La curva, el punto más alto y cuándo baja |
+| `scripts/certeza.py` | El porcentaje y la chance que se muestran |
 | `scripts/porque.py`, `textos.py` | "Por qué decimos esto" y "Resumen de situación" |
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
-| `scripts/calibrar_lluvia.py`, `backtest.py`, `backtest_diario.py`, `impacto_afluentes.py` | Calibran y prueban |
-| `scripts/bajar_historia.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
+| `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
+| `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
 | **Página y pruebas** | |
 | `web/` | HTML, SVG, canvas y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |
 | `tests/` | Pruebas automáticas, sin red |
@@ -277,39 +279,57 @@ El push corre las pruebas, baja los datos y publica el sitio.
 ## 10. Límites y errores medidos
 
 ### Cuánto erra la altura
-Error medio en cm de la cuenta de lluvia e historia, probada en días de río alto de otros años, sin conocer la lluvia futura. Los datos salen de [data/prueba_diaria.json](data/prueba_diaria.json).
+Error medio en cm con el río sobre la marca de evacuación, probado en otros años sin conocer la lluvia que venía. En Formosa se suman los días a menos de un metro de la marca. Sale de [data/certeza.json](data/certeza.json).
 
-| Días | Corrientes (338 días, 12 temporadas) | Clorinda (3.700 días, 33 temporadas) |
-|---|---|---|
-| 3 | 10 | 10 |
-| 7 | 25 | 21 |
-| 14 | 49 | 42 |
-| 30 | 59 | 81 |
-| 60 | 106 | 117 |
+| Días | Corrientes | Paso de la Patria | Itatí | Clorinda | Formosa |
+|---|---|---|---|---|---|
+| 1 | 3 | 3 | 4 | 2 | 2 |
+| 3 | 7 | 9 | 11 | 5 | 4 |
+| 7 | 18 | 20 | 30 | 12 | 9 |
+| 10 | 28 | 34 | 49 | 19 | 15 |
+| 14 | 45 | 48 | 66 | 28 | 17 |
+| 16 | 49 | 49 | 72 | 33 | 21 |
+| 30 | 76 | 76 | 78 | 53 | 63 |
+| Días probados | 523 | 539 | 354 | 1.912 | 539 |
+| Temporadas | 12 | 15 | 13 | 23 | 8 |
 
-En la crecida de noviembre y diciembre de 2026, a 7 días, la cuenta quedó corta 17 cm en promedio en Corrientes. En Formosa la cuenta de 7 días tuvo un error típico de 18 cm en crecidas, y en diciembre de 2026 quedó corta 30 cm en promedio.
+En esta crecida, a 7 días, erró más: 25 cm en Corrientes, 27 en Formosa y 52 en Clorinda. El Paraguay subió más de lo que daba la cuenta.
 
-### Cuánto erra la fecha de bajar de la marca de evacuación
-Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En Corrientes **no se volvió a medir** con la cuenta nueva afluente por afluente: ese número es de la cuenta anterior.
+### Cuánto acierta
+En qué parte de los casos la realidad cayó dentro del margen. El número que se ve en la página es el más bajo que corresponde.
+
+| Ciudad | Qué días | 1 a 7 | 8 a 16 | 17 a 30 | Punto más alto no superado |
+|---|---|---|---|---|---|
+| Corrientes | Todos | 83 % | 81 % | 80 % | 80 % |
+| Corrientes | Con el Paraguay alto | 77 % | 75 % | 84 % | 70 % |
+| Corrientes | Esta crecida | 68 % | 74 % | 100 % | 100 % |
+| Paso de la Patria | Todos | 81 % | 80 % | 78 % | 81 % |
+| Paso de la Patria | Con el Paraguay alto | 75 % | 83 % | 82 % | 76 % |
+| Paso de la Patria | Esta crecida | 74 % | 84 % | 99 % | 100 % |
+| Itatí | Todos | 81 % | 78 % | 79 % | 80 % |
+| Itatí | Con el Paraguay alto | 82 % | 82 % | 80 % | 66 % |
+| Itatí | Esta crecida | 69 % | 87 % | 100 % | 100 % |
+| Clorinda | Todos | 84 % | 82 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 46 % | 21 % | 0 % | sin medir |
+| Formosa | Todos | 88 % | 76 % | 74 % | 80 % |
+| Formosa | Esta crecida | 63 % | 33 % | sin medir | sin medir |
 
 ### Lo que hay que decir siempre
-- La lluvia de más de dos semanas no se puede pronosticar. Por eso hay tres escenarios.
-- En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. La cuenta daba semanas.
+- La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12.
+- En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. En esos días la cuenta de hoy, a 30 días, acertó 5 de cada 10 veces.
 - La lluvia sale de satélites y modelos, no de pluviómetros.
 - Las superficies de los afluentes son aproximadas. Cuánta de esa lluvia llega al río es un supuesto.
 - Los afluentes del Paraguay no tienen caudal al día: ahí solo se mira la lluvia.
 - El 28/12/2026 el balance de agua de Corrientes no cerraba, por unos 13.000 m³/s. La página lo avisa.
 - Por encima de 8,27 m en Corrientes, la curva altura-caudal es una extrapolación.
-- Sobre 7 m en Corrientes hay solo 4 temporadas con caudales para probar.
+- Sobre 7 m en Corrientes hay solo 12 temporadas para probar. El porcentaje puede estar corrido unos 10 puntos.
 
 ## 11. Pendientes
 
 **Cálculo**
-- Sumar el agua afluente por afluente en m³/s y compararla con lo medido en Clorinda y Yacyretá.
-- Sumar la lluvia a los días 1 a 7 de Formosa.
-- Volver a medir el error de la fecha de bajar de la marca de evacuación con la cuenta nueva.
-- Buscar si se puede anticipar que el río casi no baje en 30 días, como en 1982 y 2015. Hoy eso solo estira el rango.
-- Historial propio para Itatí, Paso de la Patria y Asunción.
+- Afluente por afluente en m³/s: se probó y no bajó el error. Hace falta caudal medido al día en los afluentes del Paraguay.
+- Buscar si se puede anticipar que el río casi no baje en 30 días, como en 1982 y 2015. Hoy se da la chance de que casi no baje, y se avisa que en los El Niño fuertes pasó más seguido.
+- Historial propio para Asunción.
 
 **Datos**
 - Lectura automática de Asunción.
@@ -321,7 +341,6 @@ Unos 23 días en Corrientes (11 crecidas) y 19,5 en Clorinda (22 crecidas). En C
 - Enlace al documento municipal con la altura a la que fallan los desagües de Corrientes.
 
 **Programa y textos**
-- `grupo_que_explica` está en `REGLAS.md`, pero el programa todavía no lo usa.
 - La tabla y la lista de afluentes muestran en Formosa, Clorinda y Asunción todos los del Paraguay, también el Tebicuary, que desemboca unos 45 km más abajo de Formosa. Falta decidir cuáles mostrar en cada ciudad.
 
 **Más adelante**

@@ -5,7 +5,7 @@
    "paranaiba": {
     "mm5": 100,
     "cases": 41,
-    "cm": 60,
+    "cm": 58,
     "days": 32,
     "rose_pct": 66
    },
@@ -14,14 +14,14 @@
     "cases": 41,
     "cm": 64,
     "days": 34,
-    "rose_pct": 76
+    "rose_pct": 73
    },
    "tiete": {
     "mm5": 103,
-    "cases": 45,
-    "cm": 65,
+    "cases": 46,
+    "cm": 63,
     "days": 28,
-    "rose_pct": 60
+    "rose_pct": 61
    },
    "paranapanema": {
     "mm5": 108,
@@ -53,22 +53,22 @@
    },
    "pantanal": {
     "mm5": 77,
-    "cases": 45,
-    "cm": 14,
-    "days": 38,
-    "rose_pct": 51
+    "cases": 46,
+    "cm": 17,
+    "days": 39,
+    "rose_pct": 54
    },
    "norte_paraguay": {
     "mm5": 110,
     "cases": 54,
     "cm": 62,
-    "days": 19,
-    "rose_pct": 70
+    "days": 18,
+    "rose_pct": 72
    },
    "chaco": {
     "mm5": 89,
     "cases": 59,
-    "cm": 41,
+    "cm": 40,
     "days": 12,
     "rose_pct": 61
    },
@@ -104,38 +104,38 @@
   "clorinda": {
    "paranaiba": {
     "mm5": 100,
-    "cases": 40,
+    "cases": 41,
     "cm": 11,
-    "days": 39,
-    "rose_pct": 52
+    "days": 6,
+    "rose_pct": 51
    },
    "grande": {
     "mm5": 114,
     "cases": 40,
-    "cm": 11,
+    "cm": 12,
     "days": 27,
     "rose_pct": 52
    },
    "tiete": {
     "mm5": 103,
-    "cases": 45,
-    "cm": 23,
-    "days": 20,
-    "rose_pct": 60
+    "cases": 46,
+    "cm": 24,
+    "days": 18,
+    "rose_pct": 59
    },
    "paranapanema": {
     "mm5": 108,
     "cases": 51,
-    "cm": 25,
+    "cm": 24,
     "days": 34,
     "rose_pct": 61
    },
    "ivai_piquiri": {
     "mm5": 126,
     "cases": 53,
-    "cm": 52,
-    "days": 25,
-    "rose_pct": 68
+    "cm": 53,
+    "days": 24,
+    "rose_pct": 72
    },
    "iguazu": {
     "mm5": 139,
@@ -147,14 +147,14 @@
    "misiones": {
     "mm5": 131,
     "cases": 53,
-    "cm": 45,
-    "days": 23,
+    "cm": 44,
+    "days": 22,
     "rose_pct": 70
    },
    "pantanal": {
     "mm5": 77,
     "cases": 45,
-    "cm": 34,
+    "cm": 35,
     "days": 28,
     "rose_pct": 62
    },
@@ -175,16 +175,16 @@
    "asuncion_central": {
     "mm5": 131,
     "cases": 52,
-    "cm": 88,
+    "cm": 87,
     "days": 23,
     "rose_pct": 79
    },
    "tebicuary": {
     "mm5": 129,
-    "cases": 48,
-    "cm": 68,
+    "cases": 49,
+    "cm": 67,
     "days": 18,
-    "rose_pct": 77
+    "rose_pct": 78
    },
    "pilcomayo": {
     "mm5": 80,
@@ -212,17 +212,17 @@
   },
   "paranaiba": {
    "up_m3s": 1800.0,
-   "cases": 50,
+   "cases": 51,
    "cm": 22,
    "days": 17,
-   "rose_pct": 58
+   "rose_pct": 57
   },
   "grande": {
    "up_m3s": 1500.0,
-   "cases": 84,
-   "cm": 20,
-   "days": 17,
-   "rose_pct": 54
+   "cases": 85,
+   "cm": 19,
+   "days": 16,
+   "rose_pct": 53
   },
   "tiete": {
    "up_m3s": 1100.0,
@@ -233,17 +233,17 @@
   },
   "paranapanema": {
    "up_m3s": 2300.0,
-   "cases": 41,
-   "cm": 72,
-   "days": 16,
-   "rose_pct": 73
+   "cases": 43,
+   "cm": 64,
+   "days": 15,
+   "rose_pct": 72
   },
   "iguazu": {
    "up_m3s": 3700.0,
-   "cases": 50,
+   "cases": 51,
    "cm": 102,
    "days": 9,
-   "rose_pct": 88
+   "rose_pct": 86
   }
  }
 }

@@ -374,6 +374,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     r["certainty"] = {"measured": cert.motivo is None, "reason": cert.motivo, "levels": {k: cert.pct("levels", k) for k in ("3", "7", "14", "30")}, "highest_tested_m": cert.alto,
                       "days": cert.s["days"], "seasons": cert.s["seasons"], "days_all": sum(v["days"] for v in x.values()), "from": MEDIDA[ref][s["model"]]["from"][:4],
                       "error_cm": {k: cert.s["error_cm"][k]["error"] for k in ("3", "7", "14", "30")}, "high_paraguay": alto, "this_flood": cert.ahora,
+                      "blocks": {k: v for k in cert.s["certainty"]["blocks"] if (v := cert.pct("blocks", k))}, "chance": cert.chance["below_evac" if r["below_evac"] else "minus_1m"],
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
     pts = r.pop("points")
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}
