@@ -197,7 +197,7 @@
     $("viene").innerHTML = `<p>${esc(c.intro)}</p><div class="viene">` + c.upstream.map((u) => {
       const x = nodo(u.node), m = x.main, dam = x.type === "dam", [f, k] = V[x.trend] || ["", ""];
       const v = dam || (u.node === "iguazu" && m.flow_m3s) ? `${num(m.flow_m3s, 0)} m³/s` : m.level_m == null ? "sin dato" : `${num(m.level_m)} m`;
-      return `<button type="button" data-ver="${u.node}"><strong>${esc(x.name.split(" (")[0])}</strong><span>${v} <b class="${k}">${u.node === "iguazu" ? "" : f}</b> <span class="mu">${u.node !== "iguazu" && x.trend ? { sube: "sube", baja: "baja", estable: "estable" }[x.trend] : ""}</span></span><span>llega ${ventana(u.lag_h)}${u.basis === "supuesto" ? ' <span class="mu">(aprox.)</span>' : ""}</span></button>`;
+      return `<button type="button" data-ver="${u.node}"><strong>${["clorinda", "asuncion"].includes(u.node) ? "Río Paraguay, en " : ""}${esc(x.name.split(" (")[0])}</strong><span>${v} <b class="${k}">${u.node === "iguazu" ? "" : f}</b> <span class="mu">${u.node !== "iguazu" && x.trend ? { sube: "sube", baja: "baja", estable: "estable" }[x.trend] : ""}</span></span><span>llega ${ventana(u.lag_h)}${u.basis === "supuesto" ? ' <span class="mu">(aprox.)</span>' : ""}</span></button>`;
     }).join("") + "</div>";
   }
 
