@@ -12,7 +12,7 @@ from reglas import REGLAS
 
 MEDIDA = json.loads((Path(__file__).resolve().parent.parent / "data" / "certeza.json").read_text("utf-8"))["rivers"]
 R = REGLAS["certeza"]
-SIN = {"alto": "sin %: nunca se midió un río tan alto acá", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: acá faltan años medidos para probarlo"}
+SIN = {"alto": "sin %: en los años que probamos, el río nunca estuvo tan alto", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: acá faltan años medidos para probarlo"}
 
 
 def redondo(pct):
@@ -80,7 +80,7 @@ class Certeza:
     def sin(self):
         """Por qué no hay % y, si se puede, cuánto viene acertando la altura en esta crecida."""
         p = self.pct("levels", "7")
-        return SIN[self.motivo] + (f". A 7 días acertó {round(p / 10) or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
+        return SIN[self.motivo] + (f". A 7 días acertó {p // 10 or 'menos de 1'} de cada 10 veces en esta crecida" if p else "")
 
     def chances(self, camino, d0, nivel):
         """[(menor, mayor)] por día: chance de que el río ya haya pasado para abajo de 'nivel'. d0: día del punto más alto de la curva 'camino'."""

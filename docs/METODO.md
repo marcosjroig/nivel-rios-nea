@@ -83,7 +83,7 @@ Error de la cuenta de hoy en todos los días sobre la marca de evacuación, desd
 **Corrección.** Una versión anterior de este documento daba 55 cm como error de Clorinda a 7 días en esta crecida. Ese número era sin el tope de 3 desvíos, pero el programa lo aplicaba también a lo que ya había subido el río: lo publicado erraba más. El tope quedó solo para la lluvia. En Clorinda, en esta crecida, aplicarlo también al río lleva el error a 7 días de 52 a 62 cm.
 
 ### Por qué queda corta en esta crecida
-A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 45 cm a 7 días y 138 a 14. El Paraguay sube como nunca se midió desde 1981. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
+A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es solo la lluvia: aun sabiendo la que cayó, Clorinda erra 45 cm a 7 días y 138 a 14. En Clorinda el río ya pasó el máximo de 1983. No encontramos una corrección que mejore esta crecida sin empeorar las otras.
 
 ## Cuánto acierta
 `scripts/medir_certeza.py` escribe `data/certeza.json`. Tarda cerca de un minuto.
@@ -92,19 +92,31 @@ A 7 días, en esta crecida, erró 25 cm en Corrientes y 52 en Clorinda. No es so
 
 | Ciudad | Qué días | 1 a 7 | 8 a 16 | 17 a 30 | Punto más alto no superado |
 |---|---|---|---|---|---|
-| Corrientes | Todos | 83 % | 81 % | 80 % | 80 % |
-| Corrientes | Con el Paraguay alto | 77 % | 75 % | 84 % | 70 % |
-| Corrientes | Esta crecida | 68 % | 74 % | 100 % | 100 % |
-| Paso de la Patria | Todos | 81 % | 80 % | 78 % | 81 % |
-| Paso de la Patria | Con el Paraguay alto | 75 % | 83 % | 82 % | 76 % |
-| Paso de la Patria | Esta crecida | 74 % | 84 % | 99 % | 100 % |
-| Itatí | Todos | 81 % | 78 % | 79 % | 80 % |
-| Itatí | Con el Paraguay alto | 82 % | 82 % | 80 % | 66 % |
-| Itatí | Esta crecida | 69 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 84 % | 82 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 46 % | 21 % | 0 % | sin medir |
-| Formosa | Todos | 88 % | 76 % | 74 % | 80 % |
-| Formosa | Esta crecida | 63 % | 33 % | sin medir | sin medir |
+| Corrientes | Todos | 84 % | 82 % | 77 % | 80 % |
+| Corrientes | Con el Paraguay alto | 77 % | 76 % | 82 % | 70 % |
+| Corrientes | Esta crecida | 72 % | 79 % | 99 % | 100 % |
+| Paso de la Patria | Todos | 82 % | 81 % | 78 % | 81 % |
+| Paso de la Patria | Con el Paraguay alto | 78 % | 84 % | 82 % | 76 % |
+| Paso de la Patria | Esta crecida | 82 % | 94 % | 100 % | 100 % |
+| Itatí | Todos | 83 % | 78 % | 80 % | 80 % |
+| Itatí | Con el Paraguay alto | 85 % | 83 % | 80 % | 66 % |
+| Itatí | Esta crecida | 73 % | 87 % | 100 % | 100 % |
+| Clorinda | Todos | 86 % | 84 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 61 % | 44 % | 0 % | sin medir |
+| Formosa | Todos | 87 % | 80 % | 73 % | 80 % |
+| Formosa | Esta crecida | 58 % | 33 % | sin medir | sin medir |
+
+**El margen en esta crecida.** Se abre con los errores que ya se pudieron comprobar en ella. Hasta el 29/12/2026 se miraba cada plazo por separado, y a 10 o 14 días todavía no había casos para comprobar: el margen quedaba angosto. Ahora crece por lo menos en proporción a los días. Acierto en esta crecida:
+
+| Ciudad | 7 días | 14 días | Ancho medio a 7 días, todos los años |
+|---|---|---|---|
+| Corrientes | 48 → 56 % | 90 → 85 % | 58 → 63 cm |
+| Paso de la Patria | 72 → 91 % | 77 → 96 % | 70 → 73 cm |
+| Itatí | 83 → 83 % | 89 → 89 % | 107 → 110 cm |
+| Clorinda | 21 → 36 % | 0 → 29 % | 40 → 45 cm |
+| Formosa | 29 → 29 % | sin casos | 45 → 50 cm |
+
+En los otros años el acierto sigue cerca de 80 %. En Formosa, a 7 días, el margen de hoy ya cubre los errores medidos (hasta 46 cm hacia arriba en 9 de cada 10 de los 7 días comprobados). Acertó pocas veces porque los errores fueron creciendo y cada día solo se conocían los anteriores. Abrirlo hasta el error más grande se probó y no subía ese acierto.
 
 El porcentaje de la página es el menor de los que corresponden, redondeado para abajo. Son pocas temporadas: en Corrientes, a 30 días, el 79 % puede estar entre 69 y 89. Lo peor fue 1982/83: a 30 días acertó 54 % en Corrientes y 24 % en Paso de la Patria, y el río quedó más alto que lo calculado.
 
@@ -125,6 +137,23 @@ Sale de los errores del nivel más bajo alcanzado hasta cada día. "Dijo" y "pas
 En las cuatro ciudades se separan 15 puntos o menos. Con chances bajas suele quedarse corta: pasa un poco más seguido que lo que dice. En los cuatro El Niño fuertes, en Corrientes, bajar un metro: dijo 32 y pasó 31; bajar de la marca: dijo 53 y pasó 51. En esta crecida: 38 y 38; 65 y 71. En Formosa hay 1 o 2 temporadas por grupo: no se muestra.
 
 **"Casi no baja"** (menos de medio metro en 30 días). En general está bien medido, pero en los El Niño fuertes, en Corrientes, dijo 27 y pasó 46. La página lo avisa al lado.
+
+### La frase de cada ciudad
+`scripts/medir_frase.py` mide cuántas veces se cumplió "seguiría sobre la marca de evacuación por lo menos hasta tal día". El día es el anterior a que la chance de bajar llegue a 1 de cada 10. Entre paréntesis, las temporadas:
+
+| Ciudad | Todos los años | Paraguay alto | El Niño fuertes | Esta crecida | Días probados |
+|---|---|---|---|---|---|
+| Corrientes | 95 % (8) | 92 % (5) | 91 % (4) | 100 % (1) | 262 |
+| Paso de la Patria | 94 % (8) | 91 % (5) | 92 % (4) | 100 % (1) | 295 |
+| Itatí | 80 % (7) | 76 % (6) | 65 % (4) | 100 % (1) | 129 |
+| Clorinda | 87 % (20) | — | 87 % (3) | — | 1554 |
+| Formosa | 85 % (4) | — | 94 % (1) | — | 185 |
+
+- En Corrientes la frase abarca 12 días en promedio, y 23 en Clorinda.
+- **Itatí** no llega: en los El Niño fuertes se cumplió 65 %. Ahí va la altura a 7 días, que acertó 82 % en todos los años y 83 % en esta crecida.
+- **Se probó avanzar más,** hasta una chance de 2 o 3 de cada 10. Se gana cerca de un día y se acierta menos: en Corrientes baja de 91 a 84 y a 50 %; en Paso de la Patria, de 91 a 70 y a 65 %. No se puso.
+- **También se probó elegir ese tope** dentro del entrenamiento. Pidiendo 80 % al elegir, en temporadas no vistas quedaba entre 72 y 84 %. El valor fijo es más simple y acierta más.
+- **"No llegaría a la marca",** con el río por debajo: en los El Niño fuertes no se cumplió lo suficiente. No se puso.
 
 ### ¿Se achicó el rango de fechas?
 Con los mismos días y el mismo horizonte de 120 días que la cuenta anterior:

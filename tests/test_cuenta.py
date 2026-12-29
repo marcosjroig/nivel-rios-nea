@@ -12,6 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 import bajada  # noqa: E402
 import certeza as ce  # noqa: E402
+import frase  # noqa: E402
 import lluvia as W  # noqa: E402
 import motor as m  # noqa: E402
 from cuenca import Cuenca  # noqa: E402
@@ -238,3 +239,57 @@ def test_el_rango_redondeado_no_queda_mas_angosto_que_el_medido():
     for v in (5.98, 6.24, 7.61, 8.57, 8.74):
         assert bajada.medios(v, -1) <= v + .101 and bajada.medios(v, 1) >= v - .101
     assert bajada.medios(5.98, -1) == 6 and bajada.medios(8.64, 1) == 9
+
+
+def test_no_dice_que_nunca_se_midio_un_rio_tan_alto():
+    """Formosa llegó a 10,73 m en 1983: la falta es de años probados, no de crecidas."""
+    import certeza
+    assert "nunca se midió" not in certeza.SIN["alto"] and "años que probamos" in certeza.SIN["alto"]
+
+
+# ---------------------------------------------------------------- la frase de cada ciudad
+def test_cada_ciudad_tiene_una_frase_con_su_acierto():
+    for c in estado()["cities"]:
+        f = c["fall"]["phrase"]
+        assert "%" not in f["text"] and ("de cada 10" in f["sure"]) == (f["of_10"] is not None)
+        assert f["of_10"] is None or f["of_10"] >= 8 or "poco segura" in f["sure"]
+
+
+def test_la_frase_no_contradice_la_tarjeta():
+    for c in estado()["cities"]:
+        f, k = c["fall"]["phrase"], c["fall"].get("below_evac")
+        if f["kind"] == "sigue_sobre_la_marca":
+            assert c["observed"][-1]["level_m"] >= REGLAS["modelo"][c["id"]]["evac_m"]
+            assert not k["early"] or f["until"] < k["early"]
+
+
+def test_frase_segura_poco_segura_y_sin_medir():
+    hoy, p = date(2026, 12, 28), [{"date": "2027-01-04", "low_m": 7.84, "high_m": 8.91, "pct": 45}] * 7
+    x = {"pct": 91, "max_days": 17, "seasons": 8, "tested_14_days_or_more": {"pct": 83, "seasons": 5}}
+    f = frase.elegir(hoy, 8.2, 7, p, {"early": "2027-01-12"}, x)
+    assert f["text"].endswith("hasta el 11 de enero.") and f["of_10"] == 8  # a 14 días o más vale el acierto de esos plazos
+    assert frase.elegir(hoy, 8.2, 7, p, {"early": None}, x)["until"] == "2027-01-14"  # no pasa de lo probado
+    f = frase.elegir(hoy, 8.2, 7, p, {"early": "2027-01-02"}, x)
+    assert f["text"] == "El 4 de enero estaría entre 7,8 y 9,0 m." and "poco segura: acertó 4 de cada 10" in f["sure"]
+    assert frase.elegir(hoy, 6.5, 7, p, None, x)["kind"] == "altura_a_7_dias"
+    assert "solo 4 temporadas" in frase.elegir(hoy, 8.2, 7, p, {"early": None}, {**x, "seasons": 4})["sure"]
+    assert "No pudimos medir" in frase.elegir(hoy, 8.2, None, [{**p[0], "pct": None}] * 7, None, None)["sure"]
+
+
+def test_el_margen_de_esta_crecida_crece_por_lo_menos_en_proporcion():
+    for i in ("corrientes", "paso_patria", "itati", "clorinda", "formosa"):
+        t = {int(k): v for k, v in ce.MEDIDA[i]["principal"]["this_flood"]["margin_cm"].items()}
+        ks = [k for k in sorted(t) if k <= REGLAS["certeza"]["esta_crecida_hasta_dia"]]
+        for a, b in zip(ks, ks[1:]):
+            assert all(abs(t[b][j]) >= abs(t[a][j]) * b / a - b / a - 1 for j in (0, 1)), (i, a, b)  # se perdona el redondeo a cm
+
+
+def test_los_cm_por_dia_salen_de_la_curva():
+    MES = {"diciembre": 12, "enero": 1}
+    for c in json.loads((RAIZ / "data" / "estado_parana.json").read_text("utf-8"))["cities"]:
+        pts = {p["date"]: p["level_m"] for p in c["own"]["points"]} | {o["date"]: o["level_m"] for o in c["observed"]}
+        for d1, m1, d2, m2, cm in re.findall(r"Entre el (\d+) (?:de (\w+) )?y el (\d+) de (\w+) bajaría unos (\d+) cm por día", c["why"]["curve"][0]["text"]):
+            anio = lambda x: 2026 if MES[x] == 12 else 2027  # noqa: E731
+            a, z = date(anio(m1 or m2), MES[m1 or m2], int(d1)) - timedelta(days=1), date(anio(m2), MES[m2], int(d2))
+            if a.isoformat() in pts:
+                assert abs(100 * (pts[a.isoformat()] - pts[z.isoformat()]) / (z - a).days - int(cm)) <= .6, (c["id"], d1, d2)

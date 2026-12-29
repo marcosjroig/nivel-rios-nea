@@ -22,7 +22,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
 7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
 8. **La prueba se hace parado en cada día de río alto,** sin saber si ese día era el pico, sin conocer la lluvia que venía y sin mirar esa temporada ni las vecinas. Cada temporada pesa igual.
-9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación.
+9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación. El texto dice "en los años que probamos", nunca "nunca se midió": Formosa ya estuvo más alta en 1983, antes de la serie que usamos.
 10. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
 11. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 
@@ -32,10 +32,19 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 3. Se redondea para abajo, de `redondeo_pct` en `redondeo_pct`. Nunca se muestra más de `maximo_pct` %.
 4. **Se ve siempre,** sin tocar nada, en las tarjetas, también en el celular. Si no se pudo medir, la tarjeta dice "sin %" y por qué.
 5. Tres casos: una **medición** no lleva porcentaje; un **cálculo probado** lo lleva; un **cálculo que no se pudo probar** lo dice, sin inventar un número.
-6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen de esta crecida entra en la cuenta.
+6. **No se ensancha el margen para llegar a un porcentaje lindo.** Es preferible "50 % seguro" cierto. Si en esta crecida la cuenta erró más que en otros años, el margen se abre hasta cubrir esos errores. Y a más días crece por lo menos en proporción, hasta el día 14 (`esta_crecida_hasta_dia`): si a 3 días erró 40 cm, a 6 no puede decir menos de 80.
 7. **La chance de una fecha** ("4 de cada 10") sale de cuánto erró la cuenta en ese mismo plazo. Se muestra solo si en cada grupo (dijo 1 a 3, 4 a 6 y 7 a 9 de cada 10) hay `temporadas_minimas` temporadas o más, y lo que dijo y lo que pasó no se separan más de `desvio_maximo_de_la_chance_pct` puntos.
 8. **El rango de fechas** va desde que la chance llega a 1 de cada 10 hasta que llega a 9 de cada 10. Si el final no entra en 30 días, no hay fecha: "quizás en 30 días" si la chance es de 5 de cada 10 o más, y "más de un mes" si es menos. Siempre con la chance a 30 días.
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
+
+### La frase de cada ciudad
+Es lo primero que se lee debajo de las tarjetas: lo más útil que se puede decir y que se cumplió 8 de cada 10 veces o más (`segura_desde`). Son dos tipos fijos, siempre en este orden:
+1. **"Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero."** El día es el anterior al "como pronto" de la tarjeta. Se dice si son `dias_minimos` días o más.
+2. **"El 4 de enero estaría entre 7,8 y 9 m."** La altura a `alturas_a_dias` días, con los bordes hacia afuera.
+
+- El acierto se mide en temporadas que la cuenta no vio. Vale el más bajo entre todos los años, el Paraguay alto, los El Niño fuertes y esta crecida, y se redondea para abajo.
+- Si ninguna llega a 8 de cada 10, va la segunda con su acierto real y "es poco segura". Si se probó en pocas temporadas, se dice en cuántas.
+- No se dice un plazo más largo que los probados. No se ensancha la frase para que acierte más.
 
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
@@ -158,7 +167,7 @@ Seguridad y claridad para el vecino:
 ## 5. Límites que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12. Después del día 16 no hay pronóstico: por eso se dan tres casos.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. Probada en esos días, la cuenta de hoy también queda baja: a 30 días acertó 5 de cada 10 veces.
-- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 2 de cada 10 veces en Clorinda. Por eso ahí no hay porcentaje para las fechas.
+- En esta crecida el Paraguay subió más de lo que da la cuenta: a 7 días acertó 3 de cada 10 veces en Clorinda y 2 en Formosa. Por eso ahí no hay porcentaje para las fechas.
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
 - La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros.
@@ -167,6 +176,7 @@ Seguridad y claridad para el vecino:
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
 1. `python scripts/calibrar_lluvia.py`, que vuelve a ajustar las cuentas.
 2. `python scripts/medir_certeza.py`, que vuelve a medir errores, porcentajes y chances.
-3. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
+3. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+4. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

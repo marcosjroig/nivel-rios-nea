@@ -122,6 +122,7 @@ Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y l
 3. Se ve siempre en las tarjetas. Si no se pudo medir, dice "sin %" y por qué.
 4. La chance de una fecha ("4 de cada 10") se muestra solo si en otros años lo que dijo se pareció a lo que pasó.
 5. Ninguna fecha estimada va sola: lleva su rango. Si el final no entra en 30 días, no hay fecha.
+6. Debajo de las tarjetas va una frase por ciudad: lo más útil que se cumplió 8 de cada 10 veces o más. Si ninguna llega, se dice que es poco segura.
 
 El detalle está en [REGLAS.md, sección 2](REGLAS.md#2-cómo-se-calcula).
 
@@ -227,6 +228,7 @@ python -m http.server 8000                     # abrir http://localhost:8000/web
 pip install numpy pandas
 python scripts/calibrar_lluvia.py   # ajusta las cuentas; escribe data/modelo_lluvia.json
 python scripts/medir_certeza.py     # mide errores, porcentajes y chances; escribe data/certeza.json
+python scripts/medir_frase.py       # mide si se cumple la frase de cada ciudad; escribe data/frase.json
 python scripts/comparar_cuentas.py  # compara la cuenta con sus variantes; no escribe nada
 ```
 
@@ -256,6 +258,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/crecidas.json` | 78 crecidas desde 1970 y cómo bajó cada una |
 | `data/alturas_historicas.json`, `lluvia_historica.json`, `caudales_historicos.json`, `oni.json` | Las series de historia |
 | `data/certeza.json` | Cuánto erró y cuánto acertó la cuenta, con días y temporadas |
+| `data/frase.json` | Cuántas veces se cumplió la frase de cada ciudad |
 | `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
 | `data/noticias.json` | Alturas de prensa cargadas a mano |
@@ -266,11 +269,11 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `scripts/motor.py` | Balances, curva altura-caudal y alertas. Sin red |
 | `scripts/cuenca.py`, `lluvia.py` | Afluentes, El Niño y efecto de la lluvia |
 | `scripts/bajada.py` | La curva, el punto más alto y cuándo baja |
-| `scripts/certeza.py` | El porcentaje y la chance que se muestran |
+| `scripts/certeza.py`, `frase.py` | El porcentaje, la chance y la frase de cada ciudad |
 | `scripts/porque.py`, `textos.py` | "Por qué decimos esto" y "Resumen de situación" |
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
-| `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
+| `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `medir_frase.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
 | `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |
 | **Página y pruebas** | |
 | `web/` | HTML, SVG, canvas y JavaScript sin compilar. El dibujo de la cuenca está en `topologia.js` |
@@ -300,19 +303,19 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 
 | Ciudad | Qué días | 1 a 7 | 8 a 16 | 17 a 30 | Punto más alto no superado |
 |---|---|---|---|---|---|
-| Corrientes | Todos | 83 % | 81 % | 80 % | 80 % |
-| Corrientes | Con el Paraguay alto | 77 % | 75 % | 84 % | 70 % |
-| Corrientes | Esta crecida | 68 % | 74 % | 100 % | 100 % |
-| Paso de la Patria | Todos | 81 % | 80 % | 78 % | 81 % |
-| Paso de la Patria | Con el Paraguay alto | 75 % | 83 % | 82 % | 76 % |
-| Paso de la Patria | Esta crecida | 74 % | 84 % | 99 % | 100 % |
-| Itatí | Todos | 81 % | 78 % | 79 % | 80 % |
-| Itatí | Con el Paraguay alto | 82 % | 82 % | 80 % | 66 % |
-| Itatí | Esta crecida | 69 % | 87 % | 100 % | 100 % |
-| Clorinda | Todos | 84 % | 82 % | 77 % | 80 % |
-| Clorinda | Esta crecida | 46 % | 21 % | 0 % | sin medir |
-| Formosa | Todos | 88 % | 76 % | 74 % | 80 % |
-| Formosa | Esta crecida | 63 % | 33 % | sin medir | sin medir |
+| Corrientes | Todos | 84 % | 82 % | 77 % | 80 % |
+| Corrientes | Con el Paraguay alto | 77 % | 76 % | 82 % | 70 % |
+| Corrientes | Esta crecida | 72 % | 79 % | 99 % | 100 % |
+| Paso de la Patria | Todos | 82 % | 81 % | 78 % | 81 % |
+| Paso de la Patria | Con el Paraguay alto | 78 % | 84 % | 82 % | 76 % |
+| Paso de la Patria | Esta crecida | 82 % | 94 % | 100 % | 100 % |
+| Itatí | Todos | 83 % | 78 % | 80 % | 80 % |
+| Itatí | Con el Paraguay alto | 85 % | 83 % | 80 % | 66 % |
+| Itatí | Esta crecida | 73 % | 87 % | 100 % | 100 % |
+| Clorinda | Todos | 86 % | 84 % | 77 % | 80 % |
+| Clorinda | Esta crecida | 61 % | 44 % | 0 % | sin medir |
+| Formosa | Todos | 87 % | 80 % | 73 % | 80 % |
+| Formosa | Esta crecida | 58 % | 33 % | sin medir | sin medir |
 
 ### Lo que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12.

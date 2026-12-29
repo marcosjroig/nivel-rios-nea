@@ -151,7 +151,8 @@
        "null"
       ],
       "required": [
-       "stable"
+       "stable",
+       "phrase"
       ],
       "if": {
        "properties": {
@@ -260,6 +261,43 @@
            "minimum": 0,
            "maximum": 9
           }
+         }
+        }
+       }
+      },
+      "properties": {
+       "phrase": {
+        "type": "object",
+        "required": [
+         "kind",
+         "text",
+         "of_10",
+         "until",
+         "sure"
+        ],
+        "properties": {
+         "kind": {
+          "enum": [
+           "sigue_sobre_la_marca",
+           "altura_a_7_dias"
+          ]
+         },
+         "text": {
+          "type": "string"
+         },
+         "of_10": {
+          "type": [
+           "integer",
+           "null"
+          ],
+          "minimum": 0,
+          "maximum": 9
+         },
+         "until": {
+          "type": "string"
+         },
+         "sure": {
+          "type": "string"
          }
         }
        }
