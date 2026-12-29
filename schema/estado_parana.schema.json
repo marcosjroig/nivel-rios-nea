@@ -410,6 +410,98 @@
       }
      }
     },
+    "upper_parana": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "date",
+      "inflow",
+      "sum",
+      "closes",
+      "parts",
+      "coming",
+      "doubtful",
+      "text",
+      "detail"
+     ],
+     "properties": {
+      "inflow": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s",
+        "measured"
+       ]
+      },
+      "sum": {
+       "type": "object",
+       "required": [
+        "m3s",
+        "margin_m3s"
+       ]
+      },
+      "parts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "m3s",
+         "days",
+         "measured",
+         "deduced"
+        ]
+       }
+      },
+      "coming": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "required": [
+        "days",
+        "itaipu_m3s",
+        "margin_m3s",
+        "change_m3s"
+       ]
+      },
+      "doubtful": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "name",
+         "date",
+         "reason",
+         "published_m3s",
+         "deduced_m3s",
+         "margin_m3s",
+         "text"
+        ],
+        "properties": {
+         "reason": {
+          "enum": [
+           "falta",
+           "absurdo",
+           "repetido",
+           "no_cierra"
+          ]
+         }
+        }
+       }
+      },
+      "text": {
+       "type": "string"
+      },
+      "detail": {
+       "type": "string"
+      }
+     }
+    },
     "tributaries": {
      "type": "array",
      "minItems": 10,

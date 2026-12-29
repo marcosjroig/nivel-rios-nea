@@ -66,10 +66,10 @@ def viaje(s, nombre, dia, pesos):
     return None if None in v else sum(p * x for p, x in zip(pesos.values(), v))
 
 
-def lecturas(series):
+def lecturas(series, cuales=SERIES):
     """{nombre: {día: valor}} con las series de insumos.json. La lectura de las 0 h cuenta para ese día."""
     out = {}
-    for n, k in SERIES.items():
+    for n, k in cuales.items():
         d = {}
         for t, v in (series.get(k) or {}).get("points", []):
             if v is not None:
@@ -175,8 +175,8 @@ def _lista(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
 
 
-def _duda(q, dia, motivo, pub, ded, mar):
-    n = NOMBRE[q]
+def _duda(q, dia, motivo, pub, ded, mar, nombres=NOMBRE):
+    n = nombres[q]
     N = n[0].upper() + n[1:]
     s = {"falta": f"{N} no publicó cuánta agua pasó el {_f(dia)}.",
          "absurdo": f"{N} publicó {_n(pub or 0)} m³/s para el {_f(dia)}: es un número imposible para ese río.",

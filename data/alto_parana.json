@@ -1,0 +1,612 @@
+{
+ "note": "Generado por scripts/medir_alto_parana.py. Caudales en m³/s. Ver docs/METODO.md, «El Alto Paraná».",
+ "measured_at": "2026-12-28",
+ "travel": {
+  "high_from_m3s": 14000,
+  "low": {
+   "arriba": {
+    "1": 0.068,
+    "2": 0.684,
+    "3": 0.169,
+    "4": 0.079
+   },
+   "ivai": {
+    "1": 0.719,
+    "2": 0.174,
+    "3": 0.107
+   },
+   "piquiri": {
+    "0": 0.569,
+    "1": 0.231,
+    "2": 0.132,
+    "3": 0.067
+   },
+   "sur": {
+    "0": 0.733,
+    "5": 0.267
+   }
+  },
+  "high": {
+   "arriba": {
+    "1": 0.084,
+    "2": 0.543,
+    "3": 0.064,
+    "4": 0.053,
+    "5": 0.112,
+    "8": 0.144
+   },
+   "ivai": {
+    "0": 0.186,
+    "2": 0.148,
+    "3": 0.252,
+    "5": 0.414
+   },
+   "piquiri": {
+    "0": 0.458,
+    "1": 0.132,
+    "2": 0.315,
+    "3": 0.094
+   },
+   "sur": {
+    "0": 0.471,
+    "2": 0.233,
+    "5": 0.296
+   }
+  }
+ },
+ "unmeasured": {
+  "low": {
+   "features": [
+    "ivai",
+    "piquiri",
+    "sur"
+   ],
+   "coef": [
+    -0.044,
+    0.537,
+    0.892
+   ],
+   "intercept": -102
+  },
+  "high": {
+   "features": [
+    "ivai",
+    "piquiri",
+    "sur"
+   ],
+   "coef": [
+    -0.344,
+    0.817,
+    0.702
+   ],
+   "intercept": -10
+  }
+ },
+ "error": {
+  "low": 0.053,
+  "high": 0.07
+ },
+ "ahead": {
+  "days": 7,
+  "features": [
+   "porto_primavera:0",
+   "paranapanema:0",
+   "ivai:0",
+   "piquiri:0",
+   "sur:0",
+   "itaipu:0",
+   "porto_primavera:1",
+   "paranapanema:1",
+   "ivai:1",
+   "piquiri:1",
+   "sur:1",
+   "itaipu:1",
+   "porto_primavera:2",
+   "paranapanema:2",
+   "ivai:2",
+   "piquiri:2",
+   "sur:2",
+   "itaipu:2",
+   "itaipu_in:0"
+  ],
+  "coef": [
+   0.620419,
+   0.620419,
+   0.620419,
+   0.620419,
+   0.620419,
+   -0.694089,
+   -0.114327,
+   -0.114327,
+   -0.114327,
+   -0.114327,
+   -0.114327,
+   0.114327,
+   -0.253912,
+   -0.253912,
+   -0.253912,
+   -0.253912,
+   -0.253912,
+   -0.0240743,
+   0.234913
+  ],
+  "intercept": 1343.84,
+  "margin_rel": {
+   "low": 0.137,
+   "high": 0.215
+  }
+ },
+ "deduce": {
+  "itaipu": [
+   {
+    "name": "Puerto Iguazú y ríos de arriba",
+    "features": [
+     "h_iguazu:0",
+     "h_iguazu:0:2",
+     "iguazu:0",
+     "iguazu:1",
+     "porto_primavera:1",
+     "porto_primavera:2",
+     "porto_primavera:3",
+     "porto_primavera:5",
+     "paranapanema:1",
+     "paranapanema:2",
+     "paranapanema:3",
+     "ivai:0",
+     "ivai:1",
+     "ivai:2",
+     "piquiri:0",
+     "piquiri:1",
+     "sur:0",
+     "sur:2"
+    ],
+    "coef": [
+     255.846,
+     10.0698,
+     0.181655,
+     -0.680845,
+     0.182396,
+     -0.00698568,
+     0.0466224,
+     0.182102,
+     0.489372,
+     -0.177098,
+     0.149022,
+     0.109819,
+     -0.0982753,
+     0.167836,
+     0.222107,
+     -0.115433,
+     0.451066,
+     0.353225
+    ],
+    "intercept": 1985.64,
+    "margin_rel": 0.052
+   },
+   {
+    "name": "Puerto Iguazú",
+    "features": [
+     "h_iguazu:0",
+     "h_iguazu:0:2",
+     "iguazu:0",
+     "iguazu:1"
+    ],
+    "coef": [
+     408.999,
+     16.153,
+     0.0855724,
+     -1.11086
+    ],
+    "intercept": 3627.06,
+    "margin_rel": 0.08
+   },
+   {
+    "name": "ríos de arriba",
+    "features": [
+     "porto_primavera:1",
+     "porto_primavera:2",
+     "porto_primavera:3",
+     "porto_primavera:5",
+     "paranapanema:1",
+     "paranapanema:2",
+     "paranapanema:3",
+     "ivai:0",
+     "ivai:1",
+     "ivai:2",
+     "piquiri:0",
+     "piquiri:1",
+     "sur:0",
+     "sur:2"
+    ],
+    "coef": [
+     0.208154,
+     0.0597884,
+     0.153923,
+     0.466896,
+     0.757345,
+     -0.165664,
+     0.535462,
+     0.232977,
+     -0.43532,
+     0.738247,
+     0.327195,
+     0.788289,
+     0.571545,
+     1.63312
+    ],
+    "intercept": 733.492,
+    "margin_rel": 0.106
+   }
+  ],
+  "itaipu_in": [
+   {
+    "name": "lo que salió y los ríos",
+    "features": [
+     "itaipu:0",
+     "porto_primavera:1",
+     "porto_primavera:2",
+     "porto_primavera:3",
+     "porto_primavera:5",
+     "paranapanema:1",
+     "paranapanema:2",
+     "paranapanema:3",
+     "ivai:0",
+     "ivai:1",
+     "ivai:2",
+     "piquiri:0",
+     "piquiri:1",
+     "sur:0",
+     "sur:2"
+    ],
+    "coef": [
+     0.241292,
+     -0.0736454,
+     0.554996,
+     0.106284,
+     0.119772,
+     0.00268476,
+     0.405659,
+     0.370051,
+     0.063711,
+     -0.112011,
+     0.411486,
+     0.606157,
+     0.717531,
+     0.724648,
+     0.794349
+    ],
+    "intercept": 306.348,
+    "margin_rel": 0.067
+   },
+   {
+    "name": "ríos de arriba",
+    "features": [
+     "porto_primavera:1",
+     "porto_primavera:2",
+     "porto_primavera:3",
+     "porto_primavera:5",
+     "paranapanema:1",
+     "paranapanema:2",
+     "paranapanema:3",
+     "ivai:0",
+     "ivai:1",
+     "ivai:2",
+     "piquiri:0",
+     "piquiri:1",
+     "sur:0",
+     "sur:2"
+    ],
+    "coef": [
+     -0.0227341,
+     0.568877,
+     0.143824,
+     0.232061,
+     0.186487,
+     0.362644,
+     0.497505,
+     0.112546,
+     -0.197888,
+     0.58201,
+     0.691183,
+     0.881958,
+     0.88159,
+     1.1678
+    ],
+    "intercept": 491.623,
+    "margin_rel": 0.079
+   },
+   {
+    "name": "lo que salió",
+    "features": [
+     "itaipu:0",
+     "itaipu:1"
+    ],
+    "coef": [
+     0.721624,
+     0.261981
+    ],
+    "intercept": 221.337,
+    "margin_rel": 0.081
+   }
+  ],
+  "porto_primavera": [
+   {
+    "name": "el día anterior y lo que llegó a Itaipú",
+    "features": [
+     "porto_primavera:1",
+     "itaipu_in:-2",
+     "itaipu_in:-3",
+     "itaipu_in:-1",
+     "paranapanema:0",
+     "ivai:-1",
+     "piquiri:-2",
+     "sur:0"
+    ],
+    "coef": [
+     0.674282,
+     0.631357,
+     0.175156,
+     -0.469035,
+     -0.315154,
+     -0.19252,
+     -0.649957,
+     -0.563583
+    ],
+    "intercept": -98.4128,
+    "margin_rel": 0.068
+   },
+   {
+    "name": "el día anterior y las tres represas de arriba",
+    "features": [
+     "porto_primavera:1",
+     "porto_primavera:2",
+     "paranaiba:1",
+     "grande:1",
+     "tiete:1"
+    ],
+    "coef": [
+     0.90446,
+     -0.0546571,
+     0.139234,
+     0.174917,
+     0.33465
+    ],
+    "intercept": 223.519,
+    "margin_rel": 0.106
+   },
+   {
+    "name": "las tres represas de arriba",
+    "features": [
+     "paranaiba:1",
+     "grande:1",
+     "tiete:1",
+     "paranaiba:3",
+     "grande:3",
+     "tiete:3"
+    ],
+    "coef": [
+     0.660194,
+     0.73771,
+     1.47394,
+     0.328398,
+     0.503021,
+     0.727002
+    ],
+    "intercept": 1073.28,
+    "margin_rel": 0.235
+   }
+  ],
+  "paranapanema": [
+   {
+    "name": "el día anterior",
+    "features": [
+     "paranapanema:1",
+     "paranapanema:2"
+    ],
+    "coef": [
+     1.1958,
+     -0.254596
+    ],
+    "intercept": 104.942,
+    "margin_rel": 0.236
+   }
+  ],
+  "ivai": [
+   {
+    "name": "el día anterior y el Piquirí",
+    "features": [
+     "ivai:1",
+     "ivai:2",
+     "piquiri:0",
+     "piquiri:1"
+    ],
+    "coef": [
+     1.10489,
+     -0.40162,
+     0.410288,
+     -0.0200182
+    ],
+    "intercept": 18.7705,
+    "margin_rel": 0.21
+   },
+   {
+    "name": "el Piquirí",
+    "features": [
+     "piquiri:0",
+     "piquiri:1",
+     "piquiri:2"
+    ],
+    "coef": [
+     0.516646,
+     0.259121,
+     0.524046
+    ],
+    "intercept": 75.1512,
+    "margin_rel": 0.59
+   }
+  ],
+  "piquiri": [
+   {
+    "name": "el día anterior y el Ivaí",
+    "features": [
+     "piquiri:1",
+     "piquiri:2",
+     "ivai:0",
+     "ivai:1"
+    ],
+    "coef": [
+     1.05805,
+     -0.40586,
+     0.285574,
+     -0.131399
+    ],
+    "intercept": 107.027,
+    "margin_rel": 0.493
+   },
+   {
+    "name": "el Ivaí",
+    "features": [
+     "ivai:0",
+     "ivai:1"
+    ],
+    "coef": [
+     0.923085,
+     -0.327965
+    ],
+    "intercept": 175.482,
+    "margin_rel": 0.959
+   }
+  ]
+ },
+ "doubt": {
+  "itaipu": {
+   "min": 2496,
+   "max": 42166,
+   "witnesses": [
+    {
+     "features": [
+      "porto_primavera:1",
+      "porto_primavera:2",
+      "porto_primavera:3",
+      "porto_primavera:5",
+      "paranapanema:1",
+      "paranapanema:2",
+      "paranapanema:3",
+      "ivai:0",
+      "ivai:1",
+      "ivai:2",
+      "piquiri:0",
+      "piquiri:1",
+      "sur:0",
+      "sur:2"
+     ],
+     "coef": [
+      0.208154,
+      0.0597884,
+      0.153923,
+      0.466896,
+      0.757345,
+      -0.165664,
+      0.535462,
+      0.232977,
+      -0.43532,
+      0.738247,
+      0.327195,
+      0.788289,
+      0.571545,
+      1.63312
+     ],
+     "intercept": 733.492,
+     "limit_rel": 0.22,
+     "limit_repeated_rel": 0.13
+    },
+    {
+     "features": [
+      "h_iguazu:0",
+      "h_iguazu:0:2",
+      "iguazu:0",
+      "iguazu:1"
+     ],
+     "coef": [
+      408.999,
+      16.153,
+      0.0855724,
+      -1.11086
+     ],
+     "intercept": 3627.06,
+     "limit_rel": 0.19,
+     "limit_repeated_rel": 0.12
+    }
+   ]
+  },
+  "itaipu_in": {
+   "min": 2585,
+   "max": 39942,
+   "witnesses": []
+  },
+  "porto_primavera": {
+   "min": 1740,
+   "max": 26393,
+   "witnesses": [
+    {
+     "features": [
+      "itaipu_in:-1",
+      "itaipu_in:-2",
+      "paranapanema:0",
+      "ivai:-1",
+      "piquiri:-2",
+      "sur:0"
+     ],
+     "coef": [
+      -0.162432,
+      1.18793,
+      -0.905735,
+      -0.862554,
+      -1.36767,
+      -1.89893
+     ],
+     "intercept": -314.583,
+     "limit_rel": 0.22,
+     "limit_repeated_rel": 0.11
+    },
+    {
+     "features": [
+      "porto_primavera:1",
+      "porto_primavera:2",
+      "paranaiba:1",
+      "grande:1",
+      "tiete:1"
+     ],
+     "coef": [
+      0.90446,
+      -0.0546571,
+      0.139234,
+      0.174917,
+      0.33465
+     ],
+     "intercept": 223.519,
+     "limit_rel": 0.22,
+     "limit_repeated_rel": 0.12
+    }
+   ]
+  },
+  "paranapanema": {
+   "min": 242,
+   "max": 17527,
+   "witnesses": []
+  },
+  "ivai": {
+   "min": 88,
+   "max": 23076,
+   "witnesses": []
+  },
+  "piquiri": {
+   "min": 40,
+   "max": 12350,
+   "witnesses": []
+  }
+ },
+ "repeated_days": 3,
+ "check_days": 9,
+ "report_days": 3
+}

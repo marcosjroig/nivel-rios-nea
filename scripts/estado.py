@@ -5,6 +5,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import alto_parana
 import bajada
 import contraprueba
 import frase
@@ -318,6 +319,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                     "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["balance"] = contraprueba.seguro(S)
+    base["upper_parana"] = alto_parana.seguro(S)
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
     usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}
