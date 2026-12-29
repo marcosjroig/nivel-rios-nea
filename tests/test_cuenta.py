@@ -128,6 +128,48 @@ def test_la_calibracion_y_reglas_usan_las_mismas_variables():
     for i, mod in REGLAS["modelo"].items():
         for cual in ("principal", "respaldo"):
             assert MODELO["rivers"][i][cual]["features"] == W.nombres(mod, cual == "respaldo")
+        assert ("alto" in MODELO["rivers"][i]) == ("aprende_rio_alto_m" in mod)
+
+
+def test_la_pagina_calcula_lo_mismo_que_el_entrenamiento():
+    """Rehace en Python puro, con los datos crudos, un día de 2016 que calibrar_lluvia.py dejó calculado con numpy."""
+    leer = lambda n: json.loads((RAIZ / "data" / n).read_text("utf-8"))  # noqa: E731
+    al, ll = leer("alturas_historicas.json"), leer("lluvia_historica.json")
+    areas = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
+    for i, cuentas in MODELO["rivers"].items():
+        for cual, mod in cuentas.items():
+            e = mod["example"]
+            dia = date.fromisoformat(e["date"])
+            n, k = (dia - date.fromisoformat(al["from"])).days + 1, (dia - date.fromisoformat(ll["from"])).days + 1
+            pasado = {a: ll["rain"][a][k - 130:k] for a in areas}
+            h = {p: W.rellenar(v[n - 30:n + 10], REGLAS["hueco_maximo_dias"])[15:30] for p, v in al["levels"].items()}
+            lluvias = {g: W.media_areal(pasado, areas, g) for g in W.GRUPOS} | pasado
+            x = W.rasgos(mod["features"], h, lluvias, min(e["oni"], MODELO["oni_max"]), MODELO["medians"])
+            clima = MODELO["climate_mm_day"]["con" if e["nino"] else "sin"]
+            v = W.trayectoria(0, x, mod, lambda g, d: W.futura([], clima[g], dia, d, 1), REGLAS["tope_dato_raro"])
+            for d, espera in zip(REGLAS["dias_de_la_cuenta"], e["change_m"]):
+                assert abs(v[d] - espera) < 0.005, (i, cual, d)
+
+
+def test_clorinda_con_el_rio_alto_usa_lo_que_aprendio_de_dias_altos():
+    c = REGLAS["modelo"]["clorinda"]
+    corte = c["evac_m"] - c["aprende_rio_alto_m"]
+    assert W.solo_rio_alto(c, corte + .01) and not W.solo_rio_alto(c, corte) and not W.solo_rio_alto(REGLAS["modelo"]["corrientes"], 9)
+    e = estado()
+    a, b, k = (ciudad(e, i)["fall"]["certainty"]["learned"] for i in ("clorinda", "asuncion", "corrientes"))
+    assert a["only_high"] and a == b and not k["only_high"]  # Asunción copia los cambios de Clorinda
+    bajar = estado(lambda i: [p.__setitem__(1, p[1] - 6) for p in i["series"]["h_clorinda"]["points"]])
+    assert not ciudad(bajar, "clorinda")["fall"]["certainty"]["learned"]["only_high"]
+    sin = ciudad(estado(lambda i: i["series"].pop("h_corrientes")), "clorinda")
+    assert sin["fall"]["certainty"]["learned"]["fallback"] and "menos precisa" in sin["own"]["notice"]
+
+
+def test_se_explica_como_aprende_la_cuenta():
+    for c in estado()["cities"]:
+        t = c["why"]["learning"]
+        assert (t is None) == (c["id"] == "posadas")
+        if t:
+            assert "que no había visto" in t["text"] and f"{c['fall']['certainty']['error_cm']['7']} cm" in t["text"] and len(t["sources"]) == 4
 
 
 # ---------------------------------------------------------------- cuánto acierta

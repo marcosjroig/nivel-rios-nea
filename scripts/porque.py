@@ -9,6 +9,7 @@ from __future__ import annotations
 import motor as m
 from reglas import REGLAS
 from certeza import de_cada_10
+from cuenca import PUERTOS
 from textos import CIUDADES, entre, fecha, miles, plazo
 
 G = REGLAS["nombres_grupos"]
@@ -144,6 +145,28 @@ def cuanto_creerle(c):
     return s + "Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos."
 
 
+def aprende(c):
+    """Qué hace la cuenta que aprende sola, en palabras: qué miró, cómo se probó y de dónde sale cada dato. None si la ciudad no tiene cuenta."""
+    f = c["fall"]
+    if not f or f["stable"]:
+        return None
+    z, a = f["certainty"], f["certainty"]["learned"]
+    ref = "clorinda" if f["borrowed"] else c["id"]
+    mod = REGLAS["modelo"][ref]
+    otros = [PUERTOS[p] for p in dict.fromkeys(mod["puertos"] + mod["niveles"])]
+    miro = (f"La computadora miró {exacto(a['days'])} días de {a['seasons']} temporadas desde {a['from']}, con el río en {CIUDADES[ref]} a menos de {num(mod['aprende_rio_alto_m'] if a['only_high'] else REGLAS['probado_desde_m_bajo_evacuacion']).rstrip('0').rstrip(',')} m de la marca de evacuación, o más alto. "
+            "De ahí aprendió qué hizo el río en los días siguientes. ")
+    solo = "Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. " if a["only_high"] else ""
+    probo = (f"Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por {z['error_cm']['7']} cm en promedio. "
+             "No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.")
+    return {"text": miro + solo + probo,
+            "steps": [f"Mira cuánto cambió el río en {CIUDADES[ref]} en los últimos 14 días" + (f", y también {'en ' + lista(otros)}." if not a["fallback"] else ". Hoy no usa los puertos vecinos, porque falta alguna lectura."),
+                      f"Suma la lluvia que cayó en los afluentes en los últimos {60 if a['fallback'] else 120} días y la que falta caer: el pronóstico hasta el día {REGLAS['pronostico_dias']}, y después la normal del mes.",
+                      "Agrega cuánto marca El Niño.",
+                      f"Multiplica cada dato por el peso que aprendió y suma todo. El resultado es cuánto cambiaría el río a {lista([str(k) for k in REGLAS['dias_de_la_cuenta'] if k <= REGLAS['horizonte_maximo_dias']])} días. Entre esos días va una línea."],
+            "sources": [["Altura de los ríos, una por día desde " + ("2006" if ref == "formosa" else "1981"), "ina_a5"], ["Lluvia que ya cayó, por satélite, desde 1981", "nasa_power"], ["Lluvia de los últimos días y la prevista", "open_meteo"], ["Índice de El Niño", "noaa"]]}
+
+
 def metros(v):
     return f"{v:.1f}".replace(".", ",").replace(",0", "")
 
@@ -273,6 +296,7 @@ def curva(c, por_id, S, base):
         s += f" Son datos de {CIUDADES[rio]}, el puerto cercano con más años medidos."
     out.append(B("Qué dice la historia", s))
     out.append(B("Cuánto creerle", cuanto_creerle(c)))
+    out.append(B("Cómo aprende la cuenta", aprende(c)["text"]))
     return out
 
 

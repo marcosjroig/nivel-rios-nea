@@ -308,7 +308,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     imp = cu.leer("impacto_afluentes.json")
     for c in ciudades:
         c["why"] = {"curve": porque.curva(c, por_id, S, base), "upstream": porque.rio_arriba(c, por_id, S),
-                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp)}
+                    "rain": porque.lluvias(c, matriz), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
@@ -376,6 +376,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
                       "error_cm": {k: cert.s["error_cm"][k]["error"] for k in ("3", "7", "14", "30")}, "high_paraguay": alto, "this_flood": cert.ahora,
                       "blocks": {k: v for k in cert.s["certainty"]["blocks"] if (v := cert.pct("blocks", k))}, "chance": cert.chance["below_evac" if r["below_evac"] else "minus_1m"],
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
+    r["certainty"]["learned"] = {**s["learned"], "fallback": s["model"] == "respaldo"}
     pts = r.pop("points")
     return {"points": pts, "missing": [], "notice": s["notice"]}, {**r, "stable": False, "basis": f["basis"], "borrowed": ref != i}
 

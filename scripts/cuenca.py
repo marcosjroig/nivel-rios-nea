@@ -175,6 +175,8 @@ class Cuenca:
                 if None in h.values():
                     continue
                 cayo, viene, falta = self.lluvias(lugares, dia)
+                if cual == "principal" and W.solo_rio_alto(conf, h[ciudad][-1]):
+                    mod = self.modelo["rivers"][ciudad].get("alto", mod)
                 x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])
                 q = "con" if nino else "sin"
                 clima, fac = self.modelo["climate_mm_day"][q], {**self.modelo["scenario_factors"][q], "normal": 1.0}
@@ -189,7 +191,7 @@ class Cuenca:
                     aviso.append(f"Faltan {falta} de los últimos 30 días de lluvia en algún afluente: esos días cuentan como un día típico.")
                 if any(len(v) < 7 for v in viene.values()):
                     aviso.append("Falta el pronóstico de lluvia: usamos la lluvia típica del mes.")
-                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "notice": " ".join(aviso) or None, "from": hoy}
+                return {"paths": {n: [v[atraso + d] - v[atraso] + u[1] for d in range(len(v) - atraso)] for n, v in s.items()}, "model": cual, "learned": mod["learned"], "notice": " ".join(aviso) or None, "from": hoy}
         return None
 
     def lluvia_dudosa(self):

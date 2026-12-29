@@ -392,6 +392,7 @@
     + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${hora(n.provenance[0].observed_at)}` : "Sin lecturas"}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
   const dato = (f) => `<div class="dato"><div><span>${esc(f.label)}</span><strong>${f.value == null ? "sin dato" : `${/^d(\d|v)/.test(f.key) ? signo(f.value, f.decimals) : num(f.value, f.decimals)} ${esc(f.unit)}`}</strong></div>
     <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind, f.source)} ${hora(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
+  const aprende = (n) => E.cities.find((c) => c.id === n.id)?.why.learning;
   function tecnico(n) {
     const b = n.hydrology_balance;
     let s = n.technical.map(dato).join("");
@@ -406,12 +407,15 @@
         <h3>Lluvia y tiempo de llegada</h3><p>El índice de humedad previa (API, por su nombre en inglés) estima cuánta lluvia todavía guarda el suelo: suma la de los días anteriores, y la más vieja cuenta menos. Si es alto, más lluvia corre hacia el río.</p>` + E.rain_matrix.filter((r) => r.lag_by_city.corrientes).map((r) => `<div class="dato"><div><span>${esc(r.name)}</span><strong>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</strong></div>
         <p class="nota">${badge(r.kind)} Índice de humedad previa: ${num(r.api_mm, 0)} mm · llega ${ventana(r.lag_by_city.corrientes)}${r.runoff ? ` · escurre ${num(r.runoff[0] * 100, 0)} a ${num(r.runoff[1] * 100, 0)}% · ΔQ ${num(r.impact_dq_m3s[0], 0)} a ${num(r.impact_dq_m3s[1], 0)} m³/s` : ""}</p></div>`).join("");
     }
+    const a = aprende(n);
+    if (a) s += `<h3>La cuenta que aprende sola</h3><p>${esc(a.text)}</p><ol>${a.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
     return s || "<p>Sin datos técnicos para este punto.</p>";
   }
   const NOM = { h: "Altura", q: "Caudal" };
   const fuentes = (n) => n.provenance.map((p) => `<div class="dato"><div><span>${NOM[p.data[0]]}: ${p.url ? `<a href="${esc(p.url)}">${esc(p.source_name)}</a>` : esc(p.source_name)}</span>${badge(p.mode)}</div>
     <p class="nota">Serie ${esc(p.data)} · medido ${hora(p.observed_at)} · capturado ${hora(p.captured_at)} · demora ${num(p.publication_lag_h, 1)} h · confianza ${esc(p.confidence)}${p.stale ? ' · <span class="b viejo">Dato viejo</span>' : ""}</p>${p.notes ? `<p class="nota">${esc(p.notes)}</p>` : ""}</div>`).join("")
     + (n.drainage ? `<div class="dato"><div><span>Cota de reflujo de ${esc(n.drainage.place)}: ${esc(E.sources.municipio.name)}</span>${badge("noticia", "municipio")}</div><p class="nota">Confianza ${esc(E.sources.municipio.confidence)}</p></div>` : "")
+    + (aprende(n) ? `<h3>De dónde sale el pronóstico</h3><ul>${aprende(n).sources.map(([q, k]) => `<li>${esc(q)}: ${E.sources[k] ? `<a href="${esc(E.sources[k].url)}">${esc(E.sources[k].name)}</a>` : "hoy no se pudo usar"}</li>`).join("")}</ul>` : "")
     + `<p class="nota">Para auditar: <a href="data/estado_parana.json">estado_parana.json</a> tiene todos los valores de esta pantalla.</p>`;
 
   // El panel suma un paso al historial: el botón Atrás del teléfono lo cierra en vez de salir de la página

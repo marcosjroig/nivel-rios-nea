@@ -76,17 +76,19 @@ def cuentas(m, cuales, k, lluvia=cayo):
 class Ajuste:
     """Regresión que se puede rehacer sin una temporada en milisegundos: guarda las sumas de cada temporada por separado."""
 
-    def __init__(self, m, cuales, k):
+    def __init__(self, m, cuales, k, desde=None):
+        """desde: aprende solo de los días a menos de tantos metros por debajo de evacuación."""
         y = H[m["propio"]]
         self.cols, V, d = cuales, cuentas(m, cuales, k), (y.shift(-k) - y).values
         self.j = cuales.index("cst")
-        ok = (V.notna().all(axis=1) & np.isfinite(d) & (y > m["evac_m"] - REGLAS["probado_desde_m_bajo_evacuacion"])).values
+        ok = (V.notna().all(axis=1) & np.isfinite(d) & (y > m["evac_m"] - (desde or REGLAS["probado_desde_m_bajo_evacuacion"]))).values
         w = np.where(y > m["evac_m"] - 1, 4, 1)  # los días de río alto pesan más
         V = V.values
         self.mu, self.sd = V[ok].mean(0), V[ok].std(0) + 1e-9  # solo para que las cuentas no pierdan precisión
         self.mu[self.j], self.sd[self.j] = 0, 1
         Z = np.c_[(V - self.mu) / self.sd, d]
         self.t = {a: (lambda z, p: ((z * p[:, None]).T @ z, z.T @ z, len(z)))(Z[q], w[q]) for a in np.unique(ANIO[ok]) for q in [ok & (ANIO == a)]}
+        self.desde = int(H.index[ok][0].year)
         self.n = sum(x[2] for x in self.t.values())
 
     def sin(self, temporadas=()):
@@ -127,6 +129,15 @@ def factores():
     return out
 
 
+def ejemplo(m, cuales, hs):
+    """Un día alto de 2016 con la altura que da la cuenta en cada plazo: las pruebas lo rehacen sin numpy y tiene que dar lo mismo."""
+    y = H[m["propio"]].where(matriz([c for c in cuales if not c.startswith("f:")]).notna().all(axis=1))
+    dia = y.loc["2015-07":"2016-06"].idxmax()
+    n = H.index.get_loc(dia)
+    v = [estimar(cuentas(m, cuales, k, tipica).values[n:n + 1], cuales, a)[0] for k, a in hs.items()]
+    return {"date": str(dia.date()), "oni": round(float(ONI.iloc[n]), 6), "nino": bool(NINO.iloc[n]), "change_m": [round(float(x), 4) for x in v]}
+
+
 def main():
     r = lambda v, n: [round(float(x), n) for x in v]  # noqa: E731
     sal = {"nota": "Generado por scripts/calibrar_lluvia.py", "oni_max": TOPE_ONI, "medians": MEDIANAS, "scenario_factors": factores(),
@@ -134,12 +145,16 @@ def main():
     print("factores de lluvia:", sal["scenario_factors"])
     for ciudad, m in MODELO.items():
         sal["rivers"][ciudad] = {}
-        for nombre, cuales in (("principal", W.nombres(m)), ("respaldo", W.nombres(m, True))):
-            hs = {}
+        alto = m.get("aprende_rio_alto_m")
+        for nombre, cuales, desde in [("principal", W.nombres(m), None), ("respaldo", W.nombres(m, True), None)] + ([("alto", W.nombres(m), alto)] if alto else []):
+            hs, crudo = {}, {}
             for k in KS:
-                mu, sd, b = Ajuste(m, cuales, k).sin()
+                aj = Ajuste(m, cuales, k, desde)
+                mu, sd, b = crudo[k] = aj.sin()
                 hs[str(k)] = {"coef": r(b, 5), "mean": r(mu, 4), "sd": r(sd, 4)}
-            sal["rivers"][ciudad][nombre] = {"features": cuales, "horizons": hs}
+                if k == 7:
+                    miro = {"days": aj.n, "seasons": len(aj.t), "from": aj.desde, "only_high": bool(desde)}
+            sal["rivers"][ciudad][nombre] = {"features": cuales, "horizons": hs, "learned": miro, "example": ejemplo(m, cuales, crudo)}
         print(ciudad, len(W.nombres(m)), "variables; respaldo", len(W.nombres(m, True)))
     (D / "modelo_lluvia.json").write_text(json.dumps(sal, ensure_ascii=False), "utf-8")
 
