@@ -2,6 +2,7 @@
 import io
 import json
 import sys
+import urllib.error
 import zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -14,11 +15,15 @@ import fuentes as fu  # noqa: E402
 import porque  # noqa: E402
 import servicios_lluvia as S  # noqa: E402
 from cuenca import Cuenca  # noqa: E402
+from estado import construir  # noqa: E402
+from fetch_and_balance import validar  # noqa: E402
 
 AHORA = datetime.fromisoformat("2026-12-29T18:00:00-03:00")
 MUESTRA = RAIZ / "tests" / "lluvia"
 MAPA = (MUESTRA / "noaa_024.grb2").read_bytes()
+CALIB = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
 CAL = json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))["rain"]["regions"]
+CUENTA = json.loads((RAIZ / "tests/insumos_cuenta.json").read_text("utf-8"))
 INS = json.loads((RAIZ / "tests/insumos_prueba.json").read_text("utf-8"))
 
 
@@ -90,6 +95,69 @@ def test_la_chance_sube_con_los_milimetros_y_no_se_inventa():
     assert pasado["7"]["some_pct"] is None  # faltan días: no se completa con ceros
 
 
+def test_se_muestra_el_promedio_y_entre_cuanto_y_cuanto():
+    ins = con_servicios(15, 63)
+    x = S.revisar(ins, AHORA)["zones"]["local"]["3"]
+    assert (x["best_mm"], x["best_by"], x["low_mm"], x["high_mm"]) == (39, ["noaa", "noruega"], 15, 63)
+    assert x["text"].startswith(f"Unos 39 mm en 3 días. Los servicios dan entre 15 y {x['high_mm']} mm. Chance de ")
+    solo = S.revisar(INS, AHORA)["zones"]["local"]["3"]
+    assert solo["best_by"] == ["open_meteo"] and solo["best_mm"] == INS["rain"]["local"]["next3_mm"]
+    vacio = S.revisar({}, AHORA)["zones"]["local"]["3"]
+    assert vacio["best_mm"] is None and vacio["text"] is None
+    e = construir(ins, CALIB, AHORA)
+    fila = next(r for r in e["rain_matrix"] if r["id"] == "local")
+    assert (fila["next3_mm"], fila["next3_low_mm"], fila["next3_text"]) == (39, 15, x["text"])
+    validar(e)
+
+
+def test_un_servicio_viejo_no_se_hace_pasar_por_nuevo():
+    ins = con_servicios(15, 63)
+    ins["lluvia_servicios"]["at_by"] = {"noaa": AHORA.isoformat(), "noruega": (AHORA - timedelta(hours=40)).isoformat()}
+    x = S.revisar(ins, AHORA)["zones"]["local"]["3"]
+    assert x["best_mm"] == 15 and "noruega" not in x["mm"]
+    ls = {"mm": {"noaa": {"x": {"2026-12-10": 1, "2026-12-28": 2, "2026-12-30": 3}}}, "at": None}
+    S.sumar_captura(ls, "noaa", {"x": {"2026-12-30": 9}}, AHORA)
+    assert ls["mm"]["noaa"]["x"] == {"2026-12-28": 2, "2026-12-30": 9} and ls["at_by"]["noaa"][:10] == "2026-12-29"
+
+
+def con_open_meteo(ultimo_dia, **k):
+    """La lluvia de Open-Meteo emitida 15 días antes de 'ultimo_dia': 9 mm por día."""
+    ini = date.fromisoformat(ultimo_dia) - timedelta(days=25)
+    dias = {(ini + timedelta(days=j)).isoformat(): 9.0 for j in range(26)}
+    af = [s["id"] for r in S.leer("subcuencas.json")["rios"].values() for s in r]
+    return {**CUENTA, "lluvia_servicios": con_servicios(**k)["lluvia_servicios"], "lluvia_afluentes": {**CUENTA["lluvia_afluentes"], "prevista": dict.fromkeys(af, dias)}}
+
+
+def test_si_open_meteo_falla_la_cuenta_sigue_y_se_dice():
+    hoy, ayer, vieja = (S.para_la_cuenta(con_open_meteo(d), AHORA) for d in ("2027-01-13", "2027-01-12", "2027-01-11"))
+    assert hoy[1] == {"used": ["open_meteo"], "issued": "2026-12-29", "text": None}
+    assert ayer[1]["used"] == ["open_meteo"] and "de ayer" in ayer[1]["text"]
+    assert vieja[1]["used"] == ["noaa", "noruega"] and "último dato es del 27/12" in vieja[1]["text"]
+    for i, d in vieja[0]["prevista"].items():
+        assert d["2026-12-29"] == 9 and [d[k] for k in sorted(d) if k > "2026-12-29"] == [10.0] * 7, i
+    for k, texto in (({"noruega": None}, "sale de NOAA"), ({"noaa": None, "noruega": None}, "lluvia típica del mes")):
+        ins = con_open_meteo("2027-01-05", **k)
+        assert texto in S.para_la_cuenta(ins, AHORA)[1]["text"]
+        e = construir(ins, CALIB, AHORA)  # la página sale igual, con la curva y el aviso
+        c = next(c for c in e["cities"] if c["id"] == "corrientes")
+        assert len(c["own"]["points"]) >= 16 and texto in json.dumps(e, ensure_ascii=False) and e["basin"]["rain_used"]["text"]
+        validar(e)
+
+
+def test_sin_cupo_no_se_insiste(monkeypatch):
+    pedidos = []
+
+    def abrir(r, timeout):
+        pedidos.append(r.full_url)
+        raise urllib.error.HTTPError(r.full_url, 429, "x", {}, None)
+    monkeypatch.setattr(fu.urllib.request, "urlopen", abrir)
+    monkeypatch.setattr(fu, "SIN_CUPO", {})
+    for _ in range(3):
+        with pytest.raises(RuntimeError, match="429"):
+            fu.bajar(fu.METEO + "?x")
+    assert len(pedidos) == 1
+
+
 def test_donde_no_le_gano_a_la_historia_no_se_muestra():
     p = S.leer("prob_lluvia.json")
     r = S.revisar(con_servicios(90, 90), AHORA)["zones"]
@@ -137,7 +205,7 @@ def test_a_cada_ciudad_solo_la_lluvia_que_le_llega():
 
 def test_si_los_servicios_no_coinciden_se_dice():
     fila = [{"id": "local", "local": True, "lag_by_city": {"corrientes": [0, 3]}, "last5_mm": 51, "next3_mm": 70}]
-    control = lambda mm: {"zones": {"local": {"3": {"mm": mm, "agree": S.coinciden(mm.values())}}}}  # noqa: E731
+    control = lambda mm: {"zones": {"local": {"3": {"mm": mm, "agree": S.coinciden(mm.values()), "best_by": ["noaa"]}}}}  # noqa: E731
     c = {"id": "corrientes", "name": "Corrientes"}
     assert "dan entre 15 y 70 mm" in porque.lluvias(c, fila, control({"open_meteo": 70, "noaa": 15}))
     assert "no coinciden" not in porque.lluvias(c, fila, control({"open_meteo": 70, "noaa": 60})) and "no coinciden" not in porque.lluvias(c, fila)

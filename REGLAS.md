@@ -86,15 +86,18 @@ Es la cuenta al revés: el río está así en Corrientes, ¿de dónde vino el ag
 ### La lluvia: cuánto creerle
 - **La que ya cayó** sale del satélite (NASA). Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
 - **La prevista** es buena a 3 días, regular a 7 y mala después del día 8: ahí erra más que suponer lo normal. Se usa igual en la cuenta del río hasta el día 16, porque probada con crecidas viejas ayuda más de lo que molesta.
-- **La comparamos con otros servicios** (`scripts/servicios_lluvia.py`): la NOAA de Estados Unidos, MET Noruega (que usa el modelo europeo) y el SMN argentino. Si no dicen lo mismo, se dice entre cuánto y cuánto. Coinciden si todos dan poca, algo o mucha, o si se llevan 15 mm o menos.
+- **La comparamos con otros servicios** (`scripts/servicios_lluvia.py`): la NOAA de Estados Unidos, MET Noruega (que usa el modelo europeo) y el SMN argentino. **El número que se muestra es el promedio de la NOAA y MET Noruega,** porque erró menos que cada uno por separado. Si falta uno, va el otro; si faltan los dos, Open-Meteo. Al lado va siempre entre cuánto y cuánto dan todos, y la chance medida. "Entre 15 y 70" es lo que dicen los servicios, **no un margen**: cuando se esperaban 15 mm o más, lo que cayó quedó ahí adentro solo 1 de cada 3 veces, y la mitad de las veces cayó menos.
+- Todos se comparan en los mismos días (los 3 o 7 que siguen a hoy, de medianoche a medianoche de Argentina), las mismas zonas y en mm. Del SMN hay solo la estación de la ciudad.
+- Coinciden si todos dan poca, algo o mucha, o si se llevan 15 mm o menos.
 - **La chance de lluvia** ("algo", "mucha", con los cortes de `lluvia_3_dias_mm`) sale del promedio de la NOAA y MET Noruega, a 3 y 7 días desde mañana. Se muestra solo donde acertó más que mirar cuántas veces llovió en esa época del año. Va de 5 en 5, entre 5 y 95: "5 %" quiere decir 5 o menos.
-- **No entra en la cuenta de la altura.** Es para leer mejor la lluvia, no para mover el río.
+- **La cuenta de la altura sigue con Open-Meteo.** Se probó cambiar de servicio: mueve menos de 2 cm el error a 7 días y ninguno gana en todas las ciudades y plazos. No se cambia.
+- **Si Open-Meteo no responde:** vale su dato de hoy o de ayer. Si es más viejo, los primeros 7 días salen del promedio de la NOAA y MET Noruega, y después va la lluvia típica del mes. La página lo dice. Si rechaza por exceso de pedidos, no se le insiste en esa vuelta.
 - **Después del día 16** se supone lo que llueve normalmente en ese mes, con o sin El Niño según cómo estemos. Copiar la lluvia de los El Niño más fuertes erró más: no se usa.
 - **Un día sin dato no es un día seco.** Se completa con lo normal, o no se da el número.
 - **A cada ciudad, solo la lluvia que le llega.** La del Tebicuary entra al río más abajo de Formosa: no cuenta para Asunción, Clorinda ni Formosa.
 - **Cuánto tarda la lluvia en verse en el río** está medido con lluvias desde 1981: el primer día es cuando ya llegó una décima parte de la suba, y el último, cuando ya llegaron nueve.
 - **Todos los días se guarda lo que cada servicio preveía** (`data/lluvia_prevista_guardada.json`). Así vamos a poder medir a Open-Meteo, que es el que muestra la página y todavía no pudimos probar.
-- Si un servicio falla, se sigue con los otros y queda anotado en Fuentes.
+- Si un servicio falla, se sigue con los otros y queda anotado en Fuentes. Un servicio con más de `dato_viejo_horas` sin renovarse no se usa.
 
 ### La fecha estimada
 Para "habrá bajado 1 metro" y "bajará de la marca de evacuación". Campo `estimate` de la página, cuenta en `scripts/fechas.py`.
@@ -289,7 +292,7 @@ Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además
 3. `python scripts/medir_fechas.py`, que vuelve a medir las fechas estimadas (Brier) y guarda los errores con que se simula.
 4. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
 5. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
-6. `python scripts/medir_lluvia.py`, si cambian las zonas o los cortes de lluvia.
+6. `python scripts/medir_lluvia.py` y `python scripts/medir_servicio_altura.py`, si cambian las zonas, los cortes o los servicios de lluvia.
 7. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.

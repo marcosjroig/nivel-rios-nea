@@ -349,7 +349,8 @@ def lluvias(c, filas, control=None):
                    + (", y con el río alto esa agua sale más despacio." if local[0]["next3_mm"] >= 20 else "."))
         x = ((control or {}).get("zones", {}).get(local[0]["id"]) or {}).get("3")
         if x and x["agree"] is False:  # un solo número escondería que hay dudas
-            out.append(f"Los servicios del tiempo no coinciden: dan entre {min(x['mm'].values())} y {max(x['mm'].values())} mm para esos 3 días.")
+            out.append(f"Es el promedio de dos servicios. No todos coinciden: dan entre {min(x['mm'].values())} y {max(x['mm'].values())} mm para esos 3 días." if len(x["best_by"]) == 2 else
+                       f"Los servicios del tiempo no coinciden: dan entre {min(x['mm'].values())} y {max(x['mm'].values())} mm para esos 3 días.")
     return " ".join(out) or None
 
 

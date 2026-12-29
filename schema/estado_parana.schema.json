@@ -334,7 +334,7 @@
      "required": [
       "from",
       "cuts_mm",
-      "at",
+      "captured_at",
       "names",
       "zones"
      ],
@@ -342,7 +342,7 @@
       "from": {
        "type": "string"
       },
-      "at": {
+      "captured_at": {
        "type": [
         "string",
         "null"
@@ -361,6 +361,11 @@
          "required": [
           "mm",
           "agree",
+          "best_mm",
+          "best_by",
+          "low_mm",
+          "high_mm",
+          "text",
           "some_pct",
           "some_usual_pct",
           "much_pct",
@@ -373,6 +378,30 @@
             "type": "number",
             "minimum": 0
            }
+          },
+          "best_mm": {
+           "description": "El número que se muestra: promedio de NOAA y MET Noruega; con uno solo, ese; sin ninguno, Open-Meteo (solo a 3 días)",
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "best_by": {
+           "type": "array",
+           "items": {
+            "enum": [
+             "noaa",
+             "noruega",
+             "open_meteo"
+            ]
+           }
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
           },
           "agree": {
            "type": [
@@ -413,6 +442,15 @@
        }
       }
      }
+    },
+    "rain_used": {
+     "type": "object",
+     "description": "Qué lluvia prevista usó la cuenta de la altura. text: null si todo es normal",
+     "required": [
+      "used",
+      "issued",
+      "text"
+     ]
     },
     "balance": {
      "type": [

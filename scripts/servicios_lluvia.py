@@ -4,7 +4,8 @@
   MET Noruega             pronóstico por lugar; para Sudamérica usa el modelo europeo
   SMN (Argentina)         milímetros cada 3 horas en sus estaciones, 5 días. Se muestra; no entra en la chance porque no hay pronósticos viejos para probarlo
 La chance sale del promedio de NOAA y MET Noruega con la receta de data/prob_lluvia.json, medida contra lo que llovió (scripts/medir_lluvia.py).
-Nada de esto entra en la cuenta de la altura del río.
+Los milímetros que se muestran son ese mismo promedio: erró menos que cada uno por separado.
+La cuenta de la altura usa Open-Meteo. Si Open-Meteo falla más de un día, los primeros 7 días salen de acá (para_la_cuenta) y se dice.
 """
 from __future__ import annotations
 
@@ -198,10 +199,70 @@ def coinciden(mm):
     return None if len(mm) < 2 else len({categoria(v) for v in mm}) == 1 or max(mm) - min(mm) <= REGLAS["vista"]["lluvia_3_dias_mm"]["algo"]
 
 
+def vigentes(ins, ahora):
+    """{servicio: {zona: {fecha: mm}}} sin los que llevan más de 'dato_viejo_horas' sin renovarse. Cada servicio tiene su propia hora: si uno falla, los otros no lo rejuvenecen."""
+    s = ins.get("lluvia_servicios") or {}
+    al_dia = lambda k: (t := s.get("at_by", {}).get(k) or s.get("at")) and (ahora - datetime.fromisoformat(t)).total_seconds() <= REGLAS["dato_viejo_horas"] * 3600  # noqa: E731
+    return {k: v for k, v in s.get("mm", {}).items() if al_dia(k)}
+
+
+def sumar_captura(ls, k, mm, ahora):
+    """Guarda lo nuevo de un servicio y conserva lo que preveía para los últimos 10 días: sirve si falta algún día."""
+    desde, hoy = ((ahora.astimezone(ART).date() - timedelta(days=n)).isoformat() for n in (10, 0))
+    vieja = ls["mm"].get(k, {})
+    ls["mm"][k] = {z: {**{d: v for d, v in vieja.get(z, {}).items() if desde <= d <= hoy}, **dd} for z, dd in mm.items()}
+    ls.setdefault("at_by", {})[k] = ls["at"] = ahora.isoformat(timespec="minutes")
+
+
+def en_palabras(x, dias, corte):
+    """Lo que se muestra de una zona, en una frase: cuánto, entre cuánto y cuánto dan los servicios, y la chance medida."""
+    if x["best_mm"] is None:
+        return None
+    t = f"Unos {x['best_mm']} mm en {dias} días." if x["best_mm"] else f"Casi nada en {dias} días."
+    if len(x["mm"]) > 1:
+        t += f" Los servicios dan entre {x['low_mm']} y {x['high_mm']} mm." if x["high_mm"] > x["low_mm"] else " Todos los servicios dan lo mismo."
+    k, u = ("much_pct", corte["mucha"]) if x["much_pct"] is not None and (x["much_pct"] >= 20 or x["best_mm"] >= corte["mucha"]) else ("some_pct", corte["algo"])
+    if x[k] is not None:
+        t += f" Chance de {u} mm o más: {x[k]} %" + (" o menos." if x[k] == 5 else " o más." if x[k] == 95 else ".")
+    return t
+
+
+def para_la_cuenta(ins, ahora):
+    """La lluvia prevista que entra en la cuenta de la altura. Devuelve (lluvia_afluentes, {used, issued, text}).
+    Manda Open-Meteo mientras sea de hoy o de ayer. Si es más vieja, en ese afluente van 7 días del promedio de NOAA y MET Noruega (o el que haya) y después lo típico del mes."""
+    af = ins.get("lluvia_afluentes") or {"medida": {}, "prevista": {}}
+    hoy, s = ahora.astimezone(ART).date(), vigentes(ins, ahora)
+    prevista, usado, emitida = dict(af["prevista"]), set(), []
+    for i in (x["id"] for r in leer("subcuencas.json")["rios"].values() for x in r):
+        om = af["prevista"].get(i) or {}
+        e = date.fromisoformat(max(om)) - timedelta(days=15) if om else None  # trae 16 días contando el que se emitió
+        if e:
+            emitida.append(e)
+        if e and e >= hoy - timedelta(days=1):
+            usado.add("open_meteo")
+            continue
+        z = "iguazu_afluente" if i == "iguazu" else i
+        otros = {k: s[k][z] for k in ("noaa", "noruega") if s.get(k, {}).get(z)}
+        dias = sorted({d for v in otros.values() for d in v})
+        prom = {d: round(sum(x) / len(x), 1) for d in dias if (x := [v[d] for v in otros.values() if d in v])}
+        prevista[i] = {**{d: v for d, v in om.items() if d <= hoy.isoformat()}, **prom}
+        if hoy.isoformat() not in prevista[i] and prom:  # sin este día la cuenta no puede unir ayer con mañana
+            prevista[i][hoy.isoformat()] = prom[min(prom)]
+        usado |= set(otros) or {"tipica"}
+    vieja = min(emitida, default=None)
+    texto = None
+    if vieja and usado == {"open_meteo"} and vieja < hoy:
+        texto = "Open-Meteo no respondió hoy: usamos su lluvia prevista de ayer."
+    elif usado - {"open_meteo"}:
+        cual = " y ".join(NOMBRE[k] for k in ("noaa", "noruega") if k in usado)
+        texto = "Open-Meteo no responde" + (f" (su último dato es del {vieja.day}/{vieja.month})" if vieja else "") + (f": la lluvia de los primeros 7 días sale de {cual}, y después suponemos la típica del mes." if cual else ": usamos la lluvia típica del mes.")
+    return {**af, "prevista": prevista}, {"used": sorted(usado), "issued": vieja and vieja.isoformat(), "text": texto}
+
+
 def revisar(ins, ahora, prob=None):
     """Para cada zona, a 3 y 7 días desde mañana: qué dice cada servicio, si coinciden y qué chance hay. Lo que falta va en null; nunca se inventa."""
     prob = prob or leer("prob_lluvia.json")
-    s, corte = (ins.get("lluvia_servicios") or {}).get("mm", {}), REGLAS["vista"]["lluvia_3_dias_mm"]
+    s, corte = vigentes(ins, ahora), REGLAS["vista"]["lluvia_3_dias_mm"]
     desde = ahora.astimezone(ART).date() + timedelta(days=1)
     regiones = {r["id"] for r in leer("calibracion.json")["rain"]["regions"]}
     af, out = (ins.get("lluvia_afluentes") or {}).get("prevista", {}), {}
@@ -218,16 +279,19 @@ def revisar(ins, ahora, prob=None):
             base = [suma(s.get(k, {}).get(z), desde, n) for k in ("noaa", "noruega")]
             hay = [v for v in base if v is not None]
             cual = None if not hay else "promedio" if len(hay) == 2 else "noaa" if base[1] is None else "noruega"
-            x = {"mm": mm, "agree": coinciden(mm.values())}
+            by = [k for k, v in zip(("noaa", "noruega"), base) if v is not None] or [k for k in ("open_meteo",) if k in mm]
+            x = {"mm": mm, "agree": coinciden(mm.values()), "best_mm": round(sum(hay) / len(hay)) if hay else mm.get("open_meteo"), "best_by": by,
+                 "low_mm": min(mm.values(), default=None), "high_mm": max(mm.values(), default=None)}
             for nombre, u in (("some", corte["algo"]), ("much", corte["mucha"])):
                 k = f"{n}_{u}"
                 h = habitual(prob["historia"][z][k], desde) if z in prob["historia"] and k in prob["historia"][z] else None
                 sirve = cual and h is not None and k in prob["sirve"].get(z, [])
                 x[nombre + "_pct"] = redondo(chance(sum(hay) / len(hay), h, prob["recetas"][cual][k]), prob["tope"][k]) if sirve else None
                 x[nombre + "_usual_pct"] = None if h is None else round(100 * h)
+            x["text"] = en_palabras(x, n, corte)
             fila[str(n)] = x
         out[z] = fila
-    return {"from": desde.isoformat(), "cuts_mm": corte, "at": (ins.get("lluvia_servicios") or {}).get("at"), "names": NOMBRE, "zones": out}
+    return {"from": desde.isoformat(), "cuts_mm": corte, "captured_at": (ins.get("lluvia_servicios") or {}).get("at"), "names": NOMBRE, "zones": out}
 
 
 def guardar(ins, ahora, ruta=None):
@@ -238,7 +302,7 @@ def guardar(ins, ahora, ruta=None):
     if hoy.isoformat() in todo["dias"]:
         return False
     s = (ins.get("lluvia_servicios") or {})
-    foto = {k: v for k, v in s.get("mm", {}).items()} if (s.get("at") or "")[:10] == hoy.isoformat() else {}
+    foto = {k: v for k, v in s.get("mm", {}).items() if (s.get("at_by", {}).get(k) or s.get("at") or "")[:10] == hoy.isoformat()}
     af = ins.get("lluvia_afluentes") or {}
     if (af.get("prevista_at") or "")[:10] == hoy.isoformat():
         foto["open_meteo"] = af["prevista"]

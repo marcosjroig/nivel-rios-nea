@@ -26,6 +26,7 @@ from textos import CIUDADES  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
+# La NOAA y MET Noruega entran solo si Open-Meteo lleva más de un día sin responder (servicios_lluvia.para_la_cuenta)
 NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte", "Lluvia NOAA", "Lluvia MET Noruega", "Lluvia SMN")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
            "q_clorinda": "caudal del Paraguay", "q_af_pantanal": "caudal del Paraguay en Porto Murtinho (Brasil)", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté",
@@ -137,22 +138,19 @@ def actualizar(ins, cal, ahora):
     af = ins.setdefault("lluvia_afluentes", {"medida": {}, "prevista": {}, "medida_at": None})
     vieja = not af["medida_at"] or (ahora - datetime.fromisoformat(af["medida_at"])).total_seconds() > 20 * 3600
     for sub in (s for r in leer(DATA / "subcuencas.json")["rios"].values() for s in r):
-        intentar(f"Pronóstico de lluvia {sub['id']}", lambda s=sub: fu.lluvia_prevista(s), lambda d, s=sub: af["prevista"].update({s["id"]: d}), [], "Open-Meteo", f"lluvia prevista en {sub['name']}",
+        intentar(f"Pronóstico de lluvia {sub['id']}", lambda s=sub: fu.lluvia_prevista(s), lambda d, s=sub: (af["prevista"].update({s["id"]: d}), af.update(prevista_at=sello)), [], "Open-Meteo", f"lluvia prevista en {sub['name']}",
                  lambda s=sub: emitido(s["id"]))
         if vieja:  # la NASA publica una vez por día
             intentar(f"Lluvia medida {sub['id']}", lambda s=sub: fu.lluvia_medida(s), lambda d, s=sub: af["medida"].update({s["id"]: d}), [], "NASA", f"lluvia caída en {sub['name']}",
                      lambda s=sub: max(af["medida"].get(s["id"]) or [None]))
     if vieja and af["medida"]:
         af["medida_at"] = sello
-    af["prevista_at"] = sello if af["prevista"] else af.get("prevista_at")
     ls = ins.setdefault("lluvia_servicios", {"mm": {}, "at": None})
     if not ls["at"] or (ahora - datetime.fromisoformat(ls["at"])).total_seconds() > 5 * 3600:  # los modelos salen cada 6 horas
-        zz, bien = servicios_lluvia.zonas(), []
+        zz = servicios_lluvia.zonas()
         for k, nombre in (("noaa", "Lluvia NOAA"), ("noruega", "Lluvia MET Noruega"), ("smn", "Lluvia SMN")):
-            intentar(nombre, lambda k=k: servicios_lluvia.SERVICIOS[k](zz, ahora, fu.bajar), lambda d, k=k: (ls["mm"].update({k: d}), bien.append(k)), [], servicios_lluvia.NOMBRE[k], "lluvia prevista por otro servicio",
-                     lambda k=k: min((min(d) for d in ls["mm"].get(k, {}).values() if d), default=None))
-        if bien:
-            ls["at"] = sello
+            intentar(nombre, lambda k=k: servicios_lluvia.SERVICIOS[k](zz, ahora, fu.bajar), lambda d, k=k: servicios_lluvia.sumar_captura(ls, k, d, ahora), [], servicios_lluvia.NOMBRE[k], "lluvia prevista por otro servicio",
+                     lambda k=k: ls.get("at_by", {}).get(k, "")[:10] or None)
     intentar("Noticias", fu.noticias, lambda r: ins.update(noticias=r), [], "GDELT", "noticias", lambda: max((x["date"] for x in ins.get("noticias") or []), default=None))
     intentar("INA reporte", fu.ina_reporte, lambda r: ins.update(outlook_ina={**r, "captured_at": sello}), [], "INA", "reporte diario: qué espera el INA",
              lambda: ((ins.get("outlook_ina") or {}).get("at") or "")[:10] or None)

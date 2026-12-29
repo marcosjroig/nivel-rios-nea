@@ -481,7 +481,35 @@ Error medio en mm contra lo que cayó, según la NASA. NOAA: 1.053 corridas de 2
 
 Contra lo normal del mes, solo la NOAA, todos sus días: 1 a 3, 6,1 contra 9,4; 4 a 7, 9,8 contra 11,5; **8 a 15, 21,7 contra 18,0: ahí es peor que lo normal**. Correlación 0,64, 0,51 y 0,24. El detalle de cada zona queda en `data/prob_lluvia.json` (`medido`). Donde menos acierta es en el alto Pilcomayo y el Bermejo; donde más, en Misiones e Iguazú.
 
-**Open-Meteo, el que muestra la página, no se pudo medir:** el 29/12 rechazó los pedidos por exceso (429). Se midieron los modelos que él mismo junta. Desde ahora se guarda una foto por día.
+**Open-Meteo, el que usa la cuenta de la altura, no se pudo medir:** el 29/12 agotó el cupo diario (429). Publica sus pronósticos anteriores (`previous-runs-api.open-meteo.com`), así que se puede medir otro día, sin pasarse del cupo. Se midieron los modelos que él mismo junta. Desde ahora se guarda una foto por día.
+
+**Revisado por segunda vez** con otro programa: 5,94 el promedio, 6,53 la NOAA y 6,97 el europeo a 3 días (7.196 casos); 9,46, 10,18 y 10,88 de 4 a 7. La ventaja del promedio a 3 días es de 0,4 a 0,8 mm sobre la NOAA y de 0,9 a 1,2 sobre el europeo (90 de cada 100 sorteos por mes). Seis pronósticos viejos bajados de nuevo y leídos con la librería oficial dieron idéntico. **Por eso la página muestra el promedio** (29/12 en Corrientes: 39 mm; antes 70).
+
+**Lo que dan los servicios no es un margen.** Parte de las veces en que lo que cayó quedó entre la NOAA y el europeo, a 3 días:
+
+| Caso | Quedó adentro | Cayó menos que los dos | Cayó más que los dos |
+|---|---|---|---|
+| Todos los días (7.196) | 55 % | 28 % | 17 % |
+| Se esperaban 15 mm o más (2.108) | 34 % | 53 % | 14 % |
+| Los dos se llevan 30 mm o más (286) | 66 % | 25 % | 9 % |
+
+Cuando el promedio espera 15 mm o más, en la zona caen en promedio 7 menos según la NASA, que a su vez marca 15 % de menos.
+
+### ¿Con qué servicio erra menos la altura?
+`scripts/medir_servicio_altura.py`. Mismos días para todos, la cuenta sin esa temporada ni las vecinas, del modelo europeo solo hay desde marzo de 2024. Error en cm con el río a un metro de la marca o más alto. **Es una sola temporada, esta:** no alcanza para cambiar nada. "Respaldo" es el promedio 7 días y después lo típico.
+
+| | Lluvia típica | NOAA | Europeo | Promedio | Respaldo | Sabiendo la lluvia |
+|---|---|---|---|---|---|---|
+| Corrientes, 7 días (28) | 24,7 | 21,0 | 18,8 | 19,8 | 19,8 | 20,4 |
+| Corrientes, 14 días (24) | 60,2 | 28,8 | 31,3 | 28,9 | 31,8 | 38,2 |
+| Corrientes, 16 días (23) | 68,5 | 31,2 | 36,6 | 33,3 | 40,3 | 38,8 |
+| Itatí, 7 días (22) | 39,0 | 30,2 | 28,5 | 29,2 | 29,2 | 32,1 |
+| Itatí, 16 días (19) | 79,7 | 50,5 | 51,9 | 49,9 | 59,4 | 42,5 |
+| Clorinda, 7 días (8) | 29,8 | 23,1 | 19,5 | 20,0 | 20,0 | 20,5 |
+
+- Con tres temporadas y también río bajo, a 7 días: Corrientes 43,2, 43,6 y 43,3; Clorinda 9,7, 9,8 y 9,5. Empate.
+- **No se cambia el servicio de la cuenta,** así que certeza, fechas y frase no hay que medirlas de nuevo por esto. Open-Meteo no se pudo probar directamente.
+- **El respaldo sirve:** a 7 días erra igual que los otros; a 16, entre 7 y 10 cm más en el Paraná con río alto, y mucho menos que sin pronóstico.
 
 ### La chance de lluvia
 `scripts/medir_lluvia.py`. Una sola receta para todas las zonas: milímetros previstos y frecuencia histórica de la época. Cada temporada se prueba con la receta de las otras. Brier: más bajo es mejor.
@@ -542,7 +570,7 @@ Si no cayera una gota en 16 días, a 30 días Corrientes estaría 105 cm más ab
 ### Las fuentes, una por una
 | Fuente | Qué da | ¿Confiable? |
 |---|---|---|
-| Open-Meteo, prevista | mm por punto, 16 días. La que usa la página | **Con reparos:** sin medir. El 29/12 daba 70 mm a 3 días en Corrientes; MET Noruega 63, SMN 26 y NOAA 15. Limita los pedidos |
+| Open-Meteo, prevista | mm por punto, 16 días. La que usa la cuenta de la altura | **Con reparos:** sin medir. El 29/12 daba 70 mm a 3 días en Corrientes; MET Noruega 63, SMN 26 y NOAA 15. Limita los pedidos |
 | Open-Meteo, últimos 5 días | Lluvia pasada de un modelo | **Con reparos:** en Asunción, del 15 al 28/12, 67 mm; tres pluviómetros, 146 |
 | Open-Meteo, probabilidad de hoy | % por punto | **Con reparos:** no hay cómo probarla todavía |
 | NASA POWER | Lluvia diaria desde 1981. Atraso de 2 a 3 días | **Sí** para cuencas y semanas; **no** para un día y un lugar |

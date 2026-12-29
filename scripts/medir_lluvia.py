@@ -194,6 +194,9 @@ def main():
                         sal["sirve"][z].append(clave)
                     mal = [g[0] for g in grupos if abs(g[0] - g[1]) > REGLAS["certeza"]["desvio_maximo_de_la_chance_pct"]]
                     sal["tope"][clave] = 95 if not mal else 65 if min(mal) > 65 else 0
+    vieja = json.loads((D / "prob_lluvia.json").read_text("utf-8")) if (D / "prob_lluvia.json").exists() else {}
+    if "altura" in vieja:  # la escribe medir_servicio_altura.py
+        sal["altura"] = vieja["altura"]
     (D / "prob_lluvia.json").write_text(json.dumps(sal, ensure_ascii=False, separators=(",", ":")).replace('"medido"', '\n"medido"') + "\n", "utf-8")
 
 

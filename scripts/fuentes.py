@@ -40,13 +40,22 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(c)).upper().strip()
 
 
+SIN_CUPO = {}  # sitio: aviso. Open-Meteo rechaza por exceso de pedidos (429): no se le insiste más en esa vuelta
+
+
 def bajar(url, timeout=40, intentos=3):
+    sitio = url.split("/")[2]
+    if sitio in SIN_CUPO:
+        raise RuntimeError(SIN_CUPO[sitio])
     for n in range(intentos):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # red: se reintenta y al final se informa
             error = e
+            if getattr(e, "code", None) == 429 and url.startswith(METEO):
+                SIN_CUPO[sitio] = "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato"
+                raise RuntimeError(SIN_CUPO[sitio]) from e
             if n < intentos - 1:
                 time.sleep(2 * (n + 1))
     raise RuntimeError(f"{url.split('?')[0]}: {error}")
