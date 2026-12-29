@@ -86,6 +86,13 @@ Seguridad y claridad para el vecino:
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Satélite y modelos" (la lluvia), "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
 - **Cuándo se midió va al lado de la altura:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El título dice "hoy" solo si la lectura es de hoy.
+- **Cuándo se actualizó la página** va al lado de cuándo se midió: son dos cosas distintas.
+- **Junto a la altura del cartel de arriba** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
+- **El récord se avisa en "Hoy",** además de en "Qué pasará". Si ya se superó, se dice. Si nuestra cuenta lo pasa, va en condicional y con su rango: "podría pasar el récord". Si el dato es de la prensa, se dice "según la prensa".
+- **La etiqueta de cada altura sale del origen de ese dato,** en la curva, su leyenda y su tabla: "Medido (INA)" o "Dicho por la prensa (Infobae)". Nunca se escribe fija.
+- **"Ver los números"** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
+- **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
+- **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.
 - **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa y en "Lo que viene de río arriba". Ningún otro texto lo tapa.
 - **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes.
 - **En la lista de fuentes** van solo las que se usan en ese momento.
