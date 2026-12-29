@@ -22,7 +22,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
 6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
 7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
 8. **La prueba se hace parado en cada día de río alto,** sin saber si ese día era el pico, sin conocer la lluvia que venía y sin mirar esa temporada ni las vecinas. Cada temporada pesa igual.
-9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación.
+9. **Fuera de lo probado no hay porcentaje:** ni con el río más alto que en todos los años medidos, ni a más de `probado_desde_m_bajo_evacuacion` metros por debajo de la marca de evacuación. El texto dice "en los años que probamos", nunca "nunca se midió": Formosa ya estuvo más alta en 1983, antes de la serie que usamos.
 10. **Un afluente "crece" o "afloja"** según su caudal de la última semana si hay medición. Si no hay, según la lluvia por día: últimos 10 días más el pronóstico de 7, contra los 20 días anteriores.
 11. Entre ciudades se comparan caudales o cambios, nunca alturas. Cada puerto tiene su propio cero.
 

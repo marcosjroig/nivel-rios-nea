@@ -12,7 +12,7 @@ from reglas import REGLAS
 
 MEDIDA = json.loads((Path(__file__).resolve().parent.parent / "data" / "certeza.json").read_text("utf-8"))["rivers"]
 R = REGLAS["certeza"]
-SIN = {"alto": "sin %: nunca se midió un río tan alto acá", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: acá faltan años medidos para probarlo"}
+SIN = {"alto": "sin %: en los años que probamos, el río nunca estuvo tan alto", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: acá faltan años medidos para probarlo"}
 
 
 def redondo(pct):
