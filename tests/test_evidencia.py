@@ -94,8 +94,8 @@ def test_mas_lluvia_nunca_da_menos_rio_y_la_frase_dice_lo_que_dio():
         x = de(POCA, i)
         s = x["if_rain"]
         assert s["none_cm"] <= s["forecast_cm"] <= s["double_cm"]
-        assert ("igual bajaría" in textos(x)) == (s["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"])
-        assert ("ya no bajaría" in textos(x)) != ("igual bajaría" in textos(x))
+        assert ("igual bajaría" in textos(x)) == s["double_sure"]  # se afirma solo si el margen no llega a cero
+        assert ("no sabemos si bajaría" in textos(x)) == (not s["double_sure"]) and "ya no bajaría" not in textos(x)
 
 
 def test_un_acierto_de_menos_de_8_no_se_escribe(monkeypatch, tmp_path):
@@ -105,7 +105,7 @@ def test_un_acierto_de_menos_de_8_no_se_escribe(monkeypatch, tmp_path):
     (tmp_path / "e.json").write_text(json.dumps(d), "utf-8")
     monkeypatch.setattr(ev, "ARCHIVO", tmp_path / "e.json")
     x = de(hacer(lambda i: servicios(i, 3)), "corrientes")
-    assert "de cada 10" not in json.dumps(x, ensure_ascii=False) and x["rain"]["of_10"] is None and x["rain"]["mm"] == 21
+    assert "de cada 10" not in json.dumps({**x, "reasons": None}, ensure_ascii=False) and x["rain"]["of_10"] is None and x["rain"]["mm"] == 21
 
 
 def test_el_acierto_es_de_poca_lluvia_y_de_los_servicios_medidos():

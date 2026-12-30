@@ -324,7 +324,7 @@ def main():
     b = b[b.g + b.n >= 15]
     e = error(100 * (a.n - a.g) / a.g.mean(), "%", "pluviómetros de Paraguay, lluvia de 30 días", "segunda_lectura")
     e |= {"stations": estaciones, "days": len(a), "correlation_30d": round(float(a.corr().iloc[0, 1]), 2), "correlation_3d": round(float(ll[3].corr().iloc[0, 1]), 2), "error_3d_pct": round(100 * float((b.n - b.g).abs().sum() / b.g.sum()))}
-    fuente("lluvia_medida", "Lluvia caída (satélite)", "NASA", R.min(axis=1, skipna=False), e, f"Contra pluviómetros de Paraguay, la lluvia de un mes difiere {n(e['mean'])} % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, {e['error_3d_pct']} %: sirve para semanas y zonas grandes, no para un día.",
+    fuente("lluvia_medida", "Lluvia caída (NASA)", "NASA", R.min(axis=1, skipna=False), e, f"Contra pluviómetros de Paraguay, la lluvia de un mes difiere {n(e['mean'])} % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, {e['error_3d_pct']} %: sirve para semanas y zonas grandes, no para un día.",
            max((max(v) for v in ins["lluvia_afluentes"]["medida"].values()), default=None), "1981-01-01",
            ["Es un punto contra un cuadro de unos 50 km: en una cuenca entera la diferencia es menor.", "Alto Pilcomayo: el promedio cae de cerca de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite.", "19/12/2026, centro de Paraguay: 236 mm contra unos 70 de los pluviómetros."])
 

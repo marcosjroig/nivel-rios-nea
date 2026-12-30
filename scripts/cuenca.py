@@ -18,6 +18,24 @@ PUERTOS = {"itaibate": "Itá Ibaté", "itati": "Itatí", "paso_patria": "Paso de
            "asuncion": "Asunción", "concepcion": "Concepción", "rosario": "Rosario (Paraguay)"}
 
 
+def misma_lluvia(base):
+    """La lluvia prevista a 7 días que se muestra es siempre la de rain_check (promedio de la NOAA y MET Noruega, desde mañana): si no, la misma semana saldría con dos números.
+    La cuenta de la altura no cambia. Si faltan los servicios, queda la de Open-Meteo."""
+    zonas, mm = (base.get("rain_check") or {}).get("zones", {}), {}
+    for t in base["tributaries"]:
+        z = (zonas.get("iguazu_afluente" if t["id"] == "iguazu" else t["id"]) or {}).get("7")
+        if t["next7"] and z and z["best_mm"] is not None and set(z["best_by"]) != {"open_meteo"}:
+            n = t["next7"]
+            mm[t["id"]] = (z["best_mm"], t["area_km2"])
+            n["mm"], n["ratio"] = z["best_mm"], round(z["best_mm"] / n["normal_mm"], 2) if n["normal_mm"] else n["ratio"]
+            n["max5_mm"] = n["max5_mm"] if n["max5_mm"] is None else min(n["max5_mm"], z["best_mm"])
+    for g, x in base["groups"].items():
+        n, ids = x["next"], W.GRUPOS[g]
+        if n and n["days"] == 7 and all(i in mm for i in ids):
+            n["mm"] = round(sum(mm[i][0] * mm[i][1] for i in ids) / sum(mm[i][1] for i in ids))
+            n["ratio"] = round(n["mm"] / n["normal_mm"], 2) if n["normal_mm"] else n["ratio"]
+
+
 class Cuenca:
     def __init__(self, ins, S, hoy: date):
         self.hoy, self.S = hoy, S
@@ -36,6 +54,19 @@ class Cuenca:
     # -------------------------------------------------- tabla de afluentes
     def comparar(self, serie, historia, desde, hasta):
         return W.comparar_con_historia({"from": self.hist["from"], "rain": historia}, desde, hasta, serie)
+
+    def caida(self, ids, dias=7):
+        """Lluvia ya caída en esos afluentes en los últimos días completos, contra lo normal. None si falta un día: esto se dice como un hecho, no se rellena.
+        measured_to: hasta qué día es de la NASA; los que siguen los estima Open-Meteo."""
+        fin = min(self.hoy, *([m.parse_t(self.prevista_at).astimezone(m.ART).date() - timedelta(days=1)] if self.prevista_at else []), self.hoy)
+        salto, areas = (self.hoy - fin).days, sum(self.areas[i] for i in ids)
+        v = {i: self.pasado[i][len(self.pasado[i]) - salto - dias:len(self.pasado[i]) - salto] for i in ids}
+        nasa = [max((d for d, x in (self.af["medida"].get(i) or {}).items() if x is not None), default=None) for i in ids]
+        if any(len(x) != dias or None in x for x in v.values()) or None in nasa:
+            return None
+        desde = fin - timedelta(days=dias - 1)
+        normal = sum(self.areas[i] * self.comparar(0, self.hist["rain"][i], desde, fin)["normal_mm"] for i in ids) / areas
+        return {"mm": round(sum(self.areas[i] * sum(v[i]) for i in ids) / areas), "normal_mm": round(normal), "from": desde, "to": fin, "measured_to": min(fin, date.fromisoformat(min(nasa)))}
 
     def grupo(self, g):
         """Lluvia de la temporada de un grupo de afluentes contra todos los años."""

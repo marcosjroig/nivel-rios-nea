@@ -42,6 +42,7 @@ Se miden en `scripts/medir_contraprueba.py` con los cambios diarios desde 2000: 
 | Paraguay | 1 a 14 / 1 a 15 | | | 1 a 14 / 1 a 15 | 1 a 15 |
 
 - La de Alto Paraná se midió con la lluvia de Misiones, donde están tres de los cuatro puntos de esa región. La que cae río arriba de Itaipú (Ivaí y Piquirí) tarda más: 6 a 15 días con el río alto.
+- El desplegable "Cómo llegamos a esta conclusión" usa 6 días o más para la lluvia del Alto Paraná (Ivaí y Piquirí, los que llegan primero). Al principio usaba "1 a 8", que es la de Misiones: se corrigió el 30/12/2026. Para los afluentes de más arriba no está medido.
 - La del Paraguay es floja y repartida: cerca de Asunción se nota en 1 a 5 días y la del norte después de 5 a 15. El final, día 15, es también el límite de la prueba.
 - El tiempo hasta Posadas sigue siendo un supuesto: el lago lo maneja la represa.
 
@@ -692,7 +693,7 @@ Sí. Lluvia del 1/10 al 26/12/2026, en mm:
 | Grupo `paraguay_arriba` | 772 | 660 | 688 | 427 |
 
 - La DMH publica sus estaciones automáticas por día. Se usaron las que midieron toda la temporada, sin las que marcan casi cero al lado de vecinas mojadas. El Chaco tiene pocas.
-- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA marca en promedio 15 % menos que el pluviómetro. (Corregido el 30/12/2026: en semanas y meses completos ese faltante no aparece; ver "Calidad de los datos".) Con eso corregido, esta temporada fue 1,68 veces lo normal en los pluviómetros y 1,63 en la NASA; en las cinco de Asunción para arriba, 1,86 y 1,51.
+- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA parecía marcar de menos, pero en semanas y meses completos ese faltante no aparece (ver "Calidad de los datos"). Se retiró la comparación de esta temporada con lo normal que se había hecho con esa corrección.
 - **Día por día la NASA no es confiable** (correlación 0,5 con el pluviómetro). A 3 días, 0,77; por mes, 0,87.
 - Los datos de la NASA de diciembre salen de otro producto (GEOS-IT) hasta que publica el definitivo (MERRA-2). Se corrigen solos: se vuelven a bajar los últimos 135 días.
 - Sin negativos, sin días repetidos y sin huecos: solo faltan los dos últimos días, que es el atraso normal.
@@ -843,7 +844,7 @@ Cuántas veces se cumplió, sobre 100. Cada número es el más bajo entre dos ll
 
 **Más lluvia que lo normal en el Iguazú y Misiones (va en contra).** Cuando se previó 1,15 veces lo normal o más, llovió más que lo normal 77 % de las veces en todo el año, 64 % de octubre a marzo (59 días, 3 temporadas) y 86 % en esta crecida. Sin mirar el pronóstico, de octubre a marzo pasa 27 %; en esta crecida, 67 %. En el Paraguay río arriba: 65 % de octubre a marzo contra NASA y 56 % contra MERGE; en esta crecida, 78 %.
 
-**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. El "15 % menos que los pluviómetros" se midió en nueve estaciones de Paraguay: no vale para toda la cuenca. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
+**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
 
 - **Lo que se anuncia para el Alto Paraná viene pasado:** desde 2024 el promedio previó 1,46 veces lo que registró la NASA y 1,40 lo que registró MERGE. No se corrigió: la cuenta de la altura usa Open-Meteo, que no se midió.
 - **De dónde sale NASA POWER:** el propio servicio dice MERRA-2, y GEOS-IT en los últimos meses. Es un modelo corregido con mediciones, no una foto de satélite. Su día es el del sol del lugar (empieza cerca de la 1 de la mañana de Argentina); el del pronóstico guardado empieza a las 21. En una semana casi no importa.
@@ -931,7 +932,7 @@ Lo mide `scripts/medir_calidad.py` y queda en `data/calidad_datos.json`. **No ha
 
 - **La estación automática sirve de testigo solo desde 2025.** Antes se descalibró: en Clorinda 1,5 m en 2020, en Itatí 2,5 m en 2022.
 - **Encarnación y Alberdi no son testigos.** Encarnación es idéntica a Posadas en 25 de 30 días y Alberdi sigue exacto a Formosa: parece la misma lectura publicada dos veces.
-- **La NASA no queda siempre corta.** Los pluviómetros de NOAA informan cerca de la mitad de los días, y más los de lluvia (en los días sin informe la NASA marca menos de la mitad). Día por día parecía 10 a 25 % corta; en meses completos va de 15 % de menos a 27 % de más según la estación, y el promedio da 0. Las cuentas de este documento que le suman 15 % quedan en duda.
+- **La NASA no queda siempre corta.** Los pluviómetros de NOAA informan cerca de la mitad de los días, y más los de lluvia (en los días sin informe la NASA marca menos de la mitad). Día por día parecía 10 a 25 % corta; en meses completos va de 15 % de menos a 27 % de más según la estación, y el promedio da 0. Lo que este documento decía con esa corrección se retiró.
 
 ### Errores encontrados en las series guardadas
 Están en `data/correcciones_datos.json`, con su prueba. **Los archivos originales no se tocaron.**

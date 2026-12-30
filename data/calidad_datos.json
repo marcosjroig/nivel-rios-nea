@@ -379,7 +379,7 @@
   },
   {
    "id": "lluvia_medida",
-   "name": "Lluvia caída (satélite)",
+   "name": "Lluvia caída (NASA)",
    "org": "NASA",
    "error": {
     "mean": 22,

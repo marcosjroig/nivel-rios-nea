@@ -13,6 +13,7 @@ import frase
 import cuenca as cu
 import motor as m
 import porque
+import razones
 import publicados
 import servicios_lluvia
 from certeza import MEDIDA, Certeza, redondo
@@ -302,6 +303,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
     base["rain_check"], base["rain_used"] = control, base_lluvia
+    cu.misma_lluvia(base)
     for t in base["tributaries"]:
         t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
@@ -332,6 +334,8 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             parte, texto = viejo, "No tenemos un reporte nuevo del INA. El último que leímos ya es viejo."
         if baja and not baja.get("stable"):
             baja["evidence"] = evidencia.seguro(c["id"], S, cuenca, base, alto_p, baja, propio["points"], ins.get("forecast_ina"), niv, texto if parte is out else None)
+            if baja["evidence"]:
+                baja["evidence"]["reasons"] = razones.seguro(c["id"], S, cuenca, base, baja["evidence"], propio["points"], niv)
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": [_llegada(u, c["id"], niv) for u in c["upstream"]], "observed": obs,

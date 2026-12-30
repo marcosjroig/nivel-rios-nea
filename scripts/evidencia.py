@@ -9,13 +9,14 @@ Lo que devuelve bloque(), y queda en ciudad["fall"]["evidence"]. Corrientes, Pas
   "rivers": [{"id", "name", "place", "trend": "menos" | "más" | "igual" | null, "from": {"date", "value"}, "to": {"date", "value"}, "unit": "m³/s" | "m",
               "arrives": ["2027-01-01", "2027-01-05"] o null, "measured": true, "note": "…" o null}],                 cambio en 7 días. arrives: cuándo llega acá el agua del último día medido
   "measured": {"last": "2026-12-28", "all_until": "2027-01-01", "some_until": "2027-01-05", "itaipu_next": {"date", "change_m3s", "margin_m3s", "of_10"} o null, "text"},
-  "if_rain":  {"none_cm": -62, "forecast_cm": -33, "double_cm": -12, "text"},     cambio contra hoy en "date" sin una gota, con la lluvia prevista y con el doble
+  "if_rain":  {"none_cm": -62, "forecast_cm": -33, "double_cm": -12, "double_sure": false, "text"},     cambio contra hoy en "date" sin una gota, con la lluvia prevista y con el doble
   "rain":     {"mm", "normal_mm", "days": 7, "of_10", "seasons", "text", "double_of_10", "double_text", "nearby_text", "later_text"} o null,
   "ina":      {"issued_at", "city": "corrientes", "agrees": true, "points": [{"date", "ina_m", "low_m", "high_m", "own_m", "diff_cm"}], "text"} o null,
   "unknown":  "…" o null                                                            lo que no se sabe
 }
 Los dos tipos llevan además lo que va pegado a la curva, y "lines" queda para "Ver las pruebas":
   "title": "¿Por qué bajaría?" | "¿Por qué sigue subiendo?" | "¿Qué pasa con el río?"
+  "reasons": lo arma scripts/razones.py
   "short": [{"id", "dir": "baja" | "sube" | "lluvia" | "ina", "head": "Ya medido", "text": "…"}]    se muestra "head: text", 100 caracteres o menos entre los dos
 
 Asunción, Clorinda y Formosa: {"kind": "paraguay", "lines": […], "number_ok": false, "number_text": "…" o null}.
@@ -89,7 +90,7 @@ def rios(ciudad, S, hoy, niv, base):
                 nota = f"Más arriba, en Salto Caxias, volvió a subir el {dm(f)}: de {miles(c[f - timedelta(days=1)])} a {miles(c[f])} m³/s."
             ayer = q.get(r[1] - timedelta(days=1))
             if b < a and ayer and b - ayer >= max(500, .3 * ayer):  # menos que hace una semana, pero el último día volvió a subir: se dice
-                nota = f"Pero el {dm(r[1])} volvió a subir: de {miles(round(ayer))} a {miles(round(b))} m³/s en un día."
+                nota = f"Menos que hace 7 días, pero más que el día anterior: el {dm(r[1])} subió de {miles(round(ayer))} a {miles(round(b))} m³/s."
         out.append({"id": i, "name": nombre, "place": lugar, "trend": "igual" if abs(b - a) < lim * a else "más" if b > a else "menos", "from": {"date": r[0].isoformat(), "value": round(a)}, "to": {"date": r[1].isoformat(), "value": round(b)},
                     "unit": "m³/s", "arrives": [(r[1] + timedelta(days=k)).isoformat() for k in v[i]] if v.get(i) else None, "measured": True, "note": nota})
     if ciudad != "itati":  # el Paraguay desemboca más abajo de Itatí
@@ -150,29 +151,32 @@ def medido(rr, S, hoy, alto_p, niv, ciudad):
     if ig:
         partes.append(f"el Iguazú trae {miles(ig['from']['value'] - ig['to']['value'])} menos que el {dm(date.fromisoformat(ig['from']['date']))}" if partes else
                       f"El Iguazú trae {miles(ig['from']['value'] - ig['to']['value'])} m³/s menos que el {dm(date.fromisoformat(ig['from']['date']))}")
-        if (ig["note"] or "").startswith("Pero"):
+        if (ig["note"] or "").startswith("Menos que"):
             partes[-1] += f", aunque el {dm(date.fromisoformat(ig['to']['date']))} volvió a subir"
     linea = " y ".join(partes) + "." + llega if partes else None
     return {"last": ult.isoformat(), "all_until": todo.isoformat(), "some_until": algo.isoformat(), "itaipu_next": prox, "text": t}, linea
 
 
-def si_llueve(cuenca, ciudad, k, fecha):
-    """El mismo día, sin una gota más, con la lluvia prevista y con el doble en todos los días hasta ahí."""
+def si_llueve(cuenca, ciudad, k, fecha, margen):
+    """El mismo día, sin una gota más, con la lluvia prevista y con el doble en todos los días hasta ahí.
+    margen: cuántos cm más alto que lo calculado puede estar ese día (el borde de la zona gris). double_sure: con el doble bajaría aun con ese margen."""
     x = {}
     for n, f in (("none", 0), ("forecast", 1), ("double", 2)):
         s = cuenca.sendas(ciudad, lluvia_x=f)
         if not s or len(s["paths"]["normal"]) <= k:
             return None
         x[n + "_cm"] = round((s["paths"]["normal"][k] - s["paths"]["normal"][0]) * 100)
+    x["double_sure"] = margen is not None and x["double_cm"] + margen < 0
     dice = lambda cm: "casi igual que hoy" if de5(cm) == 0 else f"unos {de5(cm)} cm {'más bajo' if cm < 0 else 'más alto'} que hoy"  # noqa: E731
-    x["text"] = f"Cálculo nuestro para el {dm(fecha)}: sin una gota más, el río estaría {dice(x['none_cm'])}. Con la lluvia prevista, {dice(x['forecast_cm'])}. Si llueve el doble, {dice(x['double_cm'])}."
+    x["text"] = f"Cálculo nuestro para el {dm(fecha)}: sin una gota más, el río estaría {dice(x['none_cm'])}. Con la lluvia prevista, {dice(x['forecast_cm'])}. Si llueve el doble, {dice(x['double_cm'])}." + (f" Ese día puede estar hasta {de5(margen)} cm más alto que lo calculado." if margen else "")
     if x["none_cm"] < x["forecast_cm"] < 0:
         x["text"] += " La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
     return x
 
 
 def si_doble(si):
-    return " Si llueve el doble, igual bajaría, pero menos." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else " Si llueve el doble, ya no bajaría en esos días."
+    """Se afirma que igual baja solo si el margen no llega a cero."""
+    return " Si llueve el doble, igual bajaría, pero menos." if si["double_sure"] else " Si llueve el doble, no sabemos si bajaría."
 
 
 def lluvia(base, cuenca, si):
@@ -251,7 +255,7 @@ def cortos(ciudad, S, hoy, rr, med, si, llu, di, contra_corta):
                 f.append(("medido", "baja", "Ya medido", f"el Iguazú trae {round(100 * (1 - ig['to']['value'] / ig['from']['value']))} % menos que el {dm(date.fromisoformat(ig['from']['date']))}, en Andresito."))
     if contra_corta:
         f.append(("en_contra", "sube", "En contra", contra_corta))
-    doble = ("Si llueve el doble, igual bajaría." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else "Si llueve el doble, ya no bajaría.") if si else ""
+    doble = si_doble(si).strip().replace(", pero menos", "").replace(" en esos días", "") if si else ""
     if llu:
         f.append(("lluvia", "lluvia", "Lluvia en el Alto Paraná", f"{llu['mm']} mm en 7 días (normal, {llu['normal_mm']}). {doble}".strip()))
     if di:
@@ -264,8 +268,8 @@ def cortos(ciudad, S, hoy, rr, med, si, llu, di, contra_corta):
     return corto(f)
 
 
-def bloque(ciudad, S, cuenca, base, alto_p, acuerdo, camino, ina, niv):
-    """camino: {fecha: altura} de la curva que se dibuja en esta ciudad."""
+def bloque(ciudad, S, cuenca, base, alto_p, acuerdo, camino, ina, niv, altos):
+    """camino: {fecha: altura} de la curva que se dibuja en esta ciudad. altos: {fecha: borde de arriba de la zona gris}."""
     u = m.ultimo(S.get("h_" + ciudad))
     if not acuerdo or not u:
         return None
@@ -273,7 +277,7 @@ def bloque(ciudad, S, cuenca, base, alto_p, acuerdo, camino, ina, niv):
     k = (fecha - hoy).days
     rr = rios(ciudad, S, hoy, niv, base)
     med, l_med = medido(rr, S, hoy, alto_p, niv, ciudad)
-    si = si_llueve(cuenca, ciudad, k, fecha)
+    si = si_llueve(cuenca, ciudad, k, fecha, round((altos[acuerdo["date"]] - camino[acuerdo["date"]]) * 100) if altos.get(acuerdo["date"]) else None)
     llu, l_llu = lluvia(base, cuenca, si)
     di, l_ina = del_ina(ina, ciudad, hoy, niv, camino)
     py, suben = next((r for r in rr if r["id"] == "paraguay"), None), [r["name"][0].lower() + r["name"][1:] if r["id"] == "sur" else "el " + r["name"] for r in rr if r["id"] in A_ITAIPU + ("iguazu",) and r["trend"] == "más"]
@@ -333,7 +337,7 @@ def seguro(ciudad, S, cuenca, base, alto_p, baja, puntos, ina, niv, outlook):
     try:
         if ciudad in ("asuncion", "clorinda", "formosa"):
             return paraguay(ciudad, S, base, baja["over"], baja["certainty"], outlook)
-        return bloque(ciudad, S, cuenca, base, alto_p, baja["agree"], {p["date"]: p["level_m"] for p in puntos}, ina, niv)
+        return bloque(ciudad, S, cuenca, base, alto_p, baja["agree"], {p["date"]: p["level_m"] for p in puntos}, ina, niv, {p["date"]: p.get("high_m") for p in puntos})
     except Exception as e:
         print(f"Pruebas de por qué baja, {ciudad}: no se pudo calcular ({type(e).__name__}: {e})")
         return None
