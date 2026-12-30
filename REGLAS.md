@@ -263,6 +263,8 @@ Seguridad y claridad para el vecino:
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Modelos de lluvia", "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
 - **La hora en que se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El día se ve sin abrir nada.
+  - **La hora va solo donde está comprobada:** Corrientes, Itatí y Clorinda, 0 h. En Formosa, Paso de la Patria, Posadas y Asunción va solo el día: "Medido el 30/12". El INA les pone 0 h a todas, pero en Formosa no es cierto.
+  - **En Formosa se aclara:** "Prefectura mide varias veces por día. Las otras lecturas dan unos 7 cm menos que esta." No se restan los 7 cm ni se cambia de serie: no se sabe cuál es la buena, y la historia está hecha con esta. Prueba en `docs/METODO.md`, "Los 7 cm de Formosa".
 - **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
 - **Al lado de cuándo se midió** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
 - **Las alturas de los puertos argentinos son las de Prefectura Naval,** que publica el INA el mismo día. Si esa lista no responde, va la media diaria del INA, que es la misma lectura pero llega un día después.
@@ -448,6 +450,15 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 - **Una corrección aprobada no se vuelve a hacer.** Si el original cambia y ya no coincide, se respeta el nuevo y se avisa (`corregir_pasado.py --control`).
 - **Si una lectura está mal y no hay otra medida, el día queda vacío.** No se le suma el metro que falta.
 - **La cuenta del pronóstico sigue con los originales** (`historia_corregida`: falso). Se cambia solo en un reajuste, si gana en temporadas no vistas y con todas las mediciones hechas de nuevo.
+
+### El pasado se completa solo
+Una vez por día, después de las 17:30 de Argentina, se agregan los datos de ayer. Límites y mediciones en `docs/METODO.md`, "El pasado, día por día".
+- **Cada columna sigue con la fuente con la que se armó.** Alturas: INA (media diaria y, si falta, la suelta) y DMH. Yacyretá: INA. Caudales de Brasil: ONS. Lluvia: NASA. Ningún respaldo, altura deducida ni noticia entra en la historia.
+- **Lo que no llegó queda vacío,** nunca en 0 ni repetido, y se vuelve a pedir. La lluvia sale con 2 o 3 días de atraso.
+- **Se vuelven a mirar 15 días** de alturas y Yacyretá, todo el año de caudales y los meses de lluvia que la NASA todavía da como provisorios.
+- **Un día queda firme** a los 15 días; la lluvia, cuando la NASA la pasa a definitiva (`MERRA2`). Antes, si la fuente cambia, vale el nuevo y se anota el viejo. Después no se pisa: va a las correcciones.
+- **Un dato raro se guarda y se marca dudoso,** con el motivo. Solo queda vacío lo imposible: fuera de rango, o un pico suelto cuando ya están los 3 días de después.
+- **Agregar días no cambia la cuenta:** no se recalibra solo.
 
 ### Alturas viejas de informes y diarios
 - Se guardan en `data/alturas_de_prensa.json` con fecha, lugar, altura, enlace, cita corta y estado. **No entran en ninguna cuenta:** sirven para controlar las series y saber máximos y fechas.

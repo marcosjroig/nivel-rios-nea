@@ -995,6 +995,81 @@ No llega a 2 de cada 3 temporadas en ninguna: **la cuenta no se cambia**.
 - **Caso real:** Rosario no publicó del 12 al 14/12/2026. Rehechos dos de esos días con la altura deducida, el pronóstico erró 38 y 33 cm en Formosa en lugar de 51 y 54, y 34 y 34 en Clorinda en lugar de 51 y 55. Son solo dos días. El pronóstico de hoy no cambia: no falta ninguna lectura.
 - La lectura de la propia ciudad no se deduce: en Formosa empeora a 1 y 3 días. En Corrientes, Clorinda, Itatí y Paso de la Patria mejoraría; queda anotado.
 
+## Los 7 cm de Formosa (30/12/2026)
+El INA copia la lectura de Prefectura de las 7 h; Copernicus muestra la de las 9 h.
+| 30/12 | 3 h | 6 h | 7 h | 9 h | INA |
+|---|---|---|---|---|---|
+| Prefectura | 10,58 | 10,60 | **10,68** | 10,61 | **10,68** |
+
+El río no sube 8 cm en una hora y baja 7 en dos: la de las 7 h se toma distinto. No se sabe cómo (otra regla, otro lugar u otra persona) ni cuál es la buena.
+Fuentes de esa tabla: El Comercial (7 h), Prensa Libre Formosa y RíoAlert (6 h), captura de Copernicus (9 h). Las notas se vieron en el buscador; no se pudieron abrir.
+
+### Pruebas
+**1. No es solo un día ni el paso de las horas.** Las otras lecturas quedan 7 a 8 cm abajo de la del INA:
+| Día | Prefectura, otras horas | INA |
+|---|---|---|
+| 28/12 | 10,32 (6 h) | 10,40 |
+| 29/12 | 10,43 (0 h) · 10,48 (9 h) · 10,52 (15 h) | 10,55 |
+| 30/12 | 10,60 (6 h) · 10,61 (9 h) | 10,68 |
+
+A las 15 h del 29 el río, subiendo, todavía no llegaba al 10,55 que el INA fecha a las 0 h.
+**2. Viene de antes.** La Red Hidrológica (serie 6512, lecturas a las 0 y a las 12 h) da menos que el INA desde febrero de 2025: 16 a 28 cm en 2025, 6 en junio y 10 a 11 en agosto y septiembre de 2026. En 2023 daban lo mismo. Llega hasta el 30/9/2026: no sirve para diciembre.
+**3. Pasa solo en Formosa.** La misma comparación en Corrientes, Clorinda e Itatí da 0 a 2 cm (mediana). Los días en que las lecturas de las 0 y las 12 h son distintas, el INA copia la de las 0 h: Corrientes 85 de 108 (2026), Itatí 101 de 138 (2026), Clorinda 61 de 75 (2025).
+**4. No es un promedio ni otra serie.** La serie suelta (57) y la media diaria (26299) dan el mismo número. El sensor automático (6951) marcó 10,60 a las 0 h, 10,61 a las 4 h y 10,65 a las 8 h del 30/12: no tiene ningún salto. El cero de la escala no está publicado.
+
+### Lo que no se sabe
+- Cuál de las dos lecturas de Formosa es la buena, y por qué difieren.
+- La lectura de las 7 h del 28 y 29/12: no apareció. La hora 7 h está vista un solo día, en el buscador.
+- Si el récord de 1983 (10,73) se midió como la de las 7 h o como las otras. Con una faltan 5 cm y con la otra 12: **no dar esa cuenta como exacta.**
+- La hora de Paso de la Patria y Posadas. La tabla de Prefectura no contesta desde acá.
+
+## El pasado, día por día (30/12/2026)
+Medido con `scripts/medir_pasado_diario.py`. Una corrida por día, **después de las 17:30 de Argentina**: antes falta el caudal de ayer.
+
+### Qué alimenta cada columna
+| Dato | Fuente (la misma de la historia) | Sale | Mirar para atrás |
+|---|---|---|---|
+| Alturas: Corrientes, Clorinda, Formosa, Itatí, Paso de la Patria, Itá Ibaté, Iguazú, Posadas | INA, media diaria; si falta, la suelta (`SERIES` de `bajar_alturas.py`) | al día siguiente 95 % de los días (2025-26; Clorinda 83 %, porque el INA no publicó 79); máximo visto, menos de 7 días | 15 días |
+| Asunción, Concepción, Rosario | DMH, primera página | el mismo día a la mañana | 15 días |
+| Yacyretá | INA 26685 | al día siguiente | 15 días |
+| Los 13 caudales de Brasil | ONS, archivo del año | al día siguiente, hacia las 14:15 | todo el año (ya viene en el archivo); el año anterior, una vez por mes |
+| Lluvia, 14 zonas | NASA POWER | 3 días (entre 2 y 3) | hasta el último mes provisorio: 100 días |
+
+**No entran nunca:** Encarnación por Posadas, EBY por Yacyretá, ANA, alturas deducidas, prensa, sensores, Copernicus, Open-Meteo en lugar de la NASA. Son otra medición: meten un escalón.
+
+**La lluvia de ayer no existe ayer.** Queda vacía y se llena sola 2 o 3 días después.
+**La NASA cambia de modelo sola:** hasta noviembre es definitiva (`MERRA2`) y desde el 1/12/2026 provisoria (`GEOSIT`). Lo dice `header.sources` de cada respuesta. Pedir los meses por separado: si se mezclan, no se sabe cuál es cuál. Cuando pasa a definitiva, se reemplaza el mes entero.
+
+### Estados de un día
+1. **Vacío:** no llegó. Se deja `null`, nunca 0, ni repetido, ni deducido. Se vuelve a pedir en cada corrida.
+2. **Provisorio:** llegó. Si la fuente lo cambia, vale el nuevo y se anota el viejo, el nuevo y cuándo.
+3. **Firme:** alturas y caudales, a los 15 días; lluvia, cuando es `MERRA2`. Desde ahí no se pisa: un cambio va a `correcciones_datos.json` como "la fuente se corrigió".
+4. **Dudoso:** saltó un control. Se guarda igual, con el motivo. No se borra solo.
+Si a los 15 días no llegó, se sigue pidiendo una vez por mes.
+
+### Controles
+| Control | Límite | Qué se hace |
+|---|---|---|
+| Rango | alturas −3 a 50 m (DMH −3 a 13); caudal 0 a 90.000; lluvia desde 0 | vacío |
+| Pico suelto: contra el valor del medio de 7 días, con los 3 de después ya puestos | 1,5 m; Iguazú 10 | vacío (regla de siempre). Antes de tener esos 3 días, solo dudoso |
+| Salto de un día (m) | Corrientes 0,6 · Clorinda 0,5 · Formosa 0,7 · Itatí 1,1 · Paso 0,7 · Itá Ibaté 1,2 · Iguazú 7 · Posadas 0,7 · Asunción 0,45 · Concepción 0,6 · Rosario 0,55 | dudoso |
+| Vecinos: cambio contra el deducido (m) | Corrientes 0,35 · Clorinda 0,25 · Formosa 0,56 · Itatí 0,48 · Paso 0,31 · Itá Ibaté 0,98 · Asunción 0,28 · Concepción 0,31 · Rosario 0,34 | dudoso |
+| Quieto | 4 días iguales y un vecino se movió 15 cm | dudoso |
+| Copia | 6 días con la misma diferencia con un vecino (1 cm) y el río se movió 30 cm | dudoso |
+| Caudal de un día a otro (veces) | Itaipú sale 1,3, entra 1,35 · Porto Primavera 1,55 · Yacyretá 1,45 · Paranaíba 2,35 · Paranapanema 2,8 · Iguazú 4,6 · Tietê 4,1 · Ivaí 3,3 · Piquirí 4,5 · Amambai 2,3 · Iguatemi 1,85 · Ivinhema 1,5. El Grande, solo rango | dudoso |
+| Lluvia: falta un punto de la zona | todos los puntos | vacío |
+| Lluvia contra MERGE | 50 mm o más y más del triple del máximo de MERGE en ese día y los dos de al lado | dudoso |
+
+**Falsas alarmas, por año (2022-2026):** Corrientes 1,2 · Clorinda 0,7 · Formosa 0,8 · Itatí 3,4 · Paso 2,8 · Itá Ibaté 2,4 · Iguazú 0,2 · Posadas 0 · Asunción 0,4 · Concepción 1,2 · Rosario 0,6. Caudales, 0 a 0,8 cada uno. En la crecida (nov-dic): 4 marcas en 11 puertos, ninguna en las 7 ciudades. Los límites de salto se eligieron con toda la historia: pueden dar algo más.
+**Qué se ve:** un error de 1 m, casi siempre (Itá Ibaté 6 de 10; Iguazú, nunca). Uno de 30 cm, 9 de 10 en Clorinda y 7 de 10 en Asunción; en Formosa y Posadas, ninguno. **Una fecha corrida un día no se ve.** La copia de Clorinda de 2026 se marca al cuarto día; quedan marcados 18 de 76 días: al ver una, revisar todo el tramo.
+**Lluvia:** 11 días marcados en 5,8 años, 5 de ellos este diciembre. No es seguro que la equivocada sea la NASA.
+
+### Prueba día por día
+- **1/6 al 28/12/2026, 211 días, 8 puertos del INA:** 208 al día siguiente, 2 a los 2 días, 1 entre 3 y 5. Igual a lo guardado: todos.
+- **Desde el 1/1/2025, 727 días:** entre 689 y 691 al día siguiente. Clorinda, 607 y 79 que el INA nunca publicó.
+- **Lo que esta prueba no ve:** el INA guarda solo la última vez que tocó cada lectura. No se puede saber cuántas corrigió. Las demoras son un techo.
+- DMH y ONS no dicen cuándo cargaron: no se pudieron simular. Vueltos a bajar, los 45 días de la DMH y los caudales 2025-26 son iguales a lo guardado. La lluvia 2025-26 cambia 0,1 mm como mucho, por redondeo.
+
 ## La nota de 1 a 10
 Puesta el 30/12/2026 por el coordinador, con una escala escrita antes de ver los resultados. **Los cortes no se cambian:** la próxima nota usa los mismos. Sale de `data/prueba_1998.json`, con lluvia típica; vale la más baja entre "todas las temporadas" y "esta crecida".
 
