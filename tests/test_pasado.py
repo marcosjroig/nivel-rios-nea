@@ -51,8 +51,8 @@ def test_la_dudosa_no_se_aplica_y_la_aprobada_si():
 
 def test_nadie_lee_la_historia_por_su_cuenta():
     for p in (RAIZ / "scripts").glob("*.py"):
-        if p.name not in ("pasado.py", "bajar_alturas.py", "bajar_caudales.py"):
-            assert not re.search(r"(alturas|caudales)_historic[oa]s\.json", p.read_text("utf-8")), f"{p.name}: usar pasado.alturas() o pasado.caudales()"
+        if p.name not in ("pasado.py", "bajar_alturas.py", "bajar_caudales.py", "bajar_historia.py"):
+            assert not re.search(r"(alturas|caudales)_historic[oa]s\.json|leer\(.lluvia_historica", p.read_text("utf-8")), f"{p.name}: usar pasado.alturas() o pasado.caudales()"
 
 
 def test_la_cuenta_de_hoy_sigue_con_los_originales():

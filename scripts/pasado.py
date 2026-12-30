@@ -1,6 +1,7 @@
-"""El pasado, en un solo lugar: datos originales + correcciones aprobadas. Es la ÚNICA forma de leer la historia de alturas y caudales.
+"""El pasado, en un solo lugar: datos originales + días que se suman solos + correcciones aprobadas. Es la ÚNICA forma de leer la historia de alturas, caudales y lluvia.
 
-Python puro, sin red. Los originales (alturas_historicas.json, caudales_historicos.json) no se tocan nunca.
+Python puro, sin red. Los originales (alturas_historicas.json, caudales_historicos.json, lluvia_historica.json) no se tocan nunca.
+data/pasado_diario.json (scripts/sumar_dias.py) trae los días posteriores. Solo llena días vacíos: si el original ya tiene un valor, vale el original.
 data/correcciones_datos.json guarda cada corrección una sola vez: serie, fechas, valor viejo y nuevo, motivo, fuente, quién la comprobó y cuándo.
 - Solo se aplican las de "status": "aprobada". Las "dudosa" quedan anotadas y no cambian nada.
 - Cada día se cambia solo si el original todavía dice el valor viejo. Si alguien vuelve a bajar la serie y ya viene bien, no se corrige dos veces.
@@ -13,7 +14,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 D = Path(__file__).resolve().parent.parent / "data"
-ARCHIVO = "correcciones_datos.json"
+ARCHIVO, DIARIO = "correcciones_datos.json", "pasado_diario.json"
 
 
 def _leer(n):
@@ -42,10 +43,29 @@ def aplicar(serie, desde, clave, lista):
     return out, raros
 
 
+def diario():
+    return _leer(DIARIO) if (D / DIARIO).exists() else {}
+
+
+def completar(tabla, desde, prefijo, dias):
+    """tabla: {nombre: valores diarios}. Agrega los días sumados y deja todas las series igual de largas. Un día sin dato queda vacío: nada se corre de lugar."""
+    ini = date.fromisoformat(desde)
+    pos = {(date.fromisoformat(d) - ini).days: v for d, v in dias.items()}
+    largo = max([len(v) for v in tabla.values()] + [i + 1 for i, v in pos.items() if any(prefijo + k in v for k in tabla)])
+    out = {k: list(v) + [None] * (largo - len(v)) for k, v in tabla.items()}
+    for i, v in pos.items():
+        for k, s in out.items():
+            if 0 <= i < largo and s[i] is None:
+                s[i] = v.get(prefijo + k)
+    return out
+
+
 def alturas(corregidas=True):
-    """Lo mismo que alturas_historicas.json, con las correcciones aprobadas puestas. corregidas=False: tal como se bajó."""
+    """Lo mismo que alturas_historicas.json, con los días sumados y las correcciones aprobadas puestas. corregidas=False: tal como se bajó."""
     a = _leer("alturas_historicas.json")
     if corregidas:
+        t = completar({**{"h_" + k: v for k, v in a["levels"].items()}, "q_yacyreta_out": a["yacyreta_m3s"]}, a["from"], "", diario().get("days", {}))
+        a["yacyreta_m3s"], a["levels"] = t.pop("q_yacyreta_out"), {k[2:]: v for k, v in t.items()}
         c = correcciones("aprobada")
         a["levels"] = {k: aplicar(v, a["from"], "h_" + k, c)[0] for k, v in a["levels"].items()}
         a["yacyreta_m3s"] = aplicar(a["yacyreta_m3s"], a["from"], "q_yacyreta_out", c)[0]
@@ -53,9 +73,19 @@ def alturas(corregidas=True):
 
 
 def caudales(corregidas=True):
-    """Lo mismo que caudales_historicos.json, con las correcciones aprobadas puestas."""
+    """Lo mismo que caudales_historicos.json, con los días sumados y las correcciones aprobadas puestas."""
     q = _leer("caudales_historicos.json")
     if corregidas:
+        q["flow"] = completar(q["flow"], q["from"], "q_", diario().get("days", {}))
         c = correcciones("aprobada")
         q["flow"] = {k: aplicar(v, q["from"], "q_" + k, c)[0] for k, v in q["flow"].items()}
     return q
+
+
+def lluvia(corregidas=True):
+    """Lo mismo que lluvia_historica.json, con los días sumados. mm por día y por afluente."""
+    ll = _leer("lluvia_historica.json")
+    if corregidas:
+        ll["rain"] = completar(ll["rain"], ll["from"], "r_", diario().get("days", {}))
+        ll["rain"] = {k: aplicar(v, ll["from"], "r_" + k, correcciones("aprobada"))[0] for k, v in ll["rain"].items()}
+    return ll

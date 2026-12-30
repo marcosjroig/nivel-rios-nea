@@ -276,7 +276,7 @@ def main():
            notas=[f"Água Vermelha (río Grande) trae {int((Q['grande'] < 100).sum())} días con menos de 100 m³/s: la represa cerró o el dato está mal. No entra en ninguna cuenta de altura."])
 
     # ---- lluvia
-    L = leer("lluvia_historica.json")
+    L = pasado.lluvia()
     R = pd.DataFrame(L["rain"], index=pd.date_range(L["from"], periods=len(L["rain"]["iguazu"])), dtype=float)
     ll, estaciones = lluvia_contra_pluviometros(carpeta)
     a, b = ll[30], ll[3]

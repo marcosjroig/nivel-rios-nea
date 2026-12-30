@@ -33,6 +33,9 @@ jobs:
       - if: github.event_name == 'push' # las pruebas cuidan el código; las corridas por horario y a mano solo cambian datos
         run: python -m pytest -q
       - run: python scripts/fetch_and_balance.py
+      - run: python scripts/sumar_dias.py # suma al pasado los días que faltan; no baja nada
+        continue-on-error: true # si falla, la página se actualiza igual y lo intenta la próxima
+        timeout-minutes: 3
       - name: Guardar solo si cambió algo
         run: |
           git add data

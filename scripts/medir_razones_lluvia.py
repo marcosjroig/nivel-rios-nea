@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 import servicios_lluvia as S
+import pasado
 from reglas import REGLAS
 
 D = S.DATA
@@ -80,7 +81,7 @@ def region(zonas):
     w /= w.sum()
 
     def cayo(archivo):
-        h = S.leer(archivo)
+        h = pasado.lluvia() if archivo == "lluvia_historica.json" else S.leer(archivo)
         return (pd.DataFrame({i: pd.Series(h["rain"][i], pd.date_range(h["from"], periods=len(h["rain"][i])), dtype=float) for i in zonas}) * w).sum(axis=1, min_count=len(zonas))
     col = [V["zonas"].index("iguazu_afluente" if i == "iguazu" else i) for i in zonas]
     dijo = {k: pd.Series({pd.Timestamp(d): float(sum(a * (r[c][0] + r[c][1]) for a, c in zip(w, col))) for d, r in V[k].items()}) for k in ("noaa", "europeo")}

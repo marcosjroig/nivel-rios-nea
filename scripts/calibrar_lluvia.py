@@ -20,7 +20,7 @@ FUERZA = 300  # cuánto se frena a los coeficientes para que no se ajusten a la 
 TOPE_ONI = 2.6  # el El Niño más fuerte con que se pudo calibrar
 
 CORREGIDA = REGLAS["historia_corregida"]  # falso hasta el próximo reajuste: la cuenta de hoy aprendió con los originales
-ll, al = leer("lluvia_historica.json"), pasado.alturas(CORREGIDA)
+ll, al = pasado.lluvia(CORREGIDA), pasado.alturas(CORREGIDA)
 areas = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
 A = pd.DataFrame(al["levels"], index=pd.date_range(al["from"], periods=len(al["levels"]["corrientes"])), dtype=float)  # tal como se midió
 H = pd.DataFrame({c: A[c].interpolate(limit=REGLAS["hueco_maximo_dias"], limit_area="inside") for c in A})

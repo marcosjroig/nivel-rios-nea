@@ -263,8 +263,8 @@ Seguridad y claridad para el vecino:
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Modelos de lluvia", "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
 - **Cuándo se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12; ahora puede estar distinto." El día se ve sin abrir nada.
-- **La hora "0 h" del INA es falsa y no se muestra.** El INA le pone 00:00 a la lectura del día, y nunca la subió antes de las 10 de la mañana. Va el día solo. Una hora de medición nunca se inventa: si la fuente da una de verdad, se muestra.
-- **Formosa puede diferir unos 7 cm con otras páginas.** El INA copia la lectura de Prefectura de las 7 h; otras muestran la de las 9 h. No sabemos por qué no empalman. Se muestra la del INA, sin sumar ni restar nada.
+- **La hora "0 h" del INA no se muestra.** Le pone 00:00 a todas las lecturas. En Formosa está probado que no es la hora real y en otros puertos no se pudo comprobar: va el día solo. Una hora de medición nunca se inventa: si la fuente da una de verdad, se muestra.
+- **Formosa: otras lecturas de Prefectura dan unos 7 cm menos** (medido del 28 al 30/12/2026), y se dice al abrir la flechita. No sabemos por qué ni cuál es la buena. Se muestra la del INA, sin sumar ni restar nada.
 - **La altura de hoy no espera a GitHub.** GitHub saltea corridas o las deja en la fila, y el INA ya tiene la altura nueva. Por eso la página se la pide directo al INA al abrirse:
     - **Un solo pedido** por todas las ciudades. Después espera `altura_directa.cada_min` minutos, o `si_falla_min` si falló. No pide con la pestaña tapada ni si ya tiene la de hoy. No manda ningún dato del vecino.
     - **Entra solo una lectura creíble:** de la serie correcta, dentro de los límites de `scripts/fuentes.py`, más nueva que la que había, que no sea del futuro y sin un salto de más de `salto_imposible_m` por día. Las series y los límites se cambian en un solo lugar: `INA_ESTACIONES`.
@@ -336,6 +336,11 @@ Seguridad y claridad para el vecino:
   "horizonte_maximo_dias": 30,
   "casi_no_baja_m": 0.5,
   "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "atraso_horas": 6, "reporte_viejo_horas": 96, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
+  "pasado_diario": {"firme_dias": 15, "lluvia_firme_dias": 100, "lluvia_maxima_mm": 300, "quieto_dias": 4, "quieto_vecino_m": 0.15, "copia_dias": 6, "copia_movido_m": 0.3,
+    "salto_dia_m": {"corrientes": 0.6, "clorinda": 0.5, "formosa": 0.7, "itati": 1.1, "paso_patria": 0.7, "itaibate": 1.2, "iguazu": 7, "posadas": 0.7, "asuncion": 0.45, "concepcion": 0.6, "rosario": 0.55},
+    "contra_vecinos_m": {"corrientes": 0.35, "clorinda": 0.25, "formosa": 0.56, "itati": 0.48, "paso_patria": 0.31, "itaibate": 0.98, "asuncion": 0.28, "concepcion": 0.31, "rosario": 0.34},
+    "vecinos": {"corrientes": ["paso_patria", "itati"], "paso_patria": ["corrientes", "itati"], "itati": ["paso_patria", "itaibate"], "itaibate": ["itati", "paso_patria"], "clorinda": ["asuncion", "formosa"], "formosa": ["clorinda", "asuncion"], "asuncion": ["clorinda", "rosario"], "concepcion": ["rosario"], "rosario": ["concepcion", "asuncion"]},
+    "caudal_veces": {"itaipu": 1.3, "itaipu_in": 1.35, "porto_primavera": 1.55, "yacyreta_out": 1.45, "paranaiba": 2.35, "paranapanema": 2.8, "iguazu": 4.6, "tiete": 4.1, "ivai": 3.3, "piquiri": 4.5, "amambai": 2.3, "iguatemi": 1.85, "ivinhema": 1.5}},
   "altura_directa": {"cada_min": 30, "si_falla_min": 10, "espera_s": 12},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
@@ -461,6 +466,24 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 - **Una corrección aprobada no se vuelve a hacer.** Si el original cambia y ya no coincide, se respeta el nuevo y se avisa (`corregir_pasado.py --control`).
 - **Si una lectura está mal y no hay otra medida, el día queda vacío.** No se le suma el metro que falta.
 - **La cuenta del pronóstico sigue con los originales** (`historia_corregida`: falso). Se cambia solo en un reajuste, si gana en temporadas no vistas y con todas las mediciones hechas de nuevo.
+
+### El pasado se completa solo
+Después de cada actualización, `scripts/sumar_dias.py` suma los días que faltan a `data/pasado_diario.json`: las alturas de los 11 puertos, el caudal de Yacyretá, los 13 caudales de Brasil y la lluvia de los 14 afluentes. Los controles los midió el analista; los límites están en `pasado_diario`.
+- **El original no se toca.** Solo se llena un día vacío. `scripts/pasado.py` une todo al leer, y encima pone las correcciones.
+- **Hoy nunca entra:** el día tiene que haber terminado en Argentina. La lluvia de ayer todavía no existe: queda vacía y se llena sola 2 o 3 días después.
+- **Si falta un día,** queda vacío y se vuelve a buscar en cada corrida. Nunca 0, ni el de al lado, ni uno deducido. Si se saltearon días, se completan solos hasta 45 días para atrás; la lluvia, hasta 4 meses.
+- **Provisorio y firme.** Las alturas y los caudales quedan firmes a los `firme_dias` días; la lluvia, a los `lluvia_firme_dias`, porque la NASA la retoca. Antes de eso, si la fuente cambia el valor, vale el nuevo. Siempre se anota en `revised` el viejo, el nuevo y cuándo. Después de firme, un cambio va solo a `data/correcciones_datos.json`, con su prueba.
+- **Lo dudoso no entra:** se anota en `doubtful` con el motivo. Es dudoso si:
+    - está fuera de rango;
+    - salta en un día más de lo que ese puerto o ese río salta casi nunca (`salto_dia_m`, `caudal_veces`);
+    - no coincide con lo que se deduce de los vecinos (`contra_vecinos_m`);
+    - está `quieto_dias` días igual mientras un vecino se mueve;
+    - copia a un vecino `copia_dias` días seguidos.
+- **Un salto que los tres días siguientes confirman, entra solo.** Lo quieto y lo copiado no: lo mira una persona. Si estaba bien, se agrega en las correcciones con el valor viejo vacío.
+- **Siempre la misma fuente** con que se armó cada historia. Nunca una de respaldo, la prensa ni un sensor: meten un escalón.
+- **Correrlo dos veces da lo mismo,** y si falla no frena la página.
+- **No cambia el pronóstico.** La cuenta de cada día sigue leyendo los originales (`historia_corregida`: falso). Los días sumados se usan en los controles y en el próximo reajuste.
+- **Los originales ya no se bajan de nuevo todos los meses:** eso reescribía la lluvia y los caudales, y podía mover el pronóstico sin que nadie lo viera. `historia.yml` busca solo El Niño. Bajar todo es a mano, con la opción "todo", antes de un reajuste o si se agrega un afluente.
 
 ### Alturas viejas de informes y diarios
 - Se guardan en `data/alturas_de_prensa.json` con fecha, lugar, altura, enlace, cita corta y estado. **No entran en ninguna cuenta:** sirven para controlar las series y saber máximos y fechas.

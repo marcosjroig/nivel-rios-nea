@@ -1,6 +1,11 @@
 name: Bajar historia de lluvias y El Niño
 on:
   workflow_dispatch:
+    inputs:
+      todo:
+        description: "Bajar de nuevo toda la lluvia y los caudales. Reescribe los originales: solo antes de un reajuste"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 5 2 * *" # una vez por mes
   push:
@@ -19,8 +24,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/listar_estaciones.py
-      - run: python scripts/bajar_historia.py
-      - run: python scripts/bajar_caudales.py
+      # Los días nuevos los suma scripts/sumar_dias.py. Los originales no se vuelven a bajar solos: cambiarían el pronóstico sin que nadie lo vea
+      - run: python scripts/bajar_historia.py --solo-oni
+        if: ${{ !inputs.todo }}
+      - run: python scripts/bajar_historia.py && python scripts/bajar_caudales.py
+        if: ${{ inputs.todo }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

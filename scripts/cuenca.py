@@ -40,7 +40,7 @@ def misma_lluvia(base):
 class Cuenca:
     def __init__(self, ins, S, hoy: date):
         self.hoy, self.S = hoy, S
-        self.sub, self.hist, self.modelo = leer("subcuencas.json")["rios"], leer("lluvia_historica.json"), leer("modelo_lluvia.json")
+        self.sub, self.hist, self.modelo = leer("subcuencas.json")["rios"], pasado.lluvia(REGLAS["historia_corregida"]), leer("modelo_lluvia.json")
         self.areas = {s["id"]: s["area_km2"] for r in self.sub.values() for s in r}
         self.af = af = ins.get("lluvia_afluentes") or {"medida": {}, "prevista": {}}
         self.prevista_at, ini = af.get("prevista_at"), date.fromisoformat(self.hist["from"])

@@ -12,6 +12,7 @@ import pandas as pd
 
 import medir_alto_parana as A
 from evidencia import ALTO_PARANA, ARCHIVO
+import pasado
 from reglas import REGLAS
 
 R, C = REGLAS["evidencia"], REGLAS["lluvia_comparada"]
@@ -29,7 +30,7 @@ def peor(xs):
 
 
 def lluvia():
-    V, H = leer("pronosticos_viejos.json"), leer("lluvia_historica.json")
+    V, H = leer("pronosticos_viejos.json"), pasado.lluvia()
     area = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
     w = np.array([area[i] for i in ALTO_PARANA]) / sum(area[i] for i in ALTO_PARANA)
     cayo = (pd.DataFrame({i: pd.Series(H["rain"][i], pd.date_range(H["from"], periods=len(H["rain"][i])), dtype=float) for i in ALTO_PARANA}) * w).sum(axis=1, min_count=len(w))
