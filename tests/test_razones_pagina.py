@@ -2,8 +2,8 @@
 import copy
 import json
 import re
-from datetime import date
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -176,22 +176,23 @@ def test_lo_que_ya_paso_va_aparte_con_fecha_y_sin_porcentaje(archivos):
     assert {"itaipu", "yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones"} <= set(x)
     for c in x.values():
         assert "pct" not in c and re.search(r"\d+/\d+", c["text"]) and "%" not in c["text"] and "seguro" not in c["text"] + c["how"] and len(c["text"]) <= 100
+    assert [c["id"] for c in r["past"]][:3] == ["arriba", "itaipu", "yacyreta"] and all("llegaría entre" in x[i]["how"].lower() for i in ("arriba", "itaipu", "yacyreta"))  # el caudal medido va primero
+    assert "Tarda 6 días o más" in x["lluvia_alto_parana"]["how"]  # nunca el tiempo de Misiones
     assert "estimada, no medida" in x["lluvia_alto_parana"]["how"] and re.search(r"cayeron \d+ mm del .* Lo normal: \d+", x["lluvia_alto_parana"]["text"])
 
 
 def test_si_falta_un_dia_de_lluvia_no_se_rellena():
     from cuenca import Cuenca
-    ins = json.loads((RAIZ / "data" / "insumos.json").read_text("utf-8"))
-    hoy = date(2026, 12, 29)
-    c = Cuenca(ins, ins["series"], hoy)
-    x = c.caida(["iguazu", "misiones"])
-    assert x["to"] == hoy and x["from"] == date(2026, 12, 23) and x["measured_to"] == date(2026, 12, 26)
-    solo = c.caida(["iguazu"])
-    assert solo["mm"] == round(sum(c.pasado["iguazu"][-7:])) and solo["normal_mm"] == c.comparar(0, c.hist["rain"]["iguazu"], x["from"], hoy)["normal_mm"]
+    hoy, dia = date(2026, 12, 29), lambda k: (date(2026, 12, 29) - timedelta(days=k)).isoformat()
+    zonas = ("iguazu", "misiones")
+    ins = {"lluvia_afluentes": {"medida": {i: {dia(k): 3.0 for k in range(3, 130)} for i in zonas}, "prevista": {i: {dia(k): 1.0 for k in range(-3, 9)} for i in zonas}, "prevista_at": "2026-12-30T02:35-03:00"}}  # DATO DE PRUEBA
+    c = Cuenca(ins, {}, hoy)
+    x = c.caida(zonas)
+    assert (x["mm"], x["from"], x["to"], x["measured_to"]) == (4 * 3 + 3, date(2026, 12, 23), hoy, date(2026, 12, 26))
     c.pasado["iguazu"][-3] = None
-    assert c.caida(["iguazu", "misiones"]) is None
+    assert c.caida(zonas) is None
     c.pasado["iguazu"][-3], c.prevista_at = 1, "2026-12-29T09:00-03:00"
-    assert c.caida(["iguazu"])["to"] == date(2026, 12, 28)  # el día que todavía no terminó no ya pasó
+    assert c.caida(zonas)["to"] == date(2026, 12, 28)  # el día que todavía no terminó no pasó todavía
 
 
 def test_una_sola_lluvia_a_7_dias_en_toda_la_pagina(archivos):
@@ -217,7 +218,7 @@ def test_la_seccion_en_la_pagina():
     assert '!r ? ""' in v and "<details" in v and "<summary>" in v  # se abre con el teclado, sin programar nada
     arriba = v[v.index("<summary>"):v.index("</summary>")]
     assert "r.claim" in arriba and "r.total_pct" in arriba and "razonesDe === c.id" in v
-    assert v.index("grupo(\"Las causas\"") < v.index("grupo(\"En contra\"") < v.index("r.total_text") < v.index("r.margin_text") < v.index("r.if.") < v.index("r.data") < v.index("r.unknown")
+    assert v.index("Ya pasó") < v.index("grupo(\"Falta pasar\"") < v.index("grupo(\"Falta pasar, en contra\"") < v.index("r.total_text") < v.index("r.margin_text") < v.index("r.if.") < v.index("r.data") < v.index("r.unknown")
     assert "#razones:empty{display:none}" in CSS
     for k in ("text", "how", "name", "error_text"):
         assert f"esc(x.{k})" in v

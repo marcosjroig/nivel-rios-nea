@@ -42,6 +42,7 @@ Se miden en `scripts/medir_contraprueba.py` con los cambios diarios desde 2000: 
 | Paraguay | 1 a 14 / 1 a 15 | | | 1 a 14 / 1 a 15 | 1 a 15 |
 
 - La de Alto Paraná se midió con la lluvia de Misiones, donde están tres de los cuatro puntos de esa región. La que cae río arriba de Itaipú (Ivaí y Piquirí) tarda más: 6 a 15 días con el río alto.
+- El desplegable "Cómo llegamos a esta conclusión" usa 6 días o más para la lluvia del Alto Paraná (Ivaí y Piquirí, los que llegan primero). Al principio usaba "1 a 8", que es la de Misiones: se corrigió el 30/12/2026. Para los afluentes de más arriba no está medido.
 - La del Paraguay es floja y repartida: cerca de Asunción se nota en 1 a 5 días y la del norte después de 5 a 15. El final, día 15, es también el límite de la prueba.
 - El tiempo hasta Posadas sigue siendo un supuesto: el lago lo maneja la represa.
 

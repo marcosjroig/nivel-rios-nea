@@ -176,9 +176,7 @@ def si_llueve(cuenca, ciudad, k, fecha, margen):
 
 def si_doble(si):
     """Se afirma que igual baja solo si el margen no llega a cero."""
-    if si["double_cm"] > -REGLAS["acuerdo"]["baja_cm"]:
-        return " Si llueve el doble, ya no bajaría en esos días."
-    return " Si llueve el doble, igual bajaría, pero menos." if si["double_sure"] else " Si llueve el doble, bajaría poco o nada."
+    return " Si llueve el doble, igual bajaría, pero menos." if si["double_sure"] else " Si llueve el doble, no sabemos si bajaría."
 
 
 def lluvia(base, cuenca, si):
