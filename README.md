@@ -176,7 +176,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 - Se escribe "Río Paraguay, en Clorinda" cuando es agua que viene de arriba, no "Clorinda" a secas.
 - El texto nunca dice que ya pasó el peligro. Tampoco "sale de evacuación", que parece una orden: se dice "baja de la marca de evacuación (7 m)", con la altura de cada ciudad.
 - Junto a la altura va cuándo se midió. Los cambios llevan las fechas de las lecturas, no "desde ayer".
-- Cada dato dice de dónde sale: "Medido", "Satélite y modelos", "Cálculo nuestro", "Dicho por el INA" o "Dicho por la prensa".
+- Cada dato dice de dónde sale: "Medido", "Modelos de lluvia", "Cálculo nuestro", "Dicho por el INA" o "Dicho por la prensa".
 
 ## 5. Reglas de diseño
 - **No se cambian** el dibujo ni los colores de la gráfica del río y del mapa animado. A la gráfica solo se le puede sacar información, nunca cambiarle los trazos. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
@@ -346,7 +346,7 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 ### Lo que hay que decir siempre
 - La lluvia prevista acierta bien una semana, poco hasta el día 11 y casi nada desde el 12.
 - En el verano de 1982/83, con El Niño fuerte, Corrientes tardó más de cinco meses en bajar de 7 m. En esos días la cuenta de hoy, a 30 días, acertó 5 de cada 10 veces.
-- La lluvia sale de satélites y modelos, no de pluviómetros.
+- La lluvia sale de modelos corregidos con mediciones, no de pluviómetros.
 - Las superficies de los afluentes son aproximadas. Cuánta de esa lluvia llega al río es un supuesto.
 - Los afluentes del Paraguay no tienen caudal al día: ahí solo se mira la lluvia.
 - El 28/12/2026 el balance de agua de Corrientes no cerraba, por unos 13.000 m³/s. La página lo avisa.
@@ -362,7 +362,7 @@ En qué parte de los casos la realidad cayó dentro del margen. El número que s
 
 **Datos**
 - Caudales del Ivaí y Piquirí, y de los afluentes del Paraguay.
-- Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de satélite. Los de la NOAA casi se cortan en agosto de 2025.
+- Lluvia oficial de pluviómetros (SMN, INA, DMH) al día, para controlar la de los modelos. Los de la NOAA casi se cortan en agosto de 2025.
 - **Alturas del Paraguay todavía más arriba:** Porto Murtinho y Ladário, para ver si ayudan a 30 días. Concepción, Rosario y Asunción ya están en la cuenta. También falta probar si sirven para Corrientes.
 - Turbinado y vertido de Yacyretá por separado.
 - Superficies oficiales de los afluentes, y revisión de un hidrólogo de cuánta lluvia llega al río.

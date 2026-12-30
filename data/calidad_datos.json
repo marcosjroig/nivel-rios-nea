@@ -1,0 +1,411 @@
+{
+ "note": "Generado por scripts/medir_calidad.py. mean: diferencia media; p80: 8 de cada 10 días difiere eso o menos. kind: segunda_lectura = otra medición del mismo lugar; misma_lectura = parece el mismo dato publicado dos veces, no prueba nada; techo = comparación indirecta, el error del dato es menor. No existe un '% de confiabilidad' general: cada fuente tiene el suyo.",
+ "measured_to": "2026-12-28",
+ "sources": [
+  {
+   "id": "h_corrientes",
+   "name": "Altura en Corrientes",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 2.1,
+    "p80": 2.0,
+    "worst": 21.0,
+    "bias": -0.5,
+    "unit": "cm",
+    "against": "estación automática del INA al lado de la escala, a la misma hora",
+    "kind": "segunda_lectura",
+    "days": 88,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "Dos lecturas distintas, la de la persona y la del aparato, difieren 2,1 cm en promedio en esta crecida. El peor día, 21,0.",
+   "coverage_pct": 99.8,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_paso_patria",
+   "name": "Altura en Paso de la Patria",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 3.6,
+    "p80": 5.2,
+    "worst": 23.6,
+    "bias": 0.7,
+    "unit": "cm",
+    "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
+    "kind": "techo",
+    "days": 89,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "No hay otra lectura. Contra lo que dicen los puertos vecinos difiere 3,6 cm en promedio en esta crecida: el error de lectura es menor.",
+   "coverage_pct": 99.7,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_itati",
+   "name": "Altura en Itatí",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 8.1,
+    "p80": 11.4,
+    "worst": 26.0,
+    "bias": -6.7,
+    "unit": "cm",
+    "against": "estación automática del INA al lado de la escala, a la misma hora",
+    "kind": "segunda_lectura",
+    "days": 84,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "Dos lecturas distintas, la de la persona y la del aparato, difieren 8,1 cm en promedio en esta crecida. El peor día, 26,0.",
+   "coverage_pct": 97.0,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "1995-09-17 a 1995-12-30: no coincide con los puertos vecinos por unos 76 cm. No se sabe cuál de ellos está mal.",
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_itaibate",
+   "name": "Altura en Itá Ibaté",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 9.8,
+    "p80": 14.4,
+    "worst": 45.4,
+    "bias": 2.0,
+    "unit": "cm",
+    "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
+    "kind": "techo",
+    "days": 89,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "No hay otra lectura. Contra lo que dicen los puertos vecinos difiere 9,8 cm en promedio en esta crecida: el error de lectura es menor.",
+   "coverage_pct": 94.5,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "1995-09-01 a 1995-12-29: no coincide con los puertos vecinos por unos 107 cm. No se sabe cuál de ellos está mal.",
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_posadas",
+   "name": "Altura en Posadas",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 0.5,
+    "p80": 0.0,
+    "worst": 6.0,
+    "bias": 0.1,
+    "unit": "cm",
+    "against": "lectura de Encarnación, enfrente (DMH de Paraguay)",
+    "kind": "misma_lectura",
+    "days": 30,
+    "from": "2026-11-27",
+    "to": "2026-12-29"
+   },
+   "error_text": "La de Encarnación, enfrente, es idéntica en 25 de 30 días: puede ser la misma lectura publicada dos veces. Sirve de respaldo, no prueba que esté bien.",
+   "coverage_pct": 99.6,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_iguazu",
+   "name": "Altura en Puerto Iguazú",
+   "org": "INA, escala de Prefectura Naval",
+   "error": null,
+   "error_text": "No hay otra lectura para comparar: el error no se pudo medir.",
+   "coverage_pct": 99.6,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_clorinda",
+   "name": "Altura en Clorinda",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 3.6,
+    "p80": 5.0,
+    "worst": 15.0,
+    "bias": -0.1,
+    "unit": "cm",
+    "against": "estación automática del INA al lado de la escala, a la misma hora",
+    "kind": "segunda_lectura",
+    "days": 87,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "Dos lecturas distintas, la de la persona y la del aparato, difieren 3,6 cm en promedio en esta crecida. El peor día, 15,0.",
+   "coverage_pct": 97.2,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "1990-04-29 a 1990-08-09: no coincide con los puertos vecinos por unos 44 cm. No se sabe cuál de ellos está mal.",
+    "1990-09-09 a 1990-10-23: no coincide con los puertos vecinos por unos 85 cm. No se sabe cuál de ellos está mal.",
+    "2026-01-07 a 2026-04-16: no coincide con los puertos vecinos por unos 74 cm. No se sabe cuál de ellos está mal.",
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_formosa",
+   "name": "Altura en Formosa",
+   "org": "INA, escala de Prefectura Naval",
+   "error": {
+    "mean": 7.8,
+    "p80": 12.0,
+    "worst": 27.0,
+    "bias": 5.5,
+    "unit": "cm",
+    "against": "estación automática del INA al lado de la escala, a la misma hora",
+    "kind": "segunda_lectura",
+    "days": 89,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "Dos lecturas distintas, la de la persona y la del aparato, difieren 7,8 cm en promedio en esta crecida. El peor día, 27,0.",
+   "coverage_pct": 98.7,
+   "coverage_from": "2006-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+   ]
+  },
+  {
+   "id": "h_asuncion",
+   "name": "Altura en Asunción",
+   "org": "DMH de Paraguay",
+   "error": {
+    "mean": 2.7,
+    "p80": 4.1,
+    "worst": 16.9,
+    "bias": 0.8,
+    "unit": "cm",
+    "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
+    "kind": "techo",
+    "days": 85,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "No hay otra lectura. Contra lo que dicen los puertos vecinos difiere 2,7 cm en promedio en esta crecida: el error de lectura es menor.",
+   "coverage_pct": 99.7,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "1990-05-07 a 1990-08-06: no coincide con los puertos vecinos por unos 37 cm. No se sabe cuál de ellos está mal.",
+    "1990-09-09 a 1990-10-23: no coincide con los puertos vecinos por unos 80 cm. No se sabe cuál de ellos está mal.",
+    "2026-01-07 a 2026-04-16: no coincide con los puertos vecinos por unos 73 cm. No se sabe cuál de ellos está mal."
+   ]
+  },
+  {
+   "id": "h_concepcion",
+   "name": "Altura en Concepción",
+   "org": "DMH de Paraguay",
+   "error": {
+    "mean": 5.0,
+    "p80": 7.0,
+    "worst": 36.6,
+    "bias": 1.3,
+    "unit": "cm",
+    "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
+    "kind": "techo",
+    "days": 85,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "No hay otra lectura. Contra lo que dicen los puertos vecinos difiere 5,0 cm en promedio en esta crecida: el error de lectura es menor.",
+   "coverage_pct": 99.8,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": []
+  },
+  {
+   "id": "h_rosario",
+   "name": "Altura en Rosario (Paraguay)",
+   "org": "DMH de Paraguay",
+   "error": {
+    "mean": 4.6,
+    "p80": 6.9,
+    "worst": 27.5,
+    "bias": -0.1,
+    "unit": "cm",
+    "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
+    "kind": "techo",
+    "days": 82,
+    "from": "2026-10-01",
+    "to": "2026-12-28"
+   },
+   "error_text": "No hay otra lectura. Contra lo que dicen los puertos vecinos difiere 4,6 cm en promedio en esta crecida: el error de lectura es menor.",
+   "coverage_pct": 99.7,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "1985-03-27 a 1985-05-04: no coincide con los puertos vecinos por unos 101 cm. No se sabe cuál de ellos está mal.",
+    "2014-03-21 a 2014-05-01: no coincide con los puertos vecinos por unos 118 cm. No se sabe cuál de ellos está mal.",
+    "1990 a 1995: escala o lectura mal. Marca un metro menos que lo que dicen los vecinos. El 1/1/1996 salta 1,01 m en un día, con Concepción y Asunción quietas. El comienzo es aproximado.",
+    "2000 a 2002: escala o lectura mal. Marca cerca de un metro de más. Entre el 19 y el 22/12/2002 baja 1,51 m, con los vecinos quietos. El comienzo es aproximado.",
+    "2011 a 2011: escala o lectura mal. Marca unos dos metros menos que lo que dicen los vecinos. Del 25/8 al 1/9 sube 30 cm exactos por día, con Concepción quieta: parecen números puestos, no leídos.",
+    "2011 a 2012: escala o lectura mal. No acompaña a los vecinos: un metro de más, sin salto claro.",
+    "2012 a 2013: escala o lectura mal. No acompaña a los vecinos: un metro de más; sube 30 cm por día tres días seguidos."
+   ]
+  },
+  {
+   "id": "q_yacyreta_out",
+   "name": "Agua que suelta Yacyretá",
+   "org": "EBY, publicada por el INA",
+   "error": {
+    "mean": 8.8,
+    "p80": 13.7,
+    "worst": 34.3,
+    "bias": -7.0,
+    "unit": "%",
+    "against": "caudal calculado en Itatí dos días después, con más de 20.000 m³/s",
+    "kind": "techo",
+    "days": 588,
+    "from": "2000-09-18",
+    "to": "2024-12-15",
+    "seasons": 20
+   },
+   "error_text": "Contra lo que pasa por Itatí dos días después difiere 8,8 % en promedio con el río crecido. Ahí entra también el error de la cuenta de Itatí.",
+   "coverage_pct": 98.6,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "Lo que entra, leído en el INA y en el sitio de la represa, difiere 1,0 % (9 días). Es el mismo dato por dos caminos, no otra medición.",
+    "El último día puede cambiar cuando el INA lo corrige: el 28/12/2026, 0,3 % en lo que sale y 2,6 % en lo que entra."
+   ]
+  },
+  {
+   "id": "q_itaipu_out",
+   "name": "Agua que suelta Itaipú",
+   "org": "ONS de Brasil",
+   "error": {
+    "mean": null,
+    "p80": 8.2,
+    "unit": "%",
+    "against": "altura de Puerto Iguazú y caudal del Iguazú, con más de 18.000 m³/s (data/contraprueba.json)",
+    "kind": "techo",
+    "measured_at": "2026-12-28"
+   },
+   "error_text": "No hay otra medición. Contra la altura de Puerto Iguazú, 8 de cada 10 días difiere 8,2 % o menos con el río crecido.",
+   "coverage_pct": 100.0,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-28",
+   "problems": []
+  },
+  {
+   "id": "q_andresito",
+   "name": "Caudal del Iguazú en Andresito",
+   "org": "INA",
+   "error": {
+    "mean": 15,
+    "p80": 23,
+    "worst": 55,
+    "bias": -7,
+    "unit": "%",
+    "against": "caudal en las Cataratas (ANA de Brasil), el mismo día",
+    "kind": "segunda_lectura",
+    "days": 352,
+    "from": "2026-01-11",
+    "to": "2026-12-28"
+   },
+   "error_text": "Contra lo medido en las Cataratas difiere 15 % en promedio.",
+   "coverage_pct": 98.7,
+   "coverage_from": "2006-01-01",
+   "last": "2026-12-29",
+   "problems": [
+    "El caudal sale de la altura con una tabla: con el río muy alto erra más."
+   ]
+  },
+  {
+   "id": "q_af_iguazu",
+   "name": "Agua que suelta Salto Caxias (Iguazú)",
+   "org": "ONS de Brasil",
+   "error": {
+    "mean": 16,
+    "p80": 23,
+    "worst": 70,
+    "bias": -15,
+    "unit": "%",
+    "against": "caudal en las Cataratas (ANA de Brasil), un día después",
+    "kind": "techo",
+    "days": 352,
+    "from": "2026-01-11",
+    "to": "2026-12-28"
+   },
+   "error_text": "Contra lo medido en las Cataratas un día después difiere 16 % en promedio.",
+   "coverage_pct": 100.0,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-28",
+   "problems": [
+    "Entre los dos lugares entra agua: parte de la diferencia es del río, no del dato."
+   ]
+  },
+  {
+   "id": "q_brasil",
+   "name": "Ríos que llegan a Itaipú",
+   "org": "ONS de Brasil",
+   "error": {
+    "mean": null,
+    "p80": 7.0,
+    "unit": "%",
+    "against": "lo que Itaipú dice que entra",
+    "kind": "techo"
+   },
+   "error_text": "La suma, contra lo que Itaipú dice que entra: 8 de cada 10 días difiere 7,0 % o menos con el río crecido.",
+   "coverage_pct": 100.0,
+   "coverage_from": "2000-01-01",
+   "last": "2026-12-28",
+   "problems": [
+    "Água Vermelha (río Grande) trae 19 días con menos de 100 m³/s: la represa cerró o el dato está mal. No entra en ninguna cuenta de altura."
+   ]
+  },
+  {
+   "id": "lluvia_medida",
+   "name": "Lluvia caída (NASA)",
+   "org": "NASA",
+   "error": {
+    "mean": 22,
+    "p80": 35,
+    "worst": 191,
+    "bias": 0,
+    "unit": "%",
+    "against": "pluviómetros de Paraguay, lluvia de 30 días",
+    "kind": "segunda_lectura",
+    "days": 411,
+    "from": "1991-02-01",
+    "to": "2005-05-01",
+    "stations": 8,
+    "correlation_30d": 0.9,
+    "correlation_3d": 0.77,
+    "error_3d_pct": 48
+   },
+   "error_text": "Contra pluviómetros de Paraguay, la lluvia de un mes difiere 22 % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, 48 %: sirve para semanas y zonas grandes, no para un día.",
+   "coverage_pct": 100.0,
+   "coverage_from": "1981-01-01",
+   "last": "2026-12-26",
+   "problems": [
+    "Es un punto contra un cuadro de unos 50 km: en una cuenca entera la diferencia es menor.",
+    "Alto Pilcomayo: el promedio cae de cerca de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite.",
+    "19/12/2026, centro de Paraguay: 236 mm contra unos 70 de los pluviómetros."
+   ]
+  }
+ ]
+}

@@ -616,7 +616,7 @@ Sí. Lluvia del 1/10 al 26/12/2026, en mm:
 | Grupo `paraguay_arriba` | 772 | 660 | 688 | 427 |
 
 - La DMH publica sus estaciones automáticas por día. Se usaron las que midieron toda la temporada, sin las que marcan casi cero al lado de vecinas mojadas. El Chaco tiene pocas.
-- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA marca en promedio 15 % menos que el pluviómetro. Con eso corregido, esta temporada fue 1,68 veces lo normal en los pluviómetros y 1,63 en la NASA; en las cinco de Asunción para arriba, 1,86 y 1,51.
+- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA parecía marcar de menos, pero en semanas y meses completos ese faltante no aparece (ver "Calidad de los datos"). Se retiró la comparación de esta temporada con lo normal que se había hecho con esa corrección.
 - **Día por día la NASA no es confiable** (correlación 0,5 con el pluviómetro). A 3 días, 0,77; por mes, 0,87.
 - Los datos de la NASA de diciembre salen de otro producto (GEOS-IT) hasta que publica el definitivo (MERRA-2). Se corrigen solos: se vuelven a bajar los últimos 135 días.
 - Sin negativos, sin días repetidos y sin huecos: solo faltan los dos últimos días, que es el atraso normal.
@@ -644,7 +644,7 @@ Contra lo normal del mes, solo la NOAA, todos sus días: 1 a 3, 6,1 contra 9,4; 
 | Se esperaban 15 mm o más (2.108) | 34 % | 53 % | 14 % |
 | Los dos se llevan 30 mm o más (286) | 66 % | 25 % | 9 % |
 
-Cuando el promedio espera 15 mm o más, en la zona caen en promedio 7 menos según la NASA, que a su vez marca 15 % de menos.
+Cuando el promedio espera 15 mm o más, en la zona caen en promedio 7 menos según la NASA.
 
 ### ¿Con qué servicio erra menos la altura?
 `scripts/medir_servicio_altura.py`. Mismos días para todos, la cuenta sin esa temporada ni las vecinas, del modelo europeo solo hay desde marzo de 2024. Error en cm con el río a un metro de la marca o más alto. **Es una sola temporada, esta:** no alcanza para cambiar nada. "Respaldo" es el promedio 7 días y después lo típico.
@@ -767,7 +767,7 @@ Cuántas veces se cumplió, sobre 100. Cada número es el más bajo entre dos ll
 
 **Más lluvia que lo normal en el Iguazú y Misiones (va en contra).** Cuando se previó 1,15 veces lo normal o más, llovió más que lo normal 77 % de las veces en todo el año, 64 % de octubre a marzo (59 días, 3 temporadas) y 86 % en esta crecida. Sin mirar el pronóstico, de octubre a marzo pasa 27 %; en esta crecida, 67 %. En el Paraguay río arriba: 65 % de octubre a marzo contra NASA y 56 % contra MERGE; en esta crecida, 78 %.
 
-**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. El "15 % menos que los pluviómetros" se midió en nueve estaciones de Paraguay: no vale para toda la cuenca. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
+**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
 
 - **Lo que se anuncia para el Alto Paraná viene pasado:** desde 2024 el promedio previó 1,46 veces lo que registró la NASA y 1,40 lo que registró MERGE. No se corrigió: la cuenta de la altura usa Open-Meteo, que no se midió.
 - **De dónde sale NASA POWER:** el propio servicio dice MERRA-2, y GEOS-IT en los últimos meses. Es un modelo corregido con mediciones, no una foto de satélite. Su día es el del sol del lugar (empieza cerca de la 1 de la mañana de Argentina); el del pronóstico guardado empieza a las 21. En una semana casi no importa.
@@ -784,7 +784,7 @@ Cuántas veces se cumplió, sobre 100. Cada número es el más bajo entre dos ll
 | Sin mirar el pronóstico, llovió menos que lo normal | 70 % | 71 % | no |
 | Se previeron 15 mm o más y no llovió más del doble | 98 % (584 días); 99 % | 99 %; 99 % | 9 de cada 10 |
 
-Con cada temporada pesando igual, el más bajo es 89 %. La NASA marca unos 15 % menos que los pluviómetros. La cuenta de la altura usa Open-Meteo, que todavía no se pudo medir.
+Con cada temporada pesando igual, el más bajo es 89 %. La cuenta de la altura usa Open-Meteo, que todavía no se pudo medir.
 
 **Itaipú a 7 días.** Con más de 18.000 m³/s, cuando los ríos de Brasil decían 10 % menos o más, soltó menos en 86 % de 108 días (12 temporadas) y en 80 % de los 21 de esta crecida. Con 12.000 o más, en esta crecida fue 64 %: ahí no se dice.
 
@@ -837,9 +837,57 @@ Con el río a menos de un metro por debajo de la marca, en esta crecida se pasó
 | Días del pasado parecidos a hoy | No baja el error |
 | Entrenar con todos los días, o con lluvia de ERA5 | No baja el error |
 
+## Calidad de los datos (30/12/2026)
+Lo mide `scripts/medir_calidad.py` y queda en `data/calidad_datos.json`. **No hay un "% de confiabilidad" general:** cada fuente tiene su error, en cm o en %.
+
+| Fuente | Contra qué | Difiere en promedio | 8 de cada 10 días |
+|---|---|---|---|
+| Altura en Corrientes | estación automática al lado, esta crecida | 2,1 cm | 2 cm |
+| Clorinda | ídem | 3,6 cm | 5 cm |
+| Formosa | ídem | 7,8 cm | 12 cm |
+| Itatí | ídem | 8,1 cm | 11 cm |
+| Asunción, Paso de la Patria, Rosario, Concepción, Itá Ibaté | puertos vecinos (techo: el error es menor) | 2,7 · 3,6 · 4,6 · 5,0 · 9,8 cm | 4 a 14 cm |
+| Puerto Iguazú | nada | no se pudo medir | |
+| Yacyretá, lo que suelta | caudal de Itatí 2 días después, más de 20.000 m³/s (techo) | 8,8 % | 14 % |
+| Itaipú, lo que suelta | altura de Puerto Iguazú (techo) | | 8 % |
+| Iguazú en Andresito | Cataratas, año 2026 | 15 % | 23 % |
+| Lluvia NASA | 8 pluviómetros de Paraguay, 30 días | 22 % | 35 % |
+
+- **La estación automática sirve de testigo solo desde 2025.** Antes se descalibró: en Clorinda 1,5 m en 2020, en Itatí 2,5 m en 2022.
+- **Encarnación y Alberdi no son testigos.** Encarnación es idéntica a Posadas en 25 de 30 días y Alberdi sigue exacto a Formosa: parece la misma lectura publicada dos veces.
+- **La NASA no queda siempre corta.** Los pluviómetros de NOAA informan cerca de la mitad de los días, y más los de lluvia (en los días sin informe la NASA marca menos de la mitad). Día por día parecía 10 a 25 % corta; en meses completos va de 15 % de menos a 27 % de más según la estación, y el promedio da 0. Lo que este documento decía con esa corrección se retiró.
+
+### Errores encontrados en las series guardadas
+Están en `data/correcciones_datos.json`, con su prueba. **Los archivos originales no se tocaron.**
+- **Fechas corridas un día** en todas las series del INA durante siete horarios de verano (1988 a 1993, 2007 a 2009; unos 860 días). Se guardaron con la hora de hoy. `fuentes.py` ya usa la hora que regía: la próxima descarga completa sale bien. Hoy no cambia nada. Corregirlo mueve el error del pronóstico 0,2 cm o menos.
+- **Rosario (Paraguay):** un metro de menos de 1990 a 1995 (salta 1,01 m el 1/1/1996), un metro de más de fines de 2000 a 2002, y tres tramos dudosos entre 2011 y 2013. Sacarlos baja el error de Clorinda a 7 días de 7,5 a 7,3 cm, pero gana en 16 de 28 temporadas: no alcanza para cambiar la cuenta.
+- **Clorinda y Asunción** se separan 40 a 85 cm en 1990 y unos 70 cm de enero a abril de 2026. No se sabe cuál está mal.
+- **Itá Ibaté e Itatí** no coinciden de septiembre a diciembre de 1995.
+- **Puerto Iguazú, 10/6/2014:** se había borrado 38,6 m por el límite de salto, y era una crecida verdadera.
+
+### Cuando falta la última lectura de un puerto
+`completar.py` parte de la última lectura del puerto y le suma lo que cambiaron los vecinos. Se midió escondiendo lecturas que existen, siempre al final, en temporadas que la cuenta no vio (ni las dos de al lado). Error medio en cm con el río alto:
+
+| Puerto | 1 día | 3 días | Repetir la última, 3 días | Se completa hasta | Margen a ese límite |
+|---|---|---|---|---|---|
+| Corrientes | 3,3 | 4,9 | 24,2 | 7 días | 13 cm |
+| Paso de la Patria | 3,7 | 3,9 | 29,3 | 7 días | 12 cm |
+| Itatí | 4,5 | 6,8 | 34,0 | 5 días | 15 cm |
+| Clorinda | 2,1 | 2,8 | 15,0 | 7 días | 13 cm |
+| Formosa | 2,1 | 4,4 | 19,7 | 4 días | 14 cm |
+| Asunción | 1,8 | 3,2 | 12,4 | 7 días | 10 cm |
+| Concepción | 2,4 | — | — | 1 día | 8 cm |
+| Rosario (Paraguay) | 1,9 | 4,7 | 11,1 | 3 días | 15 cm |
+
+- **Límite fijado antes de mirar:** 8 de cada 10 veces tiene que errar 15 cm o menos, en el peor de tres grupos (todos los días, río alto, esta crecida). Después de medir se recortó a 7 días como mucho, para ser más prudentes, y se pidieron 5 temporadas o más.
+- No se completa Puerto Iguazú, Posadas ni Itá Ibaté: ninguna forma alcanza. El promedio histórico del día erra 1 a 4,5 m.
+- **Efecto en el pronóstico**, con el dato de un vecino escondido 1, 3 o 5 días: con la altura deducida el error queda casi igual que con el dato (Corrientes sin Paso de la Patria, a 7 días: 17 cm; con la cuenta que no lo usa, 28). Por eso está en uso. Con Concepción faltando 5 días es donde más pierde (Clorinda a 14 días: 20 cm en lugar de 17; sin el dato, 28), pero ahí el límite es 1 día.
+- **Caso real:** Rosario no publicó del 12 al 14/12/2026. Rehechos dos de esos días con la altura deducida, el pronóstico erró 38 y 33 cm en Formosa en lugar de 51 y 54, y 34 y 34 en Clorinda en lugar de 51 y 55. Son solo dos días. El pronóstico de hoy no cambia: no falta ninguna lectura.
+- La lectura de la propia ciudad no se deduce: en Formosa empeora a 1 y 3 días. En Corrientes, Clorinda, Itatí y Paso de la Patria mejoraría; queda anotado.
+
 ## Las series y sus escalas
 - Alturas diarias del INA desde 1981; Formosa desde 2006. Sobre 7 m en Corrientes hay 12 temporadas: 1983, 1984, 1987, 1990, 1992, 1997, 1998, 1999, 2014, 2016, 2024 y 2027 (cada una lleva el año en que termina).
-- **Escalas viejas:** la diferencia media entre puertos vecinos cambia entre −0,29 y +0,34 m a lo largo de los años, sin escalones. No hay señal de que se haya movido un cero, pero no lo confirmó ningún organismo.
+- **Escalas viejas:** la diferencia media entre puertos vecinos cambia entre −0,29 y +0,34 m a lo largo de los años, sin escalones, en los puertos argentinos. **Rosario (Paraguay) sí tuvo la escala corrida** cerca de un metro entre 1990 y 1995 y entre 2000 y 2002 (ver "Calidad de los datos"). No lo confirmó ningún organismo.
 - Hay lecturas en 86 a 100 % de los días de cada lustro. En Itá Ibaté, 73 % entre 2015 y 2019.
 - El INA publicó el 29/12/2026 la lectura del 28: el atraso que supone la prueba es el real.
 - La curva altura-caudal hasta 6,5 m y los márgenes del balance simple (`calibracion.json`) se ajustaron antes y no tienen un script que los repita. Más arriba salen de `medir_contraprueba.py`. No entran en el pronóstico de altura.

@@ -30,8 +30,7 @@ PRUEBA = {
         {"id": "lluvia_alto_parana", "name": "el Alto Paraná", "zones": ZONAS["alto"], "cities": ABAJO, "days": 7, "bands": [{"from_mm": 0, "to_mm": 20, "max_mm": 41, **med(85)}, {"from_mm": 20, "to_mm": 60, "times": 1.5, "plus_mm": 10, **med(84)}]},
         {"id": "lluvia_iguazu_misiones", "name": "el Iguazú y Misiones", "zones": ZONAS["cerca"], "cities": ABAJO, "days": 7, "bands": [{"from_mm": 0, "to_mm": 200, "max_mm": 100, **med(82)}], "more": med(64, 75, 86)},
         {"id": "lluvia_paraguay", "name": "el Paraguay río arriba (Chaco)", "zones": ZONAS["py"], "cities": ARRIBA, "days": 7, "bands": [{"from_mm": 0, "to_mm": 60, "max_mm": 60, **med(85)}], "more": med(53)}]},
-    "calidad_datos.json": {"note": MARCA, "sources": [{"id": "h_corrientes", "name": "Altura en Corrientes", "error": {"mean": 2.1, "p80": 2.0, "unit": "cm", "kind": "segunda_lectura"}}, {"id": "q_itaipu_out", "name": "Agua que suelta Itaipú", "error": {"mean": None, "p80": 8.2, "unit": "%", "kind": "techo"}},
-        {"id": "h_formosa", "name": "Altura en Formosa", "error": None}]},
+    "calidad_datos.json": {"note": MARCA, "sources": [{"id": i, "name": i, "error_text": "texto de prueba"} for i in ("h_corrientes", "h_formosa", "h_rosario", "h_concepcion", "q_yacyreta_out", "q_brasil", "lluvia_medida")]},
 }
 MUCHA = {"resto": 2, "iguazu": 9, "iguazu_afluente": 9, "misiones": 9}
 
@@ -76,7 +75,7 @@ def test_todo_junto_cumple_el_esquema_y_el_total_se_mide_solo(archivos):
     x = json.loads(rz.acuerdo.ARCHIVO.read_text("utf-8"))["rivers"]["corrientes"]
     assert r["total_pct"] == min(x["both"]["pct"], x["both"]["pct_seasons"], x["this_flood"]["pct"])
     assert "No es el promedio de las causas" in r["total_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_text"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_text"]
-    assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [(d["name"], d["error_text"]) for d in r["data"]] == [("Altura en Corrientes", "dos mediciones difieren 2 cm en promedio."), ("Agua que suelta Itaipú", "error menor a 8 %, 8 de cada 10 días.")]
+    assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [d["name"] for d in r["data"]] == ["h_corrientes", "q_yacyreta_out", "lluvia_medida"] and [d["name"] for d in de(e, "formosa")["data"]] == ["h_formosa", "h_concepcion", "lluvia_medida"]
     t = json.dumps(r, ensure_ascii=False)
     assert not re.search(r"\bva a\b|percentil|residuo|NaN|None|\d\.\d{1,2}(\D|$)", t), t
     for i in ("corrientes", "paso_patria", "itati", "formosa"):
