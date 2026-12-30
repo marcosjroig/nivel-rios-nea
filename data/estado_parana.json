@@ -1,6 +1,6 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-30T02:38-03:00",
+ "generated_at": "2026-12-30T02:55-03:00",
  "mode": "inicial",
  "headline": {
   "station": "corrientes",
@@ -3545,8 +3545,8 @@
       "kind": "mixto"
      },
      {
-      "title": "Qué chance hay para cada fecha",
-      "text": "De haber bajado un metro: para el 14 de enero, 6 de cada 10; para el 28 de enero, 7 de cada 10; para el 27 de febrero, 9 de cada 10; para el 29 de marzo, 9 de cada 10. De haber bajado de la marca de evacuación: para el 14 de enero, 3 de cada 10; para el 28 de enero, 6 de cada 10; para el 27 de febrero, 8 de cada 10; para el 29 de marzo, 9 de cada 10. Lo probamos en otros años: cuando la cuenta dijo unas 5 de cada 10, pasó 4 de cada 10 (365 días de 12 temporadas).",
+      "title": "Para cuándo ya habría bajado",
+      "text": "Para el 27 de febrero ya habría bajado un metro: 9 de cada 10 veces. Para el 27 de febrero ya habría bajado de la marca de evacuación: 8 de cada 10 veces.",
       "kind": "estimacion"
      },
      {
@@ -4901,8 +4901,8 @@
       "kind": "mixto"
      },
      {
-      "title": "Qué chance hay para cada fecha",
-      "text": "De haber bajado un metro: para el 14 de enero, 7 de cada 10; para el 28 de enero, 8 de cada 10; para el 27 de febrero, 9 de cada 10; para el 29 de marzo, 9 de cada 10. De haber bajado de la marca de evacuación: para el 14 de enero, 2 de cada 10; para el 28 de enero, 4 de cada 10; para el 27 de febrero, 7 de cada 10; para el 29 de marzo, 9 de cada 10. Lo probamos en otros años: cuando la cuenta dijo unas 5 de cada 10, pasó 5 de cada 10 (352 días de 14 temporadas).",
+      "title": "Para cuándo ya habría bajado",
+      "text": "Para el 28 de enero ya habría bajado un metro: 8 de cada 10 veces. Para el 29 de marzo ya habría bajado de la marca de evacuación: 9 de cada 10 veces.",
       "kind": "estimacion"
      },
      {
@@ -6196,8 +6196,8 @@
       "kind": "estimacion"
      },
      {
-      "title": "Qué chance hay para cada fecha",
-      "text": "De haber bajado un metro: para el 14 de enero, 9 de cada 10; para el 28 de enero, 9 de cada 10; para el 27 de febrero, 9 de cada 10; para el 29 de marzo, 9 de cada 10. De haber bajado de la marca de evacuación: para el 14 de enero, 7 de cada 10; para el 28 de enero, 8 de cada 10; para el 27 de febrero, 9 de cada 10; para el 29 de marzo, 9 de cada 10. Lo probamos en otros años: cuando la cuenta dijo unas 5 de cada 10, pasó 5 de cada 10 (218 días de 14 temporadas).",
+      "title": "Para cuándo ya habría bajado",
+      "text": "Para el 14 de enero ya habría bajado un metro: 9 de cada 10 veces. Para el 28 de enero ya habría bajado de la marca de evacuación: 8 de cada 10 veces.",
       "kind": "estimacion"
      },
      {

@@ -229,15 +229,13 @@ def puede_pasar(c, otros, rio, nino):
 
 
 def por_fecha(f):
-    """Chance de haber bajado para cada fecha, y si esas chances se cumplieron en otros años."""
-    s = []
-    for k, que in (("minus_1m", "De haber bajado un metro"), ("below_evac", "De haber bajado de la marca de evacuación")):
-        if f[k] and f[k]["chances"]:
-            s.append(f"{que}: " + "; ".join(f"para el {fecha(x['date'])}, {de_cada_10(x['of_10'])}" for x in f[k]["chances"]) + ".")
-    if not s:
-        return None
-    g = f["certainty"]["chance"]["groups"]["4-6"]
-    return " ".join(s) + f" Lo probamos en otros años: cuando la cuenta dijo unas {round(g['said'] / 10)} de cada 10, pasó {round(g['happened'] / 10)} de cada 10 ({exacto(g['days'])} días de {g['seasons']} temporadas)."
+    """La primera fecha en que la chance de haber bajado llega a 8 de cada 10. Antes de eso no se dice: no sirve para decidir."""
+    s, desde = [], REGLAS["frase"]["segura_desde"]
+    for k, que in (("minus_1m", "un metro"), ("below_evac", "de la marca de evacuación")):
+        x = next((x for x in (f[k] or {}).get("chances") or [] if x["of_10"] >= desde), None)
+        if x:
+            s.append(f"Para el {fecha(x['date'])} ya habría bajado {que}: {de_cada_10(x['of_10'])} veces.")
+    return " ".join(s) or None
 
 
 def curva(c, por_id, S, base):
@@ -314,7 +312,7 @@ def curva(c, por_id, S, base):
         x = max(raro, key=lambda x: x["satellite_mm"] - x["model_mm"])
         out.append(B("Un dato de lluvia dudoso", f"El {fecha(x['date'])}, en {x['name']}, el satélite de la NASA marca {x['satellite_mm']} mm y Open-Meteo {x['model_mm']}. No sabemos cuál es el bueno. Usamos el de la NASA, como en todos los años probados.", "mixto"))
     if x := por_fecha(f):
-        out.append(B("Qué chance hay para cada fecha", x))
+        out.append(B("Para cuándo ya habría bajado", x))
     n = base["nino"]["days_1m"]
     a, b = n[rio + "_con"], n[rio + "_sin"]
     s = f"Con El Niño, bajar el primer metro llevó {a['median']} días (la mitad de las veces fue menos y la mitad más, en {a['n']} crecidas). Sin El Niño llevó {b['median']} días, en {b['n']} crecidas."

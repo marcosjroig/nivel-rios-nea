@@ -136,3 +136,11 @@ def test_la_pagina_abierta_nunca_recarga_en_bucle():
     assert "if (!VERSION) return" in r and r.count("location.reload()") == 1
     assert r.index('getItem("renovada") === nueva) return') < r.index('setItem("renovada", nueva)') < r.index("location.reload()")
     assert "!abierta() && !sel && (document.hidden ||" in r and r.count("!libre()") == 2 and '"vuelta"' in r
+
+
+def test_la_explicacion_no_da_fechas_con_menos_de_8_de_10():
+    import porque
+    ch = lambda *n: {"chances": [{"date": f"2027-0{m}-14", "of_10": x} for m, x in enumerate(n, 1)]}  # noqa: E731
+    t = porque.por_fecha({"minus_1m": ch(6, 7, 9), "below_evac": ch(3, 6, 7)})
+    assert "14 de marzo" in t and "9 de cada 10" in t and "enero" not in t and "marca" not in t
+    assert porque.por_fecha({"minus_1m": None, "below_evac": ch(3)}) is None

@@ -180,7 +180,7 @@ Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice.
 4. **Qué viene.** Lluvia prevista para 7 días, contra lo normal.
 5. **A qué velocidad.** "Entre tal y tal fecha bajaría unos X cm por día."
 6. **Lo que puede pasar entre el día 17 y el 30.** Con poca lluvia, normal y mucha, y qué hicieron los otros El Niño fuertes.
-7. **Qué chance hay para cada fecha,** si se pudo medir.
+7. **Para cuándo ya habría bajado:** solo la primera fecha con chance de 8 de cada 10 o más. Las menores no se escriben.
 8. **Qué dice la historia.** Con El Niño y sin El Niño, con la cantidad de casos.
 9. **Cuánto creerle.** Qué quiere decir el porcentaje, cuánto acertó en cada tramo y cuánto erró en esta crecida.
 
