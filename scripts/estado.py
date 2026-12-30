@@ -335,7 +335,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         if baja and not baja.get("stable"):
             baja["evidence"] = evidencia.seguro(c["id"], S, cuenca, base, alto_p, baja, propio["points"], ins.get("forecast_ina"), niv, texto if parte is out else None)
             if baja["evidence"]:
-                baja["evidence"]["reasons"] = razones.seguro(c["id"], S, base, baja["evidence"], propio["points"], niv)
+                baja["evidence"]["reasons"] = razones.seguro(c["id"], S, cuenca, base, baja["evidence"], propio["points"], niv)
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": [_llegada(u, c["id"], niv) for u in c["upstream"]], "observed": obs,

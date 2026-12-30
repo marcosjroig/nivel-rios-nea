@@ -488,12 +488,13 @@
            "object",
            "null"
           ],
-          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. pct null: ya se midió",
+          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. past: ya pasó, sin %. causes: falta pasar",
           "additionalProperties": false,
           "required": [
            "claim",
            "total_pct",
            "total_text",
+           "past",
            "causes",
            "margin_text",
            "if",
@@ -514,7 +515,6 @@
            },
            "causes": {
             "type": "array",
-            "minItems": 1,
             "items": {
              "type": "object",
              "additionalProperties": false,
@@ -575,7 +575,6 @@
               },
               "tag": {
                "enum": [
-                "Medido",
                 "Previsto",
                 null
                ]
@@ -619,6 +618,38 @@
              "string",
              "null"
             ]
+           },
+           "past": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "dir",
+              "text",
+              "how"
+             ],
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "dir": {
+               "enum": [
+                "baja",
+                "sube",
+                "neutro",
+                "lluvia"
+               ]
+              },
+              "text": {
+               "type": "string"
+              },
+              "how": {
+               "type": "string"
+              }
+             }
+            }
            }
           }
          }

@@ -173,7 +173,7 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 
 ### Cómo llegamos a esta conclusión
 Lo pidió el dueño: que se vea cómo se pensó, causa por causa. Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Es una sección que se abre, debajo de "¿Por qué bajaría?".
-1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, lo que va en contra, todo junto, el margen de error, "en caso de que…", cuán buenos son los datos y lo que no sabemos. Tiene que entrar en unas dos pantallas de celular.
+1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: lo que ya pasó, lo que falta pasar, lo que falta y va en contra, todo junto, el margen de error, "en caso de que…", cuán buenos son los datos y lo que no sabemos. Tiene que entrar en unas dos pantallas de celular.
 2. **El total no es el promedio de las causas.** Las causas van juntas: miran la misma agua. Por eso el total se mide solo: cuando las dos cuentas decían que bajaba, cuántas veces bajó. Se dice en la página. Al lado va cuántas veces baja sin mirar nada: si no, parece más de lo que es.
 3. **Una causa aparece solo si hoy pasa lo mismo que cuando se midió.** Si medimos "el Iguazú pega un salto", y hoy no saltó, no va. Si hoy el río no baja, la sección no va.
 4. **Tiene que llegar a tiempo.** De los ríos se dice cuánta agua estaría llegando a Corrientes ese día, con los días de viaje medidos (ver "las causas de ríos"). De la lluvia que cae cerca del final de la semana se aclara que llega después de esa fecha.
@@ -181,7 +181,7 @@ Lo pidió el dueño: que se vea cómo se pensó, causa por causa. Campo `fall.ev
 6. **Vale el número más bajo** entre los otros años, con cada temporada pesando igual, y esta crecida. Esta crecida cuenta desde `dias_minimos_esta_crecida` días; si tiene menos, se dice. Nunca más de `maximo_pct` %.
 7. **Acá adentro, y solo acá, una causa puede tener menos de 8 de cada 10.** Lo pidió el dueño: se ve cada parte con su número. Afuera sigue la regla de siempre. Con menos de `causa_minima_pct` % no se escribe: es casi tirar una moneda. Con menos de `temporadas_minimas` temporadas (en `razones`), tampoco; con menos de 8 dice "solo N temporadas".
 8. **Se dice también cuánto pasa sin mirar la causa,** si está medido. Si la causa suma menos de `aporte_minimo_pct` puntos, dice "agrega poco". Cuántos cortes se probaron está en docs/METODO.md.
-9. **Lo que no es una probabilidad no lleva porcentaje:** dice "Medido" o "Previsto".
+9. **"Ya pasó" y "Falta pasar" van separados** (`past` y `causes`). Lo que ya pasó es un hecho: lo que soltaron las represas, las alturas y la lluvia que cayó en los últimos 7 días completos. Lleva fecha y margen del dato, nunca %. No se dice que esa lluvia "llega seguro": depende del suelo y de las represas. Los días que la NASA todavía no publicó se dicen "estimados, no medidos". Si falta un día de lluvia, no se rellena: el renglón no aparece. Una previsión sin medir dice "Previsto".
 10. **La lluvia** se dice como tope: "no llovería más de X mm". El X se redondea para arriba, de `lluvia_de_a_mm` en `lluvia_de_a_mm`.
 11. **"Si llueve el doble, igual bajaría"** se afirma solo si baja más que el margen de ese día. Si no, "bajaría poco o nada". Vale para toda la página.
 12. **Formosa, Clorinda y Asunción** no llevan "bajaría". Si río arriba ya baja y está medido, dicen que subiría menos que la semana pasada. Si eso se cumplió menos de 8 de cada 10 veces, no hay sección.

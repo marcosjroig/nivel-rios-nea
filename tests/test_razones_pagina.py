@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -93,7 +94,7 @@ def test_sin_archivos_no_hay_seccion_y_con_uno_sale_esa_parte(archivos):
     archivos({"razones_lluvia.json": PRUEBA["razones_lluvia.json"]})
     r = de(con(), "corrientes")
     assert "lluvia_alto_parana" in ids(r) and "yacyreta" not in ids(r)
-    assert next(c for c in r["causes"] if c["id"] == "paraguay")["tag"] == "Medido"  # lo que va en contra se ve igual
+    assert next(c for c in r["past"] if c["id"] == "paraguay")["dir"] == "sube"  # lo que va en contra se ve igual
 
 
 def test_un_archivo_roto_no_frena_la_pagina_ni_a_las_otras_causas(archivos):
@@ -125,7 +126,7 @@ def test_si_no_baja_no_hay_seccion(archivos):
 @pytest.mark.parametrize("i", ARRIBA)
 def test_en_el_paraguay_no_se_dice_bajaria(archivos, i):
     r = de(con(), i)
-    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and r["causes"][0]["pct"] is None and "No quiere decir que baje" in r["margin_text"]
+    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and [c["id"] for c in r["past"]][:2] == ["altura", "concepcion"] and "No quiere decir que baje" in r["margin_text"]
     d = copy.deepcopy(PRUEBA)
     d["razones.json"]["causes"]["paraguay"]["cities"][i] = med(79)
     archivos(d)
@@ -167,6 +168,30 @@ def test_la_lluvia_que_llega_tarde_se_dice(archivos):
     r = de(con(mm=MUCHA), "corrientes")
     c = {c["id"]: c["how"] for c in r["causes"]}
     assert re.search(r"La que caiga desde el \d+/\d+ llegaría después del \d+/1", c["lluvia_iguazu_misiones_mas"])
+
+
+def test_lo_que_ya_paso_va_aparte_con_fecha_y_sin_porcentaje(archivos):
+    r = de(con(), "corrientes")
+    x = {c["id"]: c for c in r["past"]}
+    assert {"itaipu", "yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones"} <= set(x)
+    for c in x.values():
+        assert "pct" not in c and re.search(r"\d+/\d+", c["text"]) and "%" not in c["text"] and "seguro" not in c["text"] + c["how"] and len(c["text"]) <= 100
+    assert "estimada, no medida" in x["lluvia_alto_parana"]["how"] and re.search(r"cayeron \d+ mm del .* Lo normal: \d+", x["lluvia_alto_parana"]["text"])
+
+
+def test_si_falta_un_dia_de_lluvia_no_se_rellena():
+    from cuenca import Cuenca
+    ins = json.loads((RAIZ / "data" / "insumos.json").read_text("utf-8"))
+    hoy = date(2026, 12, 29)
+    c = Cuenca(ins, ins["series"], hoy)
+    x = c.caida(["iguazu", "misiones"])
+    assert x["to"] == hoy and x["from"] == date(2026, 12, 23) and x["measured_to"] == date(2026, 12, 26)
+    solo = c.caida(["iguazu"])
+    assert solo["mm"] == round(sum(c.pasado["iguazu"][-7:])) and solo["normal_mm"] == c.comparar(0, c.hist["rain"]["iguazu"], x["from"], hoy)["normal_mm"]
+    c.pasado["iguazu"][-3] = None
+    assert c.caida(["iguazu", "misiones"]) is None
+    c.pasado["iguazu"][-3], c.prevista_at = 1, "2026-12-29T09:00-03:00"
+    assert c.caida(["iguazu"])["to"] == date(2026, 12, 28)  # el día que todavía no terminó no ya pasó
 
 
 def test_una_sola_lluvia_a_7_dias_en_toda_la_pagina(archivos):

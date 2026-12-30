@@ -1,8 +1,8 @@
 """Arma "Cómo llegamos a esta conclusión": cada causa con su probabilidad, la total, el margen, qué la haría fallar y cuán buenos son los datos.
 
 Python puro, sin red. Reglas en REGLAS.md, "Cómo llegamos a esta conclusión". Queda en ciudad["fall"]["evidence"]["reasons"], o None:
-{"claim", "total_pct", "total_text", "causes": [{"id", "dir", "text", "pct", "how", "days", "seasons", "this_flood_pct", "tag"}], "margin_text", "if": [], "data": [{"name", "error_text"}], "unknown"}
-pct None: no es una probabilidad; tag dice qué es: "Medido" o "Previsto". dir "sube": va en contra.
+{"claim", "total_pct", "total_text", "causes": [{"id", "dir", "text", "pct", "how", "days", "seasons", "this_flood_pct", "tag"}], "past": [{"id", "dir", "text", "how"}], "margin_text", "if": [], "data": [{"name", "error_text"}], "unknown"}
+past: lo que ya pasó, con su fecha y sin %; causes: lo que falta pasar. pct None: es una previsión que no se midió, y tag dice "Previsto". dir "sube": va en contra.
 
 Lee, si están: data/razones.json (ríos, medir_razones.py; se aplica con razones_rios.py), data/razones_lluvia.json (lluvia, medir_razones_lluvia.py) y
 data/calidad_datos.json (errores de los datos, medir_calidad.py): {"sources": [{"id", "name", "error_text"}]}. Lo que falta, no aparece. La probabilidad total sale de data/acuerdo.json.
@@ -18,6 +18,7 @@ import acuerdo
 import contraprueba as cp
 import evidencia as ev
 import razones_rios
+from lluvia import GRUPOS
 from reglas import REGLAS
 from textos import CIUDADES
 
@@ -25,6 +26,9 @@ CARPETA = Path(__file__).resolve().parent.parent / "data"
 R, C = REGLAS["razones"], REGLAS["certeza"]
 dm, metros = ev.dm, ev.metros
 miles = lambda v: ev.miles(round(v))  # noqa: E731
+
+
+CUENCA_PARAGUAY = ("asuncion", "clorinda", "formosa")
 
 
 def leer(nombre):
@@ -67,7 +71,7 @@ def dicho(i, sentido, texto, como, tag):
 def causa(i, sentido, texto, hoy_pasa, x):
     """Una causa, o None si no se midió o si acierta poco más que tirar una moneda."""
     k = medida(x)
-    return {"id": i, "dir": sentido, "text": texto, **k, "how": f"{hoy_pasa} {k['how']}", "tag": None} if k and k["pct"] >= R["causa_minima_pct"] else None
+    return {"id": i, "dir": sentido, "text": texto, **k, "how": f"{hoy_pasa} {k['how']}".strip(), "tag": None} if k and k["pct"] >= R["causa_minima_pct"] else None
 
 
 NOMBRE = {"itaipu": "De Itaipú", "yacyreta": "De Yacyretá", "iguazu": "Del Iguazú"}
@@ -87,7 +91,7 @@ def rios(S, hoy, conf, ciudad):
             continue
         if x["state"] == "baja":
             k = causa(i, "baja", f"{con} llegarían el {dm(desde + timedelta(days=c['days_ahead']))} unos {miles(-x['change_m3s'])} m³/s menos que {que}.", "Medido para Corrientes." if ciudad != "corrientes" else "", c)
-            si += [k and {**k, "how": k["how"].strip()}]
+            si += [k]
         elif x["pct"] is not None:
             no.append(f"Si {con[0].lower() + con[1:]} llegará menos agua: con el río como hoy, pasó {x['pct']} de cada 100 veces.")
     return [k for k in si if k], no
@@ -98,7 +102,7 @@ def paraguay(hoy_rios, conf):
     if not x or x["state"] != "sube_menos":
         return None
     return causa("paraguay", "sube", f"El Paraguay todavía sube, pero en {c['days_ahead']} días subiría menos que en los últimos 7.",
-                 f"Subió {x['rise_cm']} cm en 7 días en Clorinda. Más arriba, en Concepción, ya bajó {x['upstream_drop_cm']} cm.", c["cities"]["clorinda"])
+                 "", c["cities"]["clorinda"])
 
 
 def esperada(base, zonas, dias):
@@ -137,16 +141,76 @@ def lluvia(z, base, tarde=""):
 
 
 def en_contra(ciudad, prueba, hay, h_ctes):
-    """Lo que va en contra y no salió ya con su probabilidad (hay: las que salieron): el Paraguay si sube, y la lluvia de más cerca si es más que lo normal."""
-    out, py = [], next((r for r in prueba["rivers"] if r["id"] == "paraguay" and r["trend"] == "más"), None)
-    if py and "paraguay" not in hay:
-        out.append(dicho("paraguay", "sube", f"El Paraguay todavía sube: {round((py['to']['value'] - py['from']['value']) * 100)} cm en 7 días en Clorinda.", "Hace que el Paraná baje más despacio.", "Medido"))
+    """La lluvia prevista de más cerca, si es más que lo normal y no salió ya con su probabilidad (hay: las que salieron). Lo que el Paraguay ya subió está en ya_paso."""
+    out = []
     c = (prueba["rain"] or {}).get("nearby")
     if c and c["mm"] >= REGLAS["lluvia_comparada"]["mucha"] * c["normal_mm"] and not any(i.startswith("lluvia_iguazu") for i in hay):
         v = cp.llegada_lluvia("iguazu", ciudad, h_ctes)
         como = f"La del Iguazú tarda de {v[0]} a {v[1]} días en llegar." if v else "Está más cerca que el Alto Paraná: llega antes."
         out.append(dicho("lluvia_iguazu_misiones", "sube", f"Más lluvia que lo normal en el Iguazú y Misiones: {c['mm']} mm en 7 días (normal, {c['normal_mm']}).", como, "Previsto"))
     return out
+
+
+def error_de(i):
+    """El margen de un dato, corto, para poner al lado de un hecho. "" si no se midió."""
+    d = next((d for d in leer("calidad_datos.json").get("sources") or [] if d.get("id") == i), {})
+    e = d.get("error") or {}
+    if i == "lluvia_medida":
+        return f" Contra pluviómetros difiere {e['mean']} % en un mes y {e['error_3d_pct']} % en 3 días." if e.get("mean") and e.get("error_3d_pct") else ""
+    v = e.get("p80")
+    return f" El dato puede errar {math.ceil(v)} {e['unit']}." if v else ""
+
+
+def paso_rio(S, hoy, i, con, claves, dato, viaje):
+    """Cuánta más o menos agua pasó el último día medido que 7 días antes."""
+    q = ev.por_dia(S, claves)
+    r = ev.cambio(q)
+    if not r or (hoy - r[1]).days > REGLAS["acuerdo"]["dato_maximo_dias"]:
+        return None
+    a, b = q[r[0]], q[r[1]]
+    igual = abs(b - a) < ev.R["cambio_pct"] / 100 * a or abs(b - a) < 100
+    que = f"{con} casi lo mismo el {dm(r[1])} que el {dm(r[0])}." if igual else f"{con} {miles(abs(b - a))} m³/s {'menos' if b < a else 'más'} el {dm(r[1])} que el {dm(r[0])}."
+    ayer = q.get(r[1] - timedelta(days=1))
+    como = f"De {miles(a)} a {miles(b)} m³/s." + (f" Pero el {dm(r[1])} volvió a subir." if b < a and ayer and b - ayer >= max(500, .3 * ayer) else "")
+    return {"id": i, "dir": "neutro" if igual else "baja" if b < a else "sube", "text": que,
+            "how": como + (f" Llega entre el {dm(r[1] + timedelta(days=viaje[0]))} y el {dm(r[1] + timedelta(days=viaje[1]))}." if viaje else "") + error_de(dato)}
+
+
+def paso_altura(S, hoy, i, puerto, nombre):
+    h = ev.por_dia(S, ["h_" + puerto])
+    r = ev.cambio(h)
+    if not r or (hoy - r[1]).days > REGLAS["acuerdo"]["dato_maximo_dias"]:
+        return None
+    cm = round((h[r[1]] - h[r[0]]) * 100)
+    que = "midió lo mismo" if cm == 0 else f"{'subió' if cm > 0 else 'bajó'} {abs(cm)} cm"
+    return {"id": i, "dir": "neutro" if cm == 0 else "sube" if cm > 0 else "baja", "text": f"{nombre} {que} del {dm(r[0])} al {dm(r[1])}.", "how": (f"De {metros(h[r[0]])} a {metros(h[r[1]])} m." + error_de("h_" + puerto)).strip()}
+
+
+def paso_lluvia(cuenca, i, ids, nombre, viaje):
+    """La lluvia que ya cayó. Que llovió es un hecho; cuánto llega al río, no: eso se aclara en la página."""
+    x, c = cuenca.caida(ids), REGLAS["lluvia_comparada"]
+    if not x or not x["normal_mm"]:
+        return None
+    k = x["mm"] / x["normal_mm"]
+    faltan = (x["to"] - x["measured_to"]).days
+    est = "" if faltan <= 0 else f" El {dm(x['to'])} es estimado, no medido." if faltan == 1 else f" Del {dm(x['measured_to'] + timedelta(days=1))} al {dm(x['to'])} es estimada, no medida."
+    return {"id": i, "dir": "sube" if k >= c["mucha"] else "baja" if k <= c["poca"] else "lluvia", "text": f"En {nombre} cayeron {x['mm']} mm del {dm(x['from'])} al {dm(x['to'])}. Lo normal: {x['normal_mm']}.",
+            "how": ((f"Tarda de {viaje[0]} a {viaje[1]} días en notarse acá." if viaje else "") + est + error_de("lluvia_medida")).strip()}
+
+
+def ya_paso(ciudad, S, cuenca, hoy, h_ctes):
+    """Los hechos, sin %: lo que soltaron las represas, lo que midieron los ríos y la lluvia que ya cayó."""
+    if ciudad in CUENCA_PARAGUAY:
+        x = [intentar(paso_altura, S, hoy, "altura", ciudad, f"En {CIUDADES[ciudad]} el río"), intentar(paso_altura, S, hoy, "concepcion", "concepcion", "En Concepción, río arriba,"),
+             intentar(paso_lluvia, cuenca, "lluvia_paraguay_arriba", GRUPOS["paraguay_arriba"], "el Paraguay río arriba", None)]
+    else:
+        v = lambda k: intentar(cp.llegada, k, ciudad, h_ctes)  # noqa: E731
+        w = lambda k: intentar(cp.llegada_lluvia, k, ciudad, h_ctes)  # noqa: E731
+        x = [intentar(paso_rio, S, hoy, "itaipu", "Itaipú soltó", ["q_itaipu_out"], "q_itaipu_out", v("itaipu")), intentar(paso_rio, S, hoy, "yacyreta", "Yacyretá soltó", ["q_yacyreta_out"], "q_yacyreta_out", None),
+             intentar(paso_rio, S, hoy, "iguazu", "El Iguazú trajo", ["q_andresito"], "q_andresito", v("iguazu")),
+             intentar(paso_altura, S, hoy, "paraguay", "clorinda", "En Clorinda el Paraguay") if ciudad != "itati" else None,
+             intentar(paso_lluvia, cuenca, "lluvia_alto_parana", ev.ALTO_PARANA, "el Alto Paraná", w("alto_parana")), intentar(paso_lluvia, cuenca, "lluvia_iguazu_misiones", ev.CERCA, "el Iguazú y Misiones", w("iguazu"))]
+    return [k for k in x if k]
 
 
 def intentar(f, *a):
@@ -177,7 +241,7 @@ DATO = {"itaipu": "q_itaipu_out", "yacyreta": "q_yacyreta_out", "iguazu": "q_and
 def datos(ciudad, causas):
     """Cuánto erran los datos que sostienen la conclusión de esta ciudad: su altura y los de las causas a favor. Con las palabras del analista (error_text); nunca un porcentaje de confianza."""
     x = {d.get("id"): d for d in leer("calidad_datos.json").get("sources") or []}
-    usa = ["h_" + ciudad] + [DATO.get(c["id"], "lluvia_medida") for c in causas if c["dir"] != "sube"]
+    usa = ["h_" + ciudad] + (["h_concepcion"] if ciudad in CUENCA_PARAGUAY else []) + [DATO.get(c["id"], "lluvia_medida") for c in causas if c["dir"] != "sube"]
     return [{"name": x[i]["name"], "error_text": x[i]["error_text"]} for i in dict.fromkeys(usa) if i in x]
 
 
@@ -198,7 +262,7 @@ def si_pasa(ciudad, prueba, total):
     return out
 
 
-def parana(ciudad, S, base, prueba, puntos, h_hoy, hoy, h_ctes):
+def parana(ciudad, S, cuenca, base, prueba, puntos, h_hoy, hoy, h_ctes):
     x, conf, dia = json.loads(acuerdo.ARCHIVO.read_text("utf-8"))["rivers"][ciudad], leer("razones.json"), date.fromisoformat(prueba["date"])
     total = ((conf.get("total") or {}).get("rivers") or {}).get(ciudad) or {}
     k = medida({"others": x["both"], "this_flood": x["this_flood"], "without_condition": total.get("any") or {"others": x["any"]}})
@@ -220,10 +284,10 @@ def parana(ciudad, S, base, prueba, puntos, h_hoy, hoy, h_ctes):
             margen += f" Hoy tiene {metros(h_hoy)}: podría no bajar."
     return {"claim": f"El {dm(dia)} el río estaría más bajo que hoy.", "total_pct": k["pct"],
             "total_text": "No es el promedio de las causas: es cuántas veces bajó el río cuando nuestras dos cuentas decían que bajaba. " + k["how"].replace("Sin mirar esto:", "Con el río alto, sin mirar nada más:") + f" Por eso el recuadro dice {k['pct'] // 10} de 10.",
-            "causes": causas, "margin_text": margen, "if": si_pasa(ciudad, prueba, total), "data": intentar(datos, ciudad, causas) or [], "unknown": " ".join([*no_se, *([prueba["unknown"].split(":")[0].replace("No sabemos cuánta", "Cuánta") + "."] if prueba["unknown"] else [])]) or None}
+            "past": ya_paso(ciudad, S, cuenca, hoy, h_ctes), "causes": causas, "margin_text": margen, "if": si_pasa(ciudad, prueba, total), "data": intentar(datos, ciudad, causas) or [], "unknown": " ".join([*no_se, *([prueba["unknown"].split(":")[0].replace("No sabemos cuánta", "Cuánta") + "."] if prueba["unknown"] else [])]) or None}
 
 
-def rio_paraguay(ciudad, S, base, prueba, hoy):
+def rio_paraguay(ciudad, S, cuenca, base, prueba, hoy):
     """Donde el río todavía sube no se dice que baja: se dice que subiría menos, si se midió y se cumplió bastante."""
     conf = leer("razones.json")
     c = (conf.get("causes") or {}).get("paraguay") or {}
@@ -231,25 +295,25 @@ def rio_paraguay(ciudad, S, base, prueba, hoy):
     k, x = medida(m), (intentar(razones_rios.causas, S, hoy, {"causes": {"paraguay": c}}) or {}).get("paraguay_" + ciudad) if m else None
     if not k or k["pct"] < 10 * REGLAS["frase"]["segura_desde"] or not x or x["state"] != "sube_menos":
         return None
-    causas = [dicho("paraguay", "baja", f"En Concepción, río arriba, el Paraguay ya bajó {x['upstream_drop_cm']} cm.", f"En {CIUDADES[ciudad]} subió {x['rise_cm']} cm en 7 días.", "Medido")] + llueve(ciudad, base)
+    causas = llueve(ciudad, base)
     alto, baja = m.get("high_river_next7_cm"), medida(m.get("falling_in_7"))
     margen = None
     if alto and baja:
         dice = lambda cm: f"{abs(cm)} cm {'menos' if cm < 0 else 'más'}"  # noqa: E731
         margen = f"No quiere decir que baje. En días así, con el río muy alto, 7 días después midió entre {dice(alto[0])} y {dice(alto[2])}, 8 de cada 10 veces. Bajó solo {baja['pct']} de cada 100."
-    return {"claim": f"En los próximos {c['days_ahead']} días el río subiría menos que en los últimos 7.", "total_pct": k["pct"], "total_text": "Es cuántas veces subió menos en días parecidos. " + k["how"], "causes": causas,
+    return {"claim": f"En los próximos {c['days_ahead']} días el río subiría menos que en los últimos 7.", "total_pct": k["pct"], "total_text": "Es cuántas veces subió menos en días parecidos. " + k["how"], "past": ya_paso(ciudad, S, cuenca, hoy, None), "causes": causas,
             "margin_text": margen, "if": [], "data": intentar(datos, ciudad, causas) or [], "unknown": f"Qué día empezaría a bajar en {CIUDADES[ciudad]}."}
 
 
-def seguro(ciudad, S, base, prueba, puntos, h_ctes):
+def seguro(ciudad, S, cuenca, base, prueba, puntos, h_ctes):
     """Para estado.py: un error de este bloque nunca frena la página. Sin ninguna causa no hay nada que explicar."""
     try:
         h = ev.por_dia(S, ["h_" + ciudad])
         if not prueba or not h:
             return None
         hoy = max(h)
-        r = rio_paraguay(ciudad, S, base, prueba, hoy) if prueba["kind"] == "paraguay" else parana(ciudad, S, base, prueba, puntos, h[hoy], hoy, h_ctes)
-        return r if r and r["causes"] else None
+        r = rio_paraguay(ciudad, S, cuenca, base, prueba, hoy) if prueba["kind"] == "paraguay" else parana(ciudad, S, cuenca, base, prueba, puntos, h[hoy], hoy, h_ctes)
+        return r if r and (r["causes"] or r["past"]) else None
     except Exception as e:
         print(f"Cómo llegamos a esta conclusión, {ciudad}: no se pudo armar ({type(e).__name__}: {e})")
         return None

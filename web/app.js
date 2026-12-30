@@ -261,9 +261,10 @@
     const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span><small>${esc(x.how)}</small>`);
     const grupo = (t, si, nota = "") => { const x = r.causes.filter(si); return x.length ? `<h4>${t}</h4>${nota && x.some((c) => c.pct != null) ? `<small>${nota}</small>` : ""}<ul class="cau">${x.map(fila).join("")}</ul>` : ""; };
     const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b></span></summary>`
-      + grupo("Las causas", (x) => x.dir !== "sube", "Vale el más bajo: otros años o esta crecida.") + grupo("En contra", (x) => x.dir === "sube")
+      + parte("Ya pasó", r.past.length ? `<small>Son hechos: no llevan porcentaje.${r.past.some((x) => x.id.startsWith("lluvia")) ? " Cuánta de esa lluvia llega al río depende del suelo y de lo que guarden las represas." : ""}</small><ul class="cau">${r.past.map((x) => renglon(x.dir, `${esc(x.text)}<small>${esc(x.how)}</small>`)).join("")}</ul>` : "")
+      + grupo("Falta pasar", (x) => x.dir !== "sube", "Vale el más bajo: otros años o esta crecida.") + grupo("Falta pasar, en contra", (x) => x.dir === "sube")
       + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><small>${esc(r.total_text)}</small></div>`
-      + parte("Margen de error", p(r.margin_text)) + parte("En caso de que…", lista(r.if.map(esc))) + parte("Qué tan buenos son los datos", lista(r.data.map((x) => `<strong>${esc(x.name)}:</strong> ${esc(x.error_text)}`))) + parte("Lo que no sabemos", p(r.unknown)) + "</details>";
+      + parte("Margen de error", p(r.margin_text)) + parte("En caso de que…", lista(r.if.map(esc))) + parte("Qué tan buenos son los datos", lista(r.data.map((x) => `<strong>${esc(x.name)}</strong><small>${esc(x.error_text)}</small>`))) + parte("Lo que no sabemos", p(r.unknown)) + "</details>";
     if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) d.open = abierto; } else if (!abierto && h) el.querySelector("details").open = false; // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
   }
   let razonesDe = "", razonesHtml = "";
