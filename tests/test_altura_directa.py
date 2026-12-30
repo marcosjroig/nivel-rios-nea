@@ -107,3 +107,9 @@ def test_dato_viejo_es_que_falta_uno_que_ya_tendria_que_estar():
         e = est.construir(ins, cal, datetime.fromtimestamp(ult.timestamp() + h * 3600, est.m.ART))
         assert next(n for n in e["nodes"] if n["id"] == "yacyreta")["stale"] is viejo
     assert e["headline"]["ttl_flow_h"] == est.REGLAS["caudal_viejo_horas"] == 66
+
+
+def test_la_tabla_de_el_nino_dice_de_que_dia_es_la_altura():
+    """Es la altura de la última cuenta: al lado de una más nueva, "ahora" se contradecía."""
+    js = (Path(__file__).resolve().parent.parent / "web" / "app.js").read_text("utf-8")
+    assert "(ahora)`" not in js and "${cp.now.year} (al ${dia(" in js

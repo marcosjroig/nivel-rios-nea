@@ -1,10 +1,9 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-30T14:49-03:00",
+ "generated_at": "2026-12-30T15:06-03:00",
  "mode": "inicial",
  "live": {
   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones",
-  "jump_m": 1.5,
   "every_min": 30,
   "retry_min": 10,
   "wait_s": 12,
@@ -12,32 +11,51 @@
    "corrientes": {
     "id": 19,
     "min": -2,
-    "max": 12
+    "max": 12,
+    "jump_m": 1.5,
+    "hour_ok": true
    },
    "paso_patria": {
     "id": 18,
     "min": -2,
-    "max": 13
+    "max": 13,
+    "jump_m": 1.5,
+    "hour_ok": false
    },
    "itati": {
     "id": 17,
     "min": -2,
-    "max": 13
+    "max": 13,
+    "jump_m": 1.5,
+    "hour_ok": true
    },
    "posadas": {
     "id": 14,
     "min": -2,
-    "max": 16
+    "max": 16,
+    "jump_m": 1.5,
+    "hour_ok": false
    },
    "formosa": {
     "id": 57,
     "min": -3,
-    "max": 14
+    "max": 14,
+    "jump_m": 1.5,
+    "hour_ok": false
    },
    "clorinda": {
     "id": 55,
     "min": -3,
-    "max": 13
+    "max": 13,
+    "jump_m": 1.5,
+    "hour_ok": true
+   },
+   "iguazu": {
+    "id": 9,
+    "min": 0,
+    "max": 50,
+    "jump_m": 10,
+    "hour_ok": false
    }
   }
  },
@@ -48,7 +66,8 @@
   "channel_status": "evacuacion",
   "drainage_status": "reflujo_con_lluvia",
   "observed_at": "2026-12-29T00:00-03:00",
-  "ttl_h": 36
+  "ttl_h": 36,
+  "ttl_flow_h": 66
  },
  "sources": {
   "ina_a5": {
@@ -137,7 +156,7 @@
    "type": "dam",
    "status": "sin_umbral",
    "trend": "baja",
-   "stale": true,
+   "stale": false,
    "main": {
     "level_m": null,
     "delta_24h_m": null,
@@ -228,7 +247,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 57.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -240,7 +259,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 57.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -252,7 +271,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 57.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     }
    ],
@@ -408,7 +427,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     }
    ],
@@ -591,7 +610,7 @@
    "type": "dam",
    "status": "sin_umbral",
    "trend": "baja",
-   "stale": true,
+   "stale": false,
    "main": {
     "level_m": null,
     "delta_24h_m": null,
@@ -708,7 +727,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -720,7 +739,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -732,7 +751,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -1316,7 +1335,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     }
    ],
@@ -1509,7 +1528,7 @@
    "type": "confluence",
    "status": "sin_umbral",
    "trend": null,
-   "stale": true,
+   "stale": false,
    "main": {
     "level_m": null,
     "delta_24h_m": null,
@@ -1564,7 +1583,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
@@ -1776,7 +1795,7 @@
      "captured_at": "2026-12-30T09:08-03:00",
      "publication_lag_h": 33.1,
      "confidence": "alta",
-     "stale": true,
+     "stale": false,
      "notes": null
     },
     {
