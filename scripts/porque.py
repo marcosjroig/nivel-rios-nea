@@ -313,7 +313,7 @@ def curva(c, por_id, S, base):
     raro = [x for x in base["rain_doubt"] if i in next(y["reaches"] for y in base["tributaries"] if y["name"] == x["name"])]
     if raro:
         x = max(raro, key=lambda x: x["satellite_mm"] - x["model_mm"])
-        out.append(B("Un dato de lluvia dudoso", f"El {fecha(x['date'])}, en {x['name']}, el satélite de la NASA marca {x['satellite_mm']} mm y Open-Meteo {x['model_mm']}. No sabemos cuál es el bueno. Usamos el de la NASA, como en todos los años probados.", "mixto"))
+        out.append(B("Un dato de lluvia dudoso", f"El {fecha(x['date'])}, en {x['name']}, la NASA marca {x['satellite_mm']} mm y Open-Meteo {x['model_mm']}. No sabemos cuál es el bueno. Usamos el de la NASA, como en todos los años probados.", "mixto"))
     if x := por_fecha(f):
         out.append(B("Para cuándo ya habría bajado", x))
     n = base["nino"]["days_1m"]
