@@ -399,6 +399,7 @@ Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica c
 - **Llegar a tiempo** se mide así: el agua que está llegando hoy a Corrientes contra la que estaría llegando dentro de 10 días, con los días de viaje medidos.
 - **Una sola condición:** el río en crecida (Yacyretá 20.000 m³/s, Itaipú 18.000, Iguazú 4.000) y nuestra cuenta diciendo 10 % menos o más. Si no se cumple, se dice que no se sabe.
 - **Paraguay:** la ciudad subió 20 cm o más en 7 días y Concepción ya bajó 10 cm desde su máximo: subiría menos que la semana pasada. Nunca se dice que por eso baje.
+- **Cuándo dejaría de subir** (Clorinda, Asunción y Formosa): se cuenta desde el máximo de Concepción (`stop_rising` en `data/razones.json`). Solo si Concepción llegó a 5,5 m, ya bajó 10 cm hace 7 días o menos, y la ciudad todavía sube. Se dice entre qué fechas y "al menos por un tiempo": 1 de cada 5 veces volvió a subir después. Dice cuándo, nunca hasta qué altura. Con menos de 8 temporadas (Formosa) van los casos, sin %. **Si Concepción está más alta que en todos los casos medidos, va solo en el desplegable y se dice.**
 - El número de esta crecida cuenta desde 5 días. Con menos, se dice cuántos son.
 - **Las causas no se multiplican:** Itaipú y Yacyretá son en parte la misma agua.
 - **Bermejo y Pilcomayo:** hay altura al día (INA). El caudal se deduce de ella (`data/bermejo_pilcomayo.json`) y dice "deducido, no medido". No entran en la cuenta de la altura.

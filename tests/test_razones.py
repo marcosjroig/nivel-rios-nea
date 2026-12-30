@@ -91,3 +91,26 @@ def test_bermejo_y_pilcomayo_son_los_rios_y_no_el_paraguay():
         assert b[k]["typical_m3s"] < 500  # el Paraguay lleva 3.000
         q = [x[2] for x in b[k]["level_m_to_m3s"]]
         assert q[-1] > q[0]
+
+
+def test_fecha_en_que_deja_de_subir():
+    s = series()
+    x = z.deja_de_subir(s, HOY, "clorinda")
+    m = D["stop_rising"]["cities"]["clorinda"]
+    assert x["upstream_peak"] == "2026-12-26" and x["to"] == (date(2026, 12, 26) + timedelta(days=m["days"][1])).isoformat() and x["from"] >= HOY.isoformat()
+    assert x["above_tested"]  # 9,70 m: más que en todos los casos medidos
+    assert z.deja_de_subir(s, HOY, "formosa")["pct"] is None  # menos de 8 temporadas: sin porcentaje
+    assert z.deja_de_subir(s, HOY, "asuncion") is None  # quieta: no se cumple la condición
+
+
+def test_sin_fecha_si_concepcion_vuelve_a_subir_o_falta_un_dato():
+    s = copy.deepcopy(series())
+    s["h_concepcion"]["points"][-1][1] = 9.75
+    assert z.deja_de_subir(s, HOY, "clorinda") is None
+    s["h_concepcion"]["points"].pop()
+    assert z.deja_de_subir(s, HOY, "clorinda") is None
+
+
+def test_lo_que_se_dice_de_la_fecha_es_lo_medido():
+    for c in D["stop_rising"]["cities"].values():
+        assert c["cases"] == len(c["list"]) and c["cuts_tried"] == len(c["cuts"]) and c["days"][0] <= c["middle"] <= c["days"][1]

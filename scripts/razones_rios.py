@@ -51,3 +51,19 @@ def causas(series, hoy, conf=None):
                 m = m if x["state"] != "no_se_sabe" else m.get("unclear")
                 out[f"{k}_{ciudad}" if ciudad else k] = {**x, "pct": el_mas_bajo(m) if m else None, "measured": m and {q: m.get(q) for q in ("others", "this_flood", "without_condition")}}
     return out
+
+
+def deja_de_subir(series, hoy, ciudad, conf=None):
+    """Entre qué fechas dejaría de subir una ciudad del Paraguay, contando los días desde el máximo de Concepción. None si hoy no se cumple la condición medida o si falta un dato.
+    pct: el más bajo de los medidos, o None si son menos de 8 temporadas. above_tested: Concepción está más alta que en todos los casos medidos."""
+    d = (conf or json.loads(ARCHIVO.read_text("utf-8")))["stop_rising"]
+    w, m, s = d["when"], d["cities"][ciudad], cp.lecturas(series, SERIES)
+    c, h = ([s[k].get(hoy - timedelta(days=n)) for n in range(15)] for k in ("h_concepcion", "h_" + ciudad))
+    if None in c or None in h[:4]:
+        return None
+    n = c.index(max(c))
+    if c[n] < w["upstream_from_m"] or n > w["max_days_known"] or round(100 * (c[n] - c[0])) < w["drop_cm"] or c[0] > c[1] or round(100 * (h[0] - h[3])) < w["rising_3_days_cm"] or h[0] < m["from_m"]:
+        return None
+    pico, k, ok = hoy - timedelta(days=n), m["checked"], m["seasons"] >= 8
+    return {"upstream_peak": pico.isoformat(), "upstream_peak_m": c[n], "from": max(hoy, pico + timedelta(days=m["days"][0])).isoformat(), "to": (pico + timedelta(days=m["days"][1])).isoformat(), "pct": min(k["pct"], k["pct_seasons"]) if k and ok else None,
+            "cases": m["cases"], "seasons": m["seasons"], "above_tested": c[n] > m["highest_upstream_m"]}

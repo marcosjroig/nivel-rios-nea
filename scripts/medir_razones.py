@@ -118,6 +118,57 @@ def paraguay():
     return {"days_ahead": 7, "when": {"rise_cm": 20, "drop_cm": R}, "cuts_tried": 9, "cities": x}
 
 
+def deja_de_subir():
+    """¿Cuántos días después del máximo de Concepción deja de subir la ciudad? Como se sabría ese día: Concepción ya bajó drop_cm desde su máximo de 14 días, hace max_days_known días o menos, y la ciudad todavía sube.
+    Un caso por crecida. 'Deja de subir': el punto más alto antes de bajar stops_cm. days: entre cuántos días, 8 de cada 10; checked: probado con las otras temporadas, sin las vecinas."""
+    W_ = {"upstream_from_m": 5.5, "drop_cm": 10, "max_days_known": 7, "rising_3_days_cm": 5, "below_mark_m": 1}
+    con, ix, out = C.H["concepcion"].values, C.H.index, {}
+
+    def marca(ciudad):
+        if ciudad in C.MODELO:
+            return C.MODELO[ciudad]["evac_m"]
+        m = C.MODELO["clorinda"]["evac_m"]  # Asunción no tiene marca en la cuenta: la de Clorinda, corrida lo que suele haber entre los dos puertos
+        return m + float((C.H[ciudad] - C.H["clorinda"])[C.H["clorinda"] > m].median())
+
+    def casos(ciudad, w):
+        y, ult, filas, desde = C.H[ciudad].values, -99, [], marca(ciudad) - w["below_mark_m"]
+        for i in range(20, len(ix)):
+            v = con[i - 14:i + 1]
+            if not np.isfinite(v).all() or not np.isfinite(y[i - 3:i + 1]).all():
+                continue
+            j = i - int(np.argmax(v[::-1]))
+            if con[j] < w["upstream_from_m"] or con[j] - con[i] < w["drop_cm"] / 100 - 1e-9 or con[i] > con[i - 1] or i - j > w["max_days_known"] or j - ult <= 20 or y[i] - y[i - 3] < w["rising_3_days_cm"] / 100 - 1e-9 or y[i] < desde:
+                continue
+            ult, f = j, y[i:i + 61]
+            if np.isfinite(f).all() and len(f) == 61:
+                mx = np.maximum.accumulate(f)
+                b = np.flatnonzero(mx - f >= .1 - 1e-9)
+                d = int(np.argmax(f[:b[0] + 1])) if len(b) else 60
+                filas.append((TH[i], d + i - j, bool(f[:46].max() > f[d] + .005 if d < 46 else False), str(ix[j].date()), con[j]))
+        return filas
+
+    def borde(d, t):
+        a, b = M.cuantiles(d.astype(float), t, (.1, .9))
+        return int(np.floor(a)), int(np.ceil(b))
+
+    def resumen(ciudad, w):
+        f = casos(ciudad, w)
+        t, d = np.array([x[0] for x in f]), np.array([x[1] for x in f])
+        if len(f) < 3:
+            return None
+        en = [(a, lo <= x <= hi, x > hi) for a, x in zip(t, d) if len(set(t[abs(t - a) > 1])) >= 5 for lo, hi in [borde(d[abs(t - a) > 1], t[abs(t - a) > 1])]]
+        v, tt = np.array([x[1] for x in en], float), np.array([x[0] for x in en])
+        r = {"days": borde(d, t), "middle": int(np.median(d)), "cases": len(f), "seasons": len(set(t)), "highest_upstream_m": round(float(max(x[4] for x in f)), 2), "rose_again_later": sum(x[2] for x in f), "checked": pct(v, tt), "late": int(sum(x[2] for x in en))}
+        if r["checked"]:
+            r["checked"]["cases"] = r["checked"].pop("days")
+        return r | {"list": [[x[3], int(x[1])] for x in f]}
+    for ciudad in ("clorinda", "asuncion", "formosa"):
+        r = resumen(ciudad, W_)
+        r["cuts"] = [{"upstream_from_m": a, "drop_cm": b, "below_mark_m": c} | {k: z[k] for k in ("days", "cases", "seasons", "checked")} for a in (5, 5.5, 6) for b in (5, 10, 20) for c in (0, 1) for z in [resumen(ciudad, W_ | {"upstream_from_m": a, "drop_cm": b, "below_mark_m": c})] if z]
+        out[ciudad] = r | {"from_m": round(marca(ciudad) - W_["below_mark_m"], 2), "cuts_tried": len(r["cuts"])}
+    return {"when": W_, "stops_cm": 10, "cities": out}
+
+
 def total():
     v = json.loads(VIAJE.read_text("utf-8"))["travel"]
     q = {n: C._q[n].interpolate(limit=3, limit_area="inside").reindex(C.H.index).shift(1) for n in DEL_ACUERDO}
@@ -160,7 +211,9 @@ def main():
         print(n, json.dumps({k: w for k, w in x.items() if k not in ("features", "coef", "cuts")}, ensure_ascii=False))
     sal = {"note": "Generado por scripts/medir_razones.py. others: temporadas que la cuenta no vio, sin las vecinas. this_flood: esta crecida, aparte. cases: veces separadas por más de una semana. without_condition: lo mismo sin mirar la causa, solo con el río así de alto. "
                    "cuts: los otros cortes medidos. La probabilidad total se mide sola: no es el promedio ni el producto de las causas, que en parte miran la misma agua",
-           "measured_at": str(C.H.index[-1].date()), "causes": cau, "total": total()}
+           "measured_at": str(C.H.index[-1].date()), "causes": cau, "stop_rising": deja_de_subir(), "total": total()}
+    for c, x in sal["stop_rising"]["cities"].items():
+        print("deja de subir", c, {k: v for k, v in x.items() if k != "cuts"})
     ARCHIVO.write_text(json.dumps(sal, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 

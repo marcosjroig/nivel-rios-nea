@@ -189,6 +189,21 @@ A favor: Concepción superó por un metro su propio récord, así que esos casos
 - **Cuando falló en esta crecida** el Paraguay subía 20 cm o más por semana y Concepción todavía no bajaba: en esos días en Corrientes se cumplió 8 de 12. Con Concepción ya bajando, como hoy: 92 / 91 en otras temporadas (26 días, 7), y 3 de 3 en esta.
 - **"Si llueve el doble, igual bajaría":** aun sabiendo la lluvia, en esta crecida la cuenta erró entre −31 y +41 cm en Corrientes. Una baja de 10 cm entra en ese margen: no se puede afirmar.
 
+### Cuándo dejaría de subir: días desde el máximo de Concepción
+Medido como se sabría ese día, no eligiendo el máximo con lo que pasó después. Un caso por crecida, desde 1982. "Dejó de subir" es el punto más alto antes de bajar 10 cm. La prueba se hace con las otras temporadas, sin las vecinas.
+
+| | Casos (temporadas) | Días, 8 de cada 10 | El del medio | Cayó adentro: casos / temporadas | Con el máximo del 25/12 |
+|---|---|---|---|---|---|
+| Clorinda | 20 (12) | 9 a 23 | 11 | 80 / 85 | 3 al 17 de enero |
+| Asunción | 20 (12) | 8 a 22 | 10 | 75 / 81 | 2 al 16 de enero |
+| Formosa | 6 (4) | 13 a 18 | 15 | no alcanza para probarlo | 7 al 12 de enero |
+
+- **Contra la cuenta de la página:** en esos días la cuenta erró la fecha por 10 días en promedio en Clorinda y Asunción; tomar el día del medio de las otras temporadas, 6,5. En Formosa la cuenta erró 1 día y esto 2. Hoy la cuenta dice 9/1 en Clorinda y Asunción y 12/1 en Formosa: queda adentro de los tres rangos.
+- **Fallos:** marzo de 1985 (63 días, el río siguió creciendo por otra crecida), febrero de 2016 (4 días). En 4 de los 20 casos volvió a subir y superó ese punto antes de 45 días.
+- **El Paraná alto no la atrasa:** con Corrientes en 6,50 m o más, en Clorinda dieron 9 a 19 días (8 casos).
+- **Cortes vecinos:** 18 por ciudad, en el archivo. En Clorinda acertaron 67 a 89 % de los casos; con el río ya sobre la marca el rango es más corto (9 a 17), pero son 7 temporadas.
+- **Límite:** Concepción llegó a 9,70 m. El caso más alto medido es 8,66. Con el río más desparramado puede tardar más: no hay con qué comprobarlo.
+
 ### Bermejo y Pilcomayo: qué se sabe
 `scripts/medir_bermejo.py`. **Sí hay altura al día** (estaciones automáticas del INA; se comparó con el puesto: 2 y 3 cm de diferencia). El caudal se publica con meses de atraso.
 
