@@ -5,6 +5,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+import completar
 import lluvia as W
 import motor as m
 from reglas import REGLAS
@@ -134,14 +135,28 @@ class Cuenca:
                 "slope": {"group": g, "cm_per_100mm": round(sab / saa * 1e4), "corr": round(sab / (saa * sbb) ** 0.5, 2), "years": len(filas)}}
 
     # -------------------------------------------------- la altura que viene
-    def alturas(self, puerto, dia):
-        """Últimos 15 días de un puerto hasta 'dia', con los huecos cortos completados. None si no alcanza. Un caudal (lluvia.CAUDALES) va en miles de m3/s y con su atraso."""
+    def lecturas(self, puerto):
+        return {m.parse_t(t).astimezone(m.ART).date(): v for t, v in (self.S.get("h_" + puerto) or {}).get("points", [])}
+
+    def alturas(self, puerto, dia, deducidas=None):
+        """Últimos 15 días de un puerto hasta 'dia', con los huecos cortos completados. None si no alcanza. Un caudal (lluvia.CAUDALES) va en miles de m3/s y con su atraso.
+        deducidas: un diccionario. Si faltan las últimas lecturas, se deducen con los puertos vecinos (completar.py) y queda anotado ahí."""
         if puerto in W.CAUDALES:
             q = [{t[:10]: x for t, x in (self.S.get(W.CLAVE[k]) or {}).get("points", [])} for k in W.CAUDALES[puerto]]
             fe = [(dia - timedelta(days=k + REGLAS["atraso_caudales_dias"])).isoformat() for k in range(18, -1, -1)]
             v = W.rellenar([sum(x[f] for x in q) / 1000 if all(x.get(f) is not None for x in q) else None for f in fe], REGLAS["hueco_maximo_dias"])[-15:]
             return None if None in v else v
-        d = {m.parse_t(t).astimezone(m.ART).date(): v for t, v in (self.S.get("h_" + puerto) or {}).get("points", [])}
+        d = self.lecturas(puerto)
+        if deducidas is not None and d and d.get(dia) is None:
+            todas = {p: {f: x for f, x in self.lecturas(p).items() if f <= dia} for p in PUERTOS}
+            r = completar.deducir(todas, puerto, dia)
+            for k in range(r["days"] if r else 0):
+                f = dia - timedelta(days=k)
+                x = completar.deducir(todas, puerto, f)
+                if x:  # si a un día del medio no le alcanza, lo une la recta
+                    d[f] = x["value"]
+            if r:
+                deducidas[puerto] = r
         v = W.rellenar([d.get(dia - timedelta(days=k)) for k in range(18, -1, -1)], REGLAS["hueco_maximo_dias"])[-15:]
         return None if None in v else v
 
@@ -203,7 +218,8 @@ class Cuenca:
             lugares = list(dict.fromkeys(c.split(":")[1] for c in mod["features"] if c[:2] in ("r:", "f:")))
             for atraso in range(REGLAS["atraso_maximo_dias"] + 1):  # si a un puerto le falta la lectura de hoy, la cuenta arranca un día antes
                 dia = hoy - timedelta(days=atraso)
-                h = {p: self.alturas(p, dia) for p in puertos}
+                deducidas = {}
+                h = {p: self.alturas(p, dia, None if p == ciudad else deducidas) for p in puertos}
                 if None in h.values():
                     continue
                 cayo, viene, falta = self.lluvias(lugares, dia)
@@ -223,6 +239,10 @@ class Cuenca:
                     otros = conf.get("paraguay", []) + ([] if cual == "sin_paraguay" else conf["puertos"] + conf["niveles"])
                     sin = [p for p in dict.fromkeys(otros) if all(self.alturas(p, hoy - timedelta(days=k)) is None for k in range(REGLAS["atraso_maximo_dias"] + 1))]
                     aviso.append("Hoy la cuenta es menos precisa: faltan lecturas recientes de " + " y ".join(PUERTOS[p] for p in sin or otros) + ".")
+                for p, r in deducidas.items():
+                    que = "Falta la última lectura" if r["days"] == 1 else f"Faltan las últimas {r['days']} lecturas"
+                    con = " y ".join(PUERTOS[q] for q in r["with"]).replace(" y I", " e I")
+                    aviso.append(f"{que} de {PUERTOS[p]}: usamos una altura deducida con {con}, no medida. 8 de cada 10 veces erró {r['margin_cm']} cm o menos.")
                 if falta > REGLAS["lluvia_faltante_dias"]:
                     aviso.append(f"Faltan {falta} de los últimos 30 días de lluvia en algún afluente: esos días cuentan como un día típico.")
                 if self.af.get("aviso"):

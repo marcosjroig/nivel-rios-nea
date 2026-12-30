@@ -19,7 +19,7 @@ Este archivo manda. Lo leen las personas, las herramientas de IA y **también el
    En **Clorinda**, con el río a menos de `aprende_rio_alto_m` metros de la marca o más alto, se usa una cuenta que aprendió solo de días así, porque erró menos. En las otras ciudades se probó y erró más: no se usa.
    **Clorinda y Formosa** miran además el río Paraguay más arriba (`paraguay`: Concepción, Rosario y Asunción, de la DMH). Se sumaron porque bajan el error; Alberdi se probó y no lo baja.
 3. **Asunción** copia los cambios esperados en Clorinda. Se copian los cambios, nunca las alturas. La altura es la oficial de Paraguay (DMH); si es más nueva que la de Clorinda, se copian los cambios desde ese día. **Posadas** no lleva pronóstico: la altura la maneja la represa.
-4. **Respaldo:** si falta un puerto de Paraguay, Clorinda y Formosa vuelven a la cuenta que no los usa (`sin_paraguay`), y se dice. Si a otro puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas.
+4. **Respaldo:** si falta un puerto de Paraguay, Clorinda y Formosa vuelven a la cuenta que no los usa (`sin_paraguay`), y se dice. Si a otro puerto vecino le falta el dato o está atrasado más de `atraso_maximo_dias`, se usa otra cuenta que no lo necesita, con su propio error medido. Un hueco de hasta `hueco_maximo_dias` se completa con una recta entre las dos lecturas. Si a un puerto vecino le faltan las últimas lecturas, primero se deducen con los puertos de al lado (`completar.py`), solo hasta los días medidos en `data/completar.json`; se avisa que es deducido y con qué margen. La altura de la propia ciudad nunca se deduce.
 5. **Día de lluvia sin dato:** no cuenta como 0. Se completa con lo normal, y si faltan más de `lluvia_faltante_dias` se avisa.
 6. **Dato nunca visto:** la lluvia más rara que `tope_dato_raro` (en desvíos) cuenta como ese tope. A lo que ya subió el río **no** se le pone tope: es una medición, y recortarla dejaba corta la cuenta.
 7. **Dos fuentes que no coinciden** (`lluvia_que_no_coincide_mm`): se usa la misma de siempre, la que se probó con los otros años, y se avisa en la explicación. No se descarta un dato porque parezca raro.
@@ -354,7 +354,7 @@ Seguridad y claridad para el vecino:
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - **En los El Niño fuertes las fechas fallan más.** Son 3 crecidas completas (1983, 1998 y 2016): en el Paraná el rango acertó 5 o 6 de cada 10 veces, y cuando falló el río casi siempre bajó más tarde.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
-- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. La NASA marca en promedio 15 % menos que los pluviómetros de Paraguay.
+- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. Contra los pluviómetros de Paraguay, la lluvia de un mes de la NASA difiere 22 % en promedio, a veces de más y a veces de menos (`data/calidad_datos.json`).
 
 ## 6. Para cambiar algo
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
