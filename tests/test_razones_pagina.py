@@ -348,3 +348,9 @@ def test_los_renglones_cortos_no_repiten_y_no_pierden_lo_que_va_en_contra():
 def test_la_barra_no_da_un_dia_sin_rango_y_el_iguazu_dice_que_mide():
     assert "Empezaría a bajar: ${dia(" not in JS and "parteDelMes(baja)" in JS and "a principios" in JS
     assert "En el mapa es la altura en Puerto Iguazú" in JS
+
+
+def test_ver_las_pruebas_va_adentro_de_la_seccion():
+    """Dos cosas parecidas juntas confundían: con la sección, el botón va adentro y al final; sin ella, no se pierde."""
+    assert JS.count('data-hoja="pruebas"') == 1 and '${pb.reasons ? "" : PRUEBAS}' in JS and 'r.unknown_how) + PRUEBAS + "</details>"' in JS
+    assert JS.count('".ab[aria-expanded]"') == 2  # y no se mezcla con "Ver cómo se calculó cada una"

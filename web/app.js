@@ -257,6 +257,7 @@
   // Los dibujitos de cada renglón de "por qué" (fall.evidence)
   const ICO = { baja: "▼", sube: "▲", lluvia: `<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.4 1.4A3.4 3.4 0 0 1 17.6 14ZM8.5 17l-1 4M12.5 17l-1 4M16.5 17l-1 4"/></svg>`, ina: "◇", neutro: "＝" };
   const renglon = (dir, html, clase = "") => `<li class="${esc(dir)}${clase}"><span class="pqi" aria-hidden="true">${ICO[dir] || ICO.neutro}</span><p>${html}</p></li>`;
+  const PRUEBAS = `<button type="button" class="ab" data-hoja="pruebas">Ver las pruebas</button>`;
   /** "Cómo llegamos a esta conclusión" (fall.evidence.reasons, scripts/razones.py). Cerrada: la conclusión y su probabilidad. Lo que no se midió no aparece. */
   function razones(c) {
     const r = c.fall?.evidence?.reasons, el = $("razones"), antes = razonesDe === c.id ? el.querySelector("details") : null, abierto = !!antes?.open, como = !!antes?.classList.contains("ver"); razonesDe = c.id; // un dato nuevo no cierra lo que se está leyendo
@@ -269,11 +270,11 @@
       + `<button type="button" class="ab" aria-expanded="false">${COMO[0]}</button>`
       + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><p>${esc([r.total_warning, r.total_text].filter(Boolean).join(" "))}</p>${det(r.total_how)}</div>`
       + parte("Margen de error", [r.margin_text, r.margin_flood].filter(Boolean).join(" "), r.margin_how) + grupo("Cuándo dejaría de subir", r.stop ? [r.stop] : [], (x) => fila(x) + renglon("neutro", esc(x.warning))) + (r.if.length ? `<h4>En caso de que…</h4><ul class="pun">${r.if.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${det(r.if_how)}` : "")
-      + (r.data.length ? `<details class="dat"><summary>Qué tan buenos son los datos</summary><ul class="pun">${r.data.map((x) => `<li>${esc(x.name)}: ${esc(x.short)}${det(x.error_text)}</li>`).join("")}</ul></details>` : "") + parte("Lo que no sabemos", r.unknown, r.unknown_how) + "</details>";
+      + (r.data.length ? `<details class="dat"><summary>Qué tan buenos son los datos</summary><ul class="pun">${r.data.map((x) => `<li>${esc(x.name)}: ${esc(x.short)}${det(x.error_text)}</li>`).join("")}</ul></details>` : "") + parte("Lo que no sabemos", r.unknown, r.unknown_how) + PRUEBAS + "</details>";
     if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) { d.open = abierto; verComo(como); } } else if (!abierto && h) { el.querySelector("details").open = false; verComo(false); } // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
   }
   /** Muestra u oculta, de una sola vez, cómo se calculó cada renglón. */
-  function verComo(si) { const b = $("razones").querySelector(".ab"); b.parentElement.classList.toggle("ver", si); b.setAttribute("aria-expanded", String(si)); b.textContent = COMO[+si]; }
+  function verComo(si) { const b = $("razones").querySelector(".ab[aria-expanded]"); b.parentElement.classList.toggle("ver", si); b.setAttribute("aria-expanded", String(si)); b.textContent = COMO[+si]; }
   const COMO = ["Ver cómo se calculó cada una", "Ocultar cómo se calculó"];
   let razonesDe = "", razonesHtml = "";
   /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
@@ -384,7 +385,7 @@
       + (sobreMarca ? hito(`Sobre los ${ev}`, `por lo menos hasta el ${fecha(fr.until)}`, "Es la marca de evacuación", fr.of_10) : "")
       + (segura(caida.minus_1m) ? hito("Baja 1 metro", ...cuando(caida.minus_1m)) : "")
       + (segura(caida.below_evac) ? hito(`Baja de los ${ev}`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
-    $("baja").innerHTML = pb?.short?.length ? `<h3>${esc(pb.title)}</h3><ul>${pb.short.map((x) => renglon(x.dir, `<strong>${esc(x.head)}:</strong> ${esc(x.text)}`)).join("")}</ul><button type="button" class="ab" data-hoja="pruebas">Ver las pruebas</button>` : "";
+    $("baja").innerHTML = pb?.short?.length ? `<h3>${esc(pb.title)}</h3><ul>${pb.short.map((x) => renglon(x.dir, `<strong>${esc(x.head)}:</strong> ${esc(x.text)}`)).join("")}</ul>${pb.reasons ? "" : PRUEBAS}` : ""; // con la sección, el botón va adentro, al final
     razones(f);
     // Un solo aviso, el más claro
     $("ojo").textContent = !confiable ? `Ojo: ${pb.number_text[0].toLowerCase()}${pb.number_text.slice(1)}` : f.fall?.over?.text || (caida && !medible ? `Ojo: no podemos decir hasta dónde llegaría. ${caida.certainty?.reason === "alto" ? "En los años que probamos, el río nunca estuvo tan alto." : "Acá todavía no medimos cuánto acierta la cuenta."}` : "");
@@ -596,7 +597,7 @@
       else if (d?.ver) cerrarVentana(() => abrir(d.ver)); });
   }
   let volverA = "";
-  $("razones").addEventListener("click", (e) => { const b = /** @type {any} */ (e.target).closest(".ab"); if (!b) return; const y = b.getBoundingClientRect().top; verComo(b.getAttribute("aria-expanded") !== "true"); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" }); }); // el botón queda donde estaba el dedo
+  $("razones").addEventListener("click", (e) => { const b = /** @type {any} */ (e.target).closest(".ab[aria-expanded]"); if (!b) return; const y = b.getBoundingClientRect().top; verComo(b.getAttribute("aria-expanded") !== "true"); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" }); }); // el botón queda donde estaba el dedo
   document.querySelector("main").addEventListener("click", (e) => { const d = /** @type {any} */ (e.target).closest("[data-hoja],[data-mini]")?.dataset;
     if (d?.hoja) { volverA = `[data-hoja="${d.hoja}"]`; hoja(d.hoja); } else if (d?.mini) { volverA = `[data-mini="${d.mini}"]`; mini(d.mini); } });
   $("cciu").addEventListener("change", (e) => { const id = /** @type {any} */ (e.target).value; history.replaceState(null, "", `#${id}`); elegir(id); });

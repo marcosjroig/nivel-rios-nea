@@ -145,7 +145,7 @@ Una cuenta mira la altura del río, sus vecinos y la lluvia. La otra es la contr
 - Dice si baja, no cuánto.
 
 ### ¿Por qué bajaría? Las pruebas
-Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van hasta cuatro renglones, siempre en este orden, y lo demás detrás del botón "Ver las pruebas". Si falta un dato, ese renglón no va. Si falta todo el campo, no se muestra nada.
+Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van hasta cuatro renglones, siempre en este orden, y lo demás detrás del botón "Ver las pruebas". Ese botón va adentro de "Cómo llegamos a esta conclusión", al final: dos cosas parecidas juntas confunden. Si una ciudad no tiene esa sección, queda debajo de los renglones. Si falta un dato, ese renglón no va. Si falta todo el campo, no se muestra nada.
 1. **Ya medido:** cuánta agua menos sale de Itaipú y trae el Iguazú, desde qué día, y entre qué fechas llega. Las fechas salen de `data/contraprueba.json`.
 2. **En contra:** lo que sube. El Paraguay, y si no le llega a la ciudad, los ríos de Brasil que traen más.
 3. **La lluvia:** cuánta se espera en el Alto Paraná (los cinco afluentes que llegan a Itaipú), cuántas veces se cumplió una previsión así y si el río igual bajaría lloviendo el doble. Si más cerca, en el Iguazú y Misiones, se espera más que lo normal, se dice ahí mismo. Si hoy no hay una previsión que se pueda comparar, este renglón no sale: decir "no la podemos comparar" no le sirve a nadie.
