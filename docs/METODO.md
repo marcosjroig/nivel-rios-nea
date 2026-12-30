@@ -965,6 +965,50 @@ Están en `data/correcciones_datos.json`, con su prueba. **Los archivos original
 - **Caso real:** Rosario no publicó del 12 al 14/12/2026. Rehechos dos de esos días con la altura deducida, el pronóstico erró 38 y 33 cm en Formosa en lugar de 51 y 54, y 34 y 34 en Clorinda en lugar de 51 y 55. Son solo dos días. El pronóstico de hoy no cambia: no falta ninguna lectura.
 - La lectura de la propia ciudad no se deduce: en Formosa empeora a 1 y 3 días. En Corrientes, Clorinda, Itatí y Paso de la Patria mejoraría; queda anotado.
 
+## La nota de 1 a 10
+Puesta el 30/12/2026 por el coordinador, con una escala escrita antes de ver los resultados. **Los cortes no se cambian:** la próxima nota usa los mismos. Sale de `data/prueba_1998.json`, con lluvia típica; vale la más baja entre "todas las temporadas" y "esta crecida".
+
+| | 3 días | 7 | 14 | 30 |
+|---|---|---|---|---|
+| Corrientes | 8 | 7 | 5 | 3 |
+| Paso de la Patria | 7 | 7 | 5 | 3 |
+| Itatí | 5 | 5 | 4 | 3 |
+| Clorinda | 5 | 4 | 3 | 1 |
+| Formosa | 7 | 4 | 4 | 1 |
+| Asunción | 5 | 3 | 3 | 1 |
+
+Datos: 8. Claridad: 7 (la puso un agente, no vecinos). La altura de hoy es una medición: no lleva nota.
+
+### La escala
+**Cuatro medidas por plazo.** Error = el que no se pasó 8 de cada 10 veces, en cm.
+
+| Puntos | Error a 1-3 días | 7 días | 14 días | 30 días | Menos error medio que el mejor rival | Cayó en el rango que prometía 8 de 10 | Acertó si subía o bajaba* |
+|---|---|---|---|---|---|---|---|
+| 9 | hasta 10 | hasta 20 | hasta 40 | hasta 60 | 40 % o más | 78 % o más | 90 % o más |
+| 7 | hasta 15 | hasta 35 | hasta 60 | hasta 100 | 25 % o más | 70 % o más | 80 % o más |
+| 5 | hasta 25 | hasta 50 | hasta 90 | hasta 150 | 10 % o más | 60 % o más | 70 % o más |
+| 3 | hasta 40 | hasta 80 | hasta 130 | hasta 200 | algo mejor | 50 % o más | 60 % o más |
+| 1 | más | más | más | más | igual o peor | menos | menos |
+
+*Solo días en que el río cambió 5 cm o más. En 1-3 días se usa el día 3.
+
+**Cómo se arma cada nota**
+1. Promedio de las cuatro medidas, para abajo, sin pasar de la peor más 2.
+2. Se saca aparte para: todas las temporadas no vistas, 1983, 1998, 2016, 2026 y esta crecida. **Vale la más baja** entre "todas" y "esta crecida"; 1983, 1998 y 2016 se muestran al lado. Si alguna de esas tres queda 3 puntos o más abajo, se resta 1.
+3. Topes: menos de 8 temporadas, 7 como mucho. Río más alto que todo lo probado, 4 como mucho desde el día 7. Si un plazo no se pudo medir: "sin nota", no un número.
+4. 10 solo si las cuatro medidas dan 9, en 8 temporadas o más y también en esta crecida.
+5. Un grupo de ciudades vale lo que su ciudad más floja, y se la nombra.
+
+**Notas aparte: 8.** Corrientes/Paso/Itatí y Formosa/Clorinda/Asunción, en cuatro plazos cada uno. Posadas no lleva pronóstico: sin nota.
+
+**Datos** (1 punto cada una, mínimo 1): altura de hoy de menos de 36 h; caudales al día o con su fecha; dos fuentes comparadas en altura; en caudal; en lluvia; error de cada dato medido; lo deducido, probado tapando datos; un dato falso puesto a propósito se detecta; cae una fuente y la página sigue avisando; Bermejo y Pilcomayo con caudal al día.
+
+**Claridad** (igual, en celular): altura y rumbo sin deslizar; por qué, pegado a la curva; ningún número con dos valores; toda fecha con rango; ningún % por debajo de 8 de 10 a la vista; toda cifra con unidad; sin palabras técnicas; R7 en menos de dos pantallas; dice qué no se sabe; sin texto repetido. Las notas de claridad las pone un agente, no vecinos: decirlo.
+
+**Mejora contra la primera versión:** cuánto bajó el error medio en los mismos días, en % y en cm, por plazo y grupo. Menos de 5 %: "igual". Si empeoró, se escribe. No se resume en un solo número.
+
+**Nota única:** si Marcos la pide, es la **más baja de las que afectan a su ciudad a 7 días, datos y claridad**, siempre con la tabla al lado. Nunca el promedio.
+
 ## Las series y sus escalas
 - Alturas diarias del INA desde 1981; Formosa desde 2006. Sobre 7 m en Corrientes hay 12 temporadas: 1983, 1984, 1987, 1990, 1992, 1997, 1998, 1999, 2014, 2016, 2024 y 2027 (cada una lleva el año en que termina).
 - **Escalas viejas:** la diferencia media entre puertos vecinos cambia entre −0,29 y +0,34 m a lo largo de los años, sin escalones, en los puertos argentinos. **Rosario (Paraguay) sí tuvo la escala corrida** cerca de un metro entre 1990 y 1995 y entre 2000 y 2002 (ver "Calidad de los datos"). No lo confirmó ningún organismo.

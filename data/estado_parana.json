@@ -1,7 +1,7 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-30T07:37-03:00",
- "mode": "en_vivo",
+ "generated_at": "2026-12-30T07:55-03:00",
+ "mode": "inicial",
  "headline": {
   "station": "corrientes",
   "level_m": 8.31,
@@ -2594,6 +2594,7 @@
        }
       }
      },
+     "range_this_flood": 66,
      "blocks": {
       "1-7": 70,
       "8-16": 75,
@@ -2766,7 +2767,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "37 mm en 7 días (normal, 58). Si llueve el doble, ya no bajaría."
+       "text": "si llueve el doble de lo previsto, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -2791,7 +2792,7 @@
       {
        "id": "lluvia",
        "tone": "neutro",
-       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, ya no bajaría en esos días."
+       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -2996,7 +2997,8 @@
        "unit": "m³/s",
        "arrives": null,
        "measured": false,
-       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 69 mm; lo normal son 31. La cuenta de la altura no mira este río."
+       "deduced": null,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 65 mm; lo normal son 31. La cuenta de la altura no mira este río."
       },
       {
        "id": "bermejo",
@@ -3008,7 +3010,8 @@
        "unit": "m³/s",
        "arrives": null,
        "measured": false,
-       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 102 mm; lo normal son 41. La cuenta de la altura no mira este río."
+       "deduced": null,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 98 mm; lo normal son 41. La cuenta de la altura no mira este río."
       }
      ],
      "measured": {
@@ -3075,6 +3078,7 @@
       "claim": "El 8/1 el río estaría más bajo que hoy.",
       "total_pct": 86,
       "total_text": "En casos parecidos, el río bajó 86 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": null,
       "total_how": "Casos parecidos: el río alto y nuestras dos cuentas diciendo que baja. Otros años: 89 de 100 (168 días, 10 temporadas). Esta crecida: 86 (30 días). Con el río alto, sin mirar nada más: 68, y 62 en esta. Por eso el recuadro dice 8 de 10.",
       "past": [
        {
@@ -3153,7 +3157,7 @@
        {
         "id": "paraguay",
         "dir": "sube",
-        "text": "El Paraguay todavía sube, pero subiría menos que la semana pasada.",
+        "text": "El Paraguay todavía sube, pero subiría menos que la semana pasada (medido con el río más bajo).",
         "pct": 92,
         "how": "Los próximos 7 días contra los últimos 7. Otros años: 92 de 100 (799 días, 45 temporadas). Esta crecida: solo 4 días así, no alcanza para medirlo. Sin mirar esto: 74.",
         "days": 799,
@@ -3164,9 +3168,9 @@
        {
         "id": "lluvia_alto_parana",
         "dir": "lluvia",
-        "text": "En el Alto Paraná no llovería más de 50 mm en 7 días.",
+        "text": "En el Alto Paraná no llovería más de 45 mm en 7 días.",
         "pct": 81,
-        "how": "Se esperan 42 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
+        "how": "Se esperan 37 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
         "days": 166,
         "seasons": 4,
         "this_flood_pct": 81,
@@ -3177,7 +3181,7 @@
         "dir": "sube",
         "text": "En el Iguazú y Misiones llovería más que lo normal.",
         "pct": 64,
-        "how": "Se esperan 53 mm en 7 días (normal, 36). La que caiga desde el 4/1 llegaría después del 8/1. No pasaría de 70 mm: 86 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
+        "how": "Se esperan 43 mm en 7 días (normal, 36). La que caiga desde el 4/1 llegaría después del 8/1. No pasaría de 60 mm: 87 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
         "days": 59,
         "seasons": 3,
         "this_flood_pct": 86,
@@ -3185,7 +3189,9 @@
        }
       ],
       "margin_text": "Para el 8/1 calculamos 8,06 m, pero puede ser entre 7,44 y 8,77: podría no bajar.",
-      "margin_how": "Hoy tiene 8,31. El río quedó adentro de ese rango 80 de cada 100 veces.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 66 de cada 100 veces.",
+      "margin_how": "Hoy tiene 8,31. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 23 cm más alto que lo calculado.",
+      "stop": null,
       "if": [
        "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 43 de cada 100 veces."
@@ -3214,7 +3220,7 @@
        }
       ],
       "unknown": "No sabemos si del Iguazú llegará menos agua, ni cuánta agua traen hoy el Pilcomayo y el Bermejo.",
-      "unknown_how": "Con el río como hoy, del Iguazú llegó menos agua 39 de cada 100 veces. La cuenta de la altura no mira los ríos sin caudal publicado."
+      "unknown_how": "Con el río como hoy, del Iguazú llegó menos agua 39 de cada 100 veces. La cuenta de la altura no mira esos ríos."
      }
     }
    },
@@ -3682,7 +3688,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 45 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm) y 59 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 39 mm).",
+      "text": "Para los próximos 7 días se esperan 40 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm) y 59 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 39 mm).",
       "kind": "estimacion"
      },
      {
@@ -3697,7 +3703,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 7 de cada 10 veces; del día 17 al 30, 7 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 523 días de 12 temporadas desde 1981. En promedio le erró por 7 cm a 3 días, 18 a 7, 45 a 14 y 76 a 30. En esta crecida, a 7 días erró 25 cm en promedio (57 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 5 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 7 de cada 10 veces; del día 17 al 30, 7 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 523 días de 12 temporadas desde 1981. En promedio le erró por 7 cm a 3 días, 18 a 7, 45 a 14 y 76 a 30. En esta crecida, a 7 días erró 25 cm en promedio (57 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 66 de cada 100 veces. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 5 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -3708,7 +3714,7 @@
     ],
     "upstream": "En los últimos 3 días crecieron el Iguazú (+1.300 m³/s) y el Paraguay en Clorinda (+26 cm); bajaron Yacyretá (−4.000 m³/s) e Itaipú (−4.500 m³/s). Son dos empujes contrarios: por eso en Corrientes el río cambia de a poco.",
     "rain": "De las cuencas que le mandan agua a Corrientes, donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 51 mm. Esa agua tarda 1 a 15 días en llegar a Corrientes: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 26 mm. En la ciudad cayeron 78 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 5 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 728 mm desde el 1 de octubre. Lo normal son 440. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Chaco; Misiones y este de Paraguay; Tebicuary; Centro de Paraguay (Manduvirá); Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Grande; Tietê; Paranapanema. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Misiones y este de Paraguay, 51 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 728 mm desde el 1 de octubre. Lo normal son 440. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Chaco; Grande; Iguazú; Centro de Paraguay (Manduvirá); Tebicuary; Tietê; Paranapanema; Ivaí y Piquirí; Misiones y este de Paraguay; Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 6.241 días de 44 temporadas desde 1981, con el río en Corrientes a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 18 cm en promedio; en esta crecida, por 25 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -4133,6 +4139,7 @@
        }
       }
      },
+     "range_this_flood": 75,
      "blocks": {
       "1-7": 75,
       "8-16": 80,
@@ -4305,7 +4312,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "37 mm en 7 días (normal, 58). Si llueve el doble, ya no bajaría."
+       "text": "si llueve el doble de lo previsto, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -4330,7 +4337,7 @@
       {
        "id": "lluvia",
        "tone": "neutro",
-       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, ya no bajaría en esos días."
+       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -4535,7 +4542,8 @@
        "unit": "m³/s",
        "arrives": null,
        "measured": false,
-       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 69 mm; lo normal son 31. La cuenta de la altura no mira este río."
+       "deduced": null,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 65 mm; lo normal son 31. La cuenta de la altura no mira este río."
       },
       {
        "id": "bermejo",
@@ -4547,7 +4555,8 @@
        "unit": "m³/s",
        "arrives": null,
        "measured": false,
-       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 102 mm; lo normal son 41. La cuenta de la altura no mira este río."
+       "deduced": null,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 98 mm; lo normal son 41. La cuenta de la altura no mira este río."
       }
      ],
      "measured": {
@@ -4614,6 +4623,7 @@
       "claim": "El 8/1 el río estaría más bajo que hoy.",
       "total_pct": 87,
       "total_text": "En casos parecidos, el río bajó 87 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": null,
       "total_how": "Casos parecidos: el río alto y nuestras dos cuentas diciendo que baja. Otros años: 90 de 100 (174 días, 10 temporadas). Esta crecida: 87 (32 días). Con el río alto, sin mirar nada más: 67, y 63 en esta. Por eso el recuadro dice 8 de 10.",
       "past": [
        {
@@ -4692,7 +4702,7 @@
        {
         "id": "paraguay",
         "dir": "sube",
-        "text": "El Paraguay todavía sube, pero subiría menos que la semana pasada.",
+        "text": "El Paraguay todavía sube, pero subiría menos que la semana pasada (medido con el río más bajo).",
         "pct": 92,
         "how": "Los próximos 7 días contra los últimos 7. Otros años: 92 de 100 (799 días, 45 temporadas). Esta crecida: solo 4 días así, no alcanza para medirlo. Sin mirar esto: 74.",
         "days": 799,
@@ -4703,9 +4713,9 @@
        {
         "id": "lluvia_alto_parana",
         "dir": "lluvia",
-        "text": "En el Alto Paraná no llovería más de 50 mm en 7 días.",
+        "text": "En el Alto Paraná no llovería más de 45 mm en 7 días.",
         "pct": 81,
-        "how": "Se esperan 42 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
+        "how": "Se esperan 37 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
         "days": 166,
         "seasons": 4,
         "this_flood_pct": 81,
@@ -4716,7 +4726,7 @@
         "dir": "sube",
         "text": "En el Iguazú y Misiones llovería más que lo normal.",
         "pct": 64,
-        "how": "Se esperan 53 mm en 7 días (normal, 36). La que caiga desde el 4/1 llegaría después del 8/1. No pasaría de 70 mm: 86 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
+        "how": "Se esperan 43 mm en 7 días (normal, 36). La que caiga desde el 4/1 llegaría después del 8/1. No pasaría de 60 mm: 87 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
         "days": 59,
         "seasons": 3,
         "this_flood_pct": 86,
@@ -4724,7 +4734,9 @@
        }
       ],
       "margin_text": "Para el 8/1 calculamos 8,49 m, pero puede ser entre 7,71 y 9,42: podría no bajar.",
-      "margin_how": "Hoy tiene 8,87. El río quedó adentro de ese rango 80 de cada 100 veces.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 75 de cada 100 veces.",
+      "margin_how": "Hoy tiene 8,87. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 30 cm más alto que lo calculado.",
+      "stop": null,
       "if": [
        "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 41 de cada 100 veces."
@@ -4753,7 +4765,7 @@
        }
       ],
       "unknown": "No sabemos si del Iguazú llegará menos agua, ni cuánta agua traen hoy el Pilcomayo y el Bermejo.",
-      "unknown_how": "Con el río como hoy, del Iguazú llegó menos agua 39 de cada 100 veces. La cuenta de la altura no mira los ríos sin caudal publicado."
+      "unknown_how": "Con el río como hoy, del Iguazú llegó menos agua 39 de cada 100 veces. La cuenta de la altura no mira esos ríos."
      }
     }
    },
@@ -5179,7 +5191,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 45 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm) y 59 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 39 mm).",
+      "text": "Para los próximos 7 días se esperan 40 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm) y 59 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 39 mm).",
       "kind": "estimacion"
      },
      {
@@ -5194,7 +5206,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 8 de cada 10 veces; del día 17 al 30, 7 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 539 días de 15 temporadas desde 1981. En promedio le erró por 9 cm a 3 días, 20 a 7, 48 a 14 y 76 a 30. En esta crecida, a 7 días erró 29 cm en promedio (58 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 2 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 8 de cada 10 veces; del día 17 al 30, 7 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 539 días de 15 temporadas desde 1981. En promedio le erró por 9 cm a 3 días, 20 a 7, 48 a 14 y 76 a 30. En esta crecida, a 7 días erró 29 cm en promedio (58 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 75 de cada 100 veces. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 2 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -5205,7 +5217,7 @@
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+26 cm); bajaron Yacyretá (−4.000 m³/s) e Itaipú (−4.500 m³/s). Son dos empujes contrarios: por eso en Paso de la Patria el río cambia de a poco.",
     "rain": "De las cuencas que le mandan agua a Paso de la Patria, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 37 mm. Esa agua tarda 5 a 9 días en llegar a Paso de la Patria, así que lo que cayó recién todavía no se ve en el río. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 26 mm. En la ciudad cayeron 80 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 5 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 728 mm desde el 1 de octubre. Lo normal son 440. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Chaco; Misiones y este de Paraguay; Tebicuary; Centro de Paraguay (Manduvirá); Iguazú; Apa, Aquidabán, Ypané y Jejuí; Ivaí y Piquirí; Grande; Tietê; Paranapanema. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Misiones y este de Paraguay, 51 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 728 mm desde el 1 de octubre. Lo normal son 440. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Chaco; Grande; Iguazú; Centro de Paraguay (Manduvirá); Tebicuary; Tietê; Paranapanema; Ivaí y Piquirí; Misiones y este de Paraguay; Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.813 días de 44 temporadas desde 1981, con el río en Paso de la Patria a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 20 cm en promedio; en esta crecida, por 29 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -5630,6 +5642,7 @@
        }
       }
      },
+     "range_this_flood": 69,
      "blocks": {
       "1-7": 70,
       "8-16": 75,
@@ -5801,7 +5814,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "37 mm en 7 días (normal, 58). Si llueve el doble, igual bajaría."
+       "text": "si llueve el doble de lo previsto, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -5821,7 +5834,7 @@
       {
        "id": "lluvia",
        "tone": "neutro",
-       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, igual bajaría, pero menos."
+       "text": "En el Alto Paraná se espera poca lluvia: 37 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 43 mm (normal, 36). Si llueve el doble, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -6060,6 +6073,7 @@
       "claim": "El 8/1 el río estaría más bajo que hoy.",
       "total_pct": 88,
       "total_text": "En casos parecidos, el río bajó 88 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": null,
       "total_how": "Casos parecidos: el río alto y nuestras dos cuentas diciendo que baja. Otros años: 88 de 100 (115 días, solo 7 temporadas). Esta crecida: 93 (29 días). Con el río alto, sin mirar nada más: 68, y 75 en esta. Por eso el recuadro dice 8 de 10.",
       "past": [
        {
@@ -6131,9 +6145,9 @@
        {
         "id": "lluvia_alto_parana",
         "dir": "lluvia",
-        "text": "En el Alto Paraná no llovería más de 50 mm en 7 días.",
+        "text": "En el Alto Paraná no llovería más de 45 mm en 7 días.",
         "pct": 81,
-        "how": "Se esperan 42 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
+        "how": "Se esperan 37 mm en 7 días (normal, 58). La que caiga desde el 3/1 llegaría después del 8/1. Otros años: 84 de 100 (166 días, solo 4 temporadas). Esta crecida: 81 (11 días).",
         "days": 166,
         "seasons": 4,
         "this_flood_pct": 81,
@@ -6144,7 +6158,7 @@
         "dir": "sube",
         "text": "En el Iguazú y Misiones llovería más que lo normal.",
         "pct": 64,
-        "how": "Se esperan 53 mm en 7 días (normal, 36). La que caiga desde el 5/1 llegaría después del 8/1. No pasaría de 70 mm: 86 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
+        "how": "Se esperan 43 mm en 7 días (normal, 36). La que caiga desde el 5/1 llegaría después del 8/1. No pasaría de 60 mm: 87 de 100. Otros años: 64 de 100 (59 días, solo 3 temporadas). Esta crecida: 86 (30 días). Sin mirar esto: 27, y 67 en esta.",
         "days": 59,
         "seasons": 3,
         "this_flood_pct": 86,
@@ -6152,7 +6166,9 @@
        }
       ],
       "margin_text": "Para el 8/1 calculamos 7,84 m, pero puede ser entre 6,79 y 9,02: podría no bajar.",
-      "margin_how": "Hoy tiene 8,99. El río quedó adentro de ese rango 75 de cada 100 veces.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 69 de cada 100 veces.",
+      "margin_how": "Hoy tiene 8,99. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 36 cm más alto que lo calculado.",
+      "stop": null,
       "if": [
        "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 51 de cada 100 veces."
@@ -6602,7 +6618,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 45 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm).",
+      "text": "Para los próximos 7 días se esperan 40 mm en la cuenca media del Paraná (parecido a lo normal: 40 mm).",
       "kind": "estimacion"
      },
      {
@@ -6617,7 +6633,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 7 de cada 10 veces; del día 17 al 30, 8 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 354 días de 13 temporadas desde 1981. En promedio le erró por 11 cm a 3 días, 28 a 7, 65 a 14 y 78 a 30. En esta crecida, a 7 días erró 32 cm en promedio (48 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 3 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Si da distinto en todos los años, en los días con el Paraguay alto o en esta crecida, mostramos el número más bajo. Las alturas acertaron así: del día 1 al 7, 7 de cada 10 veces; del día 8 al 16, 7 de cada 10 veces; del día 17 al 30, 8 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 354 días de 13 temporadas desde 1981. En promedio le erró por 11 cm a 3 días, 28 a 7, 65 a 14 y 78 a 30. En esta crecida, a 7 días erró 32 cm en promedio (48 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 69 de cada 100 veces. Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó 3 de cada 10 veces, y el río quedó más alto que lo calculado. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -6628,7 +6644,7 @@
     ],
     "upstream": "En los últimos 3 días creció el Iguazú (+1.300 m³/s); bajaron Yacyretá (−4.000 m³/s) e Itaipú (−4.500 m³/s). Son dos empujes contrarios: por eso en Itatí el río cambia de a poco.",
     "rain": "De las cuencas que le mandan agua a Itatí, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 37 mm. Esa agua tarda 4 a 8 días en llegar a Itatí: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 26 mm. En la ciudad cayeron 84 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 5 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Grande; Tietê; Paranapanema. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Misiones y este de Paraguay, 51 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Grande; Iguazú; Tietê; Paranapanema; Ivaí y Piquirí; Misiones y este de Paraguay. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 4.007 días de 44 temporadas desde 1981, con el río en Itatí a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 28 cm en promedio; en esta crecida, por 32 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -7158,7 +7174,7 @@
     ],
     "upstream": "En los últimos 3 días creció el Iguazú (+1.300 m³/s); bajó Itaipú (−4.500 m³/s). En Posadas puede no notarse, porque la altura la maneja la represa Yacyretá.",
     "rain": "De las cuencas que le mandan agua a Posadas, donde más llovió en los últimos 5 días fue: Cuenca Río Iguazú, 37 mm. Esa agua tarda 1 a 3 días en llegar a Posadas: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Iguazú, 26 mm. En la ciudad cayeron 83 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 4 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Misiones y este de Paraguay; Iguazú; Ivaí y Piquirí; Grande; Tietê; Paranapanema.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 738 mm desde el 1 de octubre. Lo normal son 482. Es el 2.º más lluvioso de los 46 años con datos. En estos días vienen creciendo: Paranaíba. En estos días vienen aflojando: Grande; Iguazú; Tietê; Paranapanema; Ivaí y Piquirí; Misiones y este de Paraguay.",
     "learning": null
    }
   },
@@ -7494,6 +7510,7 @@
        }
       }
      },
+     "range_this_flood": 62,
      "blocks": {
       "1-7": 60,
       "8-16": 5
@@ -7586,12 +7603,6 @@
        "text": "falta llegar agua que pasó por Concepción antes del 25/12."
       },
       {
-       "id": "a_favor",
-       "dir": "baja",
-       "head": "A favor",
-       "text": "en Concepción, río arriba, ya bajó 44 cm desde el 25/12."
-      },
-      {
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia río arriba",
@@ -7626,6 +7637,7 @@
       "claim": "En los próximos 7 días el río subiría menos que en los últimos 7.",
       "total_pct": 86,
       "total_text": "En días parecidos, subió menos 86 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": "Medido con el río más bajo que ahora.",
       "total_how": "Otros años: 86 de 100 (549 días, 21 temporadas). Esta crecida: 100 (10 días). Sin mirar esto: 74, y 60 en esta.",
       "past": [
        {
@@ -7638,7 +7650,7 @@
        {
         "id": "concepcion",
         "dir": "baja",
-        "text": "En Concepción, río arriba, el Paraguay ya bajó 30 cm desde el 25/12.",
+        "text": "En Concepción, río arriba, el Paraguay ya bajó 44 cm desde el 25/12.",
         "how": "Margen del dato: 5 cm.",
         "main": true
        },
@@ -7675,7 +7687,16 @@
        }
       ],
       "margin_text": "Hasta 46 cm más según crecidas parecidas, 80 cm más según nuestra curva: preparate para la más alta.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 62 de cada 100 veces.",
       "margin_how": "Las dos cuentas no coinciden y no sabemos cuál acierta. En las crecidas parecidas fue así 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo 14 de cada 100 veces.",
+      "stop": {
+       "dir": "neutro",
+       "text": "Dejaría de subir, al menos por un tiempo, entre el 7/1 y el 12/1.",
+       "pct": null,
+       "tag": "Solo 6 casos",
+       "how": "Contado desde el máximo de Concepción, 9,70 m el 25/12. Son 6 casos en 4 temporadas. Dejar de subir no es bajar.",
+       "warning": "Concepción nunca estuvo tan alto en los casos medidos: puede ser más tarde."
+      },
       "if": [],
       "if_how": null,
       "data": [
@@ -7695,7 +7716,7 @@
         "error_text": "Contra pluviómetros de Paraguay, la lluvia de un mes difiere 22 % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, 48 %: sirve para semanas y zonas grandes, no para un día."
        }
       ],
-      "unknown": "No sabemos qué día empezaría a bajar en Formosa.",
+      "unknown": null,
       "unknown_how": null
      }
     }
@@ -8120,7 +8141,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 34 mm en el Pantanal (menos que lo normal: 46 mm).",
+      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 32 mm en el Pantanal (menos que lo normal: 46 mm).",
       "kind": "estimacion"
      },
      {
@@ -8130,7 +8151,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de 9,81 m. Para las alturas, contamos solo lo que acertó en esta crecida. Las alturas acertaron así: del día 1 al 7, 6 de cada 10 veces; del día 8 al 16, 0 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 539 días de 8 temporadas desde 2006. En promedio le erró por 3 cm a 3 días, 8 a 7, 12 a 14 y 50 a 30. En esta crecida, a 7 días erró 24 cm en promedio (7 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de 9,81 m. Para las alturas, contamos solo lo que acertó en esta crecida. Las alturas acertaron así: del día 1 al 7, 6 de cada 10 veces; del día 8 al 16, 0 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 539 días de 8 temporadas desde 2006. En promedio le erró por 3 cm a 3 días, 8 a 7, 12 a 14 y 50 a 30. En esta crecida, a 7 días erró 24 cm en promedio (7 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 62 de cada 100 veces. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -8509,6 +8530,7 @@
        }
       }
      },
+     "range_this_flood": 52,
      "blocks": {
       "1-7": 45,
       "8-16": 45
@@ -8668,12 +8690,6 @@
        "text": "falta llegar agua que pasó por Concepción antes del 25/12."
       },
       {
-       "id": "a_favor",
-       "dir": "baja",
-       "head": "A favor",
-       "text": "en Concepción, río arriba, ya bajó 44 cm desde el 25/12."
-      },
-      {
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia río arriba",
@@ -8708,6 +8724,7 @@
       "claim": "En los próximos 7 días el río subiría menos que en los últimos 7.",
       "total_pct": 92,
       "total_text": "En días parecidos, subió menos 92 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": "Medido con el río más bajo que ahora.",
       "total_how": "Otros años: 92 de 100 (799 días, 45 temporadas). Esta crecida: solo 4 días así, no alcanza para medirlo. Sin mirar esto: 74.",
       "past": [
        {
@@ -8720,7 +8737,7 @@
        {
         "id": "concepcion",
         "dir": "baja",
-        "text": "En Concepción, río arriba, el Paraguay ya bajó 30 cm desde el 25/12.",
+        "text": "En Concepción, río arriba, el Paraguay ya bajó 44 cm desde el 25/12.",
         "how": "Margen del dato: 5 cm.",
         "main": true
        },
@@ -8757,7 +8774,16 @@
        }
       ],
       "margin_text": "Hasta 25 cm más según crecidas parecidas, 39 cm más según nuestra curva: preparate para la más alta.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 52 de cada 100 veces.",
       "margin_how": "Las dos cuentas no coinciden y no sabemos cuál acierta. En las crecidas parecidas fue así 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo 23 de cada 100 veces.",
+      "stop": {
+       "dir": "neutro",
+       "text": "Dejaría de subir, al menos por un tiempo, entre el 3/1 y el 17/1.",
+       "pct": 80,
+       "tag": null,
+       "how": "Contado desde el máximo de Concepción, 9,70 m el 25/12. Son 20 casos en 12 temporadas. En 4 volvió a subir después. Dejar de subir no es bajar.",
+       "warning": "Concepción nunca estuvo tan alto en los casos medidos: puede ser más tarde."
+      },
       "if": [],
       "if_how": null,
       "data": [
@@ -8777,7 +8803,7 @@
         "error_text": "Contra pluviómetros de Paraguay, la lluvia de un mes difiere 22 % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, 48 %: sirve para semanas y zonas grandes, no para un día."
        }
       ],
-      "unknown": "No sabemos qué día empezaría a bajar en Clorinda.",
+      "unknown": null,
       "unknown_how": null
      }
     }
@@ -9202,7 +9228,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 34 mm en el Pantanal (menos que lo normal: 46 mm).",
+      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 32 mm en el Pantanal (menos que lo normal: 46 mm).",
       "kind": "estimacion"
      },
      {
@@ -9212,7 +9238,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de 9,22 m. Para las alturas, contamos solo lo que acertó en esta crecida. Las alturas acertaron así: del día 1 al 7, 4 de cada 10 veces; del día 8 al 16, 4 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 1.912 días de 23 temporadas desde 1981. En promedio le erró por 4 cm a 3 días, 7 a 7, 16 a 14 y 36 a 30. En esta crecida, a 7 días erró 34 cm en promedio (18 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Para las fechas no damos un porcentaje: en los años probados el río nunca pasó de 9,22 m. Para las alturas, contamos solo lo que acertó en esta crecida. Las alturas acertaron así: del día 1 al 7, 4 de cada 10 veces; del día 8 al 16, 4 de cada 10 veces. La probamos sin saber el final ni la lluvia que venía, en 1.912 días de 23 temporadas desde 1981. En promedio le erró por 4 cm a 3 días, 7 a 7, 16 a 14 y 36 a 30. En esta crecida, a 7 días erró 34 cm en promedio (18 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 52 de cada 100 veces. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -9562,6 +9588,7 @@
        }
       }
      },
+     "range_this_flood": 43,
      "blocks": {},
      "chance": {
       "groups": {
@@ -9657,12 +9684,6 @@
        "text": "falta llegar agua que pasó por Concepción antes del 25/12."
       },
       {
-       "id": "a_favor",
-       "dir": "baja",
-       "head": "A favor",
-       "text": "en Concepción, río arriba, ya bajó 44 cm desde el 25/12."
-      },
-      {
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia río arriba",
@@ -9692,19 +9713,20 @@
       "claim": "En los próximos 7 días el río subiría menos que en los últimos 7.",
       "total_pct": 93,
       "total_text": "En días parecidos, subió menos 93 de cada 100 veces. No es un promedio de las causas.",
+      "total_warning": "Medido con el río más bajo que ahora.",
       "total_how": "Otros años: 93 de 100 (734 días, 45 temporadas). Esta crecida: solo 3 días así, no alcanza para medirlo. Sin mirar esto: 74.",
       "past": [
        {
         "id": "altura",
         "dir": "sube",
-        "text": "En Asunción el río subió 61 cm del 22/12 al 29/12.",
-        "how": "De 8,68 a 9,29 m. Margen del dato: 2,7 cm.",
+        "text": "En Asunción el río subió 51 cm del 23/12 al 30/12.",
+        "how": "De 8,82 a 9,33 m. Margen del dato: 2,7 cm.",
         "main": true
        },
        {
         "id": "concepcion",
         "dir": "baja",
-        "text": "En Concepción, río arriba, el Paraguay ya bajó 30 cm desde el 25/12.",
+        "text": "En Concepción, río arriba, el Paraguay ya bajó 44 cm desde el 25/12.",
         "how": "Margen del dato: 5 cm.",
         "main": true
        },
@@ -9740,8 +9762,17 @@
         "tag": null
        }
       ],
-      "margin_text": "Hasta 20 cm más según crecidas parecidas, 39 cm más según nuestra curva: preparate para la más alta.",
+      "margin_text": "Hasta 20 cm más según crecidas parecidas, 35 cm más según nuestra curva: preparate para la más alta.",
+      "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 43 de cada 100 veces.",
       "margin_how": "Las dos cuentas no coinciden y no sabemos cuál acierta. En las crecidas parecidas fue así 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo 28 de cada 100 veces.",
+      "stop": {
+       "dir": "neutro",
+       "text": "Dejaría de subir, al menos por un tiempo, entre el 2/1 y el 16/1.",
+       "pct": 75,
+       "tag": null,
+       "how": "Contado desde el máximo de Concepción, 9,70 m el 25/12. Son 20 casos en 12 temporadas. En 4 volvió a subir después. Dejar de subir no es bajar.",
+       "warning": "Concepción nunca estuvo tan alto en los casos medidos: puede ser más tarde."
+      },
       "if": [],
       "if_how": null,
       "data": [
@@ -9761,7 +9792,7 @@
         "error_text": "Contra pluviómetros de Paraguay, la lluvia de un mes difiere 22 % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, 48 %: sirve para semanas y zonas grandes, no para un día."
        }
       ],
-      "unknown": "No sabemos qué día empezaría a bajar en Asunción.",
+      "unknown": null,
       "unknown_how": null
      }
     }
@@ -10103,7 +10134,7 @@
      },
      {
       "title": "Lo que falta caer",
-      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 34 mm en el Pantanal (menos que lo normal: 46 mm).",
+      "text": "Para los próximos 7 días se esperan 61 mm en la cuenca media del Paraguay (muchísimo más que lo normal: 40 mm) y 32 mm en el Pantanal (menos que lo normal: 46 mm).",
       "kind": "estimacion"
      },
      {
@@ -10113,7 +10144,7 @@
      },
      {
       "title": "Cuánto creerle",
-      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Acá no damos un porcentaje: todavía no medimos cuánto acierta. Copiamos lo que cambiaría el río en Clorinda, que está enfrente, y suponemos que acá cambia igual. La probamos en Clorinda sin saber el final ni la lluvia que venía, en 1.912 días de 23 temporadas desde 1981. En promedio le erró por 4 cm a 3 días, 7 a 7, 16 a 14 y 36 a 30. En esta crecida, a 7 días erró 34 cm en promedio (18 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
+      "text": "«80 % seguro» quiere decir que, cuando probamos la cuenta, 80 de cada 100 veces la realidad cayó dentro de lo que mostramos. Acá no damos un porcentaje: todavía no medimos cuánto acierta. Copiamos lo que cambiaría el río en Clorinda, que está enfrente, y suponemos que acá cambia igual. La probamos en Clorinda sin saber el final ni la lluvia que venía, en 1.912 días de 23 temporadas desde 1981. En promedio le erró por 4 cm a 3 días, 7 a 7, 16 a 14 y 36 a 30. En esta crecida, a 7 días erró 34 cm en promedio (18 días probados, hasta el 28 de diciembre). Por eso ensanchamos el margen. Aun así, en esta crecida el río cayó en ese margen, a 7 días, 43 de cada 100 veces. Son pocas crecidas grandes: el porcentaje puede estar corrido unos 10 puntos.",
       "kind": "estimacion"
      },
      {
@@ -10209,9 +10240,9 @@
      2001
     ],
     "next": {
-     "mm": 34,
+     "mm": 32,
      "normal_mm": 46,
-     "ratio": 0.74,
+     "ratio": 0.7,
      "days": 7
     }
    },
@@ -10227,9 +10258,9 @@
      1987
     ],
     "next": {
-     "mm": 88,
+     "mm": 84,
      "normal_mm": 37,
-     "ratio": 2.38,
+     "ratio": 2.27,
      "days": 7
     }
    },
@@ -10245,9 +10276,9 @@
      1982
     ],
     "next": {
-     "mm": 45,
+     "mm": 40,
      "normal_mm": 40,
-     "ratio": 1.12,
+     "ratio": 1.0,
      "days": 7
     }
    },
@@ -10263,9 +10294,9 @@
      1981
     ],
     "next": {
-     "mm": 43,
+     "mm": 37,
      "normal_mm": 64,
-     "ratio": 0.67,
+     "ratio": 0.58,
      "days": 7
     }
    }
@@ -10290,15 +10321,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 37,
+     "mm": 26,
      "normal_mm": 64,
-     "ratio": 0.58,
-     "max5_mm": 27
+     "ratio": 0.41,
+     "max5_mm": 26
     },
     "flow_m3s": 1472,
     "flow_d7_m3s": 161,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "más",
+    "deduced": null,
     "flow_place": "São Simão"
    },
    {
@@ -10320,15 +10352,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 52,
+     "mm": 54,
      "normal_mm": 70,
-     "ratio": 0.74,
+     "ratio": 0.77,
      "max5_mm": 34
     },
     "flow_m3s": 1809,
     "flow_d7_m3s": -1128,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "menos",
+    "deduced": null,
     "flow_place": "Água Vermelha"
    },
    {
@@ -10350,15 +10383,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 41,
+     "mm": 38,
      "normal_mm": 52,
-     "ratio": 0.79,
+     "ratio": 0.73,
      "max5_mm": 33
     },
     "flow_m3s": 2261,
     "flow_d7_m3s": -347,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "menos",
+    "deduced": null,
     "flow_place": "Nova Avanhandava"
    },
    {
@@ -10389,6 +10423,7 @@
     "flow_d7_m3s": -418,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "menos",
+    "deduced": null,
     "flow_place": "Rosana"
    },
    {
@@ -10410,15 +10445,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 40,
+     "mm": 37,
      "normal_mm": 42,
-     "ratio": 0.95,
-     "max5_mm": 38
+     "ratio": 0.88,
+     "max5_mm": 37
     },
     "flow_m3s": 2783,
     "flow_d7_m3s": -5399,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "menos",
+    "deduced": null,
     "flow_place": "sus últimos puestos"
    },
    {
@@ -10440,15 +10476,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 64,
+     "mm": 52,
      "normal_mm": 39,
-     "ratio": 1.64,
+     "ratio": 1.33,
      "max5_mm": 42
     },
     "flow_m3s": 2693,
     "flow_d7_m3s": -325,
     "flow_at": "2026-12-28T00:00-03:00",
     "contribution": "menos",
+    "deduced": null,
     "flow_place": "Salto Caxias"
    },
    {
@@ -10470,15 +10507,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 44,
+     "mm": 35,
      "normal_mm": 33,
-     "ratio": 1.33,
-     "max5_mm": 44
+     "ratio": 1.06,
+     "max5_mm": 35
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "menos",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10501,15 +10539,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 34,
+     "mm": 32,
      "normal_mm": 46,
-     "ratio": 0.74,
-     "max5_mm": 34
+     "ratio": 0.7,
+     "max5_mm": 32
     },
     "flow_m3s": 3925,
     "flow_d7_m3s": -416,
     "flow_at": "2026-12-29T00:00-03:00",
     "contribution": "igual",
+    "deduced": null,
     "flow_place": "Porto Murtinho"
    },
    {
@@ -10532,15 +10571,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 47,
+     "mm": 33,
      "normal_mm": 45,
-     "ratio": 1.04,
-     "max5_mm": 44
+     "ratio": 0.73,
+     "max5_mm": 33
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "menos",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10563,15 +10603,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 67,
+     "mm": 75,
      "normal_mm": 40,
-     "ratio": 1.68,
-     "max5_mm": 67
+     "ratio": 1.88,
+     "max5_mm": 70
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "menos",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10594,15 +10635,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 57,
+     "mm": 48,
      "normal_mm": 33,
-     "ratio": 1.73,
+     "ratio": 1.45,
      "max5_mm": 40
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "menos",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10622,15 +10664,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 47,
+     "mm": 42,
      "normal_mm": 28,
-     "ratio": 1.68,
-     "max5_mm": 47
+     "ratio": 1.5,
+     "max5_mm": 42
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "menos",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10652,15 +10695,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 69,
+     "mm": 65,
      "normal_mm": 31,
-     "ratio": 2.23,
-     "max5_mm": 69
+     "ratio": 2.1,
+     "max5_mm": 65
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "igual",
+    "deduced": null,
     "flow_place": null
    },
    {
@@ -10680,15 +10724,16 @@
      "years": 46
     },
     "next7": {
-     "mm": 102,
+     "mm": 98,
      "normal_mm": 41,
-     "ratio": 2.49,
-     "max5_mm": 102
+     "ratio": 2.39,
+     "max5_mm": 98
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
     "flow_at": null,
     "contribution": "igual",
+    "deduced": null,
     "flow_place": null
    }
   ],
@@ -12160,7 +12205,7 @@
    "doubtful": [],
    "text": "Por Corrientes pasan unos 45.800 m³/s: 37.200 del Paraná y 8.600 del Paraguay. Del Paraná, 31.400 salieron de Itaipú hace 4 a 8 días.",
    "change_text": "En 7 días el agua que pasa por Corrientes cambió poco: menos que el margen de esta cuenta (2.300 m³/s). Pero cambió de dónde viene: Itaipú, unos 5.600 m³/s más y los demás ríos y lluvias del Paraná, unos 4.900 m³/s menos.",
-   "detail": "Margen: 2.300 m³/s más o menos en el total, 2.900 en el Paraná y 1.800 en el Paraguay. El agua que pasa por Corrientes no se mide todos los días: se calcula con la altura. Yacyretá, Itaipú y el Iguazú salen de sus represas; el Paraguay, de la altura en Formosa. El margen quiere decir que, en otros años, 8 de cada 10 veces cayó ahí adentro lo que decían los puestos de Itatí y Puerto Bermejo, que no usamos."
+   "detail": "Margen: 2.300 m³/s más o menos en el total, 2.900 en el Paraná y 1.800 en el Paraguay. El agua que pasa por Corrientes no se mide todos los días: se calcula con la altura. Yacyretá, Itaipú y el Iguazú salen de sus represas; el Paraguay, de la altura en Formosa. El margen quiere decir que, en otros años, 8 de cada 10 veces cayó ahí adentro lo que decían los puestos del Paraná en Itatí y del Paraguay en Puerto Bermejo, que no usamos."
   },
   "upper_parana": {
    "date": "2026-12-28",
@@ -12255,502 +12300,6 @@
   "why_dams": "Itaipú suelta menos agua que hace 7 días: pasó de 30.500 a 26.400 m³/s. Yacyretá suelta menos agua que hace 7 días: pasó de 35.900 a 33.400 m³/s. En Yacyretá sale casi lo mismo que entra: la represa no está guardando agua ni agregando. Itaipú tiene el vertedero abierto (15.200 m³/s) porque le llega más agua que la que pueden usar las turbinas. Comparado con hace una semana, traen menos agua: Grande, Tietê, Paranapanema, Ivaí y Piquirí e Iguazú. Comparado con hace una semana, traen más agua: Paranaíba.",
   "why_nino": "Este El Niño marca 2,7 grados por encima de lo normal en septiembre-noviembre. Es el más alto para esa época desde 1950. Antes: 2,3 en 2015, 2,2 en 1997 y 1,8 en 1982. El Niño trae más lluvia a esta zona, sobre todo hasta el otoño."
  },
- "fetch_log": [
-  {
-   "name": "INA h_corrientes",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Corrientes",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_formosa",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Formosa",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_clorinda",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Clorinda",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_posadas",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Posadas",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_itaibate",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Itá Ibaté",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_itati",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Itatí",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_paso_patria",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Paso de la Patria",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA h_iguazu",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "altura de Puerto Iguazú",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA q_yacyreta_out",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "lo que sale de Yacyretá",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA q_yacyreta_in",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "lo que entra a Yacyretá",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA q_andresito",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "caudal del Iguazú",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA q_clorinda",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "caudal del Paraguay",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "DMH Asunción",
-   "ok": true,
-   "error": null,
-   "org": "DMH",
-   "what": "altura de Asunción",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "DMH Concepción",
-   "ok": true,
-   "error": null,
-   "org": "DMH",
-   "what": "altura de Concepción (Paraguay)",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "DMH Rosario",
-   "ok": true,
-   "error": null,
-   "org": "DMH",
-   "what": "altura de Rosario (Paraguay)",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "ONS Itaipú",
-   "ok": true,
-   "error": null,
-   "org": "ONS",
-   "what": "caudal de Itaipú",
-   "used": true,
-   "last": "2026-12-28"
-  },
-  {
-   "name": "ONS afluentes",
-   "ok": true,
-   "error": null,
-   "org": "ONS",
-   "what": "caudal de los afluentes de Brasil",
-   "used": true,
-   "last": "2026-12-28"
-  },
-  {
-   "name": "ONS ríos hasta Itaipú",
-   "ok": true,
-   "error": null,
-   "org": "ONS",
-   "what": "caudal del Ivaí y el Piquirí",
-   "used": true,
-   "last": "2026-12-28"
-  },
-  {
-   "name": "ANA Porto Murtinho",
-   "ok": true,
-   "error": null,
-   "org": "ANA",
-   "what": "caudal del Paraguay en Porto Murtinho (Brasil)",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Respaldo Yacyretá, sitio de la represa",
-   "ok": true,
-   "error": null,
-   "org": "EBY",
-   "what": "lo que entra a Yacyretá",
-   "used": false,
-   "last": "2026-12-29",
-   "compare": {
-    "days": 9,
-    "diff": 1.0,
-    "unit": "%",
-    "used": "ina_a5"
-   }
-  },
-  {
-   "name": "Respaldo Posadas, medido en Encarnación",
-   "ok": true,
-   "error": null,
-   "org": "DMH",
-   "what": "altura de Posadas",
-   "used": false,
-   "last": "2026-12-30",
-   "compare": {
-    "days": 30,
-    "diff": 0.01,
-    "unit": "m",
-    "used": "ina_a5"
-   }
-  },
-  {
-   "name": "Respaldo Iguazú, medido en las Cataratas",
-   "ok": true,
-   "error": null,
-   "org": "ANA",
-   "what": "caudal del Iguazú",
-   "used": false,
-   "last": "2026-12-29",
-   "compare": {
-    "days": 21,
-    "diff": 16.2,
-    "unit": "%",
-    "used": "ina_a5"
-   }
-  },
-  {
-   "name": "Pronóstico de lluvia paranaiba",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Paranaíba",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia grande",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Grande",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia tiete",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Tietê",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia paranapanema",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Paranapanema",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia ivai_piquiri",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Ivaí y Piquirí",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia iguazu",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Iguazú",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia misiones",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Misiones y este de Paraguay",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia pantanal",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Alto Paraguay y Pantanal",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia norte_paraguay",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Apa, Aquidabán, Ypané y Jejuí",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia chaco",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Chaco",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia asuncion_central",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Centro de Paraguay (Manduvirá)",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia tebicuary",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Tebicuary",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia pilcomayo",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Pilcomayo (alto)",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Pronóstico de lluvia bermejo",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia prevista en Bermejo",
-   "used": true,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Lluvia NOAA",
-   "ok": true,
-   "error": null,
-   "org": "NOAA (Estados Unidos)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia MET Noruega",
-   "ok": true,
-   "error": null,
-   "org": "MET Noruega (modelo europeo)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia SMN",
-   "ok": true,
-   "error": null,
-   "org": "SMN (Argentina)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Noticias",
-   "ok": false,
-   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests",
-   "org": "GDELT",
-   "what": "noticias",
-   "used": false,
-   "last": null
-  },
-  {
-   "name": "INA reporte",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "reporte diario: qué espera el INA",
-   "used": false,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "INA pronóstico",
-   "ok": true,
-   "error": null,
-   "org": "INA",
-   "what": "pronóstico oficial de Corrientes",
-   "used": false,
-   "last": "2026-12-29"
-  },
-  {
-   "name": "Lluvia alto_parana",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Alto Paraná (Brasil/Misiones)",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia iguazu",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Cuenca Río Iguazú",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia paraguay",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Cuenca Río Paraguay (media y baja)",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia paraguay_norte",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Cuenca Río Paraguay (de Asunción para arriba)",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Corrientes / Región",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_posadas",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Posadas",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_itati",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Itatí",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_paso_patria",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Paso de la Patria",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_formosa",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Formosa",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_clorinda",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Clorinda",
-   "used": true,
-   "last": "2026-12-30"
-  },
-  {
-   "name": "Lluvia local_asuncion",
-   "ok": true,
-   "error": null,
-   "org": "Open-Meteo",
-   "what": "lluvia en Local Asunción",
-   "used": true,
-   "last": "2026-12-30"
-  }
- ],
+ "fetch_log": [],
  "fetch_warning": null
 }

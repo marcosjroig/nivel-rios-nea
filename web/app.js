@@ -248,10 +248,10 @@
     const k = f.fall && !f.fall.stable ? f.fall : null, u = f.observed[f.observed.length - 1];
     if (!k || !u || k.evidence?.number_ok === false) return []; // si la altura no es confiable, sus fechas tampoco
     const tope = k.peak.from, baja = k.peak.falls?.[0];
-    return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : tope && { date: tope, t: T(tope) <= T(u.date) ? "Casi no subiría más" : `Dejaría de subir: ${dia(tope)}` },
+    return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : tope && { date: tope, t: T(tope) <= T(u.date) ? "Casi no subiría más" : `Dejaría de subir: ${parteDelMes(tope).slice(2)}` },
       !k.peak.falling && baja && { date: baja, t: `Empezaría a bajar: ${parteDelMes(baja).slice(2)}`, dos: true }].filter((x) => x && T(x.date) <= fin);
   }
-  /** Sin un rango medido no se da el día exacto en que empezaría a bajar: se dice la parte del mes. */
+  /** Sin un rango medido no se da el día exacto en que dejaría de subir o empezaría a bajar: se dice la parte del mes. */
   const parteDelMes = (s) => { const [, m, d] = s.slice(0, 10).split("-").map(Number); return `${d <= 10 ? "a principios" : d <= 20 ? "a mediados" : "a fines"} de ${MES[m - 1]}`; };
   const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   // Los dibujitos de cada renglón de "por qué" (fall.evidence)

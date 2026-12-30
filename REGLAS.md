@@ -451,6 +451,7 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 - **Lo que salió** (`scripts/medir_1998.py`, `data/prueba_1998.json`): a 7 días le ganamos a los dos métodos simples en todas las crecidas probadas. A 30 días en el Paraná perdimos en 1983 y casi empatamos en 1998: esa altura no se da como segura. Antes del máximo la cuenta queda corta. La fecha del máximo a 14 días no sirve en el Paraná.
 - **En esta crecida el rango acierta menos de lo que promete** (4 a 8 de cada 10 a 7 días). Se dice con el número de esta crecida.
 - Si se cambia la cuenta, se corre de nuevo esta prueba y se compara.
+- **La escala de la nota ya está fijada** en `docs/METODO.md`, "La nota de 1 a 10". No se cambia para que dé mejor.
 - **La escala de la nota de 1 a 10 se escribe antes de ver los resultados,** y va separada por plazo y por grupo de ciudades.
 
 ## Para no volver atrás
