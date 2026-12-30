@@ -158,6 +158,53 @@ Se esconde todo lo que publicó la represa y se compara. Error medio en m³/s:
 
 A favor: Concepción superó por un metro su propio récord, así que esos casos no alcanzan para descartarla. Se probó corregir con lo que la cuenta erró 3 y 5 días antes: en otros años no mejora en ninguna de las cinco cuentas de forma pareja. No se cambió.
 
+## Las causas, una por una (30/12/2026)
+`scripts/medir_razones.py`. % de los días / % con cada temporada pesando igual, en temporadas que la cuenta no vio.
+
+| Causa | Otras temporadas | Esta crecida | Sin mirar la causa: otras / esta |
+|---|---|---|---|
+| A 10 días llegaría menos agua de Yacyretá | 96 / 98 (354 días, 19 temporadas) | 88 (34 días) | 78 / 53 |
+| A 10 días llegaría menos agua de Itaipú | 95 / 98 (144 días, 10) | 100 (16 días) | 63 / 85 |
+| Iguazú en crecida (hoy no lo está) | 91 / 94 (272 días, 18) | 75 (60 días) | 89 / 68 |
+| **Iguazú como hoy** | 67 / 74 (2.986 días, 27) | **39** (108 días) | — |
+| En 7 días Clorinda subiría menos que en los 7 anteriores | 92 / 93 (799 días, 45) | 4 días, en octubre | 74 / 66 |
+| Asunción, lo mismo | 93 / 94 (734 días, 45) | 3 días | 74 / 62 |
+| Formosa, lo mismo | 86 / 89 (549 días, 21) | 100 (10 días, río bajo) | 74 / 60 |
+
+- **La primera medida de Yacyretá no servía:** miraba lo que suelta a 7 días, que llega tarde para la fecha, y la condición (Itaipú e Iguazú bajando) sumaba 4 puntos de 100. Con el corte en 20.000 esta crecida daba 59.
+- **Cortes medidos:** 12 en Yacyretá, 12 en Itaipú, 6 en Iguazú y 9 en el Paraguay, todos en el archivo. Quedaron los que la página ya usaba. Yacyretá va de 79 a 100 en esta crecida según el corte; en las otras temporadas, de 86 a 98.
+- **Iguazú:** no hay prueba de que baje. Con lo que trae hoy, en esta crecida trajo menos 4 de cada 10 veces. Es el 5 % del agua de Corrientes.
+- **Si llueven más de 60 mm en Misiones en 7 días,** lo de Yacyretá se cumplió 90 de cada 100 en otras temporadas y 77 en esta (18 días); con menos, 97 y 100.
+- **Paraguay:** con el río entre el 10 % más alto, en los 7 días siguientes Clorinda cambió entre −11 y +25 cm, Asunción entre −14 y +20 y Formosa entre −3 y +46, 8 de cada 10 veces (11, 10 y 6 temporadas). Bajó de verdad solo 1 a 4 de cada 10. En esta crecida, con el río así de alto, todavía no se pudo comprobar.
+
+**La probabilidad total** (las dos cuentas dicen que baja; a 10 días):
+
+| | Otras | Esta crecida | Siempre, con el río alto | Margen de la altura, otras / esta |
+|---|---|---|---|---|
+| Corrientes | 89 / 94 (168 días, 10 temporadas) | 86 (30 días, 2 veces) | 68 / 62 | −53 a +23 / −28 a +67 cm |
+| Paso de la Patria | 90 / 93 (174, 10) | 87 (32) | 67 / 63 | −60 a +28 / −41 a +79 |
+| Itatí | 88 / 91 (115, 7) | 93 (29) | 68 / 75 | −75 a +42 / −51 a +94 |
+
+- **Rehecho con otro programa:** Corrientes 90 / 94 / 86, Paso 90 / 94 / 88, Itatí 88 / 92 / 93.
+- **Cuando falló en esta crecida** el Paraguay subía 20 cm o más por semana y Concepción todavía no bajaba: en esos días en Corrientes se cumplió 8 de 12. Con Concepción ya bajando, como hoy: 92 / 91 en otras temporadas (26 días, 7), y 3 de 3 en esta.
+- **"Si llueve el doble, igual bajaría":** aun sabiendo la lluvia, en esta crecida la cuenta erró entre −31 y +41 cm en Corrientes. Una baja de 10 cm entra en ese margen: no se puede afirmar.
+
+### Bermejo y Pilcomayo: qué se sabe
+`scripts/medir_bermejo.py`. **Sí hay altura al día** (estaciones automáticas del INA; se comparó con el puesto: 2 y 3 cm de diferencia). El caudal se publica con meses de atraso.
+
+| | Hoy (29/12), deducido | Lo común en diciembre y enero | Parte del agua de Corrientes: lo común / en dic-ene / el máximo |
+|---|---|---|---|
+| Bermejo, El Colorado | 3,21 m, 42 cm menos que hace 7 días: unos 150 m³/s | 419 | 1,3 / 2,4 / 14 % |
+| Pilcomayo, Misión La Paz | 3,17 m, igual que hace 7 días: unos 145 m³/s (119 a 257) | 238 | 0,5 / 1,4 / 25 % |
+
+- Los dos traen hoy menos de lo común. Se espera más lluvia que lo normal ahí: puede cambiar.
+- El Pilcomayo se mide muy lejos de su final y se desparrama en bañados: su parte es lo que pasa por Misión La Paz, no lo que llega. Cuánto llega al Paraguay no se sabe.
+- El fondo de los dos ríos se mueve: la misma altura no da siempre el mismo caudal. Probada en años que no vio, la deducción erró en promedio 112 m³/s en el Bermejo y 68 en el Pilcomayo, contando también las crecidas.
+- **Nombres que engañan:** las series 35887 y 35888 del INA son caudales del Paraguay, en Puerto Bermejo y en Puerto Pilcomayo.
+
+### Límite del caudal del Paraguay
+La curva de Formosa llega hasta 10 m, lo más alto medido. Hoy tiene 10,55: el caudal sale de estirar la curva.
+
 ## La cuenta del pronóstico
 Una por ciudad, en `scripts/lluvia.py`. Se ajusta con `scripts/calibrar_lluvia.py` y queda en `data/modelo_lluvia.json`.
 
