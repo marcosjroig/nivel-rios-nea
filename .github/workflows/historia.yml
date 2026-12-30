@@ -8,10 +8,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: datos
+  group: historia # escribe otros archivos que update.yml: no hace falta que se esperen
 jobs:
   historia:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +27,5 @@ jobs:
           git add data
           git diff --cached --quiet && exit 0
           git commit -qm "historia: lluvias por afluente y El Niño"
-          git pull --rebase && git push
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

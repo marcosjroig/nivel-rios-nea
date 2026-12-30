@@ -10,12 +10,15 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# Una sola a la vez: dos juntas escribirían los mismos datos. La que espera máquina conserva su lugar en la fila;
+# solo una lanzada a mano la saca, para destrabar. historia.yml va en otro grupo: compartirlo hacía que una cancelara a la otra.
 concurrency:
   group: datos
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 25 # tarda de 5 a 9; sin límite, una colgada frena la fila hasta 6 horas
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
@@ -27,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - if: github.event_name != 'schedule' # las pruebas cuidan el código; la actualización de cada 3 horas solo cambia datos
+      - if: github.event_name == 'push' # las pruebas cuidan el código; las corridas por horario y a mano solo cambian datos
         run: python -m pytest -q
       - run: python scripts/fetch_and_balance.py
       - name: Guardar solo si cambió algo
@@ -37,8 +40,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "datos: $(TZ=America/Argentina/Corrientes date '+%d/%m/%Y %H:%M')"
-          git pull --rebase -X theirs # si alguien subió algo mientras tanto, valen los datos recién bajados
-          git push
+          for i in 1 2 3; do # si alguien subió algo mientras tanto, valen los datos recién bajados
+            git pull --rebase -X theirs && git push && exit 0
+            sleep 5
+          done
+          exit 1
       - name: Armar el sitio
         run: mkdir -p _site/data && cp web/* _site/ && cp data/estado_parana.json _site/data/ && python scripts/version.py _site # la versión, para que una página abierta se renueve sola
       - uses: actions/configure-pages@v5

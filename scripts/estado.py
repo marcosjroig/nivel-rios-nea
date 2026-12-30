@@ -9,6 +9,7 @@ import alto_parana
 import bajada
 import contraprueba
 import evidencia
+import fuentes
 import frase
 import cuenca as cu
 import motor as m
@@ -292,7 +293,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     # --- una vista por ciudad
     por_id = {n["id"]: n for n in nodos}
     out, viejo = ins.get("outlook_ina"), None
-    if out and m.vencido(m.parse_t(out["at"]), ahora, 96):
+    if out and m.vencido(m.parse_t(out["at"]), ahora, REGLAS["vista"]["reporte_viejo_horas"]):
         viejo, out = out, None  # un texto de hace más de 4 días ya no orienta: se avisa y queda el enlace
     ciudades = []
     ult = m.ultimo(S.get("h_corrientes"))
@@ -369,7 +370,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     cor = nodos[-1]
     u = m.ultimo(S.get("h_corrientes"))
     return {
-        "schema_version": "1.3", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo,
+        "schema_version": "1.3", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo, "live": fuentes.en_vivo(),
         "headline": {"station": "corrientes", "level_m": niv, "delta_24h_m": cor["main"]["delta_24h_m"], "channel_status": cor["status"],
                      "drainage_status": cor.get("drainage", {}).get("status"), "observed_at": u[0].isoformat(timespec="minutes") if u else None, "ttl_h": TTL_H},
         "sources": {k: {"name": v[0], "kind": v[1], "url": v[2], "confidence": v[3]} for k, v in FUENTES.items() if k in usadas},

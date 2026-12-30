@@ -211,7 +211,8 @@ def main():
     anterior = leer(DATA / "estado_parana.json")
     for r in reg:
         print(("ok    " if r["ok"] else "FALLÓ ") + r["name"] + (f": {r['error']}" if r["error"] else ""))
-    if anterior and huella(anterior) == huella(nuevo):
+    # Igual se guarda si lo publicado ya tiene horas: la hora de la última revisión es la que mira el aviso de atraso
+    if anterior and huella(anterior) == huella(nuevo) and ahora - datetime.fromisoformat(anterior["generated_at"]) < timedelta(hours=REGLAS["vista"]["atraso_horas"] / 2):
         print("Sin cambios: no se escribe nada.")
         return
     guardar(DATA / "insumos.json", ins)

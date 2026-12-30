@@ -229,7 +229,7 @@ Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computa
 - **Arriba, siempre a la vista,** la casita y el título. El título dice qué hace la página. Hoy es provisorio, falta que elija el dueño: se cambia en `web/index.html`, está en tres lugares seguidos y una prueba avisa si no coinciden. Debajo va qué se encuentra en la página; en celular, solo la primera oración.
 - **La casita** lleva al principio: cierra lo que esté abierto, sube arriba de todo y deja la ciudad elegida. Está también en todas las ventanas, porque la gente se perdía.
 - **El orden, y nada más:** altura, mapa del río, curva, "Lo que viene de río arriba" y lluvia de 3 días. Con la curva van, en este orden: el aviso si la altura no es confiable, el porqué y los recuadros. En computadora van a la izquierda la altura, el mapa y la lluvia; a la derecha, la curva y lo que viene.
-- **El cuadro de la altura es corto:** a la vista van solo la altura con el día en que se midió ("Altura medida el 29/12"), la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, la hora de la medición, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
+- **El cuadro de la altura es corto:** a la vista van solo la altura con el día en que se midió ("Altura medida el 29/12"), la flecha y los cm por día. Si el dato es viejo, "Dato viejo", chiquito. Con la flechita se abre lo demás: cuánto está sobre la marca, el récord, las alcantarillas, el día de la medición, a quién llamar y que la página no ordena evacuar. No hay botones de "Llamar" ni de "Qué hacer".
 - **Lo poco seguro no se muestra.** Una fecha estimada, una frase o un "más bajo que hoy" va a la vista, y en el resumen, solo si se cumplió 8 de cada 10 veces o más (`segura_desde`). Si no llega, no se escribe: ni siquiera con "poco segura".
 - **Cuánto creerle se dice de una sola forma:** "Qué tan seguro: 8 de 10", con diez puntitos. Menos de 8 no se muestra, ni el número ni los puntitos.
 - **"Punto más alto"** lleva las fechas y "Unos X m". "No pasaría de X m" y los puntitos van solo si está medido (`fall.peak.top8_m`).
@@ -262,7 +262,19 @@ Seguridad y claridad para el vecino:
 - **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y en el recuadro va corto, con la altura de esa ciudad: "Baja de los 7 m".
 - **De dónde sale cada dato, en palabras del vecino:** "Medido", "Modelos de lluvia", "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
-- **La hora en que se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El día se ve sin abrir nada.
+- **Cuándo se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12; ahora puede estar distinto." El día se ve sin abrir nada.
+- **La hora "0 h" del INA es falsa y no se muestra.** El INA le pone 00:00 a la lectura del día, y nunca la subió antes de las 10 de la mañana. Va el día solo. Una hora de medición nunca se inventa: si la fuente da una de verdad, se muestra.
+- **Formosa puede diferir unos 7 cm con otras páginas.** El INA copia la lectura de Prefectura de las 7 h; otras muestran la de las 9 h. No sabemos por qué no empalman. Se muestra la del INA, sin sumar ni restar nada.
+- **La altura de hoy no espera a GitHub.** GitHub saltea corridas o las deja en la fila, y el INA ya tiene la altura nueva. Por eso la página se la pide directo al INA al abrirse:
+    - **Un solo pedido** por todas las ciudades. Después espera `altura_directa.cada_min` minutos, o `si_falla_min` si falló. No pide con la pestaña tapada ni si ya tiene la de hoy. No manda ningún dato del vecino.
+    - **Entra solo una lectura creíble:** de la serie correcta, dentro de los límites de `scripts/fuentes.py`, más nueva que la que había, que no sea del futuro y sin un salto de más de `salto_imposible_m` por día. Las series y los límites se cambian en un solo lugar: `INA_ESTACIONES`.
+    - **Si el INA no contesta en `espera_s` segundos,** falla o manda algo raro, queda la altura que ya estaba, con su fecha. No se muestra ningún error.
+    - **La altura nueva va en todo lo que dice cómo está el río:** el cuadro, los cm por día, la marca, el récord y el mapa. **La curva, las fechas y las chances no se tocan:** son de la última cuenta, y arriba de la curva dice con qué altura se hizo y cuál todavía no entró. Si el río está fuera de lo que esa cuenta esperaba, también lo dice.
+    - Lo que la altura nueva ya desmintió no se muestra. Ejemplo: "No pasaría de 8,47 m" con el río en 8,50.
+    - **Asunción** no se pide así: el sitio de Paraguay no lo permite. Queda la de la última corrida.
+- **Página atrasada.** Si la última actualización tiene más de `atraso_horas` horas, se dice arriba de todo, en una frase.
+- **"Hoy" y "ahora" vencen.** Si ya es otro día, o si hay una altura más nueva que la de la cuenta, en lo que calculamos se cambian por la fecha: "más bajo que el 29/12". La lluvia prevista dice siempre de qué días es, y avisa si esos días ya pasaron. Una fecha que ya pasó no va en los recuadros. Un reporte del INA de más de `reporte_viejo_horas` horas se da por viejo aunque no haya corrido nada.
+- **Las corridas en GitHub:** nunca dos a la vez sobre los mismos datos. Cada una tiene un límite de tiempo, para que una colgada no frene a las demás. Las pruebas corren solo al subir código. Una lanzada a mano saca a la que está trabada.
 - **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
 - **Al lado de cuándo se midió** va cuánto cambió entre las dos últimas lecturas, con sus fechas: "Subió 4 cm, del 27 al 28/12".
 - **Las alturas de los puertos argentinos son las de Prefectura Naval,** que publica el INA el mismo día. Si esa lista no responde, va la media diaria del INA, que es la misma lectura pero llega un día después.
@@ -323,7 +335,8 @@ Seguridad y claridad para el vecino:
   "pronostico_dias": 16,
   "horizonte_maximo_dias": 30,
   "casi_no_baja_m": 0.5,
-  "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
+  "vista": {"dias_promedio": 3, "dias_curva_celular": 21, "atraso_horas": 6, "reporte_viejo_horas": 96, "lluvia_3_dias_mm": {"algo": 15, "mucha": 50}},
+  "altura_directa": {"cada_min": 30, "si_falla_min": 10, "espera_s": 12},
   "temporada_desde": "10-01",
   "dato_viejo_horas": 36,
   "aviso_de_mas": {"cm": 20, "baja_arriba_cm": 10},

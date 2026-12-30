@@ -59,7 +59,7 @@ def test_el_cuadro_rojo_es_corto_y_se_abre_con_la_flechita():
     arriba, adentro = v[v.index("<details"):v.index("</summary>")], v[v.index("</summary>"):v.index("</details>")]
     assert "Altura medida" in arriba and "dia(p.observed_at)" in arriba and "Altura del río" in arriba and "Dato viejo" in arriba and "porDia(r)" in arriba and 'class="abrir"' in arriba
     assert not re.search(r"medido\(|sobre\(|DREN|Defensa|te avisa", arriba)
-    for x in ("te avisa o ves que el agua se acerca, salí.", "Esta página no ordena evacuar.", 'href="tel:${esc(em.phone)}"', "medido(p)", "tendencia(c.observed)", "sobre(c, n.main.level_m)", "DREN[dr]", "${rec}", "son el promedio de"):
+    for x in ("te avisa o ves que el agua se acerca, salí.", "Esta página no ordena evacuar.", 'href="tel:${esc(em.phone)}"', "medido(p)", "tendencia(obs)", "sobre(c, n.main.level_m)", "DREN[dr]", "${rec}", "son el promedio de"):
         assert x in adentro, x
     assert 'altoDe === c.id && !!$("alto").querySelector("details")?.open' in v  # un dato nuevo no lo cierra
 

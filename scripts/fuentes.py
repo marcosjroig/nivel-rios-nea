@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 import reporte_ina
 from motor import ART
+from reglas import REGLAS
 
 UA = {"User-Agent": "nivel-rios-nea (proyecto comunitario sin fines de lucro)", "Accept": "*/*"}
 A5 = "https://alerta.ina.gob.ar/a5"
@@ -40,6 +41,16 @@ INA_ESTACIONES = {
     "h_itati": ("Itatí", 17, -2, 13), "h_paso_patria": ("Paso de la Patria", 18, -2, 13),
     "h_iguazu": ("Puerto Iguazú", None, 0, 50),
 }
+
+
+CIUDADES_INA = ("corrientes", "paso_patria", "itati", "posadas", "formosa", "clorinda")
+
+
+def en_vivo():
+    """Lo que la página necesita para pedirle al INA la última altura sin esperar una corrida. Series y límites salen de INA_ESTACIONES: se cambian ahí y en ningún otro lado."""
+    v = REGLAS["altura_directa"]
+    return {"url": f"{A5}/obs/puntual/observaciones", "jump_m": REGLAS["salto_imposible_m"]["otros"], "every_min": v["cada_min"], "retry_min": v["si_falla_min"], "wait_s": v["espera_s"],
+            "series": {k: {"id": s, "min": lo, "max": hi} for k in CIUDADES_INA for _, s, lo, hi in [INA_ESTACIONES["h_" + k]]}}
 
 
 def norm(s):

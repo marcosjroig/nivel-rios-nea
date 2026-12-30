@@ -79,7 +79,7 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 #pausa{border-color:#175a96;color:#144d82}.maparea{margin-top:10px}
 .donde{display:none}#lectura:not(:empty)+*{margin-top:12px}.movil .donde{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
 .donde select{flex:1 1 100%;min-height:46px;border:1px solid #175a96;border-radius:8px;background:#fff;font:700 18px Roboto,"Segoe UI",sans-serif;color:var(--ink);padding:0 10px}
-.senal{flex:1 1 100%;background:#ffe9c7;color:#6b3f00;border-radius:8px;padding:10px 12px;font-size:16px}.senal .mas{margin-top:8px}
+.senal{flex:1 1 100%;background:#ffe9c7;color:#6b3f00;border-radius:8px;padding:10px 12px;font-size:16px}.senal .mas{margin-top:8px}.senal[hidden]{display:none}#dela{margin:0 0 10px;font-size:15px}
 .alto{border-radius:10px;color:#fff;background:#22405f}.alto.rojo{background:#b92727}.alto.ambar{background:#8a5000}
 .alto summary{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;padding:12px 14px 14px 16px;color:#fff;list-style:none;font-size:16px;line-height:1.3}.alto summary::-webkit-details-marker{display:none}.alto details{margin:0}
 .alto summary>span:first-child{flex:1 0 min-content}.alto summary>:nth-child(n+2){flex:none} /* si la letra es grande, la flecha pasa abajo: nada se pisa */

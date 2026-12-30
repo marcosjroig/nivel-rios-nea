@@ -8,6 +8,8 @@
   const cm = (v) => (v == null ? "" : `${signo(Math.round(v * 100), 0)} cm`);
   const TZ = "America/Argentina/Buenos_Aires";
   const hora = (s) => (s ? new Date(s).toLocaleString("es-AR", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).replace(",", "") : "sin hora");
+  const sinHora = (s) => s?.slice(11, 16) === "00:00"; // el INA pone 00:00 a toda lectura del día: esa hora es falsa y no se muestra
+  const momento = (s) => (sinHora(s) ? hora(s).slice(0, 5) : hora(s));
   const aLas = (s) => hora(s).replace(" ", " a las ");
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
   const fecha = (s) => `<span class="nw">${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}</span>`;
@@ -21,14 +23,14 @@
   // Se vuelve a mirar en el navegador: una página abierta puede quedar vieja
   const viejo = (n) => n.stale || horas(n.provenance[0]?.observed_at) > E.headline.ttl_h;
   const esViejo = (n) => (viejo(n) && n.provenance[0] ? `Dato viejo (${hora(n.provenance[0].observed_at).slice(0, 5)})` : viejo(n) ? "Dato viejo" : "");
-  /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa y Paraguay dan solo el día. */
+  /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa, Paraguay y el INA dan solo el día. */
   const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
-    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${p.source_name.startsWith("DMH") ? "" : ` a las ${h}\u00a0h`}`}; ahora puede estar distinto.`; };
+    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${sinHora(d) ? "" : ` a las ${h}\u00a0h`}`}; ahora puede estar distinto.`; };
   const grave = (n) => n.status === "evacuacion" || n.status === "record";
 
   const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
   // Números de la vista corta. Son los de "vista" en REGLAS.md; una prueba revisa que sean los mismos.
-  const DIAS_PROMEDIO = 3, DIAS_CURVA = 21, LLUVIA_ALGO = 15, LLUVIA_MUCHA = 50, CAMBIO_CAUDAL = 0.1;
+  const DIAS_PROMEDIO = 3, DIAS_CURVA = 21, LLUVIA_ALGO = 15, LLUVIA_MUCHA = 50, CAMBIO_CAUDAL = 0.1, ATRASO_H = 6, REPORTE_H = 96;
   // Celular parado, acostado y tableta parada. Se detecta solo y se reacomoda al girar.
   const cel = matchMedia("(max-width:600px),(max-width:1000px) and (pointer:coarse)");
 
@@ -37,6 +39,87 @@
   let tab = "facil", volver = "", copia = "", quieto = false, ciudad = "corrientes";
   const C = () => E.cities.find((c) => c.id === ciudad) || E.cities[0];
   const nodo = (id) => E.nodes.find((n) => n.id === id);
+
+  // ------------------------------------------------------------ la altura de hoy, pedida al INA desde acá (REGLAS.md, "La altura de hoy no espera a GitHub")
+  // E.live dice qué series pedir y con qué límites: sale de scripts/fuentes.py. Sin eso, o si el INA falla, queda lo que ya había.
+  /** El día y la hora de Argentina, escritos como en los datos. */
+  const local = (/** @type {number} */ ms) => `${new Date(ms - 3 * 36e5).toISOString().slice(0, 16)}-03:00`;
+  const hoy = () => local(Date.now()).slice(0, 10), masDias = (s, n) => new Date((T(s) + n) * 864e5).toISOString().slice(0, 10);
+  const calculado = () => local(+new Date(E.generated_at)).slice(0, 10), pasoElDia = () => calculado() < hoy();
+  /** @type {{at:number, ok:boolean, filas:any[]}} */ let vivo = { at: 0, ok: false, filas: [] };
+  let pidiendoVivo = false;
+  try { const v = JSON.parse(localStorage.getItem("vivo1") || "null"); if (Array.isArray(v?.filas) && v.at <= Date.now()) vivo = { at: +v.at || 0, ok: true, filas: v.filas }; } catch {}
+  /** Lecturas creíbles y más nuevas que la última que ya teníamos: serie correcta, dentro de los límites, no del futuro y sin saltos imposibles. */
+  function lecturas(s, u, desde) {
+    const ts = new Map();
+    for (const o of vivo.filas) {
+      const t = Date.parse(o?.timestart), v = o?.valor == null || o.valor === "" ? NaN : Math.round(Number(o.valor) * 100) / 100;
+      if (o?.series_id === s.id && t > desde && t <= Date.now() && v >= s.min && v <= s.max) ts.set(t, v);
+    }
+    const out = []; let [t0, v0] = [desde, u.level_m];
+    for (const [t, v] of [...ts].sort((a, b) => a[0] - b[0])) {
+      if (Math.abs(v - v0) > E.live.jump_m * Math.min(3, Math.max(1, (t - t0) / 864e5))) continue;
+      out.push({ date: local(t).slice(0, 10), level_m: v, at: local(t) }); [t0, v0] = [t, v];
+    }
+    return out;
+  }
+  const medidas = (c) => (c.nuevas?.length ? [...c.observed, ...c.nuevas] : c.observed);
+  const ultimaNueva = (c) => c.nuevas?.[c.nuevas.length - 1];
+  /** Pone la altura nueva en todo lo que dice cómo está el río: cuadro, mapa, ventanitas y tabla. La curva y las fechas no: son de la última cuenta, y se dice. */
+  function ponerVivo() {
+    for (const c of E.cities) {
+      const n = nodo(c.id), s = E.live?.series?.[c.id], p = n?.provenance[0], u = c.observed[c.observed.length - 1];
+      if (!s || !p || !u || p.data !== "h_" + c.id || !p.source_name.startsWith("INA")) continue;
+      c.desde ??= p.observed_at;
+      const nuevas = lecturas(s, u, +new Date(c.desde));
+      if (!nuevas.length) continue;
+      c.nuevas = nuevas;
+      const todas = medidas(c), v = nuevas[nuevas.length - 1], antes = (k) => { const a = todas.filter((x) => T(x.date) === T(v.date) - k).pop(); return a ? Math.round((v.level_m - a.level_m) * 100) / 100 : null; }, d = antes(1);
+      const tec = (k) => n.technical.find((f) => f.key === k), ev = tec("evac")?.value, al = tec("alert")?.value, rec = c.record.level_m, dr = n.drainage;
+      Object.assign(n.main, { level_m: v.level_m, delta_24h_m: d });
+      n.trend = d == null ? null : d >= 0.02 ? "sube" : d <= -0.02 ? "baja" : "estable";
+      n.stale = false; Object.assign(p, { observed_at: v.at, captured_at: local(vivo.at), publication_lag_h: (vivo.at - +new Date(v.at)) / 36e5, stale: false, notes: null });
+      for (const [k, x] of /** @type {any[]} */ ([["level", v.level_m], ["d24", d], ["d72", antes(3)]])) if (tec(k)) Object.assign(tec(k), { value: x, at: v.at });
+      n.status = rec != null && v.level_m > rec ? "record" : ev == null || al == null ? "sin_umbral" : v.level_m >= ev ? "evacuacion" : v.level_m >= al ? "alerta" : "normal";
+      if (rec != null) c.record.already = v.level_m >= rec;
+      if (dr) dr.status = v.level_m >= dr.reflux_level_m ? (/^reflujo/.test(dr.status) ? dr.status : "reflujo") : v.level_m >= dr.reflux_level_m - 0.3 ? "atencion" : "normal";
+    }
+  }
+  /** Un solo pedido por todas las ciudades. No insiste: espera entre uno y otro, no pide con la pestaña tapada ni si ya están todas las de hoy. */
+  async function pedirVivo() {
+    const L = E?.live, ids = Object.values(L?.series || {}).map((s) => s.id);
+    if (!ids.length || pidiendoVivo || document.hidden || Date.now() - vivo.at < (vivo.ok ? L.every_min : L.retry_min) * 6e4) return;
+    if (E.cities.every((c) => !L.series[c.id] || medidas(c).slice(-1)[0]?.date === hoy())) return;
+    pidiendoVivo = true;
+    const corte = new AbortController(), fin = setTimeout(() => corte.abort(), L.wait_s * 1000);
+    let filas = null;
+    try {
+      const r = await fetch(`${L.url}?series_id=${ids.join(",")}&timestart=${masDias(hoy(), -7)}&timeend=${masDias(hoy(), 2)}&format=json`, { signal: corte.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+      const j = r.ok ? await r.json() : null;
+      if (Array.isArray(j)) filas = j.filter((o) => ids.includes(o?.series_id)).map((o) => ({ series_id: o.series_id, timestart: o.timestart, valor: o.valor }));
+    } catch {}
+    clearTimeout(fin); pidiendoVivo = false;
+    vivo = filas?.length ? { at: Date.now(), ok: true, filas } : { ...vivo, at: Date.now(), ok: false };
+    if (!vivo.ok) return;
+    try { localStorage.setItem("vivo1", JSON.stringify({ at: vivo.at, filas })); } catch {}
+    recibir(E);
+  }
+  /** Los textos los escribió la última cuenta. Si ya hay una altura más nueva, o ya es otro día, «hoy» y «ahora» se cambian por la fecha que tenían. */
+  function fechar() {
+    const gen = dia(calculado());
+    const texto = (s, d) => s.split(/(?<=[.:;]) /).map((f) => { const r = /mm\b|lluv|llov/i.test(f) ? gen : d;
+      return f.replace(/\bque hoy\b/g, `que el ${d}`).replace(/\bcomo hoy\b/g, `como el ${d}`).replace(/\bHoy tiene\b/g, `El ${d} tenía`).replace(/\bA(hora) (sube|baja)\b/g, (_, __, v) => `Al ${d} ${v === "sube" ? "subía" : "bajaba"}`).replace(/\bmenos que ahora\b/g, `menos que el ${d}`)
+        .replace(/\bEstá llegando ahora\b/g, `Al ${d} estaba llegando`).replace(/\bComo ahora suelta\b/g, `Como el ${d} soltaba`).replace(/\b([Ll]os )?próximos (\d+) días\b/g, (_, l, n) => `${l || ""}${n} días que siguen al ${r}`); }).join(" ");
+    const andar = (o, d) => { for (const k in o) if (typeof o[k] === "string") o[k] = texto(o[k], d); else if (o[k] && typeof o[k] === "object") andar(o[k], d); };
+    for (const c of E.cities) if (c.nuevas?.length || pasoElDia()) for (const x of [c.fall, c.why, nodo(c.id)?.easy]) if (x) andar(x, dia(c.observed[c.observed.length - 1]?.date || calculado()));
+    if (pasoElDia()) for (const n of E.nodes) if (!E.cities.some((c) => c.id === n.id)) andar(n.easy, dia(n.provenance[0]?.observed_at || calculado()));
+  }
+  /** De cuándo es la cuenta, si la altura que se ve es más nueva o si ya pasó el día. */
+  function deCuando(c) {
+    const v = ultimaNueva(c), u = c.observed[c.observed.length - 1], q = v && c.own.points.find((p) => p.date === v.date), fuera = q && q.low_m != null ? (v.level_m > q.high_m ? "más alto" : v.level_m < q.low_m ? "más bajo" : "") : "";
+    return v ? `Cuenta hecha con la altura del ${dia(u.date)} (${num(u.level_m)} m). La del ${dia(v.date)} (${num(v.level_m)} m) todavía no entró.${fuera ? ` El río está ${fuera} de lo que esa cuenta esperaba.` : ""}`
+      : pasoElDia() ? `Cuenta hecha el ${dia(calculado())}${u ? `, con la altura del ${dia(u.date)}` : ""}. Todavía no hay una más nueva.` : "";
+  }
 
   // ------------------------------------------------------------ mapa
   // Une los tramos en recorridos completos, de la naciente a Corrientes. El ancho se guarda punto a punto.
@@ -59,7 +142,7 @@
     const sale = (t) => t.node && t.node !== "iguazu" && N[t.node] && grave(N[t.node]);
     const rios = TRAMOS.filter((t) => t.name).map((t) => `<text class="rio${t.main ? " p" : ""}" x="${t.tx}" y="${t.ty}" text-anchor="${t.a}">${esc(t.name)}</text>`).join("");
     const nodos = E.nodes.filter((n) => PUNTOS[n.id]).map((n) => {
-      const ci = E.cities.find((c) => c.id === n.id), rc = ci && ritmo(ci.observed), va = rc ? (rc.cm > 0 ? "sube" : rc.cm < 0 ? "baja" : "estable") : n.trend; // en las ciudades, el mismo promedio que el recuadro de la altura
+      const ci = E.cities.find((c) => c.id === n.id), rc = ci && ritmo(medidas(ci)), va = rc ? (rc.cm > 0 ? "sube" : rc.cm < 0 ? "baja" : "estable") : n.trend; // en las ciudades, el mismo promedio que el recuadro de la altura
       const p = PUNTOS[n.id], m = n.main, dam = n.type === "dam", rojo = grave(n), R = n.id === "corrientes" ? 13 : 9;
       const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
       const d = rc ? `${signo(rc.cm, 0)} cm/día` : m.delta_24h_m != null ? cm(m.delta_24h_m) : m.delta_24h_m3s != null ? signo(m.delta_24h_m3s, 0) : "";
@@ -215,7 +298,10 @@
   /** De dónde sale la altura de esta ciudad: lo dice su propia serie, no la página. */
   const origen = (n) => { const p = n.provenance.find((x) => x.data[0] === "h"), org = p?.source_name.split(",")[0];
     return !p ? "Sin dato" : p.mode === "api" ? `Medido (${org})` : p.mode === "noticia" ? `Dicho por la prensa${p.url ? ` (${org})` : ""}` : p.mode === "parte_oficial" ? `Dicho por ${org}` : KIND[p.mode]; };
-  const senal = () => (copia === "buscando" ? `Buscando datos nuevos. Mientras tanto, estos son los guardados, del ${aLas(E.generated_at)}.` : copia ? `No pudimos actualizar. Revisá la señal. Estos datos son del ${aLas(E.generated_at)}.` : E.fetch_warning || (E.mode === "respaldo" ? "No pudimos actualizar. Mostramos los últimos datos guardados." : ""));
+  const senal = () => (copia === "buscando" ? `Buscando datos nuevos. Mientras tanto, estos son los guardados, del ${aLas(E.generated_at)}.` : copia ? `No pudimos actualizar. Revisá la señal. Estos datos son del ${aLas(E.generated_at)}.` : [atrasada(), E.fetch_warning || (E.mode === "respaldo" ? "No pudimos actualizar. Mostramos los últimos datos guardados." : "")].filter(Boolean).join(" "));
+  /** Una frase, arriba de todo, si la última actualización tiene más de ATRASO_H horas. */
+  const atrasada = () => { const c = C(), p = nodo(c.id)?.provenance[0], alDia = E.live?.series?.[c.id] && p?.source_name.startsWith("INA") && vivo.ok && Date.now() - vivo.at < 2 * E.live.every_min * 6e4 && !viejo(nodo(c.id));
+    return horas(E.generated_at) <= ATRASO_H ? "" : `Página atrasada: se actualizó el ${aLas(E.generated_at)}. ${alDia ? "La altura sí es la última del INA; el resto puede haber cambiado." : "El río y la lluvia pueden haber cambiado."}`; };
   function cabecera() {
     const em = C().emergency; // qué teléfono: REGLAS.md
     if (em) $("avisa").textContent = em.who;
@@ -231,9 +317,9 @@
   const ventana = ([a, b]) => (b <= 6 ? "enseguida (0 a 3 h)" : a === 0 ? `en 0 a ${b / 24} días` : `en ~${a / 24} a ${b / 24} días`);
   function lluvias() {
     const c = C(), filas = E.rain_matrix.filter((r) => r.lag_by_city[c.id]), cor = c.id === "corrientes";
-    $("lluvia").innerHTML = `<thead><tr><th>Cuenca o región</th><th>Lluvia últimos 5 días</th><th>Probabilidad de lluvia hoy, y mm en 3 días</th><th>Cómo sigue la lluvia</th><th>Tiempo llegada a ${esc(c.name)}</th><th>Cuánto subiría en ${esc(c.name)}</th></tr></thead><tbody>` +
+    $("lluvia").innerHTML = `<thead><tr><th>Cuenca o región</th><th>Lluvia últimos 5 días</th><th>Probabilidad de lluvia ${pasoElDia() ? `el ${dia(calculado())}` : "hoy"}, y mm en 3 días</th><th>Cómo sigue la lluvia</th><th>Tiempo llegada a ${esc(c.name)}</th><th>Cuánto subiría en ${esc(c.name)}</th></tr></thead><tbody>` +
       filas.map((r) => `<tr><td><strong>${esc(r.name)}</strong><br>${badge(r.kind)}</td><td>${r.last5_mm == null ? "sin dato" : `${num(r.last5_mm, 0)} mm`}</td>
-        <td>${r.prob_today == null ? "sin dato" : `Hoy: ${num(r.prob_today, 0)}% ${nube(r.prob_today)}`}${r.next3_mm == null ? "" : `<br><span class="mu">En 3 días: ${num(r.next3_mm, 0)} mm</span>`}</td><td>${esc(r.trend ? r.trend[0].toUpperCase() + r.trend.slice(1) : "sin dato")}</td>
+        <td>${r.prob_today == null ? "sin dato" : `${pasoElDia() ? `El ${dia(calculado())}` : "Hoy"}: ${num(r.prob_today, 0)}% ${nube(r.prob_today)}`}${r.next3_mm == null ? "" : `<br><span class="mu">En 3 días: ${num(r.next3_mm, 0)} mm</span>`}</td><td>${esc(r.trend ? r.trend[0].toUpperCase() + r.trend.slice(1) : "sin dato")}</td>
         <td>${ventana(r.lag_by_city[c.id]).replace(/^en /, "")}</td><td>${!cor && !r.local ? `<span class="mu">No lo podemos calcular: nos falta saber cuánta agua pasa por ${esc(c.name)} con cada altura del río</span>` : `${r.impact_cm ? `<strong>+${r.impact_cm[0]} a +${r.impact_cm[1]} cm</strong><br>` : ""}<span class="mu">${esc(r.impact_note || "sin dato")}</span>`}</td></tr>`).join("") + "</tbody>";
     $("pqlluvia").innerHTML = caja(c.why.rain);
     const muestra = filas.some((r) => r.kind === "muestra");
@@ -247,10 +333,13 @@
   function barras(f, fin) {
     const k = f.fall && !f.fall.stable ? f.fall : null, u = f.observed[f.observed.length - 1];
     if (!k || !u || k.evidence?.number_ok === false) return []; // si la altura no es confiable, sus fechas tampoco
+    if (superada(f)) return []; // el río ya desmintió ese punto más alto
     const tope = k.peak.from, baja = k.peak.falls?.[0];
     return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : tope && { date: tope, t: T(tope) <= T(u.date) ? "Casi no subiría más" : `Dejaría de subir: ${parteDelMes(tope).slice(2)}` },
       !k.peak.falling && baja && { date: baja, t: `Empezaría a bajar: ${parteDelMes(baja).slice(2)}`, dos: true }].filter((x) => x && T(x.date) <= fin);
   }
+  /** La altura nueva ya contradice el punto más alto de la cuenta: lo pasó, o la cuenta decía que bajaba y subió. */
+  const superada = (f) => { const v = ultimaNueva(f), k = f.fall?.peak, u = f.observed[f.observed.length - 1]; return !!(v && k && (v.level_m > Math.max(k.level_m, k.top8_m ?? k.level_m) || (k.falling && v.level_m > u.level_m))); };
   /** Sin un rango medido no se da el día exacto en que dejaría de subir o empezaría a bajar: se dice la parte del mes. */
   const parteDelMes = (s) => { const [, m, d] = s.slice(0, 10).split("-").map(Number); return `${d <= 10 ? "a principios" : d <= 20 ? "a mediados" : "a fines"} de ${MES[m - 1]}`; };
   const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -279,6 +368,7 @@
   let razonesDe = "", razonesHtml = "";
   /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
   function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {
+    $("dela").textContent = deCuando(C()); $("dela").hidden = !$("dela").textContent;
     const f = C(), W = svg.clientWidth || 600;
     tip.hidden = true; // un cartelito abierto quedaría con los números de antes
     const corta = !todo && cel.matches, obs = corta ? f.observed.slice(-DIAS_CURVA) : f.observed, own = f.own.points, inaTodo = f.ina?.points || [], ina = corta ? [] : inaTodo;
@@ -314,7 +404,7 @@
     // Cada barra lleva su cartel en la franja de arriba, uno por renglón: no pisan el dibujo ni se pisan entre ellos
     ba.forEach((b, i) => { const x = X(b.date), y = 14 + 21 * (ba.length - 1 - i);
       s += `<path class="barra${b.dos ? " dos" : ""}" d="M${x} ${b.dos ? y + 6 : y - 12}V${H - m.b}"/><text class="barrat${b.dos ? " dos" : ""}" x="${b.dos ? x : x - 7}" y="${y}" text-anchor="${b.dos ? "middle" : "end"}">${b.t}</text>`; });
-    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${!corta ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
+    s += `<circle cx="${X(u.date)}" cy="${Y(u.level_m)}" r="5" fill="#22405f" stroke="#fff" stroke-width="2"/><text class="hoyt" x="${X(u.date) - 8}" y="${Y(u.level_m) - 12}" text-anchor="end">${num(u.level_m)} m${!corta || f.nuevas?.length || pasoElDia() ? ` el ${dia(u.date)}` : ""}</text><path class="cruz" stroke="#22405f" stroke-opacity=".5" d=""/>`;
     svg.innerHTML = s;
     // El cartel de la segunda barra va encima de ella, corrido lo justo para que entre. El de la primera, a su izquierda; si no entra, se corre
     for (const t of /** @type {any} */ (svg.querySelectorAll(".barrat"))) {
@@ -380,11 +470,12 @@
     // Lo poco seguro no se muestra: una fecha entra solo si se cumplió 8 de cada 10 veces o más (REGLAS.md, sección 2)
     const segura = (k) => /^acertó ([89]|10) /.test(k?.estimate?.sure || ""), ac = caida?.agree, fr = f.fall?.phrase, sobreMarca = fr?.kind === "sigue_sobre_la_marca" && fr.of_10 >= 8;
     const ev = evac && `${evac.level_m.toLocaleString("es-AR")} m`, t8 = pk?.top8_m; // la altura que no pasó 8 de cada 10 veces. Sin ese dato no hay tope ni puntitos
-    $("hitos").innerHTML = !caida ? "" : (medible && confiable ? hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m${t8 != null ? `. No pasaría de ${num(t8)} m` : ""}`, t8 != null && !pk.falling ? 8 : 0) : "")
-      + (ac && ac.of_10 >= 8 ? hito("En 10 días", "más bajo que hoy", `El ${fecha(ac.date)}`, ac.of_10) : "")
-      + (sobreMarca ? hito(`Sobre los ${ev}`, `por lo menos hasta el ${fecha(fr.until)}`, "Es la marca de evacuación", fr.of_10) : "")
-      + (segura(caida.minus_1m) ? hito("Baja 1 metro", ...cuando(caida.minus_1m)) : "")
-      + (segura(caida.below_evac) ? hito(`Baja de los ${ev}`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
+    const nv = ultimaNueva(f)?.level_m, H0 = hoy(), dh = nv != null || pasoElDia() ? dia(u.date) : ""; // una fecha que ya pasó, o algo que la altura nueva ya desmintió, no se muestra
+    $("hitos").innerHTML = !caida ? "" : (!superada(f) && (pk.falling || pk.to >= H0) && medible && confiable ? hito("Punto más alto", pk.falling ? "ya está bajando" : pk.from === pk.to ? "en los próximos días" : `${fecha(pk.from)} <span class="nw">${FLE}${fecha(pk.to)}</span>`, pk.falling ? "" : `Unos ${num(pk.level_m)} m${t8 != null ? `. No pasaría de ${num(t8)} m` : ""}`, t8 != null && !pk.falling ? 8 : 0) : "")
+      + (ac && ac.of_10 >= 8 && ac.date >= H0 ? (dh ? hito(`Para el ${dia(ac.date)}`, `más bajo que el ${dh}`, `Medía ${num(u.level_m)} m`, ac.of_10) : hito("En 10 días", "más bajo que hoy", `El ${fecha(ac.date)}`, ac.of_10)) : "")
+      + (sobreMarca && fr.until >= H0 && !(nv < evac?.level_m) ? hito(`Sobre los ${ev}`, `por lo menos hasta el ${fecha(fr.until)}`, "Es la marca de evacuación", fr.of_10) : "")
+      + (!(nv <= pk.level_m - 1) && segura(caida.minus_1m) ? hito("Baja 1 metro", ...cuando(caida.minus_1m)) : "")
+      + (!(nv < evac?.level_m) && segura(caida.below_evac) ? hito(`Baja de los ${ev}`, ...cuando(caida.below_evac), ' class="marca-ev"') : "");
     $("baja").innerHTML = pb?.short?.length ? `<h3>${esc(pb.title)}</h3><ul>${pb.short.map((x) => renglon(x.dir, `<strong>${esc(x.head)}:</strong> ${esc(x.text)}`)).join("")}</ul>${pb.reasons ? "" : PRUEBAS}` : ""; // con la sección, el botón va adentro, al final
     razones(f);
     // Un solo aviso, el más claro
@@ -431,7 +522,7 @@
     const K = ["q_in", "q_turb", "q_spill", "q_out", "dv"], T = ["Entra", "Turbinado", "Vertido", "Sale", "Queda en el lago"];
     $("trep").innerHTML = `<thead><tr><th>m³/s</th>${T.map((t) => `<th>${t}</th>`).join("")}<th>Lectura</th></tr></thead><tbody>` + E.nodes.filter((n) => n.type === "dam").map((n) => {
       const f = Object.fromEntries(n.technical.map((x) => [x.key, x]));
-      return `<tr><td><strong>${esc(n.name)}</strong></td>${K.map((k) => `<td>${f[k]?.value == null ? '<span class="mu">sin dato</span>' : `${k === "dv" ? signo(f[k].value, 0) : num(f[k].value, 0)}<br>${badge(f[k].kind)}`}</td>`).join("")}<td>${hora(f.q_out?.at)}</td></tr>`;
+      return `<tr><td><strong>${esc(n.name)}</strong></td>${K.map((k) => `<td>${f[k]?.value == null ? '<span class="mu">sin dato</span>' : `${k === "dv" ? signo(f[k].value, 0) : num(f[k].value, 0)}<br>${badge(f[k].kind)}`}</td>`).join("")}<td>${momento(f.q_out?.at)}</td></tr>`;
     }).join("") + "</tbody>";
     $("pqrep").innerHTML = caja(E.basin.why_dams);
   }
@@ -460,7 +551,7 @@
   const cuantaLluvia = (v) => (v >= LLUVIA_MUCHA ? "fuerte" : v >= LLUVIA_ALGO ? "media" : "poca");
 
   function vista() {
-    const c = C(), n = nodo(c.id), p = n.provenance[0], r = ritmo(c.observed), [f] = rumbo(r?.cm), modo = senal(), em = c.emergency, dr = n.drainage?.status;
+    const c = C(), n = nodo(c.id), p = n.provenance[0], obs = medidas(c), r = ritmo(obs), [f] = rumbo(r?.cm), modo = senal(), em = c.emergency, dr = n.drainage?.status;
     $("senal").innerHTML = modo ? `<p>${esc(modo)}</p>${copia === "fallo" ? REINTENTAR : ""}` : ""; $("senal").hidden = !modo;
     $("cciu").innerHTML = E.cities.map((x) => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("");
     const rec = avisoRecord(c, n).replace(/<strong>Ya superó/, "<strong>Récord: ya superó").replace(/ Es una estimación.*?Defensa Civil\./, " Es una estimación.").replace(/ class="avisorec" style="display:block"/, "");
@@ -469,19 +560,21 @@
     $("alto").innerHTML = `<details${abierto ? " open" : ""}><summary><span>${p ? `<span class="nw de">${p.mode === "noticia" ? "Altura" : "Altura medida"} el ${dia(p.observed_at)}</span>` : "Altura del río"}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}<strong class="gran">${n.main.level_m == null ? "sin dato" : `${num(n.main.level_m)}<small> m</small>`}</strong></span>
         <span class="fle">${r ? `<b aria-hidden="true">${f}</b><strong>${porDia(r).replace("por día", '<span class="nw">por día</span>')}</strong>` : "<small>No hay lecturas para decir cuánto cambia por día</small>"}</span><svg class="abrir" viewBox="0 0 24 24" role="img" aria-label="Ver más"><path d="M5 9l7 7 7-7"/></svg></summary>
       ${sobre(c, n.main.level_m) ? `<p>${sobre(c, n.main.level_m)}</p>` : n.status === "sin_umbral" ? "<p>Esta ciudad no tiene una marca de evacuación cargada</p>" : ""}${rec ? `<p>${rec}</p>` : ""}${/reflujo/.test(dr) ? `<p>${esc(DREN[dr])}</p>` : ""}
-      <p>${tendencia(c.observed) ? `${tendencia(c.observed).replace(/^\S+ /, "")}. ` : ""}${p ? medido(p) : "Sin lecturas."}${r ? ` Los cm por día son el promedio de ${r.n} días.` : ""}</p>
+      <p>${tendencia(obs) ? `${tendencia(obs).replace(/^\S+ /, "")}. ` : ""}${p ? medido(p) : "Sin lecturas."}${r ? ` Los cm por día son el promedio de ${r.n} días.` : ""}</p>
       <p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar. En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.</p>
       <p><small>${esc(origen(n))}.</small></p></details>`;
     const fr = c.fall?.phrase;
-    $("frase").innerHTML = fr && fr.of_10 >= 8 && fr.kind !== "sigue_sobre_la_marca" ? `<strong>${esc(fr.text)}</strong> <span class="mu nw">Qué tan seguro: ${fr.of_10} de 10.</span>${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.fall?.stable ? "La altura la maneja la represa: por eso no se marca una fecha de bajada." : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
+    $("frase").innerHTML = fr && fr.of_10 >= 8 && fr.kind !== "sigue_sobre_la_marca" && (!fr.until || fr.until >= hoy()) ? `<strong>${esc(fr.text)}</strong> <span class="mu nw">Qué tan seguro: ${fr.of_10} de 10.</span>${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.fall?.stable ? "La altura la maneja la represa: por eso no se marca una fecha de bajada." : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
     matriz(c);
     $("pagina").textContent = `Página actualizada el ${aLas(E.generated_at)}. No reemplaza los partes ni las alertas oficiales de Prefectura Naval, INA, EBY o Defensa Civil.`;
     // Lluvia prevista
     // Río arriba, solo las zonas cuya agua llega a esta ciudad: las mismas de "Cuánto tarda" (lag_by_city, REGLAS.md)
     const LL = E.rain_matrix.filter((x) => x.next3_mm != null && (x.local || x.lag_by_city[c.id])), tope = Math.max(LLUVIA_MUCHA, ...LL.map((x) => x.next3_mm)), NOM3 = { alto_parana: "Alto Paraná", iguazu: "Río Iguazú", paraguay: "Río Paraguay", paraguay_norte: "Río Paraguay", local: "Corrientes" };
+    const l1 = E.basin.rain_check?.from || masDias(calculado(), 1), l3 = masDias(l1, 2), yaPaso = l3 < hoy(); // los tres días que siguen al de la cuenta
+    $("tllu").textContent = `Lluvia prevista, ${pasoElDia() ? "" : "próximos 3 días: "}del ${dia(l1)} al ${dia(l3)}`;
     const suya = (x) => x.local && !!x.lag_by_city[c.id], fila = (x) => `<li class="${cuantaLluvia(x.next3_mm)}${suya(x) ? " yo" : ""}"><span>${esc(NOM3[x.id] || x.name.replace("Local ", ""))}</span><i><u style="width:${Math.max(2, (x.next3_mm / tope) * 100)}%"></u></i><b>${num(x.next3_mm, 0)} mm</b><em>${cuantaLluvia(x.next3_mm)}</em></li>`;
     const lista = (t, xs, cual, pie = "") => (xs.length ? `<div><h4>${t}</h4>${pie}<ul class="llu ${cual}">${xs.sort((a, b) => Number(suya(b)) - Number(suya(a)) || b.next3_mm - a.next3_mm).map(fila).join("")}</ul></div>` : "");
-    $("lluvia1").innerHTML = (LL.length ? `<div class="dos">` + lista("Río arriba: esta lluvia sí hace subir el río", LL.filter((x) => !x.local), "arriba", `<p class="nota">Tarda días en llegar.</p>`) + lista("En las ciudades: casi no sube el río, puede inundar calles", LL.filter((x) => x.local), "ciudad") + "</div>" : "<p>Sin dato de lluvia.</p>") + LL.filter((x) => suya(x) && x.next3_text).map((x) => `<p class="lseg"><strong>${esc(c.name)}:</strong> ${esc(x.next3_text)}</p>`).join("") + (E.basin.rain_used?.text ? `<p class="nota">${esc(E.basin.rain_used.text)}</p>` : "") + `<p class="nota"><b>Poca:</b> menos de ${LLUVIA_ALGO} mm. <b>Media:</b> de ${LLUVIA_ALGO} a ${LLUVIA_MUCHA - 1}. <b>Fuerte:</b> ${LLUVIA_MUCHA} o más. Es lluvia prevista, no lluvia medida.</p>`;
+    $("lluvia1").innerHTML = (pasoElDia() ? `<p class="senal">Previsión hecha el ${dia(calculado())}. ${yaPaso ? "Esos días ya pasaron" : "Todavía no tenemos una más nueva"}.</p>` : "") + (LL.length ? `<div class="dos">` + lista("Río arriba: esta lluvia sí hace subir el río", LL.filter((x) => !x.local), "arriba", `<p class="nota">Tarda días en llegar.</p>`) + lista("En las ciudades: casi no sube el río, puede inundar calles", LL.filter((x) => x.local), "ciudad") + "</div>" : "<p>Sin dato de lluvia.</p>") + LL.filter((x) => suya(x) && x.next3_text).map((x) => `<p class="lseg"><strong>${esc(c.name)}:</strong> ${esc(x.next3_text)}</p>`).join("") + (E.basin.rain_used?.text ? `<p class="nota">${esc(E.basin.rain_used.text)}</p>` : "") + `<p class="nota"><b>Poca:</b> menos de ${LLUVIA_ALGO} mm. <b>Media:</b> de ${LLUVIA_ALGO} a ${LLUVIA_MUCHA - 1}. <b>Fuerte:</b> ${LLUVIA_MUCHA} o más. Es lluvia prevista, no lluvia medida.</p>`;
   }
 
   // La contraprueba (scripts/contraprueba.py): de dónde viene el agua que pasa por Corrientes. Lo deducido se dice siempre.
@@ -563,8 +656,8 @@
   function hoja(k) {
     const c = C(), cu = $("hcuerpo"), [t, ...ids] = HOJAS[k];
     $("htit").textContent = t; $("hoja").classList.toggle("ancha", k !== "mapa");
-    cu.innerHTML = `<p class="imp"><strong>${IMPORTANTE[k]}</strong></p>${k === "mapa" ? `<ul class="ley">${$("leymapa").innerHTML}</ul>` : ""}${k === "rio" && c.id === "corrientes" ? repartoLargo() : ""}${k === "pruebas" ? pruebas(c) : `<details${k === "mapa" ? " open" : ""}><summary>De dónde salen los datos</summary>${fuentesDe(k)}</details>`}`;
-    if (k === "curva" && c.outlook) cu.insertAdjacentHTML("beforeend", `<h3>Qué dice el INA</h3><p>${esc(c.outlook.text)}</p><p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}. <a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a>${c.ina ? `. Las alturas que calcula el INA, publicadas el ${dia(c.ina.issued_at)}, están en los números de la curva` : ""}</p>`);
+    cu.innerHTML = `<p class="imp"><strong>${IMPORTANTE[k]}</strong></p>${k !== "mapa" && deCuando(c) ? `<p class="senal">${esc(deCuando(c))}</p>` : ""}${k === "mapa" ? `<ul class="ley">${$("leymapa").innerHTML}</ul>` : ""}${k === "rio" && c.id === "corrientes" ? repartoLargo() : ""}${k === "pruebas" ? pruebas(c) : `<details${k === "mapa" ? " open" : ""}><summary>De dónde salen los datos</summary>${fuentesDe(k)}</details>`}`;
+    if (k === "curva" && c.outlook) cu.insertAdjacentHTML("beforeend", `<h3>Qué dice el INA</h3>${horas(c.outlook.at) > REPORTE_H && !/^No tenemos un reporte nuevo/.test(c.outlook.text) ? "<p>No tenemos un reporte nuevo del INA. El último que leímos ya es viejo.</p>" : `<p>${esc(c.outlook.text)}</p>`}<p class="nota">Reporte del ${dia(c.outlook.at.slice(0, 10))}. <a href="${esc(E.sources[c.outlook.source].url)}" target="_blank" rel="noopener">Leer el reporte</a>${c.ina ? `. Las alturas que calcula el INA, publicadas el ${dia(c.ina.issued_at)}, están en los números de la curva` : ""}</p>`);
     for (const id of ids) {
       if (id === "gnumeros") cu.insertAdjacentHTML("beforeend", `<h3>La curva completa</h3><div class="curva"><svg id="curva2" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo2" class="tip" hidden></div></div><ul class="ley" id="ley2"></ul>`);
       const el = $(id), hueco = document.createComment(id); el.replaceWith(hueco); cu.append(el); devolver.push(() => hueco.replaceWith(el));
@@ -574,7 +667,7 @@
   }
   /** Ventanita del mapa: lo justo, sin tapar la pantalla. */
   function mini(id) {
-    const n = nodo(id), c = E.cities.find((x) => x.id === id), m = n.main, r = c && ritmo(c.observed), [a, k] = r ? rumbo(r.cm) : deTexto(n.trend), p = n.provenance[0], dam = n.type === "dam";
+    const n = nodo(id), c = E.cities.find((x) => x.id === id), m = n.main, r = c && ritmo(medidas(c)), [a, k] = r ? rumbo(r.cm) : deTexto(n.trend), p = n.provenance[0], dam = n.type === "dam";
     const v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "", que = r ? porDia(r) : !n.trend ? "" : dam ? (n.trend === "sube" ? "suelta más agua que el día anterior" : n.trend === "baja" ? "suelta menos agua que el día anterior" : "suelta lo mismo que el día anterior") : m.delta_24h_m != null ? `${cm(m.delta_24h_m)} en un día` : "";
     $("mtit").textContent = n.name.split(" (")[0];
     $("mcuerpo").innerHTML = `${v ? `<p class="mv"><strong>${v}</strong>${que ? `<b class="${k}">${a} ${que}</b>` : ""}</p>` : `<p>${id === "confluencia" ? "Acá se juntan el Paraná y el Paraguay." : "Sin dato."}</p>`}${c && sobre(c, m.level_m) ? `<p>${sobre(c, m.level_m)}</p>` : n.status === "record" ? `<p><strong>${ESTADO.record}</strong></p>` : ""}
@@ -617,10 +710,10 @@
     c.className = tab;
     c.innerHTML = tab === "facil" ? facil(n) : tab === "tecnico" ? tecnico(n) : fuentes(n);
   }
-  const facil = (n) => n.easy.map((x) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}${x.kind === "estimacion" ? ` ${badge(x.kind)}` : ""}</p>`).join("")
-    + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${hora(n.provenance[0].observed_at)}` : "Sin lecturas"}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`;
+  const facil = (n) => { const c = E.cities.find((x) => x.id === n.id), t = c && deCuando(c); return (t ? `<p class="senal">${esc(t)}</p>` : "") + n.easy.map((x) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}${x.kind === "estimacion" ? ` ${badge(x.kind)}` : ""}</p>`).join("")
+    + `<p class="nota">${n.provenance[0] ? `${badge(n.provenance[0].mode)} Lectura del ${momento(n.provenance[0].observed_at)}` : "Sin lecturas"}${viejo(n) ? ' <span class="b viejo">Dato viejo</span>' : ""}</p>`; };
   const dato = (f) => `<div class="dato"><div><span>${esc(f.label)}</span><strong>${f.value == null ? "sin dato" : `${/^d(\d|v)/.test(f.key) ? signo(f.value, f.decimals) : num(f.value, f.decimals)} ${esc(f.unit)}`}</strong></div>
-    <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind, f.source)} ${hora(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
+    <p class="nota">${f.value == null ? esc(f.note || "La fuente no lo publica.") : `${badge(f.kind, f.source)} ${momento(f.at)} · confianza ${esc(f.confidence)}${f.note ? ` · ${esc(f.note)}` : ""}`}</p></div>`;
   const aprende = (n) => E.cities.find((c) => c.id === n.id)?.why.learning;
   function tecnico(n) {
     const b = n.hydrology_balance;
@@ -642,7 +735,7 @@
   }
   const NOM = { h: "Altura", q: "Caudal" };
   const fuentes = (n) => n.provenance.map((p) => `<div class="dato"><div><span>${NOM[p.data[0]]}: ${p.url ? `<a href="${esc(p.url)}">${esc(p.source_name)}</a>` : esc(p.source_name)}</span>${badge(p.mode)}</div>
-    <p class="nota">Serie ${esc(p.data)} · medido ${hora(p.observed_at)} · capturado ${hora(p.captured_at)} · demora ${num(p.publication_lag_h, 1)} h · confianza ${esc(p.confidence)}${p.stale ? ' · <span class="b viejo">Dato viejo</span>' : ""}</p>${p.notes ? `<p class="nota">${esc(p.notes)}</p>` : ""}</div>`).join("")
+    <p class="nota">Serie ${esc(p.data)} · medido ${momento(p.observed_at)} · capturado ${hora(p.captured_at)}${sinHora(p.observed_at) ? "" : ` · demora ${num(p.publication_lag_h, 1)} h`} · confianza ${esc(p.confidence)}${p.stale ? ' · <span class="b viejo">Dato viejo</span>' : ""}</p>${p.notes ? `<p class="nota">${esc(p.notes)}</p>` : ""}</div>`).join("")
     + (n.drainage ? `<div class="dato"><div><span>Cota de reflujo de ${esc(n.drainage.place)}: ${esc(E.sources.municipio.name)}</span>${badge("noticia", "municipio")}</div><p class="nota">Confianza ${esc(E.sources.municipio.confidence)}</p></div>` : "")
     + (aprende(n) ? `<h3>De dónde sale el pronóstico</h3><ul>${aprende(n).sources.map(([q, k]) => `<li>${esc(q)}: ${E.sources[k] ? `<a href="${esc(E.sources[k].url)}">${esc(E.sources[k].name)}</a>` : "hoy no se pudo usar"}</li>`).join("")}</ul>` : "")
     + `<p class="nota">Para auditar: <a href="data/estado_parana.json">estado_parana.json</a> tiene todos los valores de esta pantalla.</p>`;
@@ -673,7 +766,7 @@
     const n = e.pointerType !== "touch" && E?.nodes.find((x) => x.id === de(e)), t = $("tip");
     t.hidden = !n; if (!n) return;
     const m = n.main, v = m.level_m != null ? `${num(m.level_m)} m` : m.flow_m3s != null ? `${num(m.flow_m3s, 0)} m³/s` : "";
-    const ci = E.cities.find((c) => c.id === n.id), rc = ci && ritmo(ci.observed);
+    const ci = E.cities.find((c) => c.id === n.id), rc = ci && ritmo(medidas(ci));
     const d = rc ? porDia(rc) : m.delta_24h_m != null ? `${cm(m.delta_24h_m)} en 24 h` : m.delta_24h_m3s != null ? `${signo(m.delta_24h_m3s, 0)} m³/s en 24 h` : "";
     t.innerHTML = `<strong>${esc(n.name)}</strong><br>${[v, d].filter(Boolean).join(" · ")} ${badge(m.source)}`;
     t.style.left = `${Math.min(e.clientX + 14, innerWidth - 260)}px`; t.style.top = `${Math.min(e.clientY + 14, innerHeight - 90)}px`;
@@ -773,13 +866,14 @@
   setInterval(renovar, 30 * 1000);
   let primera = true;
   function recibir(j) {
-    const cambio = j.generated_at !== E?.generated_at;
-    E = j; document.body.classList.remove("sin-datos"); document.body.classList.add("listo");
+    let cambio = j.generated_at !== E?.generated_at; const rojos = () => E?.nodes.filter(grave).map((n) => n.id).join();
+    const antes = rojos(); E = j; ponerVivo(); fechar(); cambio ||= antes !== rojos(); document.body.classList.remove("sin-datos"); document.body.classList.add("listo");
     if (primera) { primera = false; let g = location.hash.slice(1); try { if (!E.cities.some((c) => c.id === g)) g = localStorage.getItem("ciudad") || ""; } catch {} if (vuelta?.ciudad) g = vuelta.ciudad; if (E.cities.some((c) => c.id === g)) ciudad = g; }
     const foco = document.activeElement?.id;
     pintar(); if (cambio) prepararAgua();
     if (foco && document.activeElement?.id !== foco) $(foco)?.focus({ preventScroll: true });
     if (vuelta) volverAlLugar();
+    pedirVivo();
   }
   const ESPERA_MS = 20000, REINTENTAR = `<button type="button" class="mas" id="reintentar">Reintentar</button>`;
   let pidiendo = false;
@@ -806,5 +900,6 @@
   document.fonts?.addEventListener?.("loadingdone", () => E && curva()); // la letra puede llegar después: cambia el ancho de los carteles
   new ResizeObserver(() => pintarAgua(0)).observe(cv);
   setInterval(() => { cargar(); mirarVersion(); }, 10 * 60 * 1000);
+  setInterval(pedirVivo, 60 * 1000); document.addEventListener("visibilitychange", pedirVivo);
   cargar(); mirarVersion();
 }
