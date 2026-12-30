@@ -468,7 +468,7 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 - **La cuenta del pronóstico sigue con los originales** (`historia_corregida`: falso). Se cambia solo en un reajuste, si gana en temporadas no vistas y con todas las mediciones hechas de nuevo.
 
 ### El pasado se completa solo
-Después de cada actualización, `scripts/sumar_dias.py` suma los días que faltan a `data/pasado_diario.json`: las alturas de los 11 puertos, el caudal de Yacyretá, los 13 caudales de Brasil y la lluvia de los 14 afluentes. Los controles los midió el analista; los límites están en `pasado_diario`.
+Después de cada actualización, `scripts/sumar_dias.py` suma los días que faltan a `data/pasado_diario.json`: las alturas de los 11 puertos, el caudal de Yacyretá, los 13 caudales de Brasil y la lluvia de los 14 afluentes. Los controles los midió el analista; los límites están en `pasado_diario` y las mediciones en `docs/METODO.md`, "El pasado, día por día".
 - **El original no se toca.** Solo se llena un día vacío. `scripts/pasado.py` une todo al leer, y encima pone las correcciones.
 - **Hoy nunca entra:** el día tiene que haber terminado en Argentina. La lluvia de ayer todavía no existe: queda vacía y se llena sola 2 o 3 días después.
 - **Si falta un día,** queda vacío y se vuelve a buscar en cada corrida. Nunca 0, ni el de al lado, ni uno deducido. Si se saltearon días, se completan solos hasta 45 días para atrás; la lluvia, hasta 4 meses.
