@@ -387,6 +387,7 @@ Lo que tiene que cumplir la sección desplegable. Pedido de Marcos del 30/12.
 - **Acá sí se ven causas con menos de 8 de 10.** Solo acá: en el resto de la página sigue la regla de 8 de 10.
 - **"No llovería más de X mm"** lleva el % que de verdad se cumplió, no el buscado. Si falta un servicio o se prevé más de lo probado, la frase no aparece.
 - **Una frase que cambia por pocos centímetros no se afirma.** "Si llueve el doble, igual bajaría" pasó a "ya no bajaría" de un día para otro: si el margen cruza el cero, se dice que no se sabe.
+- **Si dos cuentas nuestras no coinciden, se dicen las dos,** nunca solo la más baja: el que vive cerca del río tiene que prepararse para la más alta. Pasó en Formosa: las crecidas parecidas daban hasta 46 cm más en 7 días y la curva, 80.
 - **Un mismo dato, un solo valor.** Misma fuente, mismas fechas y mismo plazo en toda la página. "Menos" o "más" dice contra cuándo: contra ayer o contra hace 7 días.
 - **Lo que no se mide se dice.** No encontramos caudal al día del Pilcomayo ni del Bermejo. El INA publica su altura: el caudal se deduce de ella (`data/bermejo_pilcomayo.json`) y lleva "deducido, no medido". No entran en la cuenta de la altura.
 

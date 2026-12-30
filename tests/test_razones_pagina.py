@@ -137,8 +137,12 @@ def test_si_no_baja_no_hay_seccion(archivos):
 @pytest.mark.parametrize("i", ARRIBA)
 def test_en_el_paraguay_no_se_dice_bajaria(archivos, i):
     r = de(con(), i)
-    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and [c["id"] for c in r["past"]][:2] == ["altura", "concepcion"] and "No quiere decir que baje" in r["margin_text"]
+    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and [c["id"] for c in r["past"]][:2] == ["altura", "concepcion"] and r["margin_text"]
     d = copy.deepcopy(PRUEBA)
+    for rango, dice in (([-900, 0, 900], "No quiere decir que baje"), ([-900, -899, -898], "según nuestra curva")):  # si las dos cuentas no coinciden, se dicen las dos
+        d["razones.json"]["causes"]["paraguay"]["cities"][i]["high_river_next7_cm"] = rango
+        archivos(d)
+        assert dice in de(con(), i)["margin_text"]
     d["razones.json"]["causes"]["paraguay"]["cities"][i] = med(79)
     archivos(d)
     assert de(con(), i) is None  # menos de 8 de cada 10
@@ -266,3 +270,4 @@ def test_lo_que_va_en_contra_no_queda_detras_del_boton(archivos):
 def test_no_se_repite_en_ver_las_pruebas():
     v = JS[JS.index("function pruebas(c)"):JS.index("let devolver")]
     assert 'x.reasons ? "" : p(x.if_rain?.text)' in v and "x.unknown && !x.reasons" in v
+

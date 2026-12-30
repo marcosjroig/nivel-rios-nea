@@ -327,7 +327,7 @@ def parana(ciudad, S, cuenca, base, prueba, puntos, h_hoy, hoy, h_ctes):
             "past": ya_paso(ciudad, S, cuenca, hoy, h_ctes), "causes": causas, "margin_text": margen, "margin_how": como, "if": si, "if_how": si_como, "data": intentar(datos, ciudad, causas) or [], "unknown": no, "unknown_how": no_como}
 
 
-def rio_paraguay(ciudad, S, cuenca, base, prueba, hoy):
+def rio_paraguay(ciudad, S, cuenca, base, prueba, hoy, puntos=()):
     """Donde el río todavía sube no se dice que baja: se dice que subiría menos, si se midió y se cumplió bastante."""
     conf = leer("razones.json")
     c = (conf.get("causes") or {}).get("paraguay") or {}
@@ -341,7 +341,11 @@ def rio_paraguay(ciudad, S, cuenca, base, prueba, hoy):
     if alto and baja:
         dice = lambda cm: f"{abs(cm)} cm {'menos' if cm < 0 else 'más'}"  # noqa: E731
         margen = f"No quiere decir que baje: en 7 días puede medir entre {dice(alto[0])} y {dice(alto[2])} que hoy."
-        como = f"Así fue 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo {baja['pct']} de cada 100 veces."
+        dia, h = (hoy + timedelta(days=c["days_ahead"])).isoformat(), ev.por_dia(S, ["h_" + ciudad])[hoy]
+        curva = next((round((p["level_m"] - h) * 100) for p in puntos if p["date"] == dia), None)
+        if curva is not None and not alto[0] <= curva <= alto[2]:  # dos cuentas que no coinciden: se dicen las dos, nunca solo la más baja
+            margen = f"Hasta {dice(alto[2])} según crecidas parecidas, {dice(curva)} según nuestra curva: preparate para la más alta."
+        como = f"{'Las dos cuentas no coinciden y no sabemos cuál acierta. En las crecidas parecidas fue así' if margen.startswith('Hasta') else 'Así fue'} 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo {baja['pct']} de cada 100 veces."
     return {"claim": f"En los próximos {c['days_ahead']} días el río subiría menos que en los últimos 7.", "total_pct": k["pct"], "total_text": f"En días parecidos, subió menos {k['pct']} de cada 100 veces. No es un promedio de las causas.",
             "total_how": k["how"], "past": ya_paso(ciudad, S, cuenca, hoy, None), "causes": causas,
             "margin_text": margen, "margin_how": como, "if": [], "if_how": None, "data": intentar(datos, ciudad, causas) or [], "unknown": f"No sabemos qué día empezaría a bajar en {CIUDADES[ciudad]}.", "unknown_how": None}
@@ -354,7 +358,7 @@ def seguro(ciudad, S, cuenca, base, prueba, puntos, h_ctes):
         if not prueba or not h:
             return None
         hoy = max(h)
-        r = rio_paraguay(ciudad, S, cuenca, base, prueba, hoy) if prueba["kind"] == "paraguay" else parana(ciudad, S, cuenca, base, prueba, puntos, h[hoy], hoy, h_ctes)
+        r = rio_paraguay(ciudad, S, cuenca, base, prueba, hoy, puntos) if prueba["kind"] == "paraguay" else parana(ciudad, S, cuenca, base, prueba, puntos, h[hoy], hoy, h_ctes)
         return r if r and (r["causes"] or r["past"]) else None
     except Exception as e:
         print(f"Cómo llegamos a esta conclusión, {ciudad}: no se pudo armar ({type(e).__name__}: {e})")
