@@ -289,9 +289,12 @@ def curva(c, por_id, S, base):
             lento = [] if dicho else [x for x, si in (("el Paraguay sigue muy alto y se vacía despacio", py_alto and (not pa or "clorinda" in llega)), ("en un año de El Niño suele seguir lloviendo", base["nino"]["active"])) if si]
             s += f" E{entre(x['from'], x['to'])[1:]} {_vel(x)}" + (", porque " + ", y además ".join(lento) if lento and x["cm_day"] > ant["cm_day"] else "") + "."
             dicho = dicho or bool(lento) and x["cm_day"] > ant["cm_day"]
-    s += "" if tranquilo else plazo(f["below_evac"] or f["minus_1m"], bool(f["below_evac"]))
+    ciego = (f.get("evidence") or {}).get("number_ok") is False  # la cuenta no es confiable acá: ni cuánto falta, ni fechas, ni alturas
+    if ciego:
+        s = f"El río {'subió' if d7 > 0 else 'bajó'} {cm(d7)} en 7 días{porq}. No sabemos hasta dónde llegaría ni qué día empezaría a bajar: en esta crecida nuestra cuenta se viene pasando." if d7 else "No sabemos hasta dónde llegaría el río ni qué día empezaría a bajar."
+    s += "" if tranquilo or ciego else plazo(f["below_evac"] or f["minus_1m"], bool(f["below_evac"]))
     rio = "corrientes" if pa else "clorinda"
-    out = [B("En resumen", s), B(f"Lo que puede pasar {del_al(pts)}", puede_pasar(c, base["compare"][rio], rio, base["nino"]["active"]))]
+    out = [B("En resumen", s)] + ([] if ciego else [B(f"Lo que puede pasar {del_al(pts)}", puede_pasar(c, base["compare"][rio], rio, base["nino"]["active"]))])
 
     # ---- detalle
     if pa:

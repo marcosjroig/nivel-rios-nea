@@ -6,6 +6,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
+sys.path.insert(0, str(RAIZ / "tests"))
 import version  # noqa: E402
 
 HTML, JS, CSS = ((RAIZ / "web" / f).read_text("utf-8") for f in ("index.html", "app.js", "estilo.css"))
@@ -144,3 +145,19 @@ def test_la_explicacion_no_da_fechas_con_menos_de_8_de_10():
     t = porque.por_fecha({"minus_1m": ch(6, 7, 9), "below_evac": ch(3, 6, 7)})
     assert "14 de marzo" in t and "9 de cada 10" in t and "enero" not in t and "marca" not in t
     assert porque.por_fecha({"minus_1m": None, "below_evac": ch(3)}) is None
+
+
+def test_si_la_cuenta_no_es_confiable_no_hay_fechas_ni_alturas():
+    from test_textos import ciudad, estado
+    e = estado()
+    vistos = 0
+    for i in ("formosa", "clorinda", "asuncion"):
+        c = ciudad(e, i)
+        if (c["fall"].get("evidence") or {}).get("number_ok") is not False:
+            continue
+        vistos += 1
+        t = c["why"]["curve"][0]["text"] + " " + next(x["text"] for n in e["nodes"] if n["id"] == i for x in n["easy"] if x["title"] == "Cuándo baja")
+        assert "No sabemos" in t and "puede crecer" not in t and "de enero" not in t, t
+        assert not any(x["title"].startswith("Lo que puede pasar") for x in c["why"]["curve"])
+    assert vistos
+    assert "k.evidence?.number_ok === false) return []" in JS

@@ -305,7 +305,7 @@ def test_hasta_16_es_pronostico_y_despues_del_30_no_se_dice_nada():
 
 def test_lo_que_puede_pasar_no_da_altura_exacta_ni_fecha_unica():
     for c in estado()["cities"]:
-        if c["fall"]["stable"]:
+        if c["fall"]["stable"] or (c["fall"].get("evidence") or {}).get("number_ok") is False:  # sin cuenta confiable, ese bloque no va
             continue
         b = next(x for x in c["why"]["curve"] if x["title"].startswith("Lo que puede pasar entre"))
         assert "no es un pronóstico" in b["text"] and "llueve" in b["text"] or "llueva" in b["text"]

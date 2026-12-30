@@ -280,7 +280,7 @@ Seguridad y claridad para el vecino:
 - **La tabla de números de la curva** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
 - **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
 - **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.
-- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa. En la tabla de lo que viene, "viejo (27/12)". Ningún otro texto lo tapa.
+- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa. En la tabla de lo que viene dice de qué día es ("del 27/12"), y "viejo" solo si tiene más de 3 días. Ningún otro texto lo tapa.
 - **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en la "i" de la curva.
 - **En cada lista de fuentes** van solo las de esa parte que se usan en ese momento.
 
@@ -363,3 +363,11 @@ Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/M
 - Las marcas de alerta y evacuación y el cero de la escala son los que publica el INA para cada puerto, y se leen solos. Posadas también tiene: alerta 11 m y evacuación 12 m.
 - Lo que entra a Yacyretá, cuando sale del sitio de la represa, es lo que la represa **esperaba** que entrara. Se cita a la represa y se dice, no se atribuye al INA.
 - El INA publica los caudales del día a medianoche. Por eso, un caudal "de ayer" puede cambiar de rumbo en la primera actualización del día.
+
+## Si la cuenta no es confiable en una ciudad
+
+- Si en esta crecida la cuenta se viene pasando (hoy: Formosa, Clorinda y Asunción), la página **no da la fecha** en que dejaría de subir o empezaría a bajar, **ni cuánto falta**. Dice "No sabemos". Las dos barras punteadas no se dibujan.
+- Cuando la cuenta vuelve a acertar, todo eso reaparece solo.
+- Si la fecha en que dejaría de subir es el último día medido, la barra dice "Casi no subiría más", no una fecha pasada.
+- Si un río trae menos agua que hace una semana pero el último día volvió a subir mucho, se dicen las dos cosas.
+- "Las pruebas" empiezan por lo que ya se midió. Cuánto le erramos va después.

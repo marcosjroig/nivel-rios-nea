@@ -153,7 +153,7 @@ def test_renglones_cortos():
     for c in POCA["cities"]:
         x = c["fall"].get("evidence")
         for r in x["short"] if x else ():
-            assert len(f"{r['head']}: {r['text']}") <= 100, r
+            assert len(f"{r['head']}: {r['text']}") <= ev.R["renglon_letras"], r
     x = de(POCA, "corrientes")
     assert x["title"] == "¿Por qué bajaría?" and "medido" not in [r["id"] for r in x["short"]] or "Itaipú" in x["short"][0]["text"] or "Iguazú" in x["short"][0]["text"]
     assert {"en_contra", "lluvia", "ina"} <= {r["id"] for r in x["short"]}

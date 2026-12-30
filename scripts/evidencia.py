@@ -87,6 +87,9 @@ def rios(ciudad, S, hoy, niv, base):
             f = max(c, default=None)
             if f and f >= r[1] and f - timedelta(days=1) in c and c[f] - c[f - timedelta(days=1)] >= max(500, .3 * c[f - timedelta(days=1)]):
                 nota = f"Más arriba, en Salto Caxias, volvió a subir el {dm(f)}: de {miles(c[f - timedelta(days=1)])} a {miles(c[f])} m³/s."
+            ayer = q.get(r[1] - timedelta(days=1))
+            if b < a and ayer and b - ayer >= max(500, .3 * ayer):  # menos que hace una semana, pero el último día volvió a subir: se dice
+                nota = f"Pero el {dm(r[1])} volvió a subir: de {miles(round(ayer))} a {miles(round(b))} m³/s en un día."
         out.append({"id": i, "name": nombre, "place": lugar, "trend": "igual" if abs(b - a) < lim * a else "más" if b > a else "menos", "from": {"date": r[0].isoformat(), "value": round(a)}, "to": {"date": r[1].isoformat(), "value": round(b)},
                     "unit": "m³/s", "arrives": [(r[1] + timedelta(days=k)).isoformat() for k in v[i]] if v.get(i) else None, "measured": True, "note": nota})
     if ciudad != "itati":  # el Paraguay desemboca más abajo de Itatí
@@ -134,19 +137,21 @@ def medido(rr, S, hoy, alto_p, niv, ciudad):
               f"Cuando esos ríos bajaban así, Itaipú soltó menos {prox['of_10']} de cada 10 veces.")
     else:
         t += " Después depende de lo que traigan los ríos de Brasil y de la lluvia."
-    # la frase corta: desde el día en que más soltó
+    # la frase corta: la misma comparación que la tabla (hace 7 días). Cuándo llega, desde el día en que más soltó
     q, partes = por_dia(S, ["q_itaipu_out"]), []
     q = {d: x for d, x in q.items() if (ult - d).days <= 10 and d <= ult}
     pico = max(d for d in q if q[d] == max(q.values()))
     llega = ""
-    if pico < ult and q[pico] - q[ult] >= R["cambio_represa_pct"] / 100 * q[pico]:
-        partes.append(f"Itaipú suelta {miles(q[pico] - q[ult])} m³/s menos que el {dm(pico)}")
+    if it["trend"] == "menos":
+        partes.append(f"Itaipú suelta {miles(it['from']['value'] - it['to']['value'])} m³/s menos que el {dm(date.fromisoformat(it['from']['date']))}")
         desde = pico + timedelta(days=1 + a)
         llega = " Lo de Itaipú, ya medido, " + (f"está llegando y sigue hasta el {dm(algo)}." if desde <= hoy else f"llega entre el {dm(desde)} y el {dm(algo)}.")
     ig = next((r for r in rr if r["id"] == "iguazu" and r["trend"] == "menos"), None)
     if ig:
         partes.append(f"el Iguazú trae {miles(ig['from']['value'] - ig['to']['value'])} menos que el {dm(date.fromisoformat(ig['from']['date']))}" if partes else
                       f"El Iguazú trae {miles(ig['from']['value'] - ig['to']['value'])} m³/s menos que el {dm(date.fromisoformat(ig['from']['date']))}")
+        if (ig["note"] or "").startswith("Pero"):
+            partes[-1] += f", aunque el {dm(date.fromisoformat(ig['to']['date']))} volvió a subir"
     linea = " y ".join(partes) + "." + llega if partes else None
     return {"last": ult.isoformat(), "all_until": todo.isoformat(), "some_until": algo.isoformat(), "itaipu_next": prox, "text": t}, linea
 
@@ -246,10 +251,9 @@ def cortos(ciudad, S, hoy, rr, med, si, llu, di, contra_corta):
                 f.append(("medido", "baja", "Ya medido", f"el Iguazú trae {round(100 * (1 - ig['to']['value'] / ig['from']['value']))} % menos que el {dm(date.fromisoformat(ig['from']['date']))}, en Andresito."))
     if contra_corta:
         f.append(("en_contra", "sube", "En contra", contra_corta))
-    doble = ("Con el doble, igual bajaría." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else "Con el doble, ya no bajaría.") if si else ""
+    doble = ("Si llueve el doble, igual bajaría." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else "Si llueve el doble, ya no bajaría.") if si else ""
     if llu:
-        c, x = REGLAS["lluvia_comparada"], llu["mm"] / llu["normal_mm"] if llu["normal_mm"] else 1
-        f.append(("lluvia", "lluvia", "Lluvia en el Alto Paraná", " ".join(p for p in (f"{'poca' if x <= c['poca'] else 'mucha' if x >= c['mucha'] else 'lo normal'}, {llu['mm']} mm en 7 días.", f"Acierta {llu['of_10']} de 10." if llu["of_10"] else "", doble) if p)))
+        f.append(("lluvia", "lluvia", "Lluvia en el Alto Paraná", f"{llu['mm']} mm en 7 días (normal, {llu['normal_mm']}). {doble}".strip()))
     if di:
         pts = " y ".join(f"{metros(p['ina_m'])} m el {dm(date.fromisoformat(p['date']))}" for p in di["points"][:2])
         cerca = all(p["diff_cm"] is not None and abs(p["diff_cm"]) <= R["ina_parecido_cm"] for p in di["points"])

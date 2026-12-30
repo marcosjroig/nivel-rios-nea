@@ -1,6 +1,6 @@
 {
  "schema_version": "1.3",
- "generated_at": "2026-12-30T02:55-03:00",
+ "generated_at": "2026-12-30T03:06-03:00",
  "mode": "inicial",
  "headline": {
   "station": "corrientes",
@@ -1117,7 +1117,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Estaría cerca de su punto más alto entre el 6 y el 16 de enero, y después empezaría a bajar.",
+     "text": "No sabemos qué día empezaría a bajar acá: en esta crecida nuestra cuenta se viene pasando.",
      "kind": "estimacion"
     },
     {
@@ -1294,7 +1294,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Estaría cerca de su punto más alto entre el 6 y el 16 de enero, y después empezaría a bajar.",
+     "text": "No sabemos qué día empezaría a bajar acá: en esta crecida nuestra cuenta se viene pasando.",
      "kind": "estimacion"
     },
     {
@@ -1449,7 +1449,7 @@
     },
     {
      "title": "Cuándo baja",
-     "text": "Estaría cerca de su punto más alto entre el 9 y el 18 de enero, y después empezaría a bajar.",
+     "text": "No sabemos qué día empezaría a bajar acá: en esta crecida nuestra cuenta se viene pasando.",
      "kind": "estimacion"
     },
     {
@@ -2766,7 +2766,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "poca, 42 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+       "text": "42 mm en 7 días (normal, 58). Si llueve el doble, igual bajaría."
       },
       {
        "id": "ina",
@@ -2781,7 +2781,7 @@
       {
        "id": "medido",
        "tone": "baja",
-       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 1.400 menos que el 22/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
+       "text": "Itaipú suelta 4.100 m³/s menos que el 21/12 y el Iguazú trae 1.400 menos que el 22/12, aunque el 29/12 volvió a subir. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
       },
       {
        "id": "en_contra",
@@ -2840,7 +2840,7 @@
         "2027-01-06"
        ],
        "measured": true,
-       "note": null
+       "note": "Pero el 29/12 volvió a subir: de 1.400 a 2.900 m³/s en un día."
       },
       {
        "id": "porto_primavera",
@@ -4164,7 +4164,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "poca, 42 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+       "text": "42 mm en 7 días (normal, 58). Si llueve el doble, igual bajaría."
       },
       {
        "id": "ina",
@@ -4179,7 +4179,7 @@
       {
        "id": "medido",
        "tone": "baja",
-       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 1.400 menos que el 22/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
+       "text": "Itaipú suelta 4.100 m³/s menos que el 21/12 y el Iguazú trae 1.400 menos que el 22/12, aunque el 29/12 volvió a subir. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
       },
       {
        "id": "en_contra",
@@ -4238,7 +4238,7 @@
         "2027-01-05"
        ],
        "measured": true,
-       "note": null
+       "note": "Pero el 29/12 volvió a subir: de 1.400 a 2.900 m³/s en un día."
       },
       {
        "id": "porto_primavera",
@@ -5519,7 +5519,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "poca, 42 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+       "text": "42 mm en 7 días (normal, 58). Si llueve el doble, igual bajaría."
       },
       {
        "id": "ina",
@@ -5534,7 +5534,7 @@
       {
        "id": "medido",
        "tone": "baja",
-       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 1.400 menos que el 22/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 4/1."
+       "text": "Itaipú suelta 4.100 m³/s menos que el 21/12 y el Iguazú trae 1.400 menos que el 22/12, aunque el 29/12 volvió a subir. Lo de Itaipú, ya medido, está llegando y sigue hasta el 4/1."
       },
       {
        "id": "lluvia",
@@ -5588,7 +5588,7 @@
         "2027-01-05"
        ],
        "measured": true,
-       "note": null
+       "note": "Pero el 29/12 volvió a subir: de 1.400 a 2.900 m³/s en un día."
       },
       {
        "id": "porto_primavera",
@@ -7624,12 +7624,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río puede crecer unos 118 cm más, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales.",
-      "kind": "estimacion"
-     },
-     {
-      "title": "Lo que puede pasar entre el 15 y el 28 de enero",
-      "text": "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. Al día 30, si llueve poco, el río estaría cerca de 11 m; si llueve lo normal o mucho, cerca de 11,5 m. Por lo que la cuenta suele errar, puede ser desde 10,5 hasta 12,5 m. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así en Clorinda: 2015, 104 cm más bajo; 1997, 287 cm más bajo; 1982, 65 cm más bajo.",
+      "text": "El río subió 125 cm en 7 días, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales. No sabemos hasta dónde llegaría ni qué día empezaría a bajar: en esta crecida nuestra cuenta se viene pasando.",
       "kind": "estimacion"
      },
      {
@@ -8640,12 +8635,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río puede crecer unos 52 cm más, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales.",
-      "kind": "estimacion"
-     },
-     {
-      "title": "Lo que puede pasar entre el 15 y el 28 de enero",
-      "text": "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. Al día 30, si llueve poco, el río estaría cerca de 9,5 m; si llueve lo normal o mucho, cerca de 10 m. Por lo que la cuenta suele errar, puede ser desde 8,5 hasta 11,5 m. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así en Clorinda: 2015, 104 cm más bajo; 1997, 287 cm más bajo; 1982, 65 cm más bajo.",
+      "text": "El río subió 65 cm en 7 días, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales. No sabemos hasta dónde llegaría ni qué día empezaría a bajar: en esta crecida nuestra cuenta se viene pasando.",
       "kind": "estimacion"
      },
      {
@@ -9463,12 +9453,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río puede crecer unos 52 cm más, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales.",
-      "kind": "estimacion"
-     },
-     {
-      "title": "Lo que puede pasar entre el 15 y el 28 de enero",
-      "text": "La lluvia de esos días no se puede prever: esto ya no es un pronóstico. Al día 30 el río estaría cerca de 9,5 m, llueva poco, lo normal o mucho: la diferencia se notaría recién después. Por lo que la cuenta suele errar, puede ser desde 8 hasta 11 m. En los El Niño fuertes que ya tenían el río sobre evacuación a esta fecha, 30 días después estaba así en Clorinda: 2015, 104 cm más bajo; 1997, 287 cm más bajo; 1982, 65 cm más bajo.",
+      "text": "El río subió 61 cm en 7 días, porque en la cuenca media del Paraguay llovieron 704 mm desde el 1 de octubre, contra 431 normales. No sabemos hasta dónde llegaría ni qué día empezaría a bajar: en esta crecida nuestra cuenta se viene pasando.",
       "kind": "estimacion"
      },
      {

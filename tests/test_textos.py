@@ -69,8 +69,10 @@ def test_ninguna_fecha_estimada_va_sola(i):
 
 def test_el_punto_mas_alto_de_clorinda_y_asuncion_tiene_rango():
     for i in ("clorinda", "asuncion"):
-        p = ciudad(REAL, i)["fall"]["peak"]
-        assert p["from"] < p["to"] and "cerca de su punto más alto entre el" in facil(REAL, i)
+        c = ciudad(REAL, i)
+        p = c["fall"]["peak"]
+        ciego = (c["fall"].get("evidence") or {}).get("number_ok") is False
+        assert p["from"] < p["to"] and ("No sabemos qué día" if ciego else "cerca de su punto más alto entre el") in facil(REAL, i)
 
 
 @pytest.mark.parametrize("i", CIUDADES)
@@ -87,7 +89,7 @@ def test_tarjeta_curva_y_textos_empiezan_a_bajar_el_mismo_dia(i):
         assert pk["to"] < baja and pk["falls"][0] == baja <= pk["falls"][1]
         assert all(p["phase"] == "meseta" for p in pts if pk["from"] <= p["date"] <= pk["to"])
         d = date.fromisoformat(baja).day
-        if baja <= pts[11]["date"]:  # el ritmo se dice solo dentro del pronóstico de 16 días
+        if baja <= pts[11]["date"] and not (c["fall"].get("evidence") or {}).get("number_ok") is False:  # el ritmo se dice solo dentro del pronóstico de 16 días
             assert re.search(rf"Entre el {d} (?:de \w+ )?y el {FECHA} (?:bajaría|quedaría)", resumen(e, i)), resumen(e, i)
 
 

@@ -270,7 +270,8 @@ def explicar(n, nodos, ciudades, S, cal):
     if b and b.get("stable"):
         out.append(B("Qué puede pasar", "Para Posadas no calculamos una crecida ni una bajada: la altura del lago la maneja la represa. " + b["lake"]["month"]))
     elif b:
-        t = cuando_baja(b, ev, m.ultimo(serie)[0].date().isoformat())
+        ciego = (b.get("evidence") or {}).get("number_ok") is False
+        t = "No sabemos qué día empezaría a bajar acá: en esta crecida nuestra cuenta se viene pasando." if ciego else cuando_baja(b, ev, m.ultimo(serie)[0].date().isoformat())
         if i in ("corrientes", "paso_patria") and nodos["clorinda"]["status"] == "evacuacion":
             t += " Ojo: el Paraguay viene muy crecido y seguiría largando agua durante semanas: eso puede hacer más lenta la bajada."
         out.append(B("Cuándo baja", t, "estimacion"))
