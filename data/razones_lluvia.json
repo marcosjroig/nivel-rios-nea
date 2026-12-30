@@ -1,0 +1,2143 @@
+{
+ "note": "Generado por scripts/medir_razones_lluvia.py. No llovería más de: previsto x times + plus_mm, para arriba de 5 en 5. others y this_flood: el más bajo entre dos lluvias registradas (y octubre a marzo); detail: todos. more y less: se previó más o menos que lo normal y así fue; without: cuánto pasa sin mirar el pronóstico, en los mismos meses y contra la misma lluvia",
+ "forms_tried": 4,
+ "source_forecast": [
+  "noaa",
+  "noruega"
+ ],
+ "flood_from": "2026-10-01",
+ "regions": [
+  {
+   "id": "lluvia_alto_parana",
+   "name": "el Alto Paraná",
+   "zones": [
+    "paranaiba",
+    "grande",
+    "tiete",
+    "paranapanema",
+    "ivai_piquiri"
+   ],
+   "cities": [
+    "corrientes",
+    "paso_patria",
+    "itati"
+   ],
+   "days": 7,
+   "bands": [
+    {
+     "from_mm": 0,
+     "to_mm": 15,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 3.9,
+     "cuts_tried": 4,
+     "others": {
+      "days": 223,
+      "seasons": 4,
+      "pct": 94,
+      "pct_seasons": 92
+     },
+     "this_flood": null,
+     "worst": [
+      "nasa",
+      null
+     ],
+     "detail": {
+      "nasa": {
+       "days": 223,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 92
+      },
+      "merge": {
+       "days": 223,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 93
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 1.1,
+      "cuts_tried": 4,
+      "others": {
+       "days": 223,
+       "seasons": 4,
+       "pct": 87,
+       "pct_seasons": 87
+      },
+      "this_flood": null,
+      "worst": [
+       "nasa",
+       null
+      ],
+      "detail": {
+       "nasa": {
+        "days": 223,
+        "seasons": 4,
+        "pct": 87,
+        "pct_seasons": 87
+       },
+       "merge": {
+        "days": 223,
+        "seasons": 4,
+        "pct": 88,
+        "pct_seasons": 88
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 15,
+     "to_mm": 50,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 3.9,
+     "cuts_tried": 4,
+     "others": {
+      "days": 166,
+      "seasons": 4,
+      "pct": 90,
+      "pct_seasons": 84
+     },
+     "this_flood": {
+      "days": 11,
+      "seasons": 1,
+      "pct": 81,
+      "pct_seasons": 81
+     },
+     "worst": [
+      "nasa",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 166,
+       "seasons": 4,
+       "pct": 90,
+       "pct_seasons": 84
+      },
+      "nasa_oct_mar": {
+       "days": 102,
+       "seasons": 3,
+       "pct": 92,
+       "pct_seasons": 94
+      },
+      "merge": {
+       "days": 166,
+       "seasons": 4,
+       "pct": 95,
+       "pct_seasons": 89
+      },
+      "merge_oct_mar": {
+       "days": 102,
+       "seasons": 3,
+       "pct": 97,
+       "pct_seasons": 95
+      },
+      "this_flood_nasa": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 90,
+       "pct_seasons": 90
+      },
+      "this_flood_merge": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 81,
+       "pct_seasons": 81
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 1.1,
+      "cuts_tried": 4,
+      "others": {
+       "days": 166,
+       "seasons": 4,
+       "pct": 85,
+       "pct_seasons": 79
+      },
+      "this_flood": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 81,
+       "pct_seasons": 81
+      },
+      "worst": [
+       "nasa",
+       "nasa"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 166,
+        "seasons": 4,
+        "pct": 85,
+        "pct_seasons": 79
+       },
+       "nasa_oct_mar": {
+        "days": 102,
+        "seasons": 3,
+        "pct": 85,
+        "pct_seasons": 89
+       },
+       "merge": {
+        "days": 166,
+        "seasons": 4,
+        "pct": 92,
+        "pct_seasons": 83
+       },
+       "merge_oct_mar": {
+        "days": 102,
+        "seasons": 3,
+        "pct": 96,
+        "pct_seasons": 94
+       },
+       "this_flood_nasa": {
+        "days": 11,
+        "seasons": 1,
+        "pct": 81,
+        "pct_seasons": 81
+       },
+       "this_flood_merge": {
+        "days": 11,
+        "seasons": 1,
+        "pct": 81,
+        "pct_seasons": 81
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 50,
+     "to_mm": 106.0,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 3.9,
+     "cuts_tried": 4,
+     "others": {
+      "days": 83,
+      "seasons": 4,
+      "pct": 98,
+      "pct_seasons": 99
+     },
+     "this_flood": {
+      "days": 29,
+      "seasons": 1,
+      "pct": 100,
+      "pct_seasons": 100
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 83,
+       "seasons": 4,
+       "pct": 98,
+       "pct_seasons": 99
+      },
+      "nasa_oct_mar": {
+       "days": 77,
+       "seasons": 3,
+       "pct": 98,
+       "pct_seasons": 99
+      },
+      "merge": {
+       "days": 83,
+       "seasons": 4,
+       "pct": 100,
+       "pct_seasons": 100
+      },
+      "merge_oct_mar": {
+       "days": 77,
+       "seasons": 3,
+       "pct": 100,
+       "pct_seasons": 100
+      },
+      "this_flood_nasa": {
+       "days": 29,
+       "seasons": 1,
+       "pct": 100,
+       "pct_seasons": 100
+      },
+      "this_flood_merge": {
+       "days": 29,
+       "seasons": 1,
+       "pct": 100,
+       "pct_seasons": 100
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 1.1,
+      "cuts_tried": 4,
+      "others": {
+       "days": 83,
+       "seasons": 4,
+       "pct": 98,
+       "pct_seasons": 99
+      },
+      "this_flood": {
+       "days": 29,
+       "seasons": 1,
+       "pct": 100,
+       "pct_seasons": 100
+      },
+      "worst": [
+       "nasa",
+       "nasa"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 83,
+        "seasons": 4,
+        "pct": 98,
+        "pct_seasons": 99
+       },
+       "nasa_oct_mar": {
+        "days": 77,
+        "seasons": 3,
+        "pct": 98,
+        "pct_seasons": 99
+       },
+       "merge": {
+        "days": 83,
+        "seasons": 4,
+        "pct": 100,
+        "pct_seasons": 100
+       },
+       "merge_oct_mar": {
+        "days": 77,
+        "seasons": 3,
+        "pct": 100,
+        "pct_seasons": 100
+       },
+       "this_flood_nasa": {
+        "days": 29,
+        "seasons": 1,
+        "pct": 100,
+        "pct_seasons": 100
+       },
+       "this_flood_merge": {
+        "days": 29,
+        "seasons": 1,
+        "pct": 100,
+        "pct_seasons": 100
+       }
+      }
+     }
+    }
+   ],
+   "all": {
+    "90": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 94,
+      "pct_seasons": 90
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 95,
+      "pct_seasons": 95
+     },
+     "worst": [
+      "nasa",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 90
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 93,
+       "pct_seasons": 91
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 95,
+       "pct_seasons": 93
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 97,
+       "pct_seasons": 94
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 97,
+       "pct_seasons": 97
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 88,
+      "pct_seasons": 86
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 95,
+      "pct_seasons": 95
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 88,
+       "pct_seasons": 86
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 89,
+       "pct_seasons": 88
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 91,
+       "pct_seasons": 88
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 97,
+       "pct_seasons": 94
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      }
+     }
+    }
+   },
+   "noaa_alone": {
+    "90": {
+     "others": {
+      "days": 1009,
+      "seasons": 7,
+      "pct": 93,
+      "pct_seasons": 92
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 95,
+      "pct_seasons": 95
+     },
+     "worst": [
+      "nasa",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 93,
+       "pct_seasons": 92
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 93,
+       "pct_seasons": 94
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 94,
+       "pct_seasons": 93
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 95,
+       "pct_seasons": 95
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 97,
+       "pct_seasons": 97
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 1009,
+      "seasons": 7,
+      "pct": 86,
+      "pct_seasons": 85
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 95,
+      "pct_seasons": 95
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 86,
+       "pct_seasons": 85
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 88,
+       "pct_seasons": 86
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 88,
+       "pct_seasons": 87
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 91,
+       "pct_seasons": 93
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      }
+     }
+    }
+   },
+   "more": {
+    "when_ratio": 1.15,
+    "others": {
+     "days": 87,
+     "seasons": 3,
+     "pct": 48,
+     "pct_seasons": 58
+    },
+    "this_flood": {
+     "days": 33,
+     "seasons": 1,
+     "pct": 72,
+     "pct_seasons": 72
+    },
+    "worst": [
+     "nasa_oct_mar",
+     "nasa"
+    ],
+    "detail": {
+     "nasa": {
+      "days": 153,
+      "seasons": 4,
+      "pct": 57,
+      "pct_seasons": 67
+     },
+     "nasa_oct_mar": {
+      "days": 87,
+      "seasons": 3,
+      "pct": 48,
+      "pct_seasons": 58
+     },
+     "merge": {
+      "days": 153,
+      "seasons": 4,
+      "pct": 64,
+      "pct_seasons": 70
+     },
+     "merge_oct_mar": {
+      "days": 87,
+      "seasons": 3,
+      "pct": 56,
+      "pct_seasons": 64
+     },
+     "this_flood_nasa": {
+      "days": 33,
+      "seasons": 1,
+      "pct": 72,
+      "pct_seasons": 72
+     },
+     "this_flood_merge": {
+      "days": 33,
+      "seasons": 1,
+      "pct": 78,
+      "pct_seasons": 78
+     }
+    },
+    "without": {
+     "others": {
+      "days": 197,
+      "seasons": 3,
+      "pct": 26,
+      "pct_seasons": 30
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 62,
+      "pct_seasons": 62
+     }
+    }
+   },
+   "less": {
+    "when_ratio": 0.85,
+    "others": {
+     "days": 243,
+     "seasons": 4,
+     "pct": 95,
+     "pct_seasons": 95
+    },
+    "this_flood": null,
+    "worst": [
+     "nasa",
+     null
+    ],
+    "detail": {
+     "nasa": {
+      "days": 243,
+      "seasons": 4,
+      "pct": 95,
+      "pct_seasons": 95
+     },
+     "nasa_oct_mar": {
+      "days": 62,
+      "seasons": 3,
+      "pct": 96,
+      "pct_seasons": 98
+     },
+     "merge": {
+      "days": 243,
+      "seasons": 4,
+      "pct": 96,
+      "pct_seasons": 95
+     },
+     "merge_oct_mar": {
+      "days": 62,
+      "seasons": 3,
+      "pct": 100,
+      "pct_seasons": 100
+     }
+    },
+    "without": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 73,
+      "pct_seasons": 70
+     },
+     "this_flood": null
+    }
+   },
+   "bias": {
+    "forecast_over_nasa": 1.46,
+    "forecast_over_merge": 1.4,
+    "nasa_over_merge": 1.0,
+    "nasa_over_merge_this_flood": 0.89
+   }
+  },
+  {
+   "id": "lluvia_iguazu_misiones",
+   "name": "el Iguazú y Misiones",
+   "zones": [
+    "iguazu",
+    "misiones"
+   ],
+   "cities": [
+    "corrientes",
+    "paso_patria",
+    "itati"
+   ],
+   "days": 7,
+   "bands": [
+    {
+     "from_mm": 0,
+     "to_mm": 15,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 15.2,
+     "cuts_tried": 4,
+     "others": {
+      "days": 48,
+      "seasons": 3,
+      "pct": 93,
+      "pct_seasons": 85
+     },
+     "this_flood": null,
+     "worst": [
+      "nasa_oct_mar",
+      null
+     ],
+     "detail": {
+      "nasa": {
+       "days": 129,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "nasa_oct_mar": {
+       "days": 48,
+       "seasons": 3,
+       "pct": 93,
+       "pct_seasons": 85
+      },
+      "merge": {
+       "days": 129,
+       "seasons": 4,
+       "pct": 93,
+       "pct_seasons": 91
+      },
+      "merge_oct_mar": {
+       "days": 48,
+       "seasons": 3,
+       "pct": 95,
+       "pct_seasons": 87
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 8.6,
+      "cuts_tried": 4,
+      "others": {
+       "days": 48,
+       "seasons": 3,
+       "pct": 89,
+       "pct_seasons": 82
+      },
+      "this_flood": null,
+      "worst": [
+       "nasa_oct_mar",
+       null
+      ],
+      "detail": {
+       "nasa": {
+        "days": 129,
+        "seasons": 4,
+        "pct": 89,
+        "pct_seasons": 91
+       },
+       "nasa_oct_mar": {
+        "days": 48,
+        "seasons": 3,
+        "pct": 89,
+        "pct_seasons": 82
+       },
+       "merge": {
+        "days": 129,
+        "seasons": 4,
+        "pct": 88,
+        "pct_seasons": 88
+       },
+       "merge_oct_mar": {
+        "days": 48,
+        "seasons": 3,
+        "pct": 93,
+        "pct_seasons": 85
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 15,
+     "to_mm": 50,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 15.2,
+     "cuts_tried": 4,
+     "others": {
+      "days": 249,
+      "seasons": 4,
+      "pct": 87,
+      "pct_seasons": 87
+     },
+     "this_flood": {
+      "days": 11,
+      "seasons": 1,
+      "pct": 90,
+      "pct_seasons": 90
+     },
+     "worst": [
+      "merge",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 249,
+       "seasons": 4,
+       "pct": 89,
+       "pct_seasons": 88
+      },
+      "nasa_oct_mar": {
+       "days": 102,
+       "seasons": 3,
+       "pct": 93,
+       "pct_seasons": 95
+      },
+      "merge": {
+       "days": 249,
+       "seasons": 4,
+       "pct": 87,
+       "pct_seasons": 87
+      },
+      "merge_oct_mar": {
+       "days": 102,
+       "seasons": 3,
+       "pct": 93,
+       "pct_seasons": 94
+      },
+      "this_flood_nasa": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 90,
+       "pct_seasons": 90
+      },
+      "this_flood_merge": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 100,
+       "pct_seasons": 100
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 8.6,
+      "cuts_tried": 4,
+      "others": {
+       "days": 249,
+       "seasons": 4,
+       "pct": 81,
+       "pct_seasons": 80
+      },
+      "this_flood": {
+       "days": 11,
+       "seasons": 1,
+       "pct": 81,
+       "pct_seasons": 81
+      },
+      "worst": [
+       "nasa",
+       "nasa"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 249,
+        "seasons": 4,
+        "pct": 81,
+        "pct_seasons": 80
+       },
+       "nasa_oct_mar": {
+        "days": 102,
+        "seasons": 3,
+        "pct": 87,
+        "pct_seasons": 85
+       },
+       "merge": {
+        "days": 249,
+        "seasons": 4,
+        "pct": 80,
+        "pct_seasons": 80
+       },
+       "merge_oct_mar": {
+        "days": 102,
+        "seasons": 3,
+        "pct": 86,
+        "pct_seasons": 87
+       },
+       "this_flood_nasa": {
+        "days": 11,
+        "seasons": 1,
+        "pct": 81,
+        "pct_seasons": 81
+       },
+       "this_flood_merge": {
+        "days": 11,
+        "seasons": 1,
+        "pct": 100,
+        "pct_seasons": 100
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 50,
+     "to_mm": 186.0,
+     "aim_pct": 90,
+     "times": 1.0,
+     "plus_mm": 15.2,
+     "cuts_tried": 4,
+     "others": {
+      "days": 94,
+      "seasons": 4,
+      "pct": 90,
+      "pct_seasons": 86
+     },
+     "this_flood": {
+      "days": 28,
+      "seasons": 1,
+      "pct": 92,
+      "pct_seasons": 92
+     },
+     "worst": [
+      "merge",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 94,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 92
+      },
+      "nasa_oct_mar": {
+       "days": 47,
+       "seasons": 3,
+       "pct": 95,
+       "pct_seasons": 97
+      },
+      "merge": {
+       "days": 94,
+       "seasons": 4,
+       "pct": 90,
+       "pct_seasons": 86
+      },
+      "merge_oct_mar": {
+       "days": 47,
+       "seasons": 3,
+       "pct": 95,
+       "pct_seasons": 96
+      },
+      "this_flood_nasa": {
+       "days": 28,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      },
+      "this_flood_merge": {
+       "days": 28,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.0,
+      "plus_mm": 8.6,
+      "cuts_tried": 4,
+      "others": {
+       "days": 94,
+       "seasons": 4,
+       "pct": 82,
+       "pct_seasons": 77
+      },
+      "this_flood": {
+       "days": 28,
+       "seasons": 1,
+       "pct": 89,
+       "pct_seasons": 89
+      },
+      "worst": [
+       "merge",
+       "nasa"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 94,
+        "seasons": 4,
+        "pct": 86,
+        "pct_seasons": 82
+       },
+       "nasa_oct_mar": {
+        "days": 47,
+        "seasons": 3,
+        "pct": 89,
+        "pct_seasons": 92
+       },
+       "merge": {
+        "days": 94,
+        "seasons": 4,
+        "pct": 82,
+        "pct_seasons": 77
+       },
+       "merge_oct_mar": {
+        "days": 47,
+        "seasons": 3,
+        "pct": 87,
+        "pct_seasons": 91
+       },
+       "this_flood_nasa": {
+        "days": 28,
+        "seasons": 1,
+        "pct": 89,
+        "pct_seasons": 89
+       },
+       "this_flood_merge": {
+        "days": 28,
+        "seasons": 1,
+        "pct": 89,
+        "pct_seasons": 89
+       }
+      }
+     }
+    }
+   ],
+   "all": {
+    "90": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 89,
+      "pct_seasons": 88
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 92,
+      "pct_seasons": 92
+     },
+     "worst": [
+      "merge",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 91,
+       "pct_seasons": 91
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 93,
+       "pct_seasons": 93
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 89,
+       "pct_seasons": 88
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 94,
+       "pct_seasons": 94
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 83,
+      "pct_seasons": 81
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 87,
+      "pct_seasons": 87
+     },
+     "worst": [
+      "merge",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 84,
+       "pct_seasons": 83
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 88,
+       "pct_seasons": 86
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 83,
+       "pct_seasons": 81
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 88,
+       "pct_seasons": 87
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 87,
+       "pct_seasons": 87
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      }
+     }
+    }
+   },
+   "noaa_alone": {
+    "90": {
+     "others": {
+      "days": 1009,
+      "seasons": 7,
+      "pct": 91,
+      "pct_seasons": 90
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 87,
+      "pct_seasons": 87
+     },
+     "worst": [
+      "nasa",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 91,
+       "pct_seasons": 90
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 91,
+       "pct_seasons": 90
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 95,
+       "pct_seasons": 95
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 87,
+       "pct_seasons": 87
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 1009,
+      "seasons": 7,
+      "pct": 83,
+      "pct_seasons": 83
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 80,
+      "pct_seasons": 80
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 83,
+       "pct_seasons": 83
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 88,
+       "pct_seasons": 90
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 84,
+       "pct_seasons": 84
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 89,
+       "pct_seasons": 91
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 80,
+       "pct_seasons": 80
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 85,
+       "pct_seasons": 85
+      }
+     }
+    }
+   },
+   "more": {
+    "when_ratio": 1.15,
+    "others": {
+     "days": 59,
+     "seasons": 3,
+     "pct": 64,
+     "pct_seasons": 75
+    },
+    "this_flood": {
+     "days": 30,
+     "seasons": 1,
+     "pct": 86,
+     "pct_seasons": 86
+    },
+    "worst": [
+     "nasa_oct_mar",
+     "nasa"
+    ],
+    "detail": {
+     "nasa": {
+      "days": 168,
+      "seasons": 4,
+      "pct": 79,
+      "pct_seasons": 81
+     },
+     "nasa_oct_mar": {
+      "days": 59,
+      "seasons": 3,
+      "pct": 64,
+      "pct_seasons": 75
+     },
+     "merge": {
+      "days": 168,
+      "seasons": 4,
+      "pct": 77,
+      "pct_seasons": 79
+     },
+     "merge_oct_mar": {
+      "days": 59,
+      "seasons": 3,
+      "pct": 66,
+      "pct_seasons": 69
+     },
+     "this_flood_nasa": {
+      "days": 30,
+      "seasons": 1,
+      "pct": 86,
+      "pct_seasons": 86
+     },
+     "this_flood_merge": {
+      "days": 30,
+      "seasons": 1,
+      "pct": 96,
+      "pct_seasons": 96
+     }
+    },
+    "without": {
+     "others": {
+      "days": 197,
+      "seasons": 3,
+      "pct": 27,
+      "pct_seasons": 33
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 67,
+      "pct_seasons": 67
+     }
+    }
+   },
+   "less": {
+    "when_ratio": 0.85,
+    "others": {
+     "days": 232,
+     "seasons": 4,
+     "pct": 89,
+     "pct_seasons": 87
+    },
+    "this_flood": {
+     "days": 7,
+     "seasons": 1,
+     "pct": 100,
+     "pct_seasons": 100
+    },
+    "worst": [
+     "merge",
+     "nasa"
+    ],
+    "detail": {
+     "nasa": {
+      "days": 232,
+      "seasons": 4,
+      "pct": 89,
+      "pct_seasons": 89
+     },
+     "nasa_oct_mar": {
+      "days": 107,
+      "seasons": 3,
+      "pct": 93,
+      "pct_seasons": 95
+     },
+     "merge": {
+      "days": 232,
+      "seasons": 4,
+      "pct": 89,
+      "pct_seasons": 87
+     },
+     "merge_oct_mar": {
+      "days": 107,
+      "seasons": 3,
+      "pct": 95,
+      "pct_seasons": 96
+     },
+     "this_flood_nasa": {
+      "days": 7,
+      "seasons": 1,
+      "pct": 100,
+      "pct_seasons": 100
+     },
+     "this_flood_merge": {
+      "days": 7,
+      "seasons": 1,
+      "pct": 100,
+      "pct_seasons": 100
+     }
+    },
+    "without": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 61,
+      "pct_seasons": 56
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 32,
+      "pct_seasons": 32
+     }
+    }
+   },
+   "bias": {
+    "forecast_over_nasa": 1.11,
+    "forecast_over_merge": 1.1,
+    "nasa_over_merge": 1.02,
+    "nasa_over_merge_this_flood": 1.16
+   }
+  },
+  {
+   "id": "lluvia_paraguay_arriba",
+   "name": "el Paraguay río arriba (Chaco, centro y norte de Paraguay)",
+   "zones": [
+    "norte_paraguay",
+    "chaco",
+    "asuncion_central"
+   ],
+   "cities": [
+    "formosa",
+    "clorinda",
+    "asuncion"
+   ],
+   "days": 7,
+   "bands": [
+    {
+     "from_mm": 0,
+     "to_mm": 15,
+     "aim_pct": 90,
+     "times": 1.15,
+     "plus_mm": 11.6,
+     "cuts_tried": 4,
+     "others": {
+      "days": 56,
+      "seasons": 3,
+      "pct": 85,
+      "pct_seasons": 90
+     },
+     "this_flood": null,
+     "worst": [
+      "nasa_oct_mar",
+      null
+     ],
+     "detail": {
+      "nasa": {
+       "days": 198,
+       "seasons": 4,
+       "pct": 89,
+       "pct_seasons": 92
+      },
+      "nasa_oct_mar": {
+       "days": 56,
+       "seasons": 3,
+       "pct": 85,
+       "pct_seasons": 90
+      },
+      "merge": {
+       "days": 198,
+       "seasons": 4,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "merge_oct_mar": {
+       "days": 56,
+       "seasons": 3,
+       "pct": 92,
+       "pct_seasons": 94
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.1,
+      "plus_mm": 4.9,
+      "cuts_tried": 4,
+      "others": {
+       "days": 56,
+       "seasons": 3,
+       "pct": 76,
+       "pct_seasons": 83
+      },
+      "this_flood": null,
+      "worst": [
+       "nasa_oct_mar",
+       null
+      ],
+      "detail": {
+       "nasa": {
+        "days": 198,
+        "seasons": 4,
+        "pct": 83,
+        "pct_seasons": 87
+       },
+       "nasa_oct_mar": {
+        "days": 56,
+        "seasons": 3,
+        "pct": 76,
+        "pct_seasons": 83
+       },
+       "merge": {
+        "days": 198,
+        "seasons": 4,
+        "pct": 89,
+        "pct_seasons": 90
+       },
+       "merge_oct_mar": {
+        "days": 56,
+        "seasons": 3,
+        "pct": 83,
+        "pct_seasons": 88
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 15,
+     "to_mm": 50,
+     "aim_pct": 90,
+     "times": 1.15,
+     "plus_mm": 11.6,
+     "cuts_tried": 4,
+     "others": {
+      "days": 211,
+      "seasons": 4,
+      "pct": 91,
+      "pct_seasons": 92
+     },
+     "this_flood": {
+      "days": 14,
+      "seasons": 1,
+      "pct": 92,
+      "pct_seasons": 92
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 211,
+       "seasons": 4,
+       "pct": 91,
+       "pct_seasons": 92
+      },
+      "nasa_oct_mar": {
+       "days": 101,
+       "seasons": 3,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "merge": {
+       "days": 211,
+       "seasons": 4,
+       "pct": 96,
+       "pct_seasons": 95
+      },
+      "merge_oct_mar": {
+       "days": 101,
+       "seasons": 3,
+       "pct": 95,
+       "pct_seasons": 96
+      },
+      "this_flood_nasa": {
+       "days": 14,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      },
+      "this_flood_merge": {
+       "days": 14,
+       "seasons": 1,
+       "pct": 92,
+       "pct_seasons": 92
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.1,
+      "plus_mm": 4.9,
+      "cuts_tried": 4,
+      "others": {
+       "days": 211,
+       "seasons": 4,
+       "pct": 83,
+       "pct_seasons": 85
+      },
+      "this_flood": {
+       "days": 14,
+       "seasons": 1,
+       "pct": 78,
+       "pct_seasons": 78
+      },
+      "worst": [
+       "nasa",
+       "nasa"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 211,
+        "seasons": 4,
+        "pct": 83,
+        "pct_seasons": 85
+       },
+       "nasa_oct_mar": {
+        "days": 101,
+        "seasons": 3,
+        "pct": 88,
+        "pct_seasons": 91
+       },
+       "merge": {
+        "days": 211,
+        "seasons": 4,
+        "pct": 90,
+        "pct_seasons": 90
+       },
+       "merge_oct_mar": {
+        "days": 101,
+        "seasons": 3,
+        "pct": 89,
+        "pct_seasons": 91
+       },
+       "this_flood_nasa": {
+        "days": 14,
+        "seasons": 1,
+        "pct": 78,
+        "pct_seasons": 78
+       },
+       "this_flood_merge": {
+        "days": 14,
+        "seasons": 1,
+        "pct": 92,
+        "pct_seasons": 92
+       }
+      }
+     }
+    },
+    {
+     "from_mm": 50,
+     "to_mm": 136.0,
+     "aim_pct": 90,
+     "times": 1.15,
+     "plus_mm": 11.6,
+     "cuts_tried": 4,
+     "others": {
+      "days": 40,
+      "seasons": 3,
+      "pct": 90,
+      "pct_seasons": 93
+     },
+     "this_flood": {
+      "days": 23,
+      "seasons": 1,
+      "pct": 73,
+      "pct_seasons": 73
+     },
+     "worst": [
+      "nasa_oct_mar",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 63,
+       "seasons": 4,
+       "pct": 93,
+       "pct_seasons": 96
+      },
+      "nasa_oct_mar": {
+       "days": 40,
+       "seasons": 3,
+       "pct": 90,
+       "pct_seasons": 93
+      },
+      "merge": {
+       "days": 63,
+       "seasons": 4,
+       "pct": 96,
+       "pct_seasons": 97
+      },
+      "merge_oct_mar": {
+       "days": 40,
+       "seasons": 3,
+       "pct": 95,
+       "pct_seasons": 96
+      },
+      "this_flood_nasa": {
+       "days": 23,
+       "seasons": 1,
+       "pct": 82,
+       "pct_seasons": 82
+      },
+      "this_flood_merge": {
+       "days": 23,
+       "seasons": 1,
+       "pct": 73,
+       "pct_seasons": 73
+      }
+     },
+     "aim_80": {
+      "aim_pct": 80,
+      "times": 1.1,
+      "plus_mm": 4.9,
+      "cuts_tried": 4,
+      "others": {
+       "days": 63,
+       "seasons": 4,
+       "pct": 82,
+       "pct_seasons": 89
+      },
+      "this_flood": {
+       "days": 23,
+       "seasons": 1,
+       "pct": 73,
+       "pct_seasons": 73
+      },
+      "worst": [
+       "nasa",
+       "merge"
+      ],
+      "detail": {
+       "nasa": {
+        "days": 63,
+        "seasons": 4,
+        "pct": 82,
+        "pct_seasons": 89
+       },
+       "nasa_oct_mar": {
+        "days": 40,
+        "seasons": 3,
+        "pct": 82,
+        "pct_seasons": 87
+       },
+       "merge": {
+        "days": 63,
+        "seasons": 4,
+        "pct": 93,
+        "pct_seasons": 96
+       },
+       "merge_oct_mar": {
+        "days": 40,
+        "seasons": 3,
+        "pct": 90,
+        "pct_seasons": 93
+       },
+       "this_flood_nasa": {
+        "days": 23,
+        "seasons": 1,
+        "pct": 82,
+        "pct_seasons": 82
+       },
+       "this_flood_merge": {
+        "days": 23,
+        "seasons": 1,
+        "pct": 73,
+        "pct_seasons": 73
+       }
+      }
+     }
+    }
+   ],
+   "all": {
+    "90": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 90,
+      "pct_seasons": 92
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 82,
+      "pct_seasons": 82
+     },
+     "worst": [
+      "nasa",
+      "merge"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 90,
+       "pct_seasons": 92
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 90,
+       "pct_seasons": 93
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 95,
+       "pct_seasons": 95
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 87,
+       "pct_seasons": 87
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 82,
+       "pct_seasons": 82
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 83,
+      "pct_seasons": 86
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 80,
+      "pct_seasons": 80
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 83,
+       "pct_seasons": 86
+      },
+      "nasa_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 83,
+       "pct_seasons": 88
+      },
+      "merge": {
+       "days": 472,
+       "seasons": 4,
+       "pct": 90,
+       "pct_seasons": 91
+      },
+      "merge_oct_mar": {
+       "days": 197,
+       "seasons": 3,
+       "pct": 87,
+       "pct_seasons": 91
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 80,
+       "pct_seasons": 80
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 80,
+       "pct_seasons": 80
+      }
+     }
+    }
+   },
+   "noaa_alone": {
+    "90": {
+     "others": {
+      "days": 459,
+      "seasons": 6,
+      "pct": 91,
+      "pct_seasons": 92
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 80,
+      "pct_seasons": 80
+     },
+     "worst": [
+      "nasa_oct_mar",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 92,
+       "pct_seasons": 93
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 91,
+       "pct_seasons": 92
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 96,
+       "pct_seasons": 96
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 94,
+       "pct_seasons": 95
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 80,
+       "pct_seasons": 80
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 82,
+       "pct_seasons": 82
+      }
+     }
+    },
+    "80": {
+     "others": {
+      "days": 1009,
+      "seasons": 7,
+      "pct": 84,
+      "pct_seasons": 85
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 65,
+      "pct_seasons": 65
+     },
+     "worst": [
+      "nasa",
+      "nasa"
+     ],
+     "detail": {
+      "nasa": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 84,
+       "pct_seasons": 85
+      },
+      "nasa_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 84,
+       "pct_seasons": 86
+      },
+      "merge": {
+       "days": 1009,
+       "seasons": 7,
+       "pct": 90,
+       "pct_seasons": 91
+      },
+      "merge_oct_mar": {
+       "days": 459,
+       "seasons": 6,
+       "pct": 88,
+       "pct_seasons": 90
+      },
+      "this_flood_nasa": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 65,
+       "pct_seasons": 65
+      },
+      "this_flood_merge": {
+       "days": 40,
+       "seasons": 1,
+       "pct": 75,
+       "pct_seasons": 75
+      }
+     }
+    }
+   },
+   "more": {
+    "when_ratio": 1.15,
+    "others": {
+     "days": 67,
+     "seasons": 3,
+     "pct": 65,
+     "pct_seasons": 53
+    },
+    "this_flood": {
+     "days": 28,
+     "seasons": 1,
+     "pct": 78,
+     "pct_seasons": 78
+    },
+    "worst": [
+     "nasa_oct_mar",
+     "merge"
+    ],
+    "detail": {
+     "nasa": {
+      "days": 190,
+      "seasons": 4,
+      "pct": 78,
+      "pct_seasons": 76
+     },
+     "nasa_oct_mar": {
+      "days": 67,
+      "seasons": 3,
+      "pct": 65,
+      "pct_seasons": 53
+     },
+     "merge": {
+      "days": 190,
+      "seasons": 4,
+      "pct": 65,
+      "pct_seasons": 69
+     },
+     "merge_oct_mar": {
+      "days": 67,
+      "seasons": 3,
+      "pct": 56,
+      "pct_seasons": 54
+     },
+     "this_flood_nasa": {
+      "days": 28,
+      "seasons": 1,
+      "pct": 85,
+      "pct_seasons": 85
+     },
+     "this_flood_merge": {
+      "days": 28,
+      "seasons": 1,
+      "pct": 78,
+      "pct_seasons": 78
+     }
+    },
+    "without": {
+     "others": {
+      "days": 197,
+      "seasons": 3,
+      "pct": 31,
+      "pct_seasons": 24
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 55,
+      "pct_seasons": 55
+     }
+    }
+   },
+   "less": {
+    "when_ratio": 0.85,
+    "others": {
+     "days": 213,
+     "seasons": 4,
+     "pct": 85,
+     "pct_seasons": 86
+    },
+    "this_flood": {
+     "days": 7,
+     "seasons": 1,
+     "pct": 100,
+     "pct_seasons": 100
+    },
+    "worst": [
+     "nasa",
+     "nasa"
+    ],
+    "detail": {
+     "nasa": {
+      "days": 213,
+      "seasons": 4,
+      "pct": 85,
+      "pct_seasons": 86
+     },
+     "nasa_oct_mar": {
+      "days": 94,
+      "seasons": 3,
+      "pct": 89,
+      "pct_seasons": 92
+     },
+     "merge": {
+      "days": 213,
+      "seasons": 4,
+      "pct": 92,
+      "pct_seasons": 90
+     },
+     "merge_oct_mar": {
+      "days": 94,
+      "seasons": 3,
+      "pct": 95,
+      "pct_seasons": 96
+     },
+     "this_flood_nasa": {
+      "days": 7,
+      "seasons": 1,
+      "pct": 100,
+      "pct_seasons": 100
+     },
+     "this_flood_merge": {
+      "days": 7,
+      "seasons": 1,
+      "pct": 100,
+      "pct_seasons": 100
+     }
+    },
+    "without": {
+     "others": {
+      "days": 472,
+      "seasons": 4,
+      "pct": 56,
+      "pct_seasons": 57
+     },
+     "this_flood": {
+      "days": 40,
+      "seasons": 1,
+      "pct": 35,
+      "pct_seasons": 35
+     }
+    }
+   },
+   "bias": {
+    "forecast_over_nasa": 1.04,
+    "forecast_over_merge": 1.24,
+    "nasa_over_merge": 1.18,
+    "nasa_over_merge_this_flood": 1.0
+   }
+  }
+ ],
+ "from": "2024-03-02",
+ "to": "2026-12-19"
+}

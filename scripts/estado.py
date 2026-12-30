@@ -34,7 +34,7 @@ FUENTES = {
     "ana": ("ANA Brasil, caudales medidos por hora", "api", "https://www.snirh.gov.br/hidrotelemetria/", "alta"),
     "noticia": ("Noticia cargada a mano", "noticia", None, "baja"),
     "municipio": ("Municipalidad de Corrientes (valor informado, sin enlace)", "noticia", None, "media"),
-    "nasa_power": ("NASA POWER, lluvia diaria por satélite desde 1981", "modelo", "https://power.larc.nasa.gov/", "media"),
+    "nasa_power": ("NASA POWER, lluvia diaria desde 1981: modelo corregido con mediciones", "modelo", "https://power.larc.nasa.gov/", "media"),
     "noaa": ("NOAA, índice de El Niño (ONI)", "parte_oficial", "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php", "alta"),
     "gdelt": ("GDELT, buscador de noticias (solo contexto)", "noticia", "https://www.gdeltproject.org/", "baja"),
     "open_meteo": ("Open-Meteo, lluvia estimada por modelos", "modelo", "https://open-meteo.com/", "media"),
