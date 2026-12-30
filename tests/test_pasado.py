@@ -61,3 +61,17 @@ def test_la_cuenta_de_hoy_sigue_con_los_originales():
 
 def test_el_archivo_se_puede_leer_por_linea():
     assert len((pasado.D / pasado.ARCHIVO).read_text("utf-8").splitlines()) == len(LISTA) + 2 and json.loads((pasado.D / pasado.ARCHIVO).read_text("utf-8"))["note"]
+
+
+def test_las_alturas_de_prensa_no_se_dan_por_confirmadas_sin_abrir_dos_fuentes():
+    d = json.loads((RAIZ / "data/alturas_de_prensa.json").read_text("utf-8"))
+    for h in d["heights"]:
+        date.fromisoformat(h["date"])
+        assert h["place"] and h["level_m"] and all(s["url"].startswith("https://") and s["quote"] for s in h["sources"])
+        n = sum(s["opened"] for s in h["sources"])
+        assert h["status"] == ("confirmado" if n >= 2 else "una fuente leída" if n else "visto en el buscador, sin abrir la fuente"), h["id"]
+
+
+def test_las_alturas_de_prensa_y_alberdi_no_entran_en_ninguna_cuenta():
+    for p in (RAIZ / "scripts").glob("*.py"):
+        assert not re.search(r"alturas_(de_prensa|alberdi)", p.read_text("utf-8")), p.name

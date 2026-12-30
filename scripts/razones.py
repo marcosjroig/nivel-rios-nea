@@ -19,13 +19,13 @@ from pathlib import Path
 import acuerdo
 import contraprueba as cp
 import evidencia as ev
+import pasado
 import razones_rios
 from certeza import ARCHIVO_PRUEBA, rango_en_esta_crecida
 from lluvia import CLAVE, GRUPOS
 from reglas import REGLAS
 from textos import CIUDADES
 
-HISTORIA = Path(__file__).resolve().parent.parent / "data"
 CARPETA = Path(__file__).resolve().parent.parent / "data"
 R, C = REGLAS["razones"], REGLAS["certeza"]
 dm, metros = ev.dm, ev.metros
@@ -316,7 +316,7 @@ def no_sabemos(no_se, prueba):
 
 def mas_alto(ciudad, S, hoy):
     """Si hoy el río está más alto que en todas las temporadas anteriores de ese puerto, el % se midió con el río más bajo: se avisa al lado."""
-    h, a = ev.por_dia(S, ["h_" + ciudad]), leer("alturas_historicas.json", HISTORIA)
+    h, a = ev.por_dia(S, ["h_" + ciudad]), pasado.alturas(REGLAS["historia_corregida"])
     serie, ini = (a.get("levels") or {}).get(ciudad), date(hoy.year - (hoy.month < 7), 7, 1)
     antes = [x for x in serie[:(ini - date.fromisoformat(a["from"])).days] if x is not None] if serie else []
     return "Medido con el río más bajo que ahora." if h and antes and h[max(h)] > max(antes) else None

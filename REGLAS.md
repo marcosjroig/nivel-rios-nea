@@ -449,6 +449,13 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 - **Si una lectura está mal y no hay otra medida, el día queda vacío.** No se le suma el metro que falta.
 - **La cuenta del pronóstico sigue con los originales** (`historia_corregida`: falso). Se cambia solo en un reajuste, si gana en temporadas no vistas y con todas las mediciones hechas de nuevo.
 
+### Alturas viejas de informes y diarios
+- Se guardan en `data/alturas_de_prensa.json` con fecha, lugar, altura, enlace, cita corta y estado. **No entran en ninguna cuenta:** sirven para controlar las series y saber máximos y fechas.
+- **"Confirmado"** pide dos fuentes independientes, abiertas y leídas, con el día, el lugar y la altura. Notas que se copian valen por una.
+- **Lo leído solo en el texto del buscador no confirma nada:** dice "visto en el buscador, sin abrir la fuente".
+- Sin el día exacto, no se acepta. No se completa entre dos noticias.
+- La altura de un puerto de enfrente apoya el dato, pero no lo confirma: es otro lugar.
+
 ## Cómo se prueba si acertamos
 
 - **La nota sale de todas las crecidas,** no de una. 1983, 1992, 1998, 2016 y la actual se muestran una por una.
