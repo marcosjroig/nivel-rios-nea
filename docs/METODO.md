@@ -242,7 +242,7 @@ Medido como se sabría ese día, no eligiendo el máximo con lo que pasó despu�
 |---|---|---|---|---|---|
 | Clorinda | 20 (12) | 9 a 23 | 11 | 80 / 85 | 3 al 17 de enero |
 | Asunción | 20 (12) | 8 a 22 | 10 | 75 / 81 | 2 al 16 de enero |
-| Formosa | 6 (4) | 13 a 18 | 15 | no alcanza para probarlo | 7 al 12 de enero |
+| Formosa, con Alberdi hasta 2005 | 8 (6) | 13 a 21 | 16 | no alcanza para probarlo | 7 al 15 de enero |
 
 - **Contra la cuenta de la página:** en esos días la cuenta erró la fecha por 10 días en promedio en Clorinda y Asunción; tomar el día del medio de las otras temporadas, 6,5. En Formosa la cuenta erró 1 día y esto 2. Hoy la cuenta dice 9/1 en Clorinda y Asunción y 12/1 en Formosa: queda adentro de los tres rangos.
 - **Fallos:** marzo de 1985 (63 días, el río siguió creciendo por otra crecida), febrero de 2016 (4 días). En 4 de los 20 casos volvió a subir y superó ese punto antes de 45 días.
@@ -972,8 +972,8 @@ No llega a 2 de cada 3 temporadas en ninguna: **la cuenta no se cambia**.
 - **Confirmadas: ninguna.** Formosa 1998 (9,46 m) no se acepta: no trae el día. Alberdi marcó 9,45 m del 7 al 10/5/1998.
 - **Sin resultado:** Rosario 1990-95, 2000-02 y 2011-13, y Clorinda y Asunción en 1990.
 - **Control:** tres máximos de la prensa (Clorinda 30/5/1983, Asunción 29/5/1983, Concepción 20/5/1992) coinciden al centímetro con la serie guardada.
-- **Alberdi desde 1988** quedó en `data/alturas_alberdi.json`, solo para control. Hasta octubre de 1999 acompaña a Formosa; después su escala marca cerca de un metro menos, hasta diciembre de 2009. No es una copia exacta de Formosa.
-- **Fecha en que Formosa dejaría de subir:** con Alberdi hasta 2005 hay 8 casos en 6 temporadas, en lugar de 6 en 4. Los nuevos tardaron 21 días (1992) y 18 (1997/98). El rango pasa de 13 a 18 días a **13 a 21**: del 7 al 15 de enero en lugar del 7 al 12. No mejora la puntería: muestra que el rango corto era demasiado angosto. Se pudo probar en 2 temporadas y acertó 1. No se cambió en la página.
+- **Alberdi desde 1988** quedó en `data/alturas_alberdi.json`: es control y, hasta 2005, sirve para la fecha de Formosa. Hasta octubre de 1999 acompaña a Formosa; después su escala marca cerca de un metro menos, hasta diciembre de 2009. No es una copia exacta de Formosa.
+- **Fecha en que Formosa dejaría de subir:** con Alberdi hasta 2005 hay 8 casos en 6 temporadas, en lugar de 6 en 4. Los nuevos tardaron 21 días (1992) y 18 (1997/98). El rango pasa de 13 a 18 días a **13 a 21**: del 7 al 15 de enero en lugar del 7 al 12. No mejora la puntería: muestra que el rango corto era demasiado angosto. Se pudo probar en 2 temporadas y acertó 1. La página usa este rango, sin porcentaje.
 
 ### Cuando falta la última lectura de un puerto
 `completar.py` parte de la última lectura del puerto y le suma lo que cambiaron los vecinos. Se midió escondiendo lecturas que existen, siempre al final, en temporadas que la cuenta no vio (ni las dos de al lado). Error medio en cm con el río alto:

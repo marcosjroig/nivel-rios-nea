@@ -72,6 +72,8 @@ def test_las_alturas_de_prensa_no_se_dan_por_confirmadas_sin_abrir_dos_fuentes()
         assert h["status"] == ("confirmado" if n >= 2 else "una fuente leída" if n else "visto en el buscador, sin abrir la fuente"), h["id"]
 
 
-def test_las_alturas_de_prensa_y_alberdi_no_entran_en_ninguna_cuenta():
+def test_las_alturas_de_prensa_no_entran_en_ninguna_cuenta_y_alberdi_solo_en_la_fecha_de_formosa():
     for p in (RAIZ / "scripts").glob("*.py"):
-        assert not re.search(r"alturas_(de_prensa|alberdi)", p.read_text("utf-8")), p.name
+        t = p.read_text("utf-8")
+        assert "alturas_de_prensa" not in t, p.name
+        assert "alturas_alberdi" not in t or p.name == "medir_razones.py", p.name

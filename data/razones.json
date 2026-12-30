@@ -2500,16 +2500,29 @@
    "formosa": {
     "days": [
      13,
-     18
+     21
     ],
-    "middle": 15,
-    "cases": 6,
-    "seasons": 4,
-    "highest_upstream_m": 7.0,
+    "middle": 16,
+    "cases": 8,
+    "seasons": 6,
+    "highest_upstream_m": 8.66,
     "rose_again_later": 0,
-    "checked": null,
-    "late": 0,
+    "checked": {
+     "seasons": 2,
+     "pct": 50,
+     "pct_seasons": 50,
+     "cases": 2
+    },
+    "late": 1,
     "list": [
+     [
+      "1992-05-20",
+      21
+     ],
+     [
+      "1997-12-18",
+      18
+     ],
      [
       "2014-07-01",
       16
@@ -2544,8 +2557,8 @@
        15,
        24
       ],
-      "cases": 4,
-      "seasons": 3,
+      "cases": 6,
+      "seasons": 5,
       "checked": null
      },
      {
@@ -2554,127 +2567,169 @@
       "below_mark_m": 1,
       "days": [
        13,
-       24
+       29
+      ],
+      "cases": 13,
+      "seasons": 8,
+      "checked": {
+       "seasons": 8,
+       "pct": 76,
+       "pct_seasons": 75,
+       "cases": 13
+      }
+     },
+     {
+      "upstream_from_m": 5,
+      "drop_cm": 10,
+      "below_mark_m": 0,
+      "days": [
+       15,
+       21
+      ],
+      "cases": 5,
+      "seasons": 4,
+      "checked": null
+     },
+     {
+      "upstream_from_m": 5,
+      "drop_cm": 10,
+      "below_mark_m": 1,
+      "days": [
+       12,
+       21
+      ],
+      "cases": 10,
+      "seasons": 6,
+      "checked": {
+       "seasons": 2,
+       "pct": 50,
+       "pct_seasons": 50,
+       "cases": 2
+      }
+     },
+     {
+      "upstream_from_m": 5,
+      "drop_cm": 20,
+      "below_mark_m": 0,
+      "days": [
+       15,
+       21
+      ],
+      "cases": 4,
+      "seasons": 4,
+      "checked": null
+     },
+     {
+      "upstream_from_m": 5,
+      "drop_cm": 20,
+      "below_mark_m": 1,
+      "days": [
+       13,
+       21
       ],
       "cases": 8,
-      "seasons": 4,
+      "seasons": 6,
+      "checked": {
+       "seasons": 2,
+       "pct": 50,
+       "pct_seasons": 50,
+       "cases": 2
+      }
+     },
+     {
+      "upstream_from_m": 5.5,
+      "drop_cm": 5,
+      "below_mark_m": 0,
+      "days": [
+       15,
+       24
+      ],
+      "cases": 6,
+      "seasons": 5,
       "checked": null
      },
      {
-      "upstream_from_m": 5,
+      "upstream_from_m": 5.5,
+      "drop_cm": 5,
+      "below_mark_m": 1,
+      "days": [
+       13,
+       29
+      ],
+      "cases": 11,
+      "seasons": 8,
+      "checked": {
+       "seasons": 8,
+       "pct": 72,
+       "pct_seasons": 68,
+       "cases": 11
+      }
+     },
+     {
+      "upstream_from_m": 5.5,
       "drop_cm": 10,
       "below_mark_m": 0,
       "days": [
        15,
-       19
+       21
       ],
-      "cases": 4,
-      "seasons": 3,
+      "cases": 5,
+      "seasons": 4,
       "checked": null
      },
      {
-      "upstream_from_m": 5,
+      "upstream_from_m": 5.5,
       "drop_cm": 10,
       "below_mark_m": 1,
       "days": [
-       10,
-       17
+       13,
+       21
       ],
       "cases": 8,
-      "seasons": 4,
-      "checked": null
+      "seasons": 6,
+      "checked": {
+       "seasons": 2,
+       "pct": 50,
+       "pct_seasons": 50,
+       "cases": 2
+      }
      },
      {
-      "upstream_from_m": 5,
+      "upstream_from_m": 5.5,
       "drop_cm": 20,
       "below_mark_m": 0,
       "days": [
        15,
-       17
+       21
       ],
-      "cases": 3,
-      "seasons": 3,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5,
-      "drop_cm": 20,
-      "below_mark_m": 1,
-      "days": [
-       13,
-       17
-      ],
-      "cases": 6,
+      "cases": 4,
       "seasons": 4,
       "checked": null
      },
      {
       "upstream_from_m": 5.5,
+      "drop_cm": 20,
+      "below_mark_m": 1,
+      "days": [
+       13,
+       21
+      ],
+      "cases": 7,
+      "seasons": 6,
+      "checked": {
+       "seasons": 2,
+       "pct": 50,
+       "pct_seasons": 50,
+       "cases": 2
+      }
+     },
+     {
+      "upstream_from_m": 6,
       "drop_cm": 5,
       "below_mark_m": 0,
       "days": [
        15,
        24
-      ],
-      "cases": 4,
-      "seasons": 3,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5.5,
-      "drop_cm": 5,
-      "below_mark_m": 1,
-      "days": [
-       13,
-       24
-      ],
-      "cases": 6,
-      "seasons": 4,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5.5,
-      "drop_cm": 10,
-      "below_mark_m": 0,
-      "days": [
-       15,
-       19
-      ],
-      "cases": 4,
-      "seasons": 3,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5.5,
-      "drop_cm": 10,
-      "below_mark_m": 1,
-      "days": [
-       13,
-       18
-      ],
-      "cases": 6,
-      "seasons": 4,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5.5,
-      "drop_cm": 20,
-      "below_mark_m": 0,
-      "days": [
-       15,
-       17
-      ],
-      "cases": 3,
-      "seasons": 3,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 5.5,
-      "drop_cm": 20,
-      "below_mark_m": 1,
-      "days": [
-       13,
-       17
       ],
       "cases": 5,
       "seasons": 4,
@@ -2683,26 +2738,19 @@
      {
       "upstream_from_m": 6,
       "drop_cm": 5,
-      "below_mark_m": 0,
-      "days": [
-       15,
-       24
-      ],
-      "cases": 4,
-      "seasons": 3,
-      "checked": null
-     },
-     {
-      "upstream_from_m": 6,
-      "drop_cm": 5,
       "below_mark_m": 1,
       "days": [
        15,
-       24
+       27
       ],
-      "cases": 4,
-      "seasons": 3,
-      "checked": null
+      "cases": 8,
+      "seasons": 7,
+      "checked": {
+       "seasons": 7,
+       "pct": 75,
+       "pct_seasons": 71,
+       "cases": 8
+      }
      },
      {
       "upstream_from_m": 6,
@@ -2710,10 +2758,10 @@
       "below_mark_m": 0,
       "days": [
        15,
-       19
+       21
       ],
-      "cases": 4,
-      "seasons": 3,
+      "cases": 5,
+      "seasons": 4,
       "checked": null
      },
      {
@@ -2722,10 +2770,10 @@
       "below_mark_m": 1,
       "days": [
        15,
-       19
+       21
       ],
-      "cases": 4,
-      "seasons": 3,
+      "cases": 6,
+      "seasons": 5,
       "checked": null
      },
      {
@@ -2734,10 +2782,10 @@
       "below_mark_m": 0,
       "days": [
        15,
-       17
+       21
       ],
-      "cases": 3,
-      "seasons": 3,
+      "cases": 4,
+      "seasons": 4,
       "checked": null
      },
      {
@@ -2746,10 +2794,10 @@
       "below_mark_m": 1,
       "days": [
        15,
-       17
+       21
       ],
-      "cases": 3,
-      "seasons": 3,
+      "cases": 5,
+      "seasons": 5,
       "checked": null
      }
     ],

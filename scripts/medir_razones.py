@@ -130,8 +130,16 @@ def deja_de_subir():
         m = C.MODELO["clorinda"]["evac_m"]  # Asunción no tiene marca en la cuenta: la de Clorinda, corrida lo que suele haber entre los dos puertos
         return m + float((C.H[ciudad] - C.H["clorinda"])[C.H["clorinda"] > m].median())
 
+    def alturas(ciudad):
+        """Formosa no tiene altura diaria antes de 2006: hasta 2005 va la de Alberdi, enfrente. Acá solo importa CUÁNDO deja de subir, no la altura exacta."""
+        y = C.H[ciudad]
+        if ciudad == "formosa":
+            a = json.loads((C.D / "alturas_alberdi.json").read_text("utf-8"))
+            y = y.combine_first(C.pd.Series(a["levels"], C.pd.date_range(a["from"], periods=len(a["levels"])), dtype=float)[:"2005"].reindex(y.index))
+        return y.values
+
     def casos(ciudad, w):
-        y, ult, filas, desde = C.H[ciudad].values, -99, [], marca(ciudad) - w["below_mark_m"]
+        y, ult, filas, desde = alturas(ciudad), -99, [], marca(ciudad) - w["below_mark_m"]
         for i in range(20, len(ix)):
             v = con[i - 14:i + 1]
             if not np.isfinite(v).all() or not np.isfinite(y[i - 3:i + 1]).all():
