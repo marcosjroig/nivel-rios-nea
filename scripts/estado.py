@@ -23,6 +23,7 @@ from reglas import REGLAS
 from textos import CIUDADES, aviso_fallas, explicar, lago, punto_alto, ya_baja
 
 CRECIDAS = Path(__file__).resolve().parent.parent / "data" / "crecidas.json"
+CAUDAL_H = REGLAS["caudal_viejo_horas"]  # los caudales salen un día después que las alturas
 TTL_H = REGLAS["dato_viejo_horas"]  # el INA publica una lectura por día (la de las 00:00) y la carga hacia el mediodía
 
 FUENTES = {
@@ -111,7 +112,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             out.append({"mode": kind, "source_name": n, "url": url or s.get("url"), "data": k,
                         "observed_at": u[0].isoformat(timespec="minutes"), "captured_at": cap.isoformat(timespec="minutes"),
                         "publication_lag_h": round((cap - u[0]).total_seconds() / 3600, 1), "confidence": conf,
-                        "stale": m.vencido(u[0], ahora, TTL_H), "notes": s.get("error")})
+                        "stale": m.vencido(u[0], ahora, CAUDAL_H if k[0] == "q" else TTL_H), "notes": s.get("error")})
         return out
 
     nodos = []
@@ -372,7 +373,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     return {
         "schema_version": "1.3", "generated_at": ahora.isoformat(timespec="minutes"), "mode": modo, "live": fuentes.en_vivo(),
         "headline": {"station": "corrientes", "level_m": niv, "delta_24h_m": cor["main"]["delta_24h_m"], "channel_status": cor["status"],
-                     "drainage_status": cor.get("drainage", {}).get("status"), "observed_at": u[0].isoformat(timespec="minutes") if u else None, "ttl_h": TTL_H},
+                     "drainage_status": cor.get("drainage", {}).get("status"), "observed_at": u[0].isoformat(timespec="minutes") if u else None, "ttl_h": TTL_H, "ttl_flow_h": CAUDAL_H},
         "sources": {k: {"name": v[0], "kind": v[1], "url": v[2], "confidence": v[3]} for k, v in FUENTES.items() if k in usadas},
         "nodes": nodos, "rain_matrix": matriz,
         "cities": ciudades, "basin": base,

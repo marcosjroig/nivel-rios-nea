@@ -293,7 +293,10 @@ Seguridad y claridad para el vecino:
 - **La tabla de números de la curva** va en orden de fecha. Los días que calcula el INA llevan también nuestro cálculo, y cada fila dice de quién es.
 - **Si no se puede calcular cuánto subiría,** se dice qué nos falta saber: "cuánta agua pasa por Formosa con cada altura del río", no "falta la curva altura-caudal".
 - **Si no hay datos,** el mensaje es para el vecino: qué hacer y a quién llamar. Nada de programación.
-- **Un dato viejo** (más de `dato_viejo_horas`) dice "Dato viejo", con su fecha, también en el mapa. En la tabla de lo que viene dice de qué día es ("del 27/12"), y "viejo" solo si tiene más de 3 días. Ningún otro texto lo tapa.
+- **"Dato viejo" quiere decir que falta uno que ya tendría que estar.** Se cuenta desde el comienzo del día medido:
+  - una altura, a las `dato_viejo_horas`: la del día siguiente sale antes del mediodía;
+  - un caudal, a las `caudal_viejo_horas`: sale un día después, hacia las 14:15, y a las 17:30 ya están todos. Hasta ahí es lo más nuevo que hay, y va solo la fecha: "del 28/12".
+- **Un dato viejo** dice "Dato viejo", con su fecha, también en el mapa; en el del celular, "Viejo", para no pisar otro nombre. En la tabla de lo que viene dice de qué día es ("del 27/12"), y "viejo" solo si tiene más de 3 días. Ningún otro texto lo tapa.
 - **Si falla una fuente que entra en la cuenta,** se avisa arriba cuál es y de qué fecha es el dato que se usa. Las noticias, el pronóstico oficial del INA y la altura de Puerto Iguazú se muestran pero no entran en ninguna cuenta: si fallan, se dice solo en la "i" de la curva.
 - **En cada lista de fuentes** van solo las de esa parte que se usan en ese momento.
 
@@ -343,7 +346,7 @@ Seguridad y claridad para el vecino:
     "caudal_veces": {"itaipu": 1.3, "itaipu_in": 1.35, "porto_primavera": 1.55, "yacyreta_out": 1.45, "paranaiba": 2.35, "paranapanema": 2.8, "iguazu": 4.6, "tiete": 4.1, "ivai": 3.3, "piquiri": 4.5, "amambai": 2.3, "iguatemi": 1.85, "ivinhema": 1.5}},
   "altura_directa": {"cada_min": 30, "si_falla_min": 10, "espera_s": 12},
   "temporada_desde": "10-01",
-  "dato_viejo_horas": 36,
+  "dato_viejo_horas": 36, "caudal_viejo_horas": 66,
   "aviso_de_mas": {"cm": 20, "baja_arriba_cm": 10},
   "respaldo": {"dias_minimos": 5, "diferencia_pct": 10, "diferencia_m": 0.1},
   "emergencias": {"Argentina": {"telefono": "103", "avisa": "Defensa Civil"}, "Paraguay": {"telefono": "911", "avisa": "la Secretaría de Emergencia Nacional (SEN)"}},

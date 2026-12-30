@@ -9,7 +9,8 @@ const DIA = 864e5, gen = Date.parse(E.generated_at), S = E.live.series;
 const ult = (c) => c.observed[c.observed.length - 1], num = (v) => v.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), dm = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
 const sig = (s, n = 1) => new Date(Date.parse(s + "T03:00:00Z") + n * DIA).toISOString();
 const fila = (c, t, valor) => ({ series_id: S[c.id].id, timestart: t, valor });
-const con = (f) => E.cities.filter((c) => S[c.id]).flatMap((c) => f(c, ult(c)));
+const ig = E.nodes.find((n) => n.id === "iguazu"), PTOS = [...E.cities, { id: "iguazu", observed: [{ date: ig.provenance[0].observed_at.slice(0, 10), level_m: ig.main.level_m }] }];
+const con = (f) => PTOS.filter((c) => S[c.id]).flatMap((c) => f(c, ult(c)));
 const sube = (n = 1, d = 0.13) => con((c, u) => [fila(c, sig(u.date, 0), u.level_m), ...Array.from({ length: n }, (_, i) => fila(c, sig(u.date, i + 1), +(u.level_m + d * (i + 1)).toFixed(2)))]);
 const json = (x) => ({ status: 200, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: typeof x === "string" ? x : JSON.stringify(x) });
 // nombre: [qué contesta el INA, horas desde la última actualización, ¿tiene que aparecer la altura nueva?]
@@ -50,6 +51,12 @@ const CASOS = {
     else ok(/próximos 3 días: del \d+\/\d+ al \d+\/\d+/.test(t.lluvia), `${q}: lluvia sin fecha`);
     if (caso === "record" && c.id === "formosa") ok(/Récord: ya superó/.test(t.todo) && !/podría pasar/.test(t.todo), `${q}: ${t.todo}`);
     ok(/Medido el \d+\/\d+ a las 0/.test(t.todo) === ["corrientes", "itati", "clorinda"].includes(c.id) && /7 cm menos/.test(t.todo) === (c.id === "formosa"), `${q}: hora ${t.todo.slice(-420)}`);
+    const pisa = await p.evaluate(() => { const L = [...document.querySelectorAll("#mapa .lab")].flatMap((l) => { return [...l.children].filter((x) => x.textContent && getComputedStyle(x).display !== "none").map((x) => { const r = document.createRange(); r.selectNodeContents(x); const b = r.getBoundingClientRect(); return { de: l.parentElement.dataset.id, t: x.textContent, x: b.x, y: b.y + b.height * 0.2, X: b.right, Y: b.bottom - b.height * 0.2 }; }); });
+      return L.flatMap((a, i) => L.slice(i + 1).filter((b) => a.de !== b.de && a.x < b.X && b.x < a.X && a.y < b.Y && b.y < a.Y).map((b) => `${a.t} / ${b.t}`)); });
+    ok(!pisa.length, `${q}: en el mapa se pisan ${pisa}`);
+    const igu = await p.textContent('#mapa [data-id="iguazu"]'), ita = await p.textContent('#mapa [data-id="itaipu"]');
+    if (nueva && caso !== "record") ok(igu.includes(num(JSON.parse(resp().body).filter((f) => f.series_id === S.iguazu.id && Date.parse(f.timestart) <= gen + horas * 36e5).pop().valor)), `${q}: Iguazú ${igu}`);
+    const hQ = (gen + horas * 36e5 - Date.parse(E.nodes.find((n) => n.id === "itaipu").provenance[0].observed_at)) / 36e5; ok(/[Vv]iejo/.test(ita) === hQ > 66 && /28\/12/.test(ita), `${q}: Itaipú ${ita}, ${hQ} h`);
     // las ventanas: tienen que abrir y no contradecir
     if (["normal", "caido"].includes(caso)) for (const h of ["curva", "rio", "lluvia"]) { await p.click(`.inf[data-hoja="${h}"]`); await p.clock.fastForward(200); const x = await p.innerText("#hoja"); ok(!/NaN|undefined/.test(x) && (!hay || x.includes("Cuenta hecha con la altura")), `${q}: ventana ${h}`); await p.keyboard.press("Escape"); await p.clock.fastForward(200); await p.waitForTimeout(40); }
     if (caso === "normal" && c.id === "corrientes") { await p.clock.fastForward(29 * 6e4 - 20000); await p.waitForTimeout(60); ok(pedidos === 1, `${q}: insistió, ${pedidos}`); }

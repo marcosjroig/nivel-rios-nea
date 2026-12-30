@@ -39,19 +39,19 @@ INA_ESTACIONES = {
     "h_corrientes": ("Corrientes", 19, -2, 12), "h_formosa": ("Puerto Formosa", 57, -3, 14), "h_clorinda": ("Puerto Pilcomayo", 55, -3, 13),
     "h_posadas": ("Posadas", 14, -2, 16), "h_itaibate": ("Itá Ibaté", 16, -2, 13),
     "h_itati": ("Itatí", 17, -2, 13), "h_paso_patria": ("Paso de la Patria", 18, -2, 13),
-    "h_iguazu": ("Puerto Iguazú", None, 0, 50),
+    "h_iguazu": ("Puerto Iguazú", 9, 0, 50),
 }
 
 
 HORA_COMPROBADA = ("corrientes", "itati", "clorinda")  # el INA les pone 0 h a todas; en Formosa no es cierto y en las demás no hay con qué comprobarlo (docs/METODO.md)
-CIUDADES_INA = ("corrientes", "paso_patria", "itati", "posadas", "formosa", "clorinda")
+CIUDADES_INA = ("corrientes", "paso_patria", "itati", "posadas", "formosa", "clorinda", "iguazu")  # y Puerto Iguazú, que está en el mapa
 
 
 def en_vivo():
     """Lo que la página necesita para pedirle al INA la última altura sin esperar una corrida. Series y límites salen de INA_ESTACIONES: se cambian ahí y en ningún otro lado."""
     v = REGLAS["altura_directa"]
-    return {"url": f"{A5}/obs/puntual/observaciones", "jump_m": REGLAS["salto_imposible_m"]["otros"], "every_min": v["cada_min"], "retry_min": v["si_falla_min"], "wait_s": v["espera_s"],
-            "series": {k: {"id": s, "min": lo, "max": hi, "hour_ok": k in HORA_COMPROBADA} for k in CIUDADES_INA for _, s, lo, hi in [INA_ESTACIONES["h_" + k]]}}
+    return {"url": f"{A5}/obs/puntual/observaciones", "every_min": v["cada_min"], "retry_min": v["si_falla_min"], "wait_s": v["espera_s"],
+            "series": {k: {"id": s, "min": lo, "max": hi, "jump_m": REGLAS["salto_imposible_m"].get(k, REGLAS["salto_imposible_m"]["otros"]), "hour_ok": k in HORA_COMPROBADA} for k in CIUDADES_INA for _, s, lo, hi in [INA_ESTACIONES["h_" + k]]}}
 
 
 def norm(s):

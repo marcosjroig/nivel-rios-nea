@@ -21,7 +21,9 @@
   const QUIEN = { noaa: "Dicho por la NOAA", municipio: "Dicho por el Municipio", prefectura: "Dicho por Prefectura", eby: "Dicho por Yacyretá" };
   const badge = (k, fuente = "") => `<span class="b ${esc(k)}">${esc(QUIEN[fuente] || KIND[k] || k)}</span>`;
   // Se vuelve a mirar en el navegador: una página abierta puede quedar vieja
-  const viejo = (n) => n.stale || horas(n.provenance[0]?.observed_at) > E.headline.ttl_h;
+  const viejo = (n) => { const p = n.provenance[0]; return n.stale || horas(p?.observed_at) > (p?.data[0] === "q" ? E.headline.ttl_flow_h || 66 : E.headline.ttl_h); }; // un caudal sale un día después que una altura
+  /** En el mapa: "Dato viejo" si falta uno que ya tendría que estar. Si es lo último que publican, solo la fecha. */
+  const deQueDia = (n) => { const p = n.provenance[0], v = esViejo(n); return v ? (cel.matches ? v.replace("Dato viejo (", "Viejo (") : v) : p && horas(p.observed_at) > E.headline.ttl_h ? `del ${dia(p.observed_at)}` : ""; };
   const esViejo = (n) => (viejo(n) && n.provenance[0] ? `Dato viejo (${hora(n.provenance[0].observed_at).slice(0, 5)})` : viejo(n) ? "Dato viejo" : "");
   /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa, Paraguay y el INA dan solo el día. */
   const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
@@ -58,7 +60,7 @@
     }
     const out = []; let [t0, v0] = [desde, u.level_m];
     for (const [t, v] of [...ts].sort((a, b) => a[0] - b[0])) {
-      if (Math.abs(v - v0) > E.live.jump_m * Math.min(3, Math.max(1, (t - t0) / 864e5))) continue;
+      if (Math.abs(v - v0) > s.jump_m * Math.min(3, Math.max(1, (t - t0) / 864e5))) continue;
       out.push({ date: local(t).slice(0, 10), level_m: v, at: local(t) }); [t0, v0] = [t, v];
     }
     return out;
@@ -67,9 +69,10 @@
   const ultimaNueva = (c) => c.nuevas?.[c.nuevas.length - 1];
   /** Pone la altura nueva en todo lo que dice cómo está el río: cuadro, mapa, ventanitas y tabla. La curva y las fechas no: son de la última cuenta, y se dice. */
   function ponerVivo() {
-    for (const c of E.cities) {
-      const n = nodo(c.id), s = E.live?.series?.[c.id], p = n?.provenance[0], u = c.observed[c.observed.length - 1];
-      if (!s || !p || !u || p.data !== "h_" + c.id || !p.source_name.startsWith("INA")) continue;
+    const sueltos = (E.sueltos ??= {});
+    for (const id in E.live?.series || {}) { // las ciudades y Puerto Iguazú, que está solo en el mapa
+      const s = E.live.series[id], n = nodo(id), p = n?.provenance[0], c = E.cities.find((x) => x.id === id) || (sueltos[id] ??= { id, record: {}, observed: n ? [{ date: p?.observed_at.slice(0, 10), level_m: n.main.level_m }] : [] }), u = c.observed[c.observed.length - 1];
+      if (!p || u?.level_m == null || p.data !== "h_" + c.id || !p.source_name.startsWith("INA")) continue;
       c.desde ??= p.observed_at;
       const nuevas = lecturas(s, u, +new Date(c.desde));
       if (!nuevas.length) continue;
@@ -155,7 +158,7 @@
         : `<circle class="pt" cx="${p.x}" cy="${p.y}" r="${R}"/>`;
       return `<g class="nodo${sel === n.id ? " sel" : ""}" role="button" tabindex="0" data-id="${n.id}" aria-label="${esc(`${n.name}. ${v} ${d}. ${ESTADO[n.status]}. ${esViejo(n)} Ver detalle`)}">
         <circle cx="${p.x}" cy="${p.y}" r="38" fill="transparent"/>${forma}
-        <text class="lab" x="${p.tx}" y="${p.ty}" text-anchor="${p.a}">${L("n", esc(n.name.split(" (")[0].replace(" Paraná-Paraguay", "")), 0)}${L("v", v && `${v} ${flecha} <tspan class="d${dam ? " dd" : ""}">${d && `(${d})`}</tspan>`, "1.25em")}${L("m", esc(extra), "1.25em")}${L("m vj", esc(esViejo(n)), "1.25em")}</text></g>`;
+        <text class="lab" x="${p.tx}" y="${p.ty - (n.id === "iguazu" && cel.matches ? 10 : 0)}" text-anchor="${p.a}">${L("n", esc(n.name.split(" (")[0].replace(" Paraná-Paraguay", "")), 0)}${L("v", v && `${v} ${flecha} <tspan class="d${dam ? " dd" : ""}">${d && `(${d})`}</tspan>`, "1.25em")}${L("m", esc(extra), "1.25em")}${L("m vj", esc(deQueDia(n)), "1.25em")}</text></g>`;
     }).join("");
     const presas = E.nodes.filter((n) => n.type === "dam" && PUNTOS[n.id]).map((n) => `<use href="#presa" x="${PUNTOS[n.id].x}" y="${PUNTOS[n.id].y}"/>`).join("");
     const chorros = [-24, -8, 8, 24].map((x) => `<path d="M${x - 5.5} -6C${x - 5.5} 6 ${x - 7} 14 ${x - 7} 25H${x + 7}C${x + 7} 14 ${x + 5.5} 6 ${x + 5.5} -6Z" fill="url(#gchorro)"/>`).join("");

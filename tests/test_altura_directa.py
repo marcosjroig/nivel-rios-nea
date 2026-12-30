@@ -69,12 +69,12 @@ def test_un_solo_pedido_y_con_espera():
       await Promise.all([pedirVivo(), pedirVivo()]); r.push(n); pasa(29); await pedirVivo(); r.push(n); pasa(2); falla = true; await pedirVivo(); r.push(n, vivo.ok, vivo.filas.length); pasa(9); await pedirVivo(); r.push(n); pasa(2); await pedirVivo(); r.push(n);
       document.hidden = true; pasa(60); await pedirVivo(); r.push(n); document.hidden = false; pone(f("2026-12-30", 10.68)); vivo.at = 0; await pedirVivo(); r.push(n, url); console.log(JSON.stringify(r));""")
     assert x[:-1] == [1, 1, 2, False, 1, 2, 3, 3, 3]
-    assert "series_id=19,18,17,14,57,55&timestart=2026-12-23&timeend=2027-01-01&format=json" in x[-1]
+    assert "series_id=19,18,17,14,57,55,9&timestart=2026-12-23&timeend=2027-01-01&format=json" in x[-1]
 
 
 def test_series_y_limites_en_un_solo_lugar():
     v = fu.en_vivo()
-    assert set(v["series"]) == {c[2:] for c in fu.INA_ESTACIONES} - {"itaibate", "iguazu"}
+    assert set(v["series"]) == {c[2:] for c in fu.INA_ESTACIONES} - {"itaibate"}
     for k, s in v["series"].items():
         assert (s["id"], s["min"], s["max"]) == fu.INA_ESTACIONES["h_" + k][1:] and s["id"]
     assert not re.search(r"series_id=\d|alerta\.ina\.gob\.ar", JS)  # la página no los repite
@@ -95,3 +95,15 @@ def test_las_corridas_no_se_frenan_entre_ellas():
 def test_la_hora_cero_va_solo_donde_esta_comprobada():
     assert {k for k, s in fu.en_vivo()["series"].items() if s["hour_ok"]} == {"corrientes", "itati", "clorinda"}
     assert "sinHora(d) && !E.live?.series?.[p.data.slice(2)]?.hour_ok ?" in JS and not re.search(r"[^\w]hora\((n\.provenance|f\.at|f\.q_out|p\.observed_at)\S*\)(?!\.slice\(0, 5\))", JS)
+
+
+def test_dato_viejo_es_que_falta_uno_que_ya_tendria_que_estar():
+    """Un caudal sale un día después que una altura: a las 63 h es lo último que hay; a las 67 ya falta el siguiente."""
+    from datetime import datetime
+    T = lambda n: json.loads((RAIZ / "tests" / n).read_text("utf-8"))  # noqa: E731
+    ins, cal = T("insumos_prueba.json"), json.loads((RAIZ / "data/calibracion.json").read_text("utf-8"))
+    ult = est.m.ultimo(ins["series"]["q_yacyreta_out"])[0]
+    for h, viejo in ((63, False), (67, True)):
+        e = est.construir(ins, cal, datetime.fromtimestamp(ult.timestamp() + h * 3600, est.m.ART))
+        assert next(n for n in e["nodes"] if n["id"] == "yacyreta")["stale"] is viejo
+    assert e["headline"]["ttl_flow_h"] == est.REGLAS["caudal_viejo_horas"] == 66
