@@ -160,6 +160,23 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 - **El Iguazú se mira en Andresito**, el puesto más cercano al Paraná, y no en Salto Caxias, una represa de más arriba. Si en Salto Caxias volvió a subir, se dice al lado.
 - En Formosa, Clorinda y Asunción el título es "¿Por qué sigue subiendo?" mientras suba. Que falta llegar agua que ya pasó por Concepción es "deducido, no medido", y solo se dice hasta 10 días después de que ahí empezó a bajar.
 
+### Cómo llegamos a esta conclusión
+Lo pidió el dueño: que se vea cómo se pensó, causa por causa. Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Es una sección que se abre, debajo de "¿Por qué bajaría?".
+1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, lo que va en contra, lo que influiría después, todo junto, el margen de error, "en caso de que…", cuán buenos son los datos y lo que no sabemos. Entra en menos de dos pantallas de celular.
+2. **El total no es el promedio de las causas.** Las causas van juntas: miran la misma agua. Por eso el total se mide solo: cuando las dos cuentas decían que bajaba, cuántas veces bajó. Se dice en la página. Al lado va cuántas veces baja sin mirar nada: si no, parece más de lo que es.
+3. **Una causa aparece solo si hoy pasa lo mismo que cuando se midió.** Si medimos "el Iguazú pega un salto", y hoy no saltó, no va. Si hoy el río no baja, la sección no va.
+4. **Tiene que llegar a tiempo.** Si esa agua llega después de la fecha de la conclusión, no la explica: va aparte, en "Lo que influiría después". Los días de viaje salen de `data/contraprueba.json`.
+5. **Lo que va en contra se muestra siempre:** el Paraguay si sube, y la lluvia en el Iguazú y Misiones si es más que lo normal.
+6. **Vale el número más bajo** entre los otros años, con cada temporada pesando igual, y esta crecida. Esta crecida cuenta desde `dias_minimos_esta_crecida` días; si tiene menos, se dice. Nunca más de `maximo_pct` %.
+7. **Acá adentro, y solo acá, una causa puede tener menos de 8 de cada 10.** Lo pidió el dueño: se ve cada parte con su número. Afuera sigue la regla de siempre. Con menos de `causa_minima_pct` % no se escribe: es casi tirar una moneda. Con menos de `temporadas_para_mostrar` temporadas, tampoco; con pocas, se dice.
+8. **Se dice también cuánto pasa sin mirar la causa,** si está medido. Si la causa suma menos de `aporte_minimo_pct` puntos, dice "agrega poco". Si se probaron varios cortes, se dice cuántos.
+9. **Lo que no es una probabilidad no lleva porcentaje:** dice "Medido" o "Previsto".
+10. **La lluvia** se dice como tope: "no llovería más de X mm". El X se redondea para arriba, de `lluvia_de_a_mm` en `lluvia_de_a_mm`.
+11. **"Si llueve el doble, igual bajaría"** se afirma solo si baja más que el margen de ese día. Si no, "bajaría poco o nada". Vale para toda la página.
+12. **Formosa, Clorinda y Asunción** no llevan "bajaría". Si río arriba ya baja y está medido, dicen que subiría menos que la semana pasada. Si eso se cumplió menos de 8 de cada 10 veces, no hay sección.
+13. **De dónde salen los números:** las causas, de `data/razones.json`; la lluvia, de `data/razones_lluvia.json`; los errores de los datos, de `data/calidad_datos.json`; el total, de `data/acuerdo.json`, y lo de Itaipú, de `data/evidencia.json`. Si falta un archivo o una causa, esa parte no aparece. Nunca se rellena.
+14. Las noticias no entran: no cambian ningún cálculo.
+
 ### "No pasaría de X m"
 Campo `fall.peak.top8_m`, medido por `scripts/medir_tope.py` en `data/tope.json`. A la altura más alta de la curva se le suma lo que hizo falta para cumplirse **8 de cada 10 veces o más en las tres cosas a la vez**: en las temporadas no vistas, en los días con el Paraguay alto y en esta crecida. Es `null`, y no se muestra ningún tope ni puntitos, si no se llega, si hay menos de 8 temporadas, si el río está más alto que lo probado, si esta crecida todavía no lo pudo comprobar, o si habría que sumar más de `tope_maximo_cm`: un tope así asusta y no dice nada.
 
@@ -238,7 +255,7 @@ Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computa
   - Rojo y "más": manda más agua. Verde y "menos": se está normalizando. Gris: igual o sin dato. El color va siempre con una flecha y una palabra.
   - Cada fila dice contra cuándo se compara: las represas y los puertos, contra el día anterior ("en 1 día"); los afluentes de Brasil, contra una semana antes ("en 7 días").
   - Los que no tienen caudal medido van al final, ordenados por cuánto llovió en 30 días contra lo normal. Nunca se les pone un caudal inventado. Una línea de la tabla lo dice.
-  - El Iguazú va una sola vez, con lo que se mide en Andresito. Si falta, con Salto Caxias.
+  - El Iguazú va una sola vez, con lo que se mide en Andresito. Si falta, con Salto Caxias. Si en un día va para un lado y en la semana para el otro, se dicen los dos: "más, en 1 día" y "menos que hace 7 días". Lo mismo en las pruebas.
   - "Viejo (27/12)": el último dato que publicaron, con su fecha.
 - **El reparto del agua** va arriba de esa tabla, solo en Corrientes y corto: cuánta pasa, cuánta viene del Paraná y cuánta del Paraguay, con su "más o menos". El Paraguay lleva en la tabla el mismo número que en el reparto. Un dato dudoso se dice a la vista y en su fila.
 - **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Empieza siempre con una frase corta, lo más importante. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
@@ -298,6 +315,7 @@ Seguridad y claridad para el vecino:
   "certeza": {"tope_maximo_cm": 50, "objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "acuerdo": {"dias": 10, "baja_cm": 5, "dato_maximo_dias": 3},
   "evidencia": {"lluvia_minima_mm": 15, "itaipu_desde_m3s": 18000, "itaipu_baja_pct": 10, "cambio_pct": 10, "cambio_represa_pct": 3, "renglon_letras": 100, "ina_parecido_cm": 20, "agua_en_camino_dias": 10},
+  "razones": {"causa_minima_pct": 60, "lluvia_de_a_mm": 5, "aporte_minimo_pct": 5},
   "publicado": {"guardar_dias": 60, "a_dias": [1, 3, 7], "rehechos": 10, "filas": 20},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
   "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},

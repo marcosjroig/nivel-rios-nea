@@ -328,7 +328,8 @@
          "kind",
          "lines",
          "title",
-         "short"
+         "short",
+         "reasons"
         ],
         "if": {
          "properties": {
@@ -479,6 +480,149 @@
              "type": "string",
              "maxLength": 98
             }
+           }
+          }
+         },
+         "reasons": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. pct null: ya se midió",
+          "additionalProperties": false,
+          "required": [
+           "claim",
+           "total_pct",
+           "total_text",
+           "causes",
+           "margin_text",
+           "if",
+           "data",
+           "unknown"
+          ],
+          "properties": {
+           "claim": {
+            "type": "string"
+           },
+           "total_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 95
+           },
+           "total_text": {
+            "type": "string"
+           },
+           "causes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "dir",
+              "text",
+              "pct",
+              "how",
+              "days",
+              "seasons",
+              "this_flood_pct",
+              "tag",
+              "late"
+             ],
+             "properties": {
+              "id": {
+               "type": "string",
+               "pattern": "^(itaipu|iguazu|yacyreta|paraguay|lluvia_[a-z_]+)$"
+              },
+              "dir": {
+               "enum": [
+                "baja",
+                "sube",
+                "lluvia"
+               ]
+              },
+              "text": {
+               "type": "string"
+              },
+              "pct": {
+               "type": [
+                "integer",
+                "null"
+               ],
+               "minimum": 0,
+               "maximum": 95
+              },
+              "how": {
+               "type": "string"
+              },
+              "days": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "seasons": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "this_flood_pct": {
+               "type": [
+                "number",
+                "null"
+               ]
+              },
+              "tag": {
+               "enum": [
+                "Medido",
+                "Previsto",
+                null
+               ]
+              },
+              "late": {
+               "type": "boolean"
+              }
+             }
+            }
+           },
+           "margin_text": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "if": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "name",
+              "error_text"
+             ],
+             "properties": {
+              "name": {
+               "type": "string"
+              },
+              "error_text": {
+               "type": "string"
+              }
+             }
+            }
+           },
+           "unknown": {
+            "type": [
+             "string",
+             "null"
+            ]
            }
           }
          }

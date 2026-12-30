@@ -94,8 +94,9 @@ def test_mas_lluvia_nunca_da_menos_rio_y_la_frase_dice_lo_que_dio():
         x = de(POCA, i)
         s = x["if_rain"]
         assert s["none_cm"] <= s["forecast_cm"] <= s["double_cm"]
-        assert ("igual bajaría" in textos(x)) == (s["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"])
-        assert ("ya no bajaría" in textos(x)) != ("igual bajaría" in textos(x))
+        baja = s["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"]
+        assert ("igual bajaría" in textos(x)) == (baja and s["double_sure"])  # se afirma solo si el margen no llega a cero
+        assert ("bajaría poco o nada" in textos(x)) == (baja and not s["double_sure"]) and ("ya no bajaría" in textos(x)) == (not baja)
 
 
 def test_un_acierto_de_menos_de_8_no_se_escribe(monkeypatch, tmp_path):
