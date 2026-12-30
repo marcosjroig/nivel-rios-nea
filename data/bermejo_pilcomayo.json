@@ -1,0 +1,253 @@
+{
+ "note": "Generado por scripts/medir_bermejo.py. daily_level: serie del INA con la altura al día. level_m_to_m3s: altura y caudal (1 de cada 10, el del medio, 9 de cada 10) en los últimos años con dato. El caudal de hoy sale de ahí: deducido, no medido. El Pilcomayo se mide 600 km antes de su final y se desparrama en bañados: su % es lo que pasa por ese puesto, no lo que llega al Paraguay",
+ "bermejo": {
+  "name": "Bermejo",
+  "place": "El Colorado",
+  "flow": 35886,
+  "level": 29684,
+  "daily_level": 26506,
+  "flow_until": "2025-08-31",
+  "level_m_to_m3s": [
+   [
+    1.8,
+    35,
+    37,
+    40
+   ],
+   [
+    2.0,
+    44,
+    46,
+    50
+   ],
+   [
+    2.2,
+    55,
+    57,
+    61
+   ],
+   [
+    2.4,
+    66,
+    72,
+    75
+   ],
+   [
+    2.6,
+    82,
+    90,
+    95
+   ],
+   [
+    2.8,
+    101,
+    108,
+    114
+   ],
+   [
+    3.0,
+    122,
+    133,
+    139
+   ],
+   [
+    3.2,
+    142,
+    152,
+    163
+   ],
+   [
+    3.4,
+    169,
+    183,
+    192
+   ],
+   [
+    3.6,
+    205,
+    218,
+    229
+   ],
+   [
+    3.8,
+    242,
+    265,
+    274
+   ],
+   [
+    4.0,
+    283,
+    293,
+    317
+   ],
+   [
+    4.2,
+    335,
+    347,
+    363
+   ],
+   [
+    4.4,
+    400,
+    412,
+    430
+   ],
+   [
+    4.6,
+    448,
+    479,
+    491
+   ],
+   [
+    5.0,
+    589,
+    621,
+    651
+   ],
+   [
+    5.2,
+    678,
+    695,
+    733
+   ],
+   [
+    5.4,
+    766,
+    793,
+    827
+   ],
+   [
+    5.6,
+    842,
+    861,
+    893
+   ],
+   [
+    5.8,
+    913,
+    927,
+    948
+   ]
+  ],
+  "error_m3s": 112,
+  "level_gap_cm": 2,
+  "typical_m3s": 215,
+  "dec_jan_m3s": [
+   419,
+   1038
+  ],
+  "highest_m3s": 1844,
+  "pct_of_corrientes": {
+   "days": 7407,
+   "seasons": 23,
+   "median": 1.3,
+   "dec_jan_median": 2.4,
+   "dec_jan_p90": 5.8,
+   "highest": 13.7
+  }
+ },
+ "pilcomayo": {
+  "name": "Pilcomayo",
+  "place": "Misión La Paz",
+  "flow": 6363,
+  "level": 29998,
+  "daily_level": 37849,
+  "flow_until": "2026-07-31",
+  "level_m_to_m3s": [
+   [
+    2.4,
+    16,
+    23,
+    30
+   ],
+   [
+    2.6,
+    37,
+    41,
+    46
+   ],
+   [
+    2.8,
+    51,
+    57,
+    78
+   ],
+   [
+    3.0,
+    87,
+    122,
+    200
+   ],
+   [
+    3.2,
+    125,
+    149,
+    267
+   ],
+   [
+    3.4,
+    193,
+    227,
+    391
+   ],
+   [
+    3.6,
+    210,
+    258,
+    394
+   ],
+   [
+    3.8,
+    267,
+    321,
+    491
+   ],
+   [
+    4.0,
+    342,
+    411,
+    554
+   ],
+   [
+    4.2,
+    379,
+    446,
+    591
+   ],
+   [
+    4.4,
+    426,
+    567,
+    640
+   ],
+   [
+    4.6,
+    529,
+    622,
+    708
+   ],
+   [
+    5.6,
+    947,
+    1014,
+    1123
+   ]
+  ],
+  "error_m3s": 68,
+  "level_gap_cm": 3,
+  "typical_m3s": 78,
+  "dec_jan_m3s": [
+   238,
+   976
+  ],
+  "highest_m3s": 4038,
+  "pct_of_corrientes": {
+   "days": 8579,
+   "seasons": 26,
+   "median": 0.5,
+   "dec_jan_median": 1.4,
+   "dec_jan_p90": 5.9,
+   "highest": 25.2
+  }
+ }
+}

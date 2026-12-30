@@ -42,6 +42,7 @@ Se miden en `scripts/medir_contraprueba.py` con los cambios diarios desde 2000: 
 | Paraguay | 1 a 14 / 1 a 15 | | | 1 a 14 / 1 a 15 | 1 a 15 |
 
 - La de Alto Paraná se midió con la lluvia de Misiones, donde están tres de los cuatro puntos de esa región. La que cae río arriba de Itaipú (Ivaí y Piquirí) tarda más: 6 a 15 días con el río alto.
+- El desplegable "Cómo llegamos a esta conclusión" usa 6 días o más para la lluvia del Alto Paraná (Ivaí y Piquirí, los que llegan primero). Al principio usaba "1 a 8", que es la de Misiones: se corrigió el 30/12/2026. Para los afluentes de más arriba no está medido.
 - La del Paraguay es floja y repartida: cerca de Asunción se nota en 1 a 5 días y la del norte después de 5 a 15. El final, día 15, es también el límite de la prueba.
 - El tiempo hasta Posadas sigue siendo un supuesto: el lago lo maneja la represa.
 
@@ -157,6 +158,132 @@ Se esconde todo lo que publicó la represa y se compara. Error medio en m³/s:
 - El INA espera que Clorinda llegue a su punto más alto en poco tiempo.
 
 A favor: Concepción superó por un metro su propio récord, así que esos casos no alcanzan para descartarla. Se probó corregir con lo que la cuenta erró 3 y 5 días antes: en otros años no mejora en ninguna de las cinco cuentas de forma pareja. No se cambió.
+
+## La prueba hacia atrás (30/12/2026)
+`scripts/medir_1998.py`, `data/prueba_1998.json`. La cuenta de producción, sin tocar, puesta en cada día de otras crecidas. Pesos, lluvia típica, alturas del medio, topes y márgenes se rehacen sin esa temporada ni las vecinas. Lluvia medida y caudales con 2 días de atraso. Borrando todo lo posterior a tres días de prueba, da lo mismo. **Puede ser algo optimista:** los puertos y cortes se eligieron mirando también estas crecidas.
+
+Error medio en cm con **lluvia típica**; al lado, el mejor de los dos métodos simples ("igual que hoy" y "sigue al ritmo de 3 días"). Formosa no tiene datos antes de 2006.
+
+| A 7 / 14 / 30 días | Todas las crecidas | 1998 | 1982-83 | 1992 | 2015-16 | Esta crecida |
+|---|---|---|---|---|---|---|
+| Corrientes | 19·58 / 42·96 / 69·142 | 23·39 / 58·62 / 112·115 | 20·39 / 57·68 / **126·98** | 19·43 / 43·63 / 83·113 | 21·38 / 42·65 / 89·115 | 28·53 / 60·84 / 102·128 |
+| Paso de la Patria | 24·65 / 53·107 / 75·168 | 27·43 / 65·68 / 122·125 | 24·46 / 73·80 / **156·116** | 21·51 / 48·74 / 89·125 | 25·42 / 48·72 / 97·125 | 34·62 / 71·99 / 115·151 |
+| Itatí | 27·77 / 60·139 / 80·199 | 36·50 / **79·75** / 133·134 | 37·60 / 93·101 / **177·141** | 30·62 / 64·89 / 104·122 | 30·47 / 56·76 / 102·128 | 40·67 / 80·107 / 119·171 |
+| Clorinda | 8·17 / 20·42 / 45·98 | 12·20 / 28·47 / 71·108 | 10·13 / 23·36 / 46·74 | 7·10 / 19·27 / 70·82 | 11·19 / 25·42 / 63·94 | 26·42 / 78·111 / 276·303 |
+| Asunción | 10·17 / 23·42 / 47·100 | 13·20 / 29·46 / 71·106 | 12·14 / 26·38 / 50·78 | 7·11 / 20·29 / 75·89 | 11·18 / 25·41 / 64·97 | 32·40 / 87·108 / 293·319 |
+| Formosa | 8·13 / 12·31 / 53·103 | sin datos | sin datos | sin datos | 8·14 / 19·35 / 66·102 | 16·33 / 50·102 / **192·190** |
+
+En **negrita**, donde perdemos. En "todas", cada temporada pesa igual y le ganamos a los dos métodos en 2 de cada 3 temporadas o más, en todas las ciudades y plazos.
+
+- **1998 a 30 días casi no le ganamos a "igual que hoy" en el Paraná.** Con la lluvia que cayó de verdad (el techo) el error baja de 112 a 47 cm en Corrientes: lo que falta es saber la lluvia.
+- **Antes del máximo fallamos más.** Con el río subiendo en 1998, a 14 días en Corrientes erramos 80 cm y nos quedamos 65 cortos; el mejor método simple, 63. Bajando, 37 contra 56.
+- **La fecha del máximo, 7 días antes:** de 4 crecidas, en Corrientes 3 con el día justo y una 3 días después. En Clorinda erró 9, 5, 9 y 2 días. **14 días antes no sirve en Corrientes:** en las 4 dijo que el máximo era ese día o en una semana.
+- **Peor fallo:** Corrientes 117 cm a 7 días, 261 a 30; Itatí, 192 y 358. En 1983, con los días de río bajo antes de la crecida, 221 a 7 días.
+- **Cuántas veces cayó en el rango que prometía 80, a 7 días:** todas, 83 a 88. **En esta crecida, menos:** Corrientes 66, Paso 75, Itatí 69, Clorinda 52, Asunción 43, Formosa 62. Está más alta que todo lo medido y se quedó corta.
+- **Con la lluvia pronosticada de verdad, esta crecida** a 7 / 14 días: Corrientes 23 / 34, Paso 27 / 38, Itatí 31 / 49, Clorinda 25 / 68, Asunción 30 / 77, Formosa 15 / 49. En 2015-16 el pronóstico cambió poco.
+- **1998 aprendiendo solo de lo anterior a julio de 1996:** casi igual (Corrientes 22 a 7 días y 58 a 14). La cuenta no depende de haber visto lo que vino después.
+- **La cuenta más simple (respaldo)** erra más en 1998 a 7 días en todas: 25 contra 23 en Corrientes, 17 contra 12 en Clorinda. A 14 y 30 días en Corrientes erra un poco menos.
+- **Rosario con la escala corrida:** sacando esos tramos, todas las crecidas y 1998 cambian 1 cm o menos. No se toca.
+- **Días sin probar** por falta de una lectura: 71 en Corrientes, Paso e Itatí en 2015-16; 27 en 1992. Itatí en 1998 va sin caudales de Brasil, que empiezan en 2000. La NASA cambia de escala entre 1997 y 2001.
+
+**2026 con río bajo** (1/1 al 14/10, aparte, no entra en la nota): a 7 días Corrientes 37 contra 37, Paso 39 contra 40, **Itatí 51 contra 45**, Clorinda 19 contra 28, Asunción 21 contra 29, Formosa 25 contra 28. Con río bajo casi no le ganamos a los métodos simples en el Paraná.
+
+### La primera versión contra la de hoy
+La del commit a10590c, con sus propios números, en los mismos días de río alto y sin lluvia prevista en ninguna. Esa versión había visto esos años; la de hoy no. **1983, 1992 y 1998 no se pueden comparar:** pedía Formosa, Itaipú y Andresito, que no tienen datos.
+
+| Error en cm, primera → hoy | Desde 2006: 7 días | 14 días | Esta crecida: 7 días | 14 días |
+|---|---|---|---|---|
+| Corrientes | 33 → 20 | 54 → 40 | 32 → 28 | 85 → 62 |
+| Paso de la Patria | 43 → 26 | 72 → 47 | 39 → 34 | 90 → 70 |
+| Itatí | 60 → 27 | 106 → 51 | 53 → 40 | 99 → 82 |
+| Clorinda | 20 → 8 | 45 → 20 | 51 → 26 | 137 → 78 |
+| Asunción | 22 → 10 | 50 → 25 | 55 → 32 | 146 → 87 |
+| Formosa | 11 → 6 | 29 → 12 | 18 → 16 | 71 → 50 |
+
+- **Donde la primera era mejor o igual:** en 2015-16 a 10 y 14 días en el Paraná (Corrientes 32 contra 37 a 14 días), que ella había visto. A 30 días en Corrientes desde 2006: 67 contra 74. En esta crecida, Itatí a 1 y 3 días (14 contra 18 a 3) y Paso a 3 (igual).
+
+## Las causas, una por una (30/12/2026)
+`scripts/medir_razones.py`. % de los días / % con cada temporada pesando igual, en temporadas que la cuenta no vio.
+
+| Causa | Otras temporadas | Esta crecida | Sin mirar la causa: otras / esta |
+|---|---|---|---|
+| A 10 días llegaría menos agua de Yacyretá | 96 / 98 (354 días, 19 temporadas) | 88 (34 días) | 78 / 53 |
+| A 10 días llegaría menos agua de Itaipú | 95 / 98 (144 días, 10) | 100 (16 días) | 63 / 85 |
+| Iguazú en crecida (hoy no lo está) | 91 / 94 (272 días, 18) | 75 (60 días) | 89 / 68 |
+| **Iguazú como hoy** | 67 / 74 (2.986 días, 27) | **39** (108 días) | — |
+| En 7 días Clorinda subiría menos que en los 7 anteriores | 92 / 93 (799 días, 45) | 4 días, en octubre | 74 / 66 |
+| Asunción, lo mismo | 93 / 94 (734 días, 45) | 3 días | 74 / 62 |
+| Formosa, lo mismo | 86 / 89 (549 días, 21) | 100 (10 días, río bajo) | 74 / 60 |
+
+- **La primera medida de Yacyretá no servía:** miraba lo que suelta a 7 días, que llega tarde para la fecha, y la condición (Itaipú e Iguazú bajando) sumaba 4 puntos de 100. Con el corte en 20.000 esta crecida daba 59.
+- **Cortes medidos:** 12 en Yacyretá, 12 en Itaipú, 6 en Iguazú y 9 en el Paraguay, todos en el archivo. Quedaron los que la página ya usaba. Yacyretá va de 79 a 100 en esta crecida según el corte; en las otras temporadas, de 86 a 98.
+- **Iguazú:** no hay prueba de que baje. Con lo que trae hoy, en esta crecida trajo menos 4 de cada 10 veces. Es el 5 % del agua de Corrientes.
+- **Si llueven más de 60 mm en Misiones en 7 días,** lo de Yacyretá se cumplió 90 de cada 100 en otras temporadas y 77 en esta (18 días); con menos, 97 y 100.
+- **Paraguay:** con el río entre el 10 % más alto, en los 7 días siguientes Clorinda cambió entre −11 y +25 cm, Asunción entre −14 y +20 y Formosa entre −3 y +46, 8 de cada 10 veces (11, 10 y 6 temporadas). Bajó de verdad solo 1 a 4 de cada 10. En esta crecida, con el río así de alto, todavía no se pudo comprobar.
+
+**La probabilidad total** (las dos cuentas dicen que baja; a 10 días):
+
+| | Otras | Esta crecida | Siempre, con el río alto | Margen de la altura, otras / esta |
+|---|---|---|---|---|
+| Corrientes | 89 / 94 (168 días, 10 temporadas) | 86 (30 días, 2 veces) | 68 / 62 | −53 a +23 / −28 a +67 cm |
+| Paso de la Patria | 90 / 93 (174, 10) | 87 (32) | 67 / 63 | −60 a +28 / −41 a +79 |
+| Itatí | 88 / 91 (115, 7) | 93 (29) | 68 / 75 | −75 a +42 / −51 a +94 |
+
+**Qué se dice en la página de ese corrimiento.** "Casi siempre quedó más alto" no se puede sostener: de −28 a +67 cm también hay días más bajos. Se dice el promedio a 10 días de `data/prueba_1998.json`: 23 cm más alto en Corrientes, 30 en Paso de la Patria y 36 en Itatí. A 7 días es de 6 a 15 cm.
+
+- **Rehecho con otro programa:** Corrientes 90 / 94 / 86, Paso 90 / 94 / 88, Itatí 88 / 92 / 93.
+- **Cuando falló en esta crecida** el Paraguay subía 20 cm o más por semana y Concepción todavía no bajaba: en esos días en Corrientes se cumplió 8 de 12. Con Concepción ya bajando, como hoy: 92 / 91 en otras temporadas (26 días, 7), y 3 de 3 en esta.
+- **"Si llueve el doble, igual bajaría":** aun sabiendo la lluvia, en esta crecida la cuenta erró entre −31 y +41 cm en Corrientes. Una baja de 10 cm entra en ese margen: no se puede afirmar.
+
+### Cuándo dejaría de subir: días desde el máximo de Concepción
+Medido como se sabría ese día, no eligiendo el máximo con lo que pasó después. Un caso por crecida, desde 1982. "Dejó de subir" es el punto más alto antes de bajar 10 cm. La prueba se hace con las otras temporadas, sin las vecinas.
+
+| | Casos (temporadas) | Días, 8 de cada 10 | El del medio | Cayó adentro: casos / temporadas | Con el máximo del 25/12 |
+|---|---|---|---|---|---|
+| Clorinda | 20 (12) | 9 a 23 | 11 | 80 / 85 | 3 al 17 de enero |
+| Asunción | 20 (12) | 8 a 22 | 10 | 75 / 81 | 2 al 16 de enero |
+| Formosa | 6 (4) | 13 a 18 | 15 | no alcanza para probarlo | 7 al 12 de enero |
+
+- **Contra la cuenta de la página:** en esos días la cuenta erró la fecha por 10 días en promedio en Clorinda y Asunción; tomar el día del medio de las otras temporadas, 6,5. En Formosa la cuenta erró 1 día y esto 2. Hoy la cuenta dice 9/1 en Clorinda y Asunción y 12/1 en Formosa: queda adentro de los tres rangos.
+- **Fallos:** marzo de 1985 (63 días, el río siguió creciendo por otra crecida), febrero de 2016 (4 días). En 4 de los 20 casos volvió a subir y superó ese punto antes de 45 días.
+- **El Paraná alto no la atrasa:** con Corrientes en 6,50 m o más, en Clorinda dieron 9 a 19 días (8 casos).
+- **Cortes vecinos:** 18 por ciudad, en el archivo. En Clorinda acertaron 67 a 89 % de los casos; con el río ya sobre la marca el rango es más corto (9 a 17), pero son 7 temporadas.
+- **Límite:** Concepción llegó a 9,70 m. El caso más alto medido es 8,66. Con el río más desparramado puede tardar más: no hay con qué comprobarlo.
+
+### Simulador con el pasado: probado, no entra
+`scripts/medir_simulador.py`, `data/simulador.json`. El río de cada día con la lluvia que cayó desde esa fecha en los otros años. Días de río alto, sin ver esa temporada ni las vecinas. Cada rango prometía 80:
+
+| A 10 días | El margen de hoy: cayó adentro / ancho | Solo la lluvia de otros años | Lluvia de otros años y error de la cuenta |
+|---|---|---|---|
+| Corrientes | 78 / 82 cm | 43 / 40 cm | 83 / 92 cm |
+| Paso de la Patria | 79 / 104 | 39 / 48 | 83 / 114 |
+| Itatí | 78 / 114 | 46 / 59 | 84 / 130 |
+| Clorinda | 79 / 35 | 47 / 16 | 83 / 40 |
+
+- **La chance de estar más bajo que hoy** no mejora en ningún plazo (7, 10, 14 y 30 días): da igual o un poco peor.
+- **Por qué:** el margen de hoy sale de errores con lluvia desconocida, así que ya trae adentro la lluvia de otros años.
+- **"En todos los veranos bajaría" no es 100 %.** A 10 días, cuando los otros años coincidieron todos, el río no bajó 7 de cada 100 días en Corrientes, Paso e Itatí, y 3 en Clorinda. A 30 días, entre 8 y 17.
+- Formosa: menos de 8 temporadas, sin medir.
+
+### Itatí baja 80 cm y Corrientes 10: ¿puede ser?
+Sí. Desde 1981 hubo 20 días en que Itatí bajó más de 60 cm en 7 días y Corrientes menos de 25, en 14 temporadas: 1987 (90 y 7), 1995 (90 y 19), 2009 (93 y 9). Cuando la cuenta dijo que Itatí bajaría 50 cm más que Corrientes (92 días, 15 temporadas), dijo 61 y pasó 62. **Pero en esta crecida dijo 63 y pasó 27:** Itatí viene bajando menos de lo calculado.
+
+### Bermejo y Pilcomayo: qué se sabe
+`scripts/medir_bermejo.py`. **Sí hay altura al día** (estaciones automáticas del INA; se comparó con el puesto: 2 y 3 cm de diferencia). El caudal se publica con meses de atraso.
+
+| | Hoy (29/12), deducido | Lo común en diciembre y enero | Parte del agua de Corrientes: lo común / en dic-ene / el máximo |
+|---|---|---|---|
+| Bermejo, El Colorado | 3,21 m, 42 cm menos que hace 7 días: unos 150 m³/s | 419 | 1,3 / 2,4 / 14 % |
+| Pilcomayo, Misión La Paz | 3,17 m, igual que hace 7 días: unos 145 m³/s (119 a 257) | 238 | 0,5 / 1,4 / 25 % |
+
+- Los dos traen hoy menos de lo común. Se espera más lluvia que lo normal ahí: puede cambiar.
+- El Pilcomayo se mide muy lejos de su final y se desparrama en bañados: su parte es lo que pasa por Misión La Paz, no lo que llega. Cuánto llega al Paraguay no se sabe.
+- El fondo de los dos ríos se mueve: la misma altura no da siempre el mismo caudal. Probada en años que no vio, la deducción erró en promedio 112 m³/s en el Bermejo y 68 en el Pilcomayo, contando también las crecidas.
+- **Cómo se usa en la página** (`evidencia.deducido`): la altura del día (series 26506 y 37849) se busca en la tabla de altura y caudal, uniendo los dos renglones vecinos, y se redondea a 5 m³/s. Fuera de la tabla no se estira: se dice que no se sabe. "Poca" es menos que lo común del mes (diciembre y enero) o del año.
+- **Nombres que engañan:** las series 35887 y 35888 del INA son caudales del Paraguay, en Puerto Bermejo y en Puerto Pilcomayo.
+
+### Límite del caudal del Paraguay
+La curva de Formosa llega hasta 10 m, lo más alto medido. Hoy tiene 10,55: el caudal sale de estirar la curva.
 
 ## La cuenta del pronóstico
 Una por ciudad, en `scripts/lluvia.py`. Se ajusta con `scripts/calibrar_lluvia.py` y queda en `data/modelo_lluvia.json`.
@@ -569,7 +696,7 @@ Sí. Lluvia del 1/10 al 26/12/2026, en mm:
 | Grupo `paraguay_arriba` | 772 | 660 | 688 | 427 |
 
 - La DMH publica sus estaciones automáticas por día. Se usaron las que midieron toda la temporada, sin las que marcan casi cero al lado de vecinas mojadas. El Chaco tiene pocas.
-- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA marca en promedio 15 % menos que el pluviómetro. (Corregido el 30/12/2026: en semanas y meses completos ese faltante no aparece; ver "Calidad de los datos".) Con eso corregido, esta temporada fue 1,68 veces lo normal en los pluviómetros y 1,63 en la NASA; en las cinco de Asunción para arriba, 1,86 y 1,51.
+- En nueve estaciones con datos viejos (NOAA GHCN, 1991-2020) la NASA parecía marcar de menos, pero en semanas y meses completos ese faltante no aparece (ver "Calidad de los datos"). Se retiró la comparación de esta temporada con lo normal que se había hecho con esa corrección.
 - **Día por día la NASA no es confiable** (correlación 0,5 con el pluviómetro). A 3 días, 0,77; por mes, 0,87.
 - Los datos de la NASA de diciembre salen de otro producto (GEOS-IT) hasta que publica el definitivo (MERRA-2). Se corrigen solos: se vuelven a bajar los últimos 135 días.
 - Sin negativos, sin días repetidos y sin huecos: solo faltan los dos últimos días, que es el atraso normal.
@@ -720,7 +847,7 @@ Cuántas veces se cumplió, sobre 100. Cada número es el más bajo entre dos ll
 
 **Más lluvia que lo normal en el Iguazú y Misiones (va en contra).** Cuando se previó 1,15 veces lo normal o más, llovió más que lo normal 77 % de las veces en todo el año, 64 % de octubre a marzo (59 días, 3 temporadas) y 86 % en esta crecida. Sin mirar el pronóstico, de octubre a marzo pasa 27 %; en esta crecida, 67 %. En el Paraguay río arriba: 65 % de octubre a marzo contra NASA y 56 % contra MERGE; en esta crecida, 78 %.
 
-**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. El "15 % menos que los pluviómetros" se midió en nueve estaciones de Paraguay: no vale para toda la cuenca. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
+**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
 
 - **Lo que se anuncia para el Alto Paraná viene pasado:** desde 2024 el promedio previó 1,46 veces lo que registró la NASA y 1,40 lo que registró MERGE. No se corrigió: la cuenta de la altura usa Open-Meteo, que no se midió.
 - **De dónde sale NASA POWER:** el propio servicio dice MERRA-2, y GEOS-IT en los últimos meses. Es un modelo corregido con mediciones, no una foto de satélite. Su día es el del sol del lugar (empieza cerca de la 1 de la mañana de Argentina); el del pronóstico guardado empieza a las 21. En una semana casi no importa.
@@ -808,7 +935,7 @@ Lo mide `scripts/medir_calidad.py` y queda en `data/calidad_datos.json`. **No ha
 
 - **La estación automática sirve de testigo solo desde 2025.** Antes se descalibró: en Clorinda 1,5 m en 2020, en Itatí 2,5 m en 2022.
 - **Encarnación y Alberdi no son testigos.** Encarnación es idéntica a Posadas en 25 de 30 días y Alberdi sigue exacto a Formosa: parece la misma lectura publicada dos veces.
-- **La NASA no queda siempre corta.** Los pluviómetros de NOAA informan cerca de la mitad de los días, y más los de lluvia (en los días sin informe la NASA marca menos de la mitad). Día por día parecía 10 a 25 % corta; en meses completos va de 15 % de menos a 27 % de más según la estación, y el promedio da 0. Las cuentas de este documento que le suman 15 % quedan en duda.
+- **La NASA no queda siempre corta.** Los pluviómetros de NOAA informan cerca de la mitad de los días, y más los de lluvia (en los días sin informe la NASA marca menos de la mitad). Día por día parecía 10 a 25 % corta; en meses completos va de 15 % de menos a 27 % de más según la estación, y el promedio da 0. Lo que este documento decía con esa corrección se retiró.
 
 ### Errores encontrados en las series guardadas
 Están en `data/correcciones_datos.json`, con su prueba. **Los archivos originales no se tocaron.**
@@ -853,6 +980,50 @@ No llega a 2 de cada 3 temporadas en ninguna: **la cuenta no se cambia**.
 - **Efecto en el pronóstico**, con el dato de un vecino escondido 1, 3 o 5 días: con la altura deducida el error queda casi igual que con el dato (Corrientes sin Paso de la Patria, a 7 días: 17 cm; con la cuenta que no lo usa, 28). Por eso está en uso. Con Concepción faltando 5 días es donde más pierde (Clorinda a 14 días: 20 cm en lugar de 17; sin el dato, 28), pero ahí el límite es 1 día.
 - **Caso real:** Rosario no publicó del 12 al 14/12/2026. Rehechos dos de esos días con la altura deducida, el pronóstico erró 38 y 33 cm en Formosa en lugar de 51 y 54, y 34 y 34 en Clorinda en lugar de 51 y 55. Son solo dos días. El pronóstico de hoy no cambia: no falta ninguna lectura.
 - La lectura de la propia ciudad no se deduce: en Formosa empeora a 1 y 3 días. En Corrientes, Clorinda, Itatí y Paso de la Patria mejoraría; queda anotado.
+
+## La nota de 1 a 10
+Puesta el 30/12/2026 por el coordinador, con una escala escrita antes de ver los resultados. **Los cortes no se cambian:** la próxima nota usa los mismos. Sale de `data/prueba_1998.json`, con lluvia típica; vale la más baja entre "todas las temporadas" y "esta crecida".
+
+| | 3 días | 7 | 14 | 30 |
+|---|---|---|---|---|
+| Corrientes | 8 | 7 | 5 | 3 |
+| Paso de la Patria | 7 | 7 | 5 | 3 |
+| Itatí | 5 | 5 | 4 | 3 |
+| Clorinda | 5 | 4 | 3 | 1 |
+| Formosa | 7 | 4 | 4 | 1 |
+| Asunción | 5 | 3 | 3 | 1 |
+
+Datos: 8. Claridad: 7 (la puso un agente, no vecinos). La altura de hoy es una medición: no lleva nota.
+
+### La escala
+**Cuatro medidas por plazo.** Error = el que no se pasó 8 de cada 10 veces, en cm.
+
+| Puntos | Error a 1-3 días | 7 días | 14 días | 30 días | Menos error medio que el mejor rival | Cayó en el rango que prometía 8 de 10 | Acertó si subía o bajaba* |
+|---|---|---|---|---|---|---|---|
+| 9 | hasta 10 | hasta 20 | hasta 40 | hasta 60 | 40 % o más | 78 % o más | 90 % o más |
+| 7 | hasta 15 | hasta 35 | hasta 60 | hasta 100 | 25 % o más | 70 % o más | 80 % o más |
+| 5 | hasta 25 | hasta 50 | hasta 90 | hasta 150 | 10 % o más | 60 % o más | 70 % o más |
+| 3 | hasta 40 | hasta 80 | hasta 130 | hasta 200 | algo mejor | 50 % o más | 60 % o más |
+| 1 | más | más | más | más | igual o peor | menos | menos |
+
+*Solo días en que el río cambió 5 cm o más. En 1-3 días se usa el día 3.
+
+**Cómo se arma cada nota**
+1. Promedio de las cuatro medidas, para abajo, sin pasar de la peor más 2.
+2. Se saca aparte para: todas las temporadas no vistas, 1983, 1998, 2016, 2026 y esta crecida. **Vale la más baja** entre "todas" y "esta crecida"; 1983, 1998 y 2016 se muestran al lado. Si alguna de esas tres queda 3 puntos o más abajo, se resta 1.
+3. Topes: menos de 8 temporadas, 7 como mucho. Río más alto que todo lo probado, 4 como mucho desde el día 7. Si un plazo no se pudo medir: "sin nota", no un número.
+4. 10 solo si las cuatro medidas dan 9, en 8 temporadas o más y también en esta crecida.
+5. Un grupo de ciudades vale lo que su ciudad más floja, y se la nombra.
+
+**Notas aparte: 8.** Corrientes/Paso/Itatí y Formosa/Clorinda/Asunción, en cuatro plazos cada uno. Posadas no lleva pronóstico: sin nota.
+
+**Datos** (1 punto cada una, mínimo 1): altura de hoy de menos de 36 h; caudales al día o con su fecha; dos fuentes comparadas en altura; en caudal; en lluvia; error de cada dato medido; lo deducido, probado tapando datos; un dato falso puesto a propósito se detecta; cae una fuente y la página sigue avisando; Bermejo y Pilcomayo con caudal al día.
+
+**Claridad** (igual, en celular): altura y rumbo sin deslizar; por qué, pegado a la curva; ningún número con dos valores; toda fecha con rango; ningún % por debajo de 8 de 10 a la vista; toda cifra con unidad; sin palabras técnicas; R7 en menos de dos pantallas; dice qué no se sabe; sin texto repetido. Las notas de claridad las pone un agente, no vecinos: decirlo.
+
+**Mejora contra la primera versión:** cuánto bajó el error medio en los mismos días, en % y en cm, por plazo y grupo. Menos de 5 %: "igual". Si empeoró, se escribe. No se resume en un solo número.
+
+**Nota única:** si Marcos la pide, es la **más baja de las que afectan a su ciudad a 7 días, datos y claridad**, siempre con la tabla al lado. Nunca el promedio.
 
 ## Las series y sus escalas
 - Alturas diarias del INA desde 1981; Formosa desde 2006. Sobre 7 m en Corrientes hay 12 temporadas: 1983, 1984, 1987, 1990, 1992, 1997, 1998, 1999, 2014, 2016, 2024 y 2027 (cada una lleva el año en que termina).

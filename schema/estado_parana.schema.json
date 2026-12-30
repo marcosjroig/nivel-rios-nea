@@ -328,7 +328,8 @@
          "kind",
          "lines",
          "title",
-         "short"
+         "short",
+         "reasons"
         ],
         "if": {
          "properties": {
@@ -479,6 +480,270 @@
              "type": "string",
              "maxLength": 98
             }
+           }
+          }
+         },
+         "reasons": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. past: ya pasó, sin %. causes: falta pasar",
+          "additionalProperties": false,
+          "required": [
+           "claim",
+           "total_pct",
+           "total_text",
+           "past",
+           "causes",
+           "margin_text",
+           "if",
+           "data",
+           "unknown",
+           "total_how",
+           "margin_how",
+           "if_how",
+           "unknown_how",
+           "margin_flood",
+           "stop",
+           "total_warning"
+          ],
+          "properties": {
+           "claim": {
+            "type": "string"
+           },
+           "total_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 95
+           },
+           "total_text": {
+            "type": "string"
+           },
+           "causes": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "dir",
+              "text",
+              "pct",
+              "how",
+              "days",
+              "seasons",
+              "this_flood_pct",
+              "tag"
+             ],
+             "properties": {
+              "id": {
+               "type": "string",
+               "pattern": "^(itaipu|iguazu|yacyreta|paraguay|lluvia_[a-z_]+)$"
+              },
+              "dir": {
+               "enum": [
+                "baja",
+                "sube",
+                "lluvia"
+               ]
+              },
+              "text": {
+               "type": "string"
+              },
+              "pct": {
+               "type": [
+                "integer",
+                "null"
+               ],
+               "minimum": 0,
+               "maximum": 95
+              },
+              "how": {
+               "type": "string"
+              },
+              "days": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "seasons": {
+               "type": [
+                "integer",
+                "null"
+               ]
+              },
+              "this_flood_pct": {
+               "type": [
+                "number",
+                "null"
+               ]
+              },
+              "tag": {
+               "enum": [
+                "Previsto",
+                null
+               ]
+              }
+             }
+            }
+           },
+           "margin_text": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "if": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "maxItems": 2
+           },
+           "data": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "name",
+              "error_text",
+              "short"
+             ],
+             "properties": {
+              "name": {
+               "type": "string"
+              },
+              "error_text": {
+               "type": "string"
+              },
+              "short": {
+               "type": "string"
+              }
+             }
+            }
+           },
+           "unknown": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "past": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "dir",
+              "text",
+              "how",
+              "main"
+             ],
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "dir": {
+               "enum": [
+                "baja",
+                "sube",
+                "neutro",
+                "lluvia"
+               ]
+              },
+              "text": {
+               "type": "string"
+              },
+              "how": {
+               "type": "string"
+              },
+              "main": {
+               "type": "boolean",
+               "description": "true: a la vista. false: detrás del botón"
+              }
+             }
+            }
+           },
+           "total_how": {
+            "type": "string"
+           },
+           "margin_how": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "if_how": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "unknown_how": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "margin_flood": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "stop": {
+            "type": [
+             "object",
+             "null"
+            ],
+            "description": "Cuándo dejaría de subir (Clorinda, Asunción y Formosa). No es cuándo baja",
+            "additionalProperties": false,
+            "required": [
+             "dir",
+             "text",
+             "pct",
+             "tag",
+             "how",
+             "warning"
+            ],
+            "properties": {
+             "dir": {
+              "const": "neutro"
+             },
+             "text": {
+              "type": "string"
+             },
+             "pct": {
+              "type": [
+               "integer",
+               "null"
+              ],
+              "maximum": 95
+             },
+             "tag": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "how": {
+              "type": "string"
+             },
+             "warning": {
+              "type": "string"
+             }
+            }
+           },
+           "total_warning": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "El río está hoy más alto que cuando se midió el %. Se ve también con la sección cerrada"
            }
           }
          }

@@ -13,6 +13,7 @@ from reglas import REGLAS
 
 MEDIDA = json.loads((Path(__file__).resolve().parent.parent / "data" / "certeza.json").read_text("utf-8"))["rivers"]
 TOPE = json.loads((Path(__file__).resolve().parent.parent / "data" / "tope.json").read_text("utf-8"))["rivers"]
+ARCHIVO_PRUEBA = Path(__file__).resolve().parent.parent / "data" / "prueba_1998.json"
 R = REGLAS["certeza"]
 SIN = {"alto": "sin %: en los años que probamos, el río nunca estuvo tan alto", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: todavía no medimos cuánto acierta acá"}
 
@@ -37,6 +38,15 @@ def decimos(p):
 
 def de_cada_10(n):
     return f"{n} de cada 10" if n else "menos de 1 de cada 10"
+
+
+def rango_en_esta_crecida(ciudad):
+    """De cada 100 veces, cuántas cayó el río en el rango a 7 días en esta crecida (scripts/medir_1998.py). None si no se midió."""
+    try:
+        x = json.loads(ARCHIVO_PRUEBA.read_text("utf-8"))["cities"][ciudad]["groups"]["this_flood"]["typical"]["7"]
+        return x["in_range_pct"] if x["days"] >= R["dias_minimos_esta_crecida"] else None
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
 
 
 class Certeza:
