@@ -350,3 +350,9 @@ Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además
 8. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 
 Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/METODO.md](docs/METODO.md) que no sirvió. Si es un empate, queda lo más simple.
+
+## Marcas de cada puerto y quién publica cada dato
+
+- Las marcas de alerta y evacuación y el cero de la escala son los que publica el INA para cada puerto, y se leen solos. Posadas también tiene: alerta 11 m y evacuación 12 m.
+- Lo que entra a Yacyretá, cuando sale del sitio de la represa, es lo que la represa **esperaba** que entrara. Se cita a la represa y se dice, no se atribuye al INA.
+- El INA publica los caudales del día a medianoche. Por eso, un caudal "de ayer" puede cambiar de rumbo en la primera actualización del día.

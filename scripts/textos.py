@@ -230,6 +230,8 @@ def explicar(n, nodos, ciudades, S, cal):
             t += " En los últimos 20 años, 99 de cada 100 días estuvo más bajo."
     else:
         t = c["fall"]["lake"]["now"] if i == "posadas" else f"El río está en {h:.2f} m.".replace(".", ",", 1)
+    if i == "posadas" and ev:  # primero el lago contra lo habitual; después la marca
+        t = c["fall"]["lake"]["now"] + " " + t
     out.append(B("Qué está pasando", t + _marcha(serie)))
 
     # por qué

@@ -50,7 +50,7 @@ COTA_REFLUJO = 7.92  # Mendoza y Costanera, en la escala del puerto de Corriente
 NODOS = [
     ("itaipu", "Represa Itaipú", "dam", None, "q_itaipu_out", None, None),
     ("iguazu", "Río Iguazú (Puerto Iguazú)", "gauge", "h_iguazu", "q_andresito", 25.0, 28.0),
-    ("posadas", "Posadas", "gauge", "h_posadas", None, None, None),
+    ("posadas", "Posadas", "gauge", "h_posadas", None, 11.0, 12.0),
     ("yacyreta", "Represa Yacyretá", "dam", None, "q_yacyreta_out", None, None),
     ("itati", "Itatí", "gauge", "h_itati", None, 6.8, 7.5),
     ("paso_patria", "Paso de la Patria", "gauge", "h_paso_patria", None, 6.5, 7.0),
@@ -155,6 +155,11 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         elif nid == "yacyreta":
             t, qi = uq[0], m.valor_en(S.get("q_yacyreta_in"), uq[0], 1)
             tec += _embalse(fila, m.balance_embalse(q_in=qi, q_out=q, q_spill=m.valor_en(S.get("q_yacyreta_spill"), t, 1)), "ina_a5", t, "eby")
+            if (S.get("q_yacyreta_in") or {}).get("source") == "eby":  # la represa publica lo que espera que entre, no lo medido
+                _, k_, _, c_ = FUENTES["eby"]
+                for x in tec:
+                    if x["key"] == "q_in" and x["value"] is not None:
+                        x.update(source="eby", kind=k_, confidence=c_, note="Es lo que la represa esperaba que entrara ese día.")
             bal = m.residuo(S.get("q_yacyreta_in"), [("Itaipú, salida", S.get("q_itaipu_out"), cal["travel_h"]["itaipu_yacyreta"]),
                             ("Iguazú en Andresito", S.get("q_andresito"), cal["travel_h"]["itaipu_yacyreta"])], cal["residual_std_m3s"]["yacyreta"])
             bal["meaning"] = "Agua que entra a Yacyretá y no viene ni de Itaipú ni del Iguazú: arroyos y lluvia de Misiones y Paraguay."

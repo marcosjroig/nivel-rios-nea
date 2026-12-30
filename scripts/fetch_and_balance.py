@@ -105,7 +105,7 @@ def actualizar(ins, cal, ahora):
     for k in fu.INA_ESTACIONES:
         def ok(r, k=k):
             serie(k)(r)
-            if k in ("h_itati", "h_paso_patria", "h_iguazu"):  # las otras marcas están en calibracion.json
+            if "alert_m" in r:  # la media diaria, que es el respaldo, no las trae: quedan las últimas
                 ins["meta"][k[2:]] = {x: r[x] for x in ("alert_m", "evac_m", "datum_masl")}
         intentar(f"INA {k}", lambda k=k: fu.ina_altura(k), ok, [k], "INA", NOMBRES[k], lambda k=k: ult(k))
     for k in [k for k in fu.INA_DIARIAS if k not in fu.INA_ESTACIONES]:
