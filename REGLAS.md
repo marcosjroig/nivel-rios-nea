@@ -97,7 +97,7 @@ Los números están en docs/METODO.md, "El Alto Paraná".
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
 ### La lluvia: cuánto creerle
-- **La que ya cayó** sale del satélite (NASA). Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
+- **La que ya cayó** sale de la NASA: un modelo corregido con mediciones. Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
 - **La prevista** es buena a 3 días, regular a 7 y mala después del día 8: ahí erra más que suponer lo normal. Se usa igual en la cuenta del río hasta el día 16, porque probada con crecidas viejas ayuda más de lo que molesta.
 - **La comparamos con otros servicios** (`scripts/servicios_lluvia.py`): la NOAA de Estados Unidos, MET Noruega (que usa el modelo europeo) y el SMN argentino. **El número que se muestra es el promedio de la NOAA y MET Noruega,** porque erró menos que cada uno por separado. Si falta uno, va el otro; si faltan los dos, Open-Meteo. Al lado va siempre entre cuánto y cuánto dan todos, y la chance medida. "Entre 15 y 70" es lo que dicen los servicios, **no un margen**: cuando se esperaban 15 mm o más, lo que cayó quedó ahí adentro solo 1 de cada 3 veces, y la mitad de las veces cayó menos.
 - Todos se comparan en los mismos días (los 3 o 7 que siguen a hoy, de medianoche a medianoche de Argentina), las mismas zonas y en mm. Del SMN hay solo la estación de la ciudad.
@@ -159,6 +159,11 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 - **Pegado a la curva van los renglones cortos** (`short`): título y texto, 100 letras o menos. Uno que no entra no se corta: queda solo en las pruebas. "El INA calcula parecido" se escribe si en todos los días la diferencia es de 20 cm o menos (`ina_parecido_cm`); si no, dice que calcula otra altura u otra cosa.
 - **El Iguazú se mira en Andresito**, el puesto más cercano al Paraná, y no en Salto Caxias, una represa de más arriba. Si en Salto Caxias volvió a subir, se dice al lado.
 - En Formosa, Clorinda y Asunción el título es "¿Por qué sigue subiendo?" mientras suba. Que falta llegar agua que ya pasó por Concepción es "deducido, no medido", y solo se dice hasta 10 días después de que ahí empezó a bajar.
+
+### "No llovería más de X mm"
+- Sale de `data/razones_lluvia.json` (`scripts/medir_razones_lluvia.py`): los mm previstos a 7 días, promedio de la NOAA y MET Noruega, por `times` más `plus_mm`, para arriba de 5 en 5. Se usa el X para 90 y se dice **lo que de verdad se cumplió**: el más bajo entre las otras temporadas y esta crecida.
+- Sin uno de los dos servicios, o con más mm previstos que todo lo probado, no se dice.
+- **Si se prevé 1,15 veces lo normal o más, va en contra** y se dice, con cuánto pasa sin mirar el pronóstico.
 
 ### "No pasaría de X m"
 Campo `fall.peak.top8_m`, medido por `scripts/medir_tope.py` en `data/tope.json`. A la altura más alta de la curva se le suma lo que hizo falta para cumplirse **8 de cada 10 veces o más en las tres cosas a la vez**: en las temporadas no vistas, en los días con el Paraguay alto y en esta crecida. Es `null`, y no se muestra ningún tope ni puntitos, si no se llega, si hay menos de 8 temporadas, si el río está más alto que lo probado, si esta crecida todavía no lo pudo comprobar, o si habría que sumar más de `tope_maximo_cm`: un tope así asusta y no dice nada.
@@ -343,7 +348,7 @@ Seguridad y claridad para el vecino:
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - **En los El Niño fuertes las fechas fallan más.** Son 3 crecidas completas (1983, 1998 y 2016): en el Paraná el rango acertó 5 o 6 de cada 10 veces, y cuando falló el río casi siempre bajó más tarde.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
-- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. La NASA marca en promedio 15 % menos que los pluviómetros de Paraguay.
+- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. En nueve estaciones de Paraguay la NASA marcó 15 % menos que el pluviómetro; en toda la cuenca, contra MERGE de Brasil, no marca menos.
 
 ## 6. Para cambiar algo
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
