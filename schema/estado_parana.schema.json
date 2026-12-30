@@ -527,8 +527,7 @@
               "days",
               "seasons",
               "this_flood_pct",
-              "tag",
-              "late"
+              "tag"
              ],
              "properties": {
               "id": {
@@ -580,9 +579,6 @@
                 "Previsto",
                 null
                ]
-              },
-              "late": {
-               "type": "boolean"
               }
              }
             }

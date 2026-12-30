@@ -303,6 +303,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             "compare": {r: cuenca.comparacion(r, crecidas[r]["evac_m"]) for r in ("corrientes", "clorinda")},
             "news": ins.get("noticias") or [], "rain_at": cuenca.prevista_at, "rain_doubt": cuenca.lluvia_dudosa(), "wide_days": REGLAS["rango_ancho_dias"], "rain_compared": REGLAS["lluvia_comparada"]}
     base["rain_check"], base["rain_used"] = control, base_lluvia
+    cu.misma_lluvia(base)
     for t in base["tributaries"]:
         t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes

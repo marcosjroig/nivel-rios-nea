@@ -12,7 +12,7 @@
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
   const fecha = (s) => `<span class="nw">${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}</span>`;
   const horas = (s) => (Date.now() - +new Date(s)) / 36e5;
-  const KIND = { api: "Medido", modelo: "Satélite y modelos", mixto: "Medido; lluvia por satélite", parte_oficial: "Dicho por el INA", noticia: "Dicho por la prensa", estimacion: "Cálculo nuestro", muestra: "Muestra", sin_dato: "Sin dato" };
+  const KIND = { api: "Medido", modelo: "Modelos de lluvia", mixto: "Medido; lluvia calculada por un modelo", parte_oficial: "Dicho por el INA", noticia: "Dicho por la prensa", estimacion: "Cálculo nuestro", muestra: "Muestra", sin_dato: "Sin dato" };
   const ESTADO = { normal: "Normal", alerta: "En alerta", evacuacion: "Sobre la marca de evacuación", record: "Récord histórico", sin_umbral: "Sin nivel de alerta definido", sin_dato: "Sin dato" };
   const DREN = { normal: "Desagües: normal", atencion: "Desagües: atención", reflujo: "Puede salir agua por las alcantarillas", reflujo_con_lluvia: "Puede salir agua por las alcantarillas, más si llueve", sin_dato: "Desagües: sin dato" };
   const TEND = { sube: "▲", baja: "▼", estable: "＝" };
@@ -261,7 +261,7 @@
     const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span><small>${esc(x.how)}</small>`);
     const grupo = (t, si, nota = "") => { const x = r.causes.filter(si); return x.length ? `<h4>${t}</h4>${nota && x.some((c) => c.pct != null) ? `<small>${nota}</small>` : ""}<ul class="cau">${x.map(fila).join("")}</ul>` : ""; };
     const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b></span></summary>`
-      + grupo("Las causas", (x) => !x.late && x.dir !== "sube", "Vale el más bajo: otros años o esta crecida.") + grupo("En contra", (x) => !x.late && x.dir === "sube") + grupo("Lo que influiría después", (x) => x.late)
+      + grupo("Las causas", (x) => x.dir !== "sube", "Vale el más bajo: otros años o esta crecida.") + grupo("En contra", (x) => x.dir === "sube")
       + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><small>${esc(r.total_text)}</small></div>`
       + parte("Margen de error", p(r.margin_text)) + parte("En caso de que…", lista(r.if.map(esc))) + parte("Qué tan buenos son los datos", lista(r.data.map((x) => `<strong>${esc(x.name)}:</strong> ${esc(x.error_text)}`))) + parte("Lo que no sabemos", p(r.unknown)) + "</details>";
     if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) d.open = abierto; } else if (!abierto && h) el.querySelector("details").open = false; // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
@@ -403,7 +403,7 @@
       return `${corte}<tr><td><strong>${esc(x.name)}</strong></td><td>${mm(x.last30)}</td><td>${mm(x.next7)}</td><td>${x.flow_m3s == null ? '<span class="mu">sin medición</span>' : `${num(x.flow_m3s, 0)} m³/s<br><span class="mu">${x.id === "ivai_piquiri" ? "en" : x.id === "pantanal" ? "en el puesto" : "en la represa"} ${esc(x.flow_place)}, el ${dia(x.flow_at)}</span>`}</td><td><b class="${k}">${f}</b></td></tr>`;
     }).join("") + "</tbody>";
     $("pqafl").innerHTML = caja(c.why.tributaries);
-    $("notaafl").textContent = "La lluvia sale de satélites y modelos, no de pluviómetros. " + (pr ? "" : "Los afluentes del Paraguay no publican su caudal al día: ahí solo miramos la lluvia. ") + "“Cómo viene” compara el último caudal con el de una semana antes; si no está medido, compara la lluvia de estos días con la de antes."
+    $("notaafl").textContent = "La lluvia sale de modelos corregidos con mediciones, no de pluviómetros. " + (pr ? "" : "Los afluentes del Paraguay no publican su caudal al día: ahí solo miramos la lluvia. ") + "“Cómo viene” compara el último caudal con el de una semana antes; si no está medido, compara la lluvia de estos días con la de antes."
       + (t.some((x) => x.id === "iguazu" && x.flow_m3s != null) ? " El Iguazú se mide en dos puntos: acá, en la represa Salto Caxias (Brasil); en “Lo que viene de río arriba”, en Andresito (Misiones), más cerca del Paraná. Por eso los números no son iguales." : "");
     const n = b.nino, d = py ? [n.days_1m.clorinda_con, n.days_1m.clorinda_sin] : [n.days_1m.corrientes_con, n.days_1m.corrientes_sin], mx = Math.max(d[0].median, d[1].median);
     $("nino").innerHTML = `<p>${esc(b.why_nino)}</p><h3>Días que tardó el río en bajar el primer metro</h3><div class="barras">${[["Con El Niño", d[0]], ["Sin El Niño", d[1]]].map(([q, x], i) => `<span>${q}</span><i class="${i ? "" : "n"}" style="width:${(100 * x.median) / mx}%"></i><strong>${x.median} días</strong>`).join("")}</div>

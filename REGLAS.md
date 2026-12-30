@@ -173,20 +173,22 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 
 ### Cómo llegamos a esta conclusión
 Lo pidió el dueño: que se vea cómo se pensó, causa por causa. Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Es una sección que se abre, debajo de "¿Por qué bajaría?".
-1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, lo que va en contra, lo que influiría después, todo junto, el margen de error, "en caso de que…", cuán buenos son los datos y lo que no sabemos. Entra en menos de dos pantallas de celular.
+1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, lo que va en contra, todo junto, el margen de error, "en caso de que…", cuán buenos son los datos y lo que no sabemos. Tiene que entrar en unas dos pantallas de celular.
 2. **El total no es el promedio de las causas.** Las causas van juntas: miran la misma agua. Por eso el total se mide solo: cuando las dos cuentas decían que bajaba, cuántas veces bajó. Se dice en la página. Al lado va cuántas veces baja sin mirar nada: si no, parece más de lo que es.
 3. **Una causa aparece solo si hoy pasa lo mismo que cuando se midió.** Si medimos "el Iguazú pega un salto", y hoy no saltó, no va. Si hoy el río no baja, la sección no va.
-4. **Tiene que llegar a tiempo.** Si esa agua llega después de la fecha de la conclusión, no la explica: va aparte, en "Lo que influiría después". Los días de viaje salen de `data/contraprueba.json`.
+4. **Tiene que llegar a tiempo.** De los ríos se dice cuánta agua estaría llegando a Corrientes ese día, con los días de viaje medidos (ver "las causas de ríos"). De la lluvia que cae cerca del final de la semana se aclara que llega después de esa fecha.
 5. **Lo que va en contra se muestra siempre:** el Paraguay si sube, y la lluvia en el Iguazú y Misiones si es más que lo normal.
 6. **Vale el número más bajo** entre los otros años, con cada temporada pesando igual, y esta crecida. Esta crecida cuenta desde `dias_minimos_esta_crecida` días; si tiene menos, se dice. Nunca más de `maximo_pct` %.
-7. **Acá adentro, y solo acá, una causa puede tener menos de 8 de cada 10.** Lo pidió el dueño: se ve cada parte con su número. Afuera sigue la regla de siempre. Con menos de `causa_minima_pct` % no se escribe: es casi tirar una moneda. Con menos de `temporadas_para_mostrar` temporadas, tampoco; con pocas, se dice.
-8. **Se dice también cuánto pasa sin mirar la causa,** si está medido. Si la causa suma menos de `aporte_minimo_pct` puntos, dice "agrega poco". Si se probaron varios cortes, se dice cuántos.
+7. **Acá adentro, y solo acá, una causa puede tener menos de 8 de cada 10.** Lo pidió el dueño: se ve cada parte con su número. Afuera sigue la regla de siempre. Con menos de `causa_minima_pct` % no se escribe: es casi tirar una moneda. Con menos de `temporadas_minimas` temporadas (en `razones`), tampoco; con menos de 8 dice "solo N temporadas".
+8. **Se dice también cuánto pasa sin mirar la causa,** si está medido. Si la causa suma menos de `aporte_minimo_pct` puntos, dice "agrega poco". Cuántos cortes se probaron está en docs/METODO.md.
 9. **Lo que no es una probabilidad no lleva porcentaje:** dice "Medido" o "Previsto".
 10. **La lluvia** se dice como tope: "no llovería más de X mm". El X se redondea para arriba, de `lluvia_de_a_mm` en `lluvia_de_a_mm`.
 11. **"Si llueve el doble, igual bajaría"** se afirma solo si baja más que el margen de ese día. Si no, "bajaría poco o nada". Vale para toda la página.
 12. **Formosa, Clorinda y Asunción** no llevan "bajaría". Si río arriba ya baja y está medido, dicen que subiría menos que la semana pasada. Si eso se cumplió menos de 8 de cada 10 veces, no hay sección.
-13. **De dónde salen los números:** las causas, de `data/razones.json`; la lluvia, de `data/razones_lluvia.json`; los errores de los datos, de `data/calidad_datos.json`; el total, de `data/acuerdo.json`, y lo de Itaipú, de `data/evidencia.json`. Si falta un archivo o una causa, esa parte no aparece. Nunca se rellena.
+13. **De dónde salen los números:** las causas, de `data/razones.json`; la lluvia, de `data/razones_lluvia.json`; los errores de los datos, de `data/calidad_datos.json`; el total, de `data/acuerdo.json`. De los datos se dice cuánto difieren, en cm o en %, nunca "80 % confiable". Si falta un archivo o una causa, esa parte no aparece. Nunca se rellena.
 14. Las noticias no entran: no cambian ningún cálculo.
+15. **Una sola lluvia a 7 días.** En toda la página, la prevista es el promedio de la NOAA y MET Noruega desde mañana (`basin.rain_check`). La cuenta de la altura sigue con Open-Meteo.
+16. **Si un río no cumple su condición,** se dice en "Lo que no sabemos", con cuántas veces pasó.
 
 ### "No llovería más de X mm"
 - Sale de `data/razones_lluvia.json` (`scripts/medir_razones_lluvia.py`): los mm previstos a 7 días, promedio de la NOAA y MET Noruega, por `times` más `plus_mm`, para arriba de 5 en 5. Se usa el X para 90 y se dice **lo que de verdad se cumplió**: el más bajo entre las otras temporadas y esta crecida.
@@ -292,7 +294,7 @@ Seguridad y claridad para el vecino:
   - Argentina, 103, Defensa Civil: [ENACOM, números especiales](https://www.enacom.gob.ar/numeros-especiales_p811), [Corrientes](https://seguridad.corrientes.gob.ar/home/direccion-de-defensa-civil), [Formosa](https://www.formosa.gob.ar/defensacivil) y [Misiones](http://www.proteccioncivil.misiones.gob.ar/index.php/telefonos-para-emergencias/).
   - Paraguay, 911, número único de emergencias en todo el país: [Ley 4739](https://www.bacn.gov.py/leyes-paraguayas/3143/crea-el-sistema-911-de-atencion-despacho-y-seguimiento-de-comunicaciones-de-emergencias).
 - **Nunca "sale de evacuación":** parece una orden. Se dice "baja de la marca de evacuación", y en el recuadro va corto, con la altura de esa ciudad: "Baja de los 7 m".
-- **De dónde sale cada dato, en palabras del vecino:** "Medido", "Satélite y modelos" (la lluvia), "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
+- **De dónde sale cada dato, en palabras del vecino:** "Medido", "Modelos de lluvia", "Cálculo nuestro", "Dicho por el INA" (o el organismo que corresponda) y "Dicho por la prensa". "API" solo aparece en la pestaña Técnico, como nombre del índice de humedad previa, y ahí se explica.
 - **Desagües:** "Puede salir agua por las alcantarillas", no "reflujo".
 - **La hora en que se midió va en el cuadro de la altura, al abrir la flechita:** "Medido el 28/12 a las 0 h; ahora puede estar distinto." El día se ve sin abrir nada.
 - **Cuándo se actualizó la página** va al pie: no es lo mismo que cuándo se midió.
@@ -331,7 +333,7 @@ Seguridad y claridad para el vecino:
   "certeza": {"tope_maximo_cm": 50, "objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "acuerdo": {"dias": 10, "baja_cm": 5, "dato_maximo_dias": 3},
   "evidencia": {"lluvia_minima_mm": 15, "itaipu_desde_m3s": 18000, "itaipu_baja_pct": 10, "cambio_pct": 10, "cambio_represa_pct": 3, "renglon_letras": 100, "ina_parecido_cm": 20, "agua_en_camino_dias": 10},
-  "razones": {"causa_minima_pct": 60, "lluvia_de_a_mm": 5, "aporte_minimo_pct": 5},
+  "razones": {"causa_minima_pct": 60, "lluvia_de_a_mm": 5, "aporte_minimo_pct": 5, "temporadas_minimas": 3},
   "publicado": {"guardar_dias": 60, "a_dias": [1, 3, 7], "rehechos": 10, "filas": 20},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
   "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},

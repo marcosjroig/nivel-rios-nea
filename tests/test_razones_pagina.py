@@ -3,7 +3,6 @@ import copy
 import json
 import re
 import sys
-from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -15,7 +14,6 @@ import razones as rz  # noqa: E402
 from test_evidencia import hacer, servicios  # noqa: E402
 
 JS, CSS, HTML = ((RAIZ / "web" / f).read_text("utf-8") for f in ("app.js", "estilo.css", "index.html"))
-HOY = date(2026, 12, 28)
 MARCA = "DATO DE PRUEBA"
 
 
@@ -23,17 +21,19 @@ def med(pct, pct_t=None, esta=None, dias=20, temporadas=12):
     return {"others": {"days": 100, "seasons": temporadas, "pct": pct, "pct_seasons": pct_t or pct}, "this_flood": None if esta is None else {"days": dias, "pct": esta}}
 
 
+MEDIDO = json.loads((RAIZ / "data" / "razones.json").read_text("utf-8"))  # lo medido por el hidrólogo: no cambia con el día
+ZONAS = {"alto": ["paranaiba", "grande", "tiete", "paranapanema", "ivai_piquiri"], "cerca": ["iguazu", "misiones"], "py": ["norte_paraguay", "chaco", "asuncion_central"]}
+ABAJO, ARRIBA = ["corrientes", "paso_patria", "itati"], ["asuncion", "clorinda", "formosa"]
 PRUEBA = {
-    "razones.json": {"note": MARCA, "causes": {
-        "iguazu": {"days_ahead": 7, "when": {"jump_pct": 30, "from_m3s": 2000}, **med(81, 82, 69)},
-        "yacyreta": {"days_ahead": 7, "when": {"from_m3s": 25000, "drop_pct": 3}, **med(82, 90, 100, temporadas=5)},
-        "paraguay": {"days_ahead": 7, "when": {"rise_cm": 20, "drop_cm": 10}, "cities": {"clorinda": med(93, 95, 100, 4), "asuncion": med(94), "formosa": med(88, 91)}}}},
+    "razones.json": MEDIDO,
     "razones_lluvia.json": {"note": MARCA, "regions": [
-        {"id": "lluvia_alto_parana", "name": "el Alto Paraná", "zones": ["paranaiba", "grande", "tiete", "paranapanema", "ivai_piquiri"], "cities": ["corrientes", "paso_patria", "itati"], "days": 7,
-         "bands": [{"from_mm": 0, "to_mm": 20, "max_mm": 41, **med(85)}, {"from_mm": 20, "to_mm": 60, "times": 1.5, "plus_mm": 10, **med(84)}]},
-        {"id": "lluvia_paraguay", "name": "el norte de Paraguay", "zones": ["norte_paraguay", "chaco"], "cities": ["asuncion", "clorinda", "formosa"], "days": 7, "bands": [{"from_mm": 0, "to_mm": 60, "max_mm": 60, **med(85)}]}]},
-    "calidad_datos.json": {"note": MARCA, "data": [{"name": "Altura del río", "error_text": "texto de prueba"}, {"name": "Solo Formosa", "error_text": "texto de prueba", "cities": ["formosa"]}]},
+        {"id": "lluvia_alto_parana", "name": "el Alto Paraná", "zones": ZONAS["alto"], "cities": ABAJO, "days": 7, "bands": [{"from_mm": 0, "to_mm": 20, "max_mm": 41, **med(85)}, {"from_mm": 20, "to_mm": 60, "times": 1.5, "plus_mm": 10, **med(84)}]},
+        {"id": "lluvia_iguazu_misiones", "name": "el Iguazú y Misiones", "zones": ZONAS["cerca"], "cities": ABAJO, "days": 7, "bands": [{"from_mm": 0, "to_mm": 200, "max_mm": 100, **med(82)}], "more": med(64, 75, 86)},
+        {"id": "lluvia_paraguay", "name": "el Paraguay río arriba (Chaco)", "zones": ZONAS["py"], "cities": ARRIBA, "days": 7, "bands": [{"from_mm": 0, "to_mm": 60, "max_mm": 60, **med(85)}], "more": med(53)}]},
+    "calidad_datos.json": {"note": MARCA, "sources": [{"id": "h_corrientes", "name": "Altura en Corrientes", "error": {"mean": 2.1, "p80": 2.0, "unit": "cm", "kind": "segunda_lectura"}}, {"id": "q_itaipu_out", "name": "Agua que suelta Itaipú", "error": {"mean": None, "p80": 8.2, "unit": "%", "kind": "techo"}},
+        {"id": "h_formosa", "name": "Altura en Formosa", "error": None}]},
 }
+MUCHA = {"resto": 2, "iguazu": 9, "iguazu_afluente": 9, "misiones": 9}
 
 
 @pytest.fixture
@@ -48,133 +48,92 @@ def archivos(monkeypatch, tmp_path):
     return poner
 
 
-def salto(ins, de=1500, a=2900):
-    """El Iguazú salta el último día."""
-    p = ins["series"]["q_andresito"]["points"]
-    p[-2][1], p[-1][1] = de, a
+def viene_menos(ins):
+    """Las series de Brasil que faltan en los datos guardados, bajando: así se puede hacer la cuenta de los ríos."""
+    dias = [d for d, _ in ins["series"]["q_yacyreta_out"]["points"]]
+    for c, desde in rz.razones_rios.SERIES.items():
+        if desde not in ins["series"]:
+            ins["series"][desde] = {**ins["series"]["q_itaipu_out"], "points": [[d, 9000 - 150 * k] for k, d in enumerate(dias)]}
 
 
 def de(e, i):
     return next(c for c in e["cities"] if c["id"] == i)["fall"]["evidence"]["reasons"]
 
 
-def con(cambiar=lambda i: None):
-    return hacer(lambda i: (servicios(i, 2), cambiar(i)))
+def con(cambiar=viene_menos, mm=2):
+    return hacer(lambda i: (servicios(i, mm), cambiar(i)))
 
 
-ids = lambda r: [c["id"] for c in r["causes"]]  # noqa: E731
+def ids(r):
+    return [c["id"] for c in r["causes"]]
 
 
 def test_todo_junto_cumple_el_esquema_y_el_total_se_mide_solo(archivos):
-    e = con(salto)
+    e = con(mm=MUCHA)
     fb.validar(json.loads(json.dumps(e)))
     r = de(e, "corrientes")
-    assert {"iguazu", "yacyreta", "paraguay", "lluvia_alto_parana"} <= set(ids(r))
+    assert {"yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones_mas"} <= set(ids(r)) and len(ids(r)) == len(set(ids(r)))
     x = json.loads(rz.acuerdo.ARCHIVO.read_text("utf-8"))["rivers"]["corrientes"]
     assert r["total_pct"] == min(x["both"]["pct"], x["both"]["pct_seasons"], x["this_flood"]["pct"])
-    assert f"sin mirar nada más: {x['any']['pct']}" in r["total_text"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_text"]
-    assert "No es el promedio de las causas" in r["total_text"]
-    assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"])
-    assert [d["name"] for d in r["data"]] == ["Altura del río"]
-    assert not re.search(r"\d\.\d{1,2}(\D|$)", json.dumps(r, ensure_ascii=False)), "miles con decimales"
-    assert "Pilcomayo" in r["unknown"] and len(r["if"]) == 3
-    assert not re.search(r"\bva a\b|percentil|residuo", json.dumps(r, ensure_ascii=False))
+    assert "No es el promedio de las causas" in r["total_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_text"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_text"]
+    assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [(d["name"], d["error_text"]) for d in r["data"]] == [("Altura en Corrientes", "dos mediciones difieren 2 cm en promedio."), ("Agua que suelta Itaipú", "error menor a 8 %, 8 de cada 10 días.")]
+    t = json.dumps(r, ensure_ascii=False)
+    assert not re.search(r"\bva a\b|percentil|residuo|NaN|None|\d\.\d{1,2}(\D|$)", t), t
+    for i in ("corrientes", "paso_patria", "itati", "formosa"):
+        assert all(len(c["text"]) <= 100 and c["how"] == c["how"].strip() for c in de(e, i)["causes"])
 
 
-def test_sin_archivos_queda_solo_lo_que_ya_estaba_medido(archivos):
+def test_sin_archivos_no_hay_seccion_y_con_uno_sale_esa_parte(archivos):
     archivos({})
-    e = con(salto)
+    e = con()
     fb.validar(json.loads(json.dumps(e)))
-    r = de(e, "corrientes")
-    assert r is None or ({c["id"] for c in r["causes"] if c["dir"] == "baja"} == {"itaipu"} and r["data"] == [])
-    assert de(e, "formosa") is None
-    archivos({**PRUEBA, "razones_lluvia.json": {}, "calidad_datos.json": {}})
-    r = de(con(salto), "corrientes")
-    assert "iguazu" in ids(r) and not [i for i in ids(r) if i.startswith("lluvia")] and r["data"] == []
+    assert de(e, "corrientes") is None and de(e, "formosa") is None
+    archivos({"razones.json": MEDIDO})
+    r = de(con(), "corrientes")
+    assert "yacyreta" in ids(r) and not [i for i in ids(r) if i.startswith("lluvia")] and r["data"] == []
+    archivos({"razones_lluvia.json": PRUEBA["razones_lluvia.json"]})
+    r = de(con(), "corrientes")
+    assert "lluvia_alto_parana" in ids(r) and "yacyreta" not in ids(r)
+    assert next(c for c in r["causes"] if c["id"] == "paraguay")["tag"] == "Medido"  # lo que va en contra se ve igual
 
 
 def test_un_archivo_roto_no_frena_la_pagina_ni_a_las_otras_causas(archivos):
     d = copy.deepcopy(PRUEBA)
-    del d["razones.json"]["causes"]["iguazu"]["when"]
+    del d["razones.json"]["causes"]["paraguay"]["when"]
+    del d["razones_lluvia.json"]["regions"][0]["zones"]
     archivos(d)
     (rz.CARPETA / "calidad_datos.json").write_text("{esto no es json", "utf-8")
-    r = de(con(salto), "corrientes")
-    assert "iguazu" not in ids(r) and "yacyreta" in ids(r) and r["data"] == []
+    r = de(con(), "corrientes")
+    assert "lluvia_iguazu_misiones" in ids(r) and "lluvia_alto_parana" not in ids(r) and r["data"] == []
 
 
-def test_cada_causa_solo_si_hoy_pasa_lo_mismo(archivos):
-    assert "iguazu" not in ids(de(con(), "corrientes"))  # sin salto
-    assert "iguazu" not in ids(de(con(lambda i: salto(i, 1000, 1900)), "corrientes"))  # saltó, pero no pasa el piso
-    poca = lambda i: i["series"]["q_yacyreta_out"].update(points=[[d, 24000] for d, _ in i["series"]["q_yacyreta_out"]["points"]])  # noqa: E731
-    assert "yacyreta" not in ids(de(con(lambda i: (salto(i), poca(i))), "corrientes"))
-    arriba = lambda i: i["series"]["h_concepcion"].update(points=[[d, 9 + .1 * k] for k, (d, _) in enumerate(i["series"]["h_concepcion"]["points"])])  # noqa: E731
-    e = con(lambda i: (salto(i), arriba(i)))
-    assert not [c for c in de(e, "corrientes")["causes"] if c["id"] == "paraguay" and c["pct"]] and de(e, "formosa") is None
-
-
-VIAJES = (lambda n: 4, date(2027, 1, 8))
-
-
-def test_un_dato_viejo_no_cuenta():
-    S = {"q_andresito": {"points": [["2026-12-20", 1500], ["2026-12-21", 3000]]}}
-    x = PRUEBA["razones.json"]["causes"]["iguazu"]
-    assert rz.iguazu(S, HOY, x, *VIAJES) is None and rz.iguazu(S, date(2026, 12, 22), x, *VIAJES)["pct"] == 69
+def test_el_iguazu_que_no_se_sabe_se_dice_y_no_es_causa(archivos):
+    r = de(con(), "corrientes")
+    assert "iguazu" not in ids(r) and "Si del Iguazú llegará menos agua" in r["unknown"] and "Pilcomayo" in r["unknown"]
 
 
 def test_a_itati_no_le_llega_el_paraguay(archivos):
-    r = de(con(salto), "itati")
-    assert "paraguay" not in ids(r) and "yacyreta" in ids(r)
-
-
-def test_lo_que_llega_tarde_no_explica_la_fecha():
-    x = PRUEBA["razones.json"]["causes"]["iguazu"]
-    S = lambda d: {"q_andresito": {"points": [[f"2026-12-{d - 1}", 1500], [f"2026-12-{d}", 3000]]}}  # noqa: E731
-    a, b = rz.iguazu(S(28), HOY, x, *VIAJES), rz.iguazu(S(29), date(2026, 12, 29), x, *VIAJES)
-    assert a["late"] is False and "no explica" not in a["how"]  # 4/1 + 4 días = 8/1
-    assert b["late"] is True and "Llegaría desde el 9/1: no explica lo del 8/1" in b["how"]
-
-
-def test_lo_que_va_en_contra_se_ve(archivos):
-    mucha = {"resto": 2, "iguazu": 9, "iguazu_afluente": 9, "misiones": 9}
-    e = hacer(lambda i: servicios(i, mucha))
-    r = de(e, "corrientes")
-    contra = {c["id"]: c for c in r["causes"] if c["dir"] == "sube"}
-    assert contra["paraguay"]["pct"] == 93 and "todavía sube" in contra["paraguay"]["text"] and contra["lluvia_iguazu_misiones"]["tag"] == "Previsto"
-    archivos({k: v for k, v in PRUEBA.items() if k != "razones.json"})
-    solo = [c for c in de(hacer(lambda i: servicios(i, mucha)), "corrientes")["causes"] if c["id"] == "paraguay"]
-    assert len(solo) == 1 and solo[0]["tag"] == "Medido" and solo[0]["dir"] == "sube"
-    d = copy.deepcopy(PRUEBA)
-    d["razones_lluvia.json"]["regions"].append({"id": "lluvia_iguazu_misiones", "name": "el Iguazú y Misiones", "zones": ["iguazu", "misiones"], "cities": ["corrientes"], "days": 7, "bands": [{"from_mm": 0, "to_mm": 200, "max_mm": 100, **med(82)}]})
-    archivos(d)
-    x = [c for c in de(hacer(lambda i: servicios(i, mucha)), "corrientes")["causes"] if c["id"] == "lluvia_iguazu_misiones"]
-    assert len(x) == 1 and x[0]["pct"] == 82 and x[0]["dir"] == "sube" and "no llovería más de 100 mm" in x[0]["text"]
-
-
-def test_se_dice_cuanto_pasa_sin_mirar_la_causa():
-    assert "Sin mirar esto: 78, así que agrega poco." in rz.medida({**med(82), "usual": {"pct": 78}})["how"]
-    assert "agrega poco" not in rz.medida({**med(82), "usual": {"pct": 60}})["how"]
-
-
-def test_cada_causa_es_corta(archivos):
-    for i in ("corrientes", "paso_patria", "itati", "formosa"):
-        assert all(len(c["text"]) <= 100 for c in de(con(salto), i)["causes"])
+    r = de(con(), "itati")
+    assert "paraguay" not in ids(r) and "Medido para Corrientes." in next(c["how"] for c in r["causes"] if c["id"] == "yacyreta")
 
 
 def test_si_no_baja_no_hay_seccion(archivos):
     sube = lambda i: i["series"]["q_itaipu_out"].update(points=[[d, 20000 + 900 * k] for k, (d, _) in enumerate(i["series"]["q_itaipu_out"]["points"])])  # noqa: E731
-    e = con(sube)
-    c = next(c for c in e["cities"] if c["id"] == "corrientes")
+    c = next(c for c in con(sube)["cities"] if c["id"] == "corrientes")
     assert c["fall"]["agree"] is None and c["fall"]["evidence"] is None
 
 
-@pytest.mark.parametrize("i", ("formosa", "clorinda", "asuncion"))
+@pytest.mark.parametrize("i", ARRIBA)
 def test_en_el_paraguay_no_se_dice_bajaria(archivos, i):
     r = de(con(), i)
-    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and r["causes"][0]["pct"] is None
+    assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and r["causes"][0]["pct"] is None and "No quiere decir que baje" in r["margin_text"]
     d = copy.deepcopy(PRUEBA)
     d["razones.json"]["causes"]["paraguay"]["cities"][i] = med(79)
     archivos(d)
     assert de(con(), i) is None  # menos de 8 de cada 10
+    archivos(PRUEBA)
+    arriba = lambda s: s["series"]["h_concepcion"].update(points=[[d, 9 + .1 * k] for k, (d, _) in enumerate(s["series"]["h_concepcion"]["points"])])  # noqa: E731
+    assert de(con(arriba), i) is None  # río arriba no baja: hoy no pasa lo que se midió
 
 
 def test_vale_el_mas_bajo_y_lo_flojo_no_se_escribe():
@@ -183,18 +142,43 @@ def test_vale_el_mas_bajo_y_lo_flojo_no_se_escribe():
     k = rz.medida(med(93, 95, 20, 4))
     assert k["pct"] == 93 and k["this_flood_pct"] is None and "solo 4 días" in k["how"]
     assert rz.medida(med(100))["pct"] == 95 and "Nunca ponemos más de 95 %" in rz.medida(med(100))["how"]
-    assert rz.medida(med(90, temporadas=4)) is None and "pocas temporadas" in rz.medida(med(90, temporadas=5))["how"]
+    assert rz.medida(med(90, temporadas=2)) is None and "solo 4 temporadas" in rz.medida(med(90, temporadas=4))["how"]
     assert rz.medida(None) is None and rz.medida({"others": {"pct": 90}}) is None
-    assert "Probamos 3 cortes" in rz.medida({**med(90), "cuts_tried": 3})["how"]
     assert rz.causa("x", "baja", "t", "h", med(59)) is None and rz.causa("x", "baja", "t", "h", med(60))["pct"] == 60
+
+
+def test_se_dice_cuanto_pasa_sin_mirar_la_causa():
+    f = lambda a, b: rz.medida({**med(96, 98, 88), "without_condition": med(a, a, b)})["how"]  # noqa: E731
+    assert "Sin mirar esto: 78, y 53 en esta." in f(78, 53) and "Sin mirar esto: 78, y 85 en esta, así que agrega poco." in f(78, 85)  # se compara con el mismo grupo que dio el más bajo
 
 
 def test_la_lluvia_usa_la_franja_de_hoy_y_solo_servicios_medidos():
     z = PRUEBA["razones_lluvia.json"]["regions"][0]
     base = lambda mm, por=("noaa", "noruega"): {"tributaries": [{"id": i, "area_km2": 10, "next7": {"normal_mm": 50}} for i in z["zones"]], "rain_check": {"zones": {i: {"7": {"best_mm": mm, "best_by": list(por)}} for i in z["zones"]}}}  # noqa: E731
-    assert "no llovería más de 45 mm en 7 días" in rz.lluvia(z, base(14))["text"]  # para arriba, de 5 en 5
-    assert "no llovería más de 70 mm" in rz.lluvia(z, base(40))["text"]
-    assert rz.lluvia(z, base(60)) is None and rz.lluvia(z, base(59))["dir"] == "sube" and rz.lluvia(z, base(14))["dir"] == "lluvia" and rz.lluvia(z, base(14, ["open_meteo"])) is None and rz.lluvia(z, {"tributaries": base(1)["tributaries"], "rain_check": None}) is None
+    assert "no llovería más de 45 mm en 7 días" in rz.lluvia(z, base(14))[0]["text"]  # para arriba, de 5 en 5
+    mas, tope = rz.lluvia(z, base(59))
+    assert mas["dir"] == "sube" and mas["tag"] == "Previsto" and "no llovería más de 100 mm" in tope["text"]  # sin medir "más que lo normal", va sin %
+    uno, = rz.lluvia({**z, "more": med(64)}, base(59))
+    assert uno["pct"] == 64 and "No pasaría de 100 mm: 84 de 100." in uno["how"]
+    assert [c["dir"] for c in rz.lluvia(z, base(70))] == ["sube"]  # más que todo lo probado: no hay tope
+    assert rz.lluvia(z, base(14, ["open_meteo"])) == [] and rz.lluvia(z, {"tributaries": base(1)["tributaries"], "rain_check": None}) == []
+
+
+def test_la_lluvia_que_llega_tarde_se_dice(archivos):
+    r = de(con(mm=MUCHA), "corrientes")
+    c = {c["id"]: c["how"] for c in r["causes"]}
+    assert re.search(r"La que caiga desde el \d+/\d+ llegaría después del \d+/1", c["lluvia_iguazu_misiones_mas"])
+
+
+def test_una_sola_lluvia_a_7_dias_en_toda_la_pagina(archivos):
+    e = con(mm=5)
+    z = e["basin"]["rain_check"]["zones"]
+    for t in e["basin"]["tributaries"]:
+        assert t["next7"]["mm"] == z["iguazu_afluente" if t["id"] == "iguazu" else t["id"]]["7"]["best_mm"] == 35 and t["next7"]["max5_mm"] <= 35
+    assert all(g["next"]["mm"] == 35 for g in e["basin"]["groups"].values())
+    assert "35 mm en 7 días" in next(s["text"] for s in next(c for c in e["cities"] if c["id"] == "formosa")["fall"]["evidence"]["short"] if s["id"] == "lluvia")
+    a, b = hacer(viene_menos), con()  # los servicios no cambian la altura calculada
+    assert [c["own"]["points"] for c in a["cities"]] == [c["own"]["points"] for c in b["cities"]]
 
 
 def test_ningun_numero_de_prueba_llega_a_la_pagina():
@@ -209,7 +193,7 @@ def test_la_seccion_en_la_pagina():
     assert '!r ? ""' in v and "<details" in v and "<summary>" in v  # se abre con el teclado, sin programar nada
     arriba = v[v.index("<summary>"):v.index("</summary>")]
     assert "r.claim" in arriba and "r.total_pct" in arriba and "razonesDe === c.id" in v
-    assert v.index("grupo(\"Las causas\"") < v.index("grupo(\"En contra\"") < v.index("r.total_text") < v.index("r.margin_text") < v.index("r.if") < v.index("r.data") < v.index("r.unknown")
+    assert v.index("grupo(\"Las causas\"") < v.index("grupo(\"En contra\"") < v.index("r.total_text") < v.index("r.margin_text") < v.index("r.if.") < v.index("r.data") < v.index("r.unknown")
     assert "#razones:empty{display:none}" in CSS
     for k in ("text", "how", "name", "error_text"):
         assert f"esc(x.{k})" in v

@@ -106,7 +106,7 @@ def test_un_acierto_de_menos_de_8_no_se_escribe(monkeypatch, tmp_path):
     (tmp_path / "e.json").write_text(json.dumps(d), "utf-8")
     monkeypatch.setattr(ev, "ARCHIVO", tmp_path / "e.json")
     x = de(hacer(lambda i: servicios(i, 3)), "corrientes")
-    assert "de cada 10" not in json.dumps(x, ensure_ascii=False) and x["rain"]["of_10"] is None and x["rain"]["mm"] == 21
+    assert "de cada 10" not in json.dumps({**x, "reasons": None}, ensure_ascii=False) and x["rain"]["of_10"] is None and x["rain"]["mm"] == 21
 
 
 def test_el_acierto_es_de_poca_lluvia_y_de_los_servicios_medidos():
