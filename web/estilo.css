@@ -68,7 +68,7 @@ footer{max-width:1440px;margin:auto;padding:6px 24px 36px;color:var(--mu);font-s
 /* lo que se toca con el dedo: 44 px los botones; los enlaces crecen sin mover el texto */
 @media(pointer:coarse){#ciudades button,#pausa,summary{min-height:44px}summary{padding:10px 0}.pq summary{padding-bottom:10px}main a,footer a,#panel a{padding-block:4px}a[href^="tel:"]{padding:13px 8px;margin:0 -8px}}
 
-.nw{white-space:nowrap}
+.nw{white-space:nowrap}.avm{font-style:normal;font-weight:700;color:var(--rojo)}
 /* las dos barras punteadas de la curva */
 .barra{stroke:#1b7f47;stroke-width:2.5;stroke-dasharray:2 5;stroke-linecap:round;fill:none}.curva text.ref{paint-order:stroke;stroke:#fff;stroke-width:4px}.curva text.barrat{fill:#0d5730;font-weight:700;font-size:14px}
 

@@ -229,6 +229,8 @@ La del commit a10590c, con sus propios números, en los mismos días de río alt
 | Paso de la Patria | 90 / 93 (174, 10) | 87 (32) | 67 / 63 | −60 a +28 / −41 a +79 |
 | Itatí | 88 / 91 (115, 7) | 93 (29) | 68 / 75 | −75 a +42 / −51 a +94 |
 
+**Qué se dice en la página de ese corrimiento.** "Casi siempre quedó más alto" no se puede sostener: de −28 a +67 cm también hay días más bajos. Se dice el promedio a 10 días de `data/prueba_1998.json`: 23 cm más alto en Corrientes, 30 en Paso de la Patria y 36 en Itatí. A 7 días es de 6 a 15 cm.
+
 - **Rehecho con otro programa:** Corrientes 90 / 94 / 86, Paso 90 / 94 / 88, Itatí 88 / 92 / 93.
 - **Cuando falló en esta crecida** el Paraguay subía 20 cm o más por semana y Concepción todavía no bajaba: en esos días en Corrientes se cumplió 8 de 12. Con Concepción ya bajando, como hoy: 92 / 91 en otras temporadas (26 días, 7), y 3 de 3 en esta.
 - **"Si llueve el doble, igual bajaría":** aun sabiendo la lluvia, en esta crecida la cuenta erró entre −31 y +41 cm en Corrientes. Una baja de 10 cm entra en ese margen: no se puede afirmar.
@@ -277,6 +279,7 @@ Sí. Desde 1981 hubo 20 días en que Itatí bajó más de 60 cm en 7 días y Cor
 - Los dos traen hoy menos de lo común. Se espera más lluvia que lo normal ahí: puede cambiar.
 - El Pilcomayo se mide muy lejos de su final y se desparrama en bañados: su parte es lo que pasa por Misión La Paz, no lo que llega. Cuánto llega al Paraguay no se sabe.
 - El fondo de los dos ríos se mueve: la misma altura no da siempre el mismo caudal. Probada en años que no vio, la deducción erró en promedio 112 m³/s en el Bermejo y 68 en el Pilcomayo, contando también las crecidas.
+- **Cómo se usa en la página** (`evidencia.deducido`): la altura del día (series 26506 y 37849) se busca en la tabla de altura y caudal, uniendo los dos renglones vecinos, y se redondea a 5 m³/s. Fuera de la tabla no se estira: se dice que no se sabe. "Poca" es menos que lo común del mes (diciembre y enero) o del año.
 - **Nombres que engañan:** las series 35887 y 35888 del INA son caudales del Paraguay, en Puerto Bermejo y en Puerto Pilcomayo.
 
 ### Límite del caudal del Paraguay

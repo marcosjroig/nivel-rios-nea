@@ -271,3 +271,80 @@ def test_no_se_repite_en_ver_las_pruebas():
     v = JS[JS.index("function pruebas(c)"):JS.index("let devolver")]
     assert 'x.reasons ? "" : p(x.if_rain?.text)' in v and "x.unknown && !x.reasons" in v
 
+
+def con_andes(p, b):
+    def f(i):
+        viene_menos(i)
+        dias = [d for d, _ in i["series"]["h_corrientes"]["points"]]
+        for k, v in (("h_pilcomayo", p), ("h_bermejo", b)):
+            i["series"][k] = {**i["series"]["h_corrientes"], "points": [[d, v] for d in dias]}
+    return con(f)
+
+
+def test_bermejo_y_pilcomayo_deducidos_no_medidos(archivos):
+    e = con_andes(3.17, 3.21)
+    fb.validar(json.loads(json.dumps(e)))
+    ev_ = next(c for c in e["cities"] if c["id"] == "corrientes")["fall"]["evidence"]
+    x = next(c for c in ev_["reasons"]["past"] if c["id"] == "andes")
+    assert "poca agua" in x["text"] and "deducido, no medido" in x["text"] and len(x["text"]) <= 100 and not x["main"]
+    assert ev_["unknown"] is None and "Pilcomayo" not in ev_["reasons"]["unknown"]
+    assert all("no sabemos cuánta agua" not in r["note"] for r in ev_["rivers"] if r["id"] in ("bermejo", "pilcomayo"))
+    assert {t["id"]: bool(t["deduced"]) for t in e["basin"]["tributaries"] if t["id"] in ("bermejo", "pilcomayo")} == {"bermejo": True, "pilcomayo": True}
+    alto = con_andes(4.5, 5.5)
+    assert "poca agua" not in next(c for c in de(alto, "corrientes")["past"] if c["id"] == "andes")["text"]
+    fuera = de(con_andes(3.17, 9.9), "corrientes")  # más alto que lo medido: no se estira la curva
+    assert "andes" not in ids({"causes": fuera["past"]}) and "Bermejo" in fuera["unknown"] and "Pilcomayo" not in fuera["unknown"]
+
+
+def test_el_margen_dice_cuanto_acerto_en_esta_crecida(archivos):
+    e, prueba = con(), json.loads(rz.ARCHIVO_PRUEBA.read_text("utf-8"))["cities"]
+    for i in (*ABAJO, *ARRIBA):
+        pct = prueba[i]["groups"]["this_flood"]["typical"]["7"]["in_range_pct"]
+        c = next(c for c in e["cities"] if c["id"] == i)["fall"]
+        assert c["certainty"]["range_this_flood"] == pct and f"a 7 días, el rango de la curva acertó {pct} de cada 100 veces" in c["evidence"]["reasons"]["margin_flood"]
+    assert "más alto que lo calculado" in de(e, "corrientes")["margin_how"]
+    assert "range_this_flood" in JS and "margin_flood" in JS
+
+
+def test_cuando_dejaria_de_subir_no_es_cuando_baja(archivos):
+    d = {"upstream_peak": "2026-12-26", "upstream_peak_m": 9.7, "from": "2027-01-03", "to": "2027-01-17", "pct": 80, "cases": 20, "seasons": 12, "above_tested": True}
+    archivos({"razones.json": MEDIDO})
+    viejo = rz.razones_rios.deja_de_subir
+    try:
+        rz.razones_rios.deja_de_subir = lambda *a: d  # DATO DE PRUEBA
+        x = rz.deja_de_subir({}, date(2026, 12, 29), "clorinda", MEDIDO)
+        assert x["text"] == "Dejaría de subir, al menos por un tiempo, entre el 3/1 y el 17/1." and x["pct"] == 80 and x["tag"] is None
+        assert "nunca estuvo tan alto" in x["warning"] and "Dejar de subir no es bajar." in x["how"] and "9,70" in x["how"]
+        d.update(pct=None, cases=6)
+        assert rz.deja_de_subir({}, date(2026, 12, 29), "formosa", MEDIDO)["tag"] == "Solo 6 casos"
+        r = de(con(), "clorinda")
+        assert r["stop"] and r["unknown"] is None and "bajaría" not in json.dumps(r["stop"], ensure_ascii=False)
+        d["to"] = "2026-12-29"
+        assert rz.deja_de_subir({}, date(2026, 12, 29), "clorinda", MEDIDO) is None  # una fecha que ya pasó no se dice
+    finally:
+        rz.razones_rios.deja_de_subir = viejo
+    assert "reasons.stop" not in JS and JS.count("r.stop") == 2  # solo en el desplegable
+
+
+def test_mas_alto_que_lo_medido_se_avisa_tambien_cerrada(archivos):
+    hoy, S = date(2026, 12, 29), lambda h: {"h_clorinda": {"points": [["2026-12-29T00:00:00-03:00", h]]}}
+    aviso = "Medido con el río más bajo que ahora."
+    assert rz.mas_alto("clorinda", S(9.64), hoy) == aviso and rz.mas_alto("clorinda", S(9.22), hoy) is None  # 9,22 en 1983
+    assert rz.mas_alto("clorinda", {}, hoy) is None
+    e = con(lambda i: (viene_menos(i), i["series"]["h_clorinda"]["points"][-1].__setitem__(1, 9.64)))
+    assert all("medido con el río más bajo" in c["text"] for c in (de(e, "corrientes") or {"causes": []})["causes"] if c["id"] == "paraguay")
+    f = JS[JS.index("function razones("):JS.index("function verComo(")]
+    assert f.index("r.total_warning") < f.index("</summary>")
+
+
+def test_los_renglones_cortos_no_repiten_y_no_pierden_lo_que_va_en_contra():
+    c = [{"id": "en_camino", "dir": "sube", "text": "x"}, {"id": "a_favor", "dir": "baja", "text": "y"}, {"id": "lluvia", "dir": "lluvia", "text": "42 mm. Si llueve el doble, no sabemos si bajaría."}]
+    r = {"past": [{"id": "concepcion"}], "causes": [{"id": "lluvia_alto_parana"}]}
+    assert rz.sin_repetir(c, None) == c
+    x = rz.sin_repetir(c, r)
+    assert [s["id"] for s in x] == ["en_camino", "lluvia"] and x[1]["text"] == "si llueve el doble de lo previsto, no sabemos si bajaría."
+
+
+def test_la_barra_no_da_un_dia_sin_rango_y_el_iguazu_dice_que_mide():
+    assert "Empezaría a bajar: ${dia(" not in JS and "parteDelMes(baja)" in JS and "a principios" in JS
+    assert "En el mapa es la altura en Puerto Iguazú" in JS

@@ -139,6 +139,8 @@ def cuanto_creerle(c):
         x = a["tests"]["7"]
         s += (f"En esta crecida, a 7 días erró {x['error']} cm en promedio" + (", casi siempre porque el río subió más que lo calculado" if x["bias"] < -x["error"] / 2 else "")
               + f" ({x['days']} días probados, hasta el {fecha(a['to'])}). Por eso ensanchamos el margen. ")
+        if z["range_this_flood"] is not None:
+            s += f"Aun así, en esta crecida el río cayó en ese margen, a 7 días, {z['range_this_flood']} de cada 100 veces. "
     v = (z["like_1983"] or {}).get("30") if z["measured"] else None
     if v and v["pct"] is not None and v["pct"] < 70 and v["bias"] < 0:
         s += f"Lo peor fue 1982/83, con El Niño fuerte y el Paraguay alto como ahora: a 30 días acertó {v['pct'] // 10} de cada 10 veces, y el río quedó más alto que lo calculado. "

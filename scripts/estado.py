@@ -16,7 +16,7 @@ import porque
 import razones
 import publicados
 import servicios_lluvia
-from certeza import MEDIDA, Certeza, redondo
+from certeza import MEDIDA, Certeza, rango_en_esta_crecida, redondo
 from reglas import REGLAS
 from textos import CIUDADES, aviso_fallas, explicar, lago, punto_alto, ya_baja
 
@@ -305,6 +305,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     base["rain_check"], base["rain_used"] = control, base_lluvia
     cu.misma_lluvia(base)
     for t in base["tributaries"]:
+        t["deduced"] = evidencia.deducido(S, cuenca.hoy, t["id"]) if t["id"] in ("bermejo", "pilcomayo") else None
         t["flow_place"] = MEDIDO_EN[t["id"]] if t["flow_m3s"] is not None else None
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
         for f in x["strong"]:
@@ -336,6 +337,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
             baja["evidence"] = evidencia.seguro(c["id"], S, cuenca, base, alto_p, baja, propio["points"], ins.get("forecast_ina"), niv, texto if parte is out else None)
             if baja["evidence"]:
                 baja["evidence"]["reasons"] = razones.seguro(c["id"], S, cuenca, base, baja["evidence"], propio["points"], niv)
+                baja["evidence"]["short"] = razones.sin_repetir(baja["evidence"]["short"], baja["evidence"]["reasons"])
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": [_llegada(u, c["id"], niv) for u in c["upstream"]], "observed": obs,
@@ -422,7 +424,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     r |= bajada.contexto(bajada.juntar(crecidas, f["events"]), niv, uo and uo[1], de)
     r["certainty"] = {"measured": cert.motivo is None, "reason": cert.motivo, "levels": {k: cert.pct("levels", k) for k in ("3", "7", "14", "30")}, "highest_tested_m": cert.alto,
                       "days": cert.s["days"], "seasons": cert.s["seasons"], "days_all": sum(v["days"] for v in x.values()), "from": MEDIDA[ref][s["model"]]["from"][:4],
-                      "error_cm": {k: cert.s["error_cm"][k]["error"] for k in ("3", "7", "14", "30")}, "high_paraguay": alto, "this_flood": cert.ahora,
+                      "error_cm": {k: cert.s["error_cm"][k]["error"] for k in ("3", "7", "14", "30")}, "high_paraguay": alto, "this_flood": cert.ahora, "range_this_flood": rango_en_esta_crecida(i) if cert.ahora else None,
                       "blocks": {k: v for k in cert.s["certainty"]["blocks"] if (v := cert.pct("blocks", k))}, "chance": cert.chance["below_evac" if r["below_evac"] else "minus_1m"],
                       "like_1983": (cert.s["years"] or {}).get("1982/83") if alto or i == "clorinda" else None}
     r["certainty"]["learned"] = {**s["learned"], "fallback": s["model"] == "respaldo", "flows": s["model"] == "con_caudales", "paraguay": s["model"] == "principal" and bool(REGLAS["modelo"][ref].get("paraguay"))}

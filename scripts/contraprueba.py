@@ -315,7 +315,7 @@ def bloque(series, conf=None):
                    {"id": "resto_parana", "name": "Otros ríos y lluvias entre Itaipú y Corrientes", "m3s": redondo(o["resto"]), "margin_m3s": redondo(o["m_resto"]), "days": dd("yacyreta"), "deduced": True}]
     detalle = (f"Margen: {_n(o['m_total'])} m³/s más o menos en el total, {_n(o['m_parana'])} en el Paraná y {_n(o['m_paraguay'])} en el Paraguay. "
                "El agua que pasa por Corrientes no se mide todos los días: se calcula con la altura. Yacyretá, Itaipú y el Iguazú salen de sus represas; el Paraguay, de la altura en Formosa. "
-               "El margen quiere decir que, en otros años, 8 de cada 10 veces cayó ahí adentro lo que decían los puestos de Itatí y Puerto Bermejo, que no usamos.")
+               "El margen quiere decir que, en otros años, 8 de cada 10 veces cayó ahí adentro lo que decían los puestos del Paraná en Itatí y del Paraguay en Puerto Bermejo, que no usamos.")
     if not o["closes"]:
         detalle += f" Hoy la suma de los ríos y la altura de Corrientes se separan {_n(o['gap'])} m³/s, más que otras veces: por eso el margen es más ancho."
     return {"date": hoy.isoformat(), "total": {"m3s": redondo(tot), "margin_m3s": redondo(o["m_total"])}, "paraguay": lado("paraguay"), "parana": lado("parana"),

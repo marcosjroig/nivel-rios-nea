@@ -249,8 +249,11 @@
     if (!k || !u || k.evidence?.number_ok === false) return []; // si la altura no es confiable, sus fechas tampoco
     const tope = k.peak.from, baja = k.peak.falls?.[0];
     return [k.peak.falling ? { date: u.date, t: "Ya está bajando" } : tope && { date: tope, t: T(tope) <= T(u.date) ? "Casi no subiría más" : `Dejaría de subir: ${dia(tope)}` },
-      !k.peak.falling && baja && { date: baja, t: `Empezaría a bajar: ${dia(baja)}`, dos: true }].filter((x) => x && T(x.date) <= fin);
+      !k.peak.falling && baja && { date: baja, t: `Empezaría a bajar: ${parteDelMes(baja).slice(2)}`, dos: true }].filter((x) => x && T(x.date) <= fin);
   }
+  /** Sin un rango medido no se da el día exacto en que empezaría a bajar: se dice la parte del mes. */
+  const parteDelMes = (s) => { const [, m, d] = s.slice(0, 10).split("-").map(Number); return `${d <= 10 ? "a principios" : d <= 20 ? "a mediados" : "a fines"} de ${MES[m - 1]}`; };
+  const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   // Los dibujitos de cada renglón de "por qué" (fall.evidence)
   const ICO = { baja: "▼", sube: "▲", lluvia: `<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.4 1.4A3.4 3.4 0 0 1 17.6 14ZM8.5 17l-1 4M12.5 17l-1 4M16.5 17l-1 4"/></svg>`, ina: "◇", neutro: "＝" };
   const renglon = (dir, html, clase = "") => `<li class="${esc(dir)}${clase}"><span class="pqi" aria-hidden="true">${ICO[dir] || ICO.neutro}</span><p>${html}</p></li>`;
@@ -261,11 +264,11 @@
     const paso = (x) => renglon(x.dir, `${esc(x.text)}${det(x.how)}`, x.main ? "" : " det");
     const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span>${det(x.how)}`);
     const grupo = (t, x, f) => (x.length ? `<h4>${t}</h4><ul class="cau">${x.map(f).join("")}</ul>` : "");
-    const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b></span></summary>`
+    const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b>${r.total_warning ? ` <em class="avm">${esc(r.total_warning)}</em>` : ""}</span></summary>`
       + grupo("Ya pasó", r.past, paso) + grupo("Falta pasar", r.causes.filter((x) => x.dir !== "sube"), fila) + grupo("Falta pasar, en contra", r.causes.filter((x) => x.dir === "sube"), fila)
       + `<button type="button" class="ab" aria-expanded="false">${COMO[0]}</button>`
-      + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><p>${esc(r.total_text)}</p>${det(r.total_how)}</div>`
-      + parte("Margen de error", r.margin_text, r.margin_how) + (r.if.length ? `<h4>En caso de que…</h4><ul class="pun">${r.if.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${det(r.if_how)}` : "")
+      + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><p>${esc([r.total_warning, r.total_text].filter(Boolean).join(" "))}</p>${det(r.total_how)}</div>`
+      + parte("Margen de error", [r.margin_text, r.margin_flood].filter(Boolean).join(" "), r.margin_how) + grupo("Cuándo dejaría de subir", r.stop ? [r.stop] : [], (x) => fila(x) + renglon("neutro", esc(x.warning))) + (r.if.length ? `<h4>En caso de que…</h4><ul class="pun">${r.if.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${det(r.if_how)}` : "")
       + (r.data.length ? `<details class="dat"><summary>Qué tan buenos son los datos</summary><ul class="pun">${r.data.map((x) => `<li>${esc(x.name)}: ${esc(x.short)}${det(x.error_text)}</li>`).join("")}</ul></details>` : "") + parte("Lo que no sabemos", r.unknown, r.unknown_how) + "</details>";
     if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) { d.open = abierto; verComo(como); } } else if (!abierto && h) { el.querySelector("details").open = false; verComo(false); } // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
   }
@@ -355,11 +358,11 @@
     svg.onpointerleave = (e) => { if (e.pointerType === "touch") return; // al levantar el dedo, el valor queda
       tip.hidden = true; svg.querySelector(".cruz").setAttribute("d", ""); };
     const posible = own.find((p) => !p.forecast);
-    const leyenda = `<li><i class="i"></i>${esc(medida)}</li>` + [["subida", "s"], ["meseta", "t"], ["bajada", "v"]].filter(([q]) => own.some((p) => p.phase === q)).map(([q, k]) => `<li><i class="i ${k}"></i>${q[0].toUpperCase()}${q.slice(1)}</li>`).join("") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (sal?.late ? `<li><i class="i g"></i>Rango de fechas</li>` : "") + (own.length ? `<li class="mu">Zona gris: el río puede andar por ahí${posible && f.fall?.evidence?.number_ok !== false ? `. Desde el ${dia(posible.date)} es más dudoso` : ""}</li>` : "");
+    const leyenda = `<li><i class="i"></i>${esc(medida)}</li>` + [["subida", "s"], ["meseta", "t"], ["bajada", "v"]].filter(([q]) => own.some((p) => p.phase === q)).map(([q, k]) => `<li><i class="i ${k}"></i>${q[0].toUpperCase()}${q.slice(1)}</li>`).join("") + (ina.length ? `<li><i class="i d"></i>Rombo: lo que calcula el INA (publicado el ${dia(f.ina.issued_at)}); la raya, entre qué alturas</li>` : "") + (sal?.late ? `<li><i class="i g"></i>Rango de fechas</li>` : "") + (own.length ? `<li class="mu">Zona gris: el río puede andar por ahí${posible && f.fall?.evidence?.number_ok !== false ? `. Desde el ${dia(posible.date)} es más dudoso` : ""}${f.fall?.certainty?.range_this_flood == null ? "" : `. En esta crecida, a 7 días, acertó ${f.fall.certainty.range_this_flood} de cada 100 veces`}</li>` : "");
     if (svg !== $("curva")) return leyenda; // la gráfica completa, en su ventana
     $("leycurva").innerHTML = leyenda;
     $("lectura").innerHTML = avisoRecord(f, nodo(f.id))
-      + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar el ${dia(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
+      + (caida?.peak.falls && caida.peak.falls[0] < caida.peak.falls[1] ? `Son dos cálculos distintos: en el nuestro, el río empezaría a bajar ${parteDelMes(caida.peak.falls[0])}; en el del INA, hacia el ${dia(caida.peak.falls[1])}${caida.peak.official_city === f.id ? "" : ` en ${esc(nodo(caida.peak.official_city).name.split(" (")[0])}`}. Por eso nuestra línea baja antes.<br>` : "")
       + (f.fall?.lake ? `${esc(f.fall.lake.now)} ${esc(f.fall.lake.month)} ${badge("api")}` : "")
       + (f.own.notice ? `<span class="mu">${esc(f.own.notice)}</span>` : "")
       + (f.own.missing.length ? `No hay estimación propia: falta ${esc(f.own.missing.join(", "))}.` : "");
@@ -406,7 +409,7 @@
     let rio = "";
     $("afl").innerHTML = `<thead><tr><th>Afluente</th><th>Lluvia en 30 días</th><th>Se espera en 7 días</th><th>Último caudal</th><th>Cómo viene</th></tr></thead><tbody>` + t.map((x) => {
       const corte = x.river !== rio ? `<tr class="corte"><th colspan="5">${(rio = x.river) === "parana" ? "Van al Paraná" : "Van al Paraguay"}</th></tr>` : "", [f, k] = APORTE[x.contribution] || ["sin dato", "mu"];
-      return `${corte}<tr><td><strong>${esc(x.name)}</strong></td><td>${mm(x.last30)}</td><td>${mm(x.next7)}</td><td>${x.flow_m3s == null ? '<span class="mu">sin medición</span>' : `${num(x.flow_m3s, 0)} m³/s<br><span class="mu">${x.id === "ivai_piquiri" ? "en" : x.id === "pantanal" ? "en el puesto" : "en la represa"} ${esc(x.flow_place)}, el ${dia(x.flow_at)}</span>`}</td><td><b class="${k}">${f}</b></td></tr>`;
+      return `${corte}<tr><td><strong>${esc(x.name)}</strong></td><td>${mm(x.last30)}</td><td>${mm(x.next7)}</td><td>${x.flow_m3s == null ? (x.deduced ? `unos ${num(x.deduced.m3s, 0)} m³/s<br><span class="mu">deducido de su altura, no medido</span>` : '<span class="mu">sin medición</span>') : `${num(x.flow_m3s, 0)} m³/s<br><span class="mu">${x.id === "ivai_piquiri" ? "en" : x.id === "pantanal" ? "en el puesto" : "en la represa"} ${esc(x.flow_place)}, el ${dia(x.flow_at)}</span>`}</td><td><b class="${k}">${f}</b></td></tr>`;
     }).join("") + "</tbody>";
     $("pqafl").innerHTML = caja(c.why.tributaries);
     $("notaafl").textContent = "La lluvia sale de modelos corregidos con mediciones, no de pluviómetros. " + (pr ? "" : "Los afluentes del Paraguay no publican su caudal al día: ahí solo miramos la lluvia. ") + "“Cómo viene” compara el último caudal con el de una semana antes; si no está medido, compara la lluvia de estos días con la de antes."
@@ -517,7 +520,7 @@
       return `<tr class="${k}"><td>${x.id ? `<button type="button" data-mini="${x.id}">${nom}</button>` : nom}</td><td>${x.cuanta}${vieja(x.at)}${dudoso[x.mide || x.id] ? ` <small class="vj">${dudoso[x.mide || x.id]}</small>` : ""}</td><td><b>${s} ${t}</b>${x.va && x.plazo ? ` <small>${x.plazo}</small>` : ""}${x.semana && x.semana !== t ? ` <small class="sem">${x.semana} que hace 7 días</small>` : ""}</td></tr>`; }; // el Iguazú puede ir para un lado en un día y para el otro en la semana: se dicen los dos
     const todos = [...nodos, ...rios], sin = todos.filter((x) => x.q == null && !x.id).sort((a, b) => b.llovio - a.llovio);
     $("matriz").innerHTML = `<thead><tr><th>Río o represa</th><th>Agua (m³/s)</th><th>Cómo viene</th></tr></thead><tbody>${todos.filter((x) => !sin.includes(x)).sort((a, b) => (b.q ?? -1) - (a.q ?? -1)).map(fila).join("")}${sin.length ? `<tr class="corte"><th colspan="3">Sin caudal medido: según la lluvia de 30 días, comparada con lo normal</th></tr>${cel.matches ? sin.map(fila).join("") : `<tr class="varios"><td colspan="3"><ul>${sin.map((x) => { const [k, s, t] = VA[x.va] || ["nada", "", "sin dato"]; return `<li class="${k}"><strong>${esc(x.nombre)}</strong><span>${x.cuanta}</span><b>${s} ${t}</b></li>`; }).join("")}</ul></td></tr>`}` : ""}</tbody>`;
-    $("notamatriz").innerHTML = `<b class="mas-c">Rojo ▲</b> manda más agua · <b class="menos-c">Verde ▼</b> se está normalizando · <b>Gris</b> igual o sin dato.${nodos.some((x) => x.q == null) ? " Cada ciudad mide desde su propio cero" : ""}`;
+    $("notamatriz").innerHTML = `<b class="mas-c">Rojo ▲</b> manda más agua · <b class="menos-c">Verde ▼</b> se está normalizando · <b>Gris</b> igual o sin dato.${nodos.some((x) => x.q == null) ? " Cada ciudad mide desde su propio cero" : ""}${nodos.some((x) => x.id === "iguazu" && x.q != null) ? "<br>Iguazú: acá es cuánta agua trae en Andresito, contra el día anterior. En el mapa es la altura en Puerto Iguazú, contra el día anterior. Pueden ir para lados distintos." : ""}`;
     const re = c.id === "corrientes" ? repartoCorto() : ""; $("reparto").innerHTML = re; $("reparto").hidden = !re;
   }
 

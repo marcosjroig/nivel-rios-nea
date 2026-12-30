@@ -28,6 +28,8 @@ INA_DIARIAS = {
     "h_corrientes": (26261, "m", -2, 12), "h_formosa": (26299, "m", -3, 14),
     "h_clorinda": (26297, "m", -3, 13), "h_posadas": (26256, "m", -2, 16), "h_itaibate": (26258, "m", -2, 13),
     "q_yacyreta_out": (26685, "m3/s", 0, 90000), "q_yacyreta_in": (26684, "m3/s", 0, 90000),
+    # Los ríos Bermejo (El Colorado) y Pilcomayo (Misión La Paz). OJO: 35887 y 35888 se llaman "Puerto Bermejo" y "Puerto Pilcomayo", pero son caudales del Paraguay
+    "h_bermejo": (26506, "m", 0, 20), "h_pilcomayo": (37849, "m", 0, 20),
     "q_andresito": (26605, "m3/s", 0, 50000), "q_clorinda": (26652, "m3/s", 0, 40000),
 }
 # Escalas que se leen por estación. El id se confirma contra el nombre en cada corrida.

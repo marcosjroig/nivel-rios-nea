@@ -503,7 +503,10 @@
            "total_how",
            "margin_how",
            "if_how",
-           "unknown_how"
+           "unknown_how",
+           "margin_flood",
+           "stop",
+           "total_warning"
           ],
           "properties": {
            "claim": {
@@ -685,6 +688,62 @@
              "string",
              "null"
             ]
+           },
+           "margin_flood": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "stop": {
+            "type": [
+             "object",
+             "null"
+            ],
+            "description": "Cuándo dejaría de subir (Clorinda, Asunción y Formosa). No es cuándo baja",
+            "additionalProperties": false,
+            "required": [
+             "dir",
+             "text",
+             "pct",
+             "tag",
+             "how",
+             "warning"
+            ],
+            "properties": {
+             "dir": {
+              "const": "neutro"
+             },
+             "text": {
+              "type": "string"
+             },
+             "pct": {
+              "type": [
+               "integer",
+               "null"
+              ],
+              "maximum": 95
+             },
+             "tag": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "how": {
+              "type": "string"
+             },
+             "warning": {
+              "type": "string"
+             }
+            }
+           },
+           "total_warning": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "El río está hoy más alto que cuando se midió el %. Se ve también con la sección cerrada"
            }
           }
          }

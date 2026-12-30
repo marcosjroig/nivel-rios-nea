@@ -34,6 +34,7 @@ import motor as m
 from reglas import REGLAS
 from textos import CIUDADES
 
+DEDUCIDO = Path(__file__).resolve().parent.parent / "data" / "bermejo_pilcomayo.json"
 ARCHIVO = Path(__file__).resolve().parent.parent / "data" / "evidencia.json"
 R = REGLAS["evidencia"]
 ALTO_PARANA = ("paranaiba", "grande", "tiete", "paranapanema", "ivai_piquiri")  # los afluentes que pasan por Itaipú
@@ -102,10 +103,23 @@ def rios(ciudad, S, hoy, niv, base):
                         "to": {"date": r[1].isoformat(), "value": h[r[1]]}, "unit": "m", "arrives": [(r[1] + timedelta(days=k)).isoformat() for k in cp.configuracion()["travel"]["paraguay_days"]], "measured": True, "note": arriba and arriba["text"]})
         for t in base["tributaries"]:
             if t["id"] in ("bermejo", "pilcomayo"):
-                p = t["next7"]
+                p, d = t["next7"], deducido(S, hoy, t["id"])
+                que = f"Trae cerca de {d['m3s']} m³/s (deducido de su altura en {d['place']}, no medido)." if d else "No encontramos su caudal publicado al día: no sabemos cuánta agua trae."
                 out.append({"id": t["id"], "name": t["name"], "place": None, "trend": None, "from": None, "to": None, "unit": "m³/s", "arrives": None, "measured": False,
-                            "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae." + (f" En 7 días se esperan {p['mm']} mm; lo normal son {p['normal_mm']}." if p else "") + " La cuenta de la altura no mira este río."})
+                            "deduced": d, "note": que + (f" En 7 días se esperan {p['mm']} mm; lo normal son {p['normal_mm']}." if p else "") + " La cuenta de la altura no mira este río."})
     return out
+
+
+def deducido(S, hoy, rio):
+    """El caudal de hoy del Bermejo o el Pilcomayo, sacado de su altura del día con lo medido en data/bermejo_pilcomayo.json: deducido, no medido.
+    None si falta la altura, si es vieja o si se sale de lo medido. poca: menos que lo común en esta época."""
+    h, c = por_dia(S, ["h_" + rio]), json.loads(DEDUCIDO.read_text("utf-8"))[rio]
+    f, t = max(h, default=None), c["level_m_to_m3s"]
+    if f is None or (hoy - f).days > REGLAS["acuerdo"]["dato_maximo_dias"] or not t[0][0] <= h[f] <= t[-1][0]:
+        return None
+    a, b = max(x for x in t if x[0] <= h[f]), min(x for x in t if x[0] >= h[f])
+    q = a[2] + (b[2] - a[2]) * ((h[f] - a[0]) / (b[0] - a[0]) if b[0] > a[0] else 0)
+    return {"m3s": 5 * round(q / 5), "level_m": h[f], "date": f.isoformat(), "error_m3s": c["error_m3s"], "poca": q < (c["dec_jan_m3s"][0] if f.month in (12, 1) else c["typical_m3s"]), "place": c["place"]}
 
 
 def baja_de_arriba(S, hoy):
@@ -291,7 +305,7 @@ def bloque(ciudad, S, cuenca, base, alto_p, acuerdo, camino, ina, niv, altos):
     if not contra and llu and (z := llu["nearby"]) and z["mm"] >= REGLAS["lluvia_comparada"]["mucha"] * z["normal_mm"]:
         contra_corta = f"en el Iguazú y Misiones se espera más lluvia que lo normal: {z['mm']} mm en 7 días."
     lineas = [("medido", "baja", l_med), ("en_contra", "sube", contra[0] if contra else None), ("lluvia", "neutro", l_llu), ("ina", "baja" if di and di["agrees"] else "sube", l_ina)]
-    sin = [r["name"] for r in rr if not r["measured"]]
+    sin = [r["name"] for r in rr if not r["measured"] and not r["deduced"]]
     return {"kind": "baja", "title": "¿Por qué bajaría?", "short": cortos(ciudad, S, hoy, rr, med, si, llu, di, contra_corta), "date": fecha.isoformat(), "days": k, "lines": [{"id": i, "tone": t, "text": x} for i, t, x in lineas if x], "rivers": rr, "measured": med, "if_rain": si, "rain": llu, "ina": di,
             "unknown": f"No sabemos cuánta agua traen hoy {lista(['el ' + n.split(' (')[0] for n in sin])}: no encontramos quién publique su caudal al día." if sin else None}
 

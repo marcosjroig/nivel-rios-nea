@@ -180,8 +180,8 @@ def test_calcula_parecido_solo_si_se_parece():
 def test_por_que_sigue_subiendo(i):
     x = de(POCA, i)
     r = {s["id"]: s for s in x["short"]}
-    assert x["title"] == "¿Por qué sigue subiendo?" and list(r) == ["medido", "en_camino", "a_favor", "lluvia"]
-    assert r["en_camino"]["head"] == "Deducido, no medido" and r["medido"]["dir"] == "sube" and r["a_favor"]["dir"] == "baja"
+    assert x["title"] == "¿Por qué sigue subiendo?" and list(r) == ["medido", "en_camino", "a_favor", "lluvia"] or x["reasons"] and list(r) == ["medido", "en_camino", "lluvia"]
+    assert r["en_camino"]["head"] == "Deducido, no medido" and r["medido"]["dir"] == "sube" and (x["reasons"] or r["a_favor"]["dir"] == "baja")
 
 
 def test_el_tope_solo_si_se_cumple_8_de_cada_10():

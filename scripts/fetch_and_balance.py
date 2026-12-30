@@ -29,9 +29,9 @@ DATA = RAIZ / "data"
 PUBLICADO = DATA / "pronosticos_publicados.json"  # lo que se publicó cada día, para comparar después
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
 # La NOAA y MET Noruega entran solo si Open-Meteo lleva más de un día sin responder (servicios_lluvia.para_la_cuenta)
-NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte", "Lluvia NOAA", "Lluvia MET Noruega", "Lluvia SMN")
+NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte", "Lluvia NOAA", "Lluvia MET Noruega", "Lluvia SMN", "INA h_bermejo", "INA h_pilcomayo")
 NOMBRES = {"q_yacyreta_out": "lo que sale de Yacyretá", "q_yacyreta_in": "lo que entra a Yacyretá", "q_andresito": "caudal del Iguazú",
-           "q_clorinda": "caudal del Paraguay", "q_af_pantanal": "caudal del Paraguay en Porto Murtinho (Brasil)", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté",
+           "q_clorinda": "caudal del Paraguay", "q_af_pantanal": "caudal del Paraguay en Porto Murtinho (Brasil)", "h_iguazu": "altura de Puerto Iguazú", "h_itaibate": "altura de Itá Ibaté", "h_bermejo": "altura del Bermejo en El Colorado", "h_pilcomayo": "altura del Pilcomayo en Misión La Paz",
            "h_concepcion": "altura de Concepción (Paraguay)", "h_rosario": "altura de Rosario (Paraguay)", **{"h_" + k: "altura de " + v for k, v in CIUDADES.items()}}
 
 

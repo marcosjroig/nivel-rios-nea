@@ -151,12 +151,13 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 3. **La lluvia:** cuánta se espera en el Alto Paraná (los cinco afluentes que llegan a Itaipú), cuántas veces se cumplió una previsión así y si el río igual bajaría lloviendo el doble. Si más cerca, en el Iguazú y Misiones, se espera más que lo normal, se dice ahí mismo. Si hoy no hay una previsión que se pueda comparar, este renglón no sale: decir "no la podemos comparar" no le sirve a nadie.
 4. **El INA:** qué calcula para los mismos días. Si no coincide, también se dice. Solo da alturas de Corrientes: en las otras ciudades se aclara.
 
-- **Nunca "bajan todos los ríos".** La tabla dice cuáles traen menos, cuáles más y de cuáles no se sabe. Del Bermejo y el Pilcomayo nadie publica el caudal al día, y la cuenta de la altura no los mira.
+- **Nunca "bajan todos los ríos".** La tabla dice cuáles traen menos, cuáles más y de cuáles no se sabe. Del Bermejo y el Pilcomayo el INA publica la altura al día, no el caudal: se deduce y se dice así. La cuenta de la altura no los mira.
 - **Se separa lo medido de lo que falta llover.** Se rehace la cuenta sin una gota más, con la lluvia prevista y con el doble, **en todos los días** hasta esa fecha.
 - **"Una previsión así se cumplió N de cada 10 veces"** quiere decir: se previó poca lluvia y llovió menos que lo normal. Sale de pronósticos viejos de verdad (`scripts/medir_evidencia.py`). Vale el número más bajo, y con menos de 8 de cada 10 no se escribe (`segura_desde`). Solo se dice con la NOAA o MET Noruega: con Open-Meteo no se midió.
 - **Asunción, Clorinda y Formosa** no llevan "bajaría". Dicen si río arriba ya baja, cuánto sube ahí, la lluvia que se espera y lo que dice el INA. No se da el día en que empezaría a bajar. Si la cuenta viene diciendo de más, o acertó menos de la mitad de las veces a 7 días, `number_ok` es falso y se dice que la altura de la curva no es confiable después del tercer día.
 
 - **Pegado a la curva van los renglones cortos** (`short`): título y texto, 100 letras o menos. Uno que no entra no se corta: queda solo en las pruebas. "El INA calcula parecido" se escribe si en todos los días la diferencia es de 20 cm o menos (`ina_parecido_cm`); si no, dice que calcula otra altura u otra cosa.
+- **El Iguazú tiene dos flechas y se dice qué mide cada una:** en el mapa, la altura en Puerto Iguazú contra el día anterior; en la tabla, el agua que trae en Andresito contra el día anterior. Pueden ir para lados distintos.
 - **El Iguazú se mira en Andresito**, el puesto más cercano al Paraná, y no en Salto Caxias, una represa de más arriba. Si en Salto Caxias volvió a subir, se dice al lado.
 - En Formosa, Clorinda y Asunción el título es "¿Por qué sigue subiendo?" mientras suba. Que falta llegar agua que ya pasó por Concepción es "deducido, no medido", y solo se dice hasta 10 días después de que ahí empezó a bajar.
 
@@ -244,7 +245,7 @@ Lo que se ve primero (pedido del dueño, 29/12/2026; vale para celular y computa
 - **La "i" de cada parte** (mapa, curva, lo que viene, lluvia) abre de dónde sale el dato y, más abajo, la explicación larga. Empieza siempre con una frase corta, lo más importante. Es una sola por parte: no se llena la página de íconos ni de botones. En la altura, la flechita cumple esa función.
 - **Al pie, en una línea chica:** cuándo se actualizó la página y que no reemplaza las alertas oficiales. Abajo, "Hecha por Marcos Roig" con su LinkedIn: la dirección se pone en `LINKEDIN`, en `web/app.js`. Mientras esté vacía, el renglón no aparece.
 - **Los cm por día** son el promedio de los últimos `dias_promedio` días medidos (hoy, 3): la diferencia entre la última altura y la de 3 días antes, dividida por esos días y redondeada. Lo pidió el dueño. **El mapa usa el mismo número en las ciudades,** así no se contradicen. En las represas y en Puerto Iguazú, el mapa muestra el cambio del último día. Que es un promedio se dice al abrir la flechita. Si da 0, "casi quieto". Si faltan lecturas, se dice.
-- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda: "Empezaría a bajar: 16/1", el primer día que la curva pinta como bajada (`fall.peak.falls`). Son las mismas fechas de "Punto más alto".
+- **Las dos barras punteadas de la curva** encierran el punto más alto. La primera: "Dejaría de subir: 7/1" (`fall.peak.from`). La segunda va en el primer día que la curva pinta como bajada (`fall.peak.falls`), pero **no escribe el día**: no hay un rango medido. Dice la parte del mes: "Empezaría a bajar: principios de enero" (1 al 10), "mediados" (11 al 20) o "fines". Son las mismas fechas de "Punto más alto".
   - No se marca "un metro menos, como pronto": es la fecha más optimista y se leía como promesa. Tampoco dónde termina la bajada: en varias ciudades sigue hasta el final de la curva.
   - Si una fecha no existe o no entra en la curva, esa barra no se dibuja. Nunca se inventa. Si el río ya está bajando, va una sola, en la última altura medida, y dice "Ya está bajando".
   - Posadas no lleva barras: la altura la maneja la represa.
@@ -389,7 +390,7 @@ Lo que tiene que cumplir la sección desplegable. Pedido de Marcos del 30/12.
 - **Una frase que cambia por pocos centímetros no se afirma.** "Si llueve el doble, igual bajaría" pasó a "ya no bajaría" de un día para otro: si el margen cruza el cero, se dice que no se sabe.
 - **Si dos cuentas nuestras no coinciden, se dicen las dos,** nunca solo la más baja: el que vive cerca del río tiene que prepararse para la más alta. Pasó en Formosa: las crecidas parecidas daban hasta 46 cm más en 7 días y la curva, 80.
 - **Un mismo dato, un solo valor.** Misma fuente, mismas fechas y mismo plazo en toda la página. "Menos" o "más" dice contra cuándo: contra ayer o contra hace 7 días.
-- **Lo que no se mide se dice.** No encontramos caudal al día del Pilcomayo ni del Bermejo. El INA publica su altura: el caudal se deduce de ella (`data/bermejo_pilcomayo.json`) y lleva "deducido, no medido". No entran en la cuenta de la altura.
+- **Lo que no se mide se dice.** Del Pilcomayo y el Bermejo no hay caudal al día, pero el INA publica su altura (series 37849 y 26506): el caudal se deduce de ella con `data/bermejo_pilcomayo.json` y lleva "deducido, no medido". "Poca agua" es menos que lo común en esa época. Si la altura falta, es vieja o se sale de lo medido, se vuelve a decir que no sabemos cuánta traen. No entran en la cuenta de la altura. **Ojo:** las series 35887 y 35888 ("Puerto Bermejo" y "Puerto Pilcomayo") son caudales del Paraguay.
 
 ### Las causas de ríos
 Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica cada día con `scripts/razones_rios.py`.
@@ -424,6 +425,10 @@ Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió cal
 14. **La lluvia prevista a 7 días es una sola en toda la página:** el promedio de la NOAA y MET Noruega desde mañana (`basin.rain_check`). La cuenta de la altura sigue con Open-Meteo.
 15. **No se repite en "Ver las pruebas":** "si no llueve más" y "Lo que no sabemos" van allá solo si esta sección no aparece.
 16. Las noticias no entran: no cambian ningún cálculo.
+17. **El margen lleva cuánto acertó en esta crecida,** con el número de la ciudad (`fall.certainty.range_this_flood`, de `data/prueba_1998.json`, a 7 días). Va en el margen de esta sección, en la leyenda de la zona gris y en "cuánto creerle". En el detalle de Corrientes, Paso de la Patria e Itatí se dice cuánto más alto quedó el río en promedio, a 10 días.
+18. **"Cuándo dejaría de subir"** (`stop`) va solo acá, en Clorinda, Asunción y Formosa: ni en los recuadros ni en la curva. Son dos fechas, contadas desde el máximo de Concepción. **Dejar de subir no es bajar,** y se dice. Con menos de 8 temporadas no lleva %: dice "Solo N casos". Si Concepción está más alta que en todo lo medido, se avisa a la vista que puede ser más tarde. Si aparece, reemplaza a "no sabemos qué día empezaría a bajar".
+19. **Si hoy el río está más alto que en todas las temporadas anteriores de ese puerto** (`data/alturas_historicas.json`), al lado de la probabilidad dice "Medido con el río más bajo que ahora". Se ve también con la sección cerrada (`total_warning`). Sale y se va solo, con el dato del día, en cualquier ciudad. El % no se saca: es lo que pasó en días parecidos, pero no se muestra nunca sin el aviso.
+20. **Los renglones cortos de arriba no repiten la sección.** Si la sección aparece, se saca "a favor" (Concepción ya baja) y los mm de la lluvia del Alto Paraná: queda qué pasa si llueve el doble. Lo que va en contra no se saca nunca.
 
 ## El colchón: cuando un dato falta o está mal
 
