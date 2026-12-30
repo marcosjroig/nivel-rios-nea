@@ -701,6 +701,49 @@ Miradas y no usadas:
 
 La cuenta de caudales sola no sirve para decir cuánto: a 7 días, con el río a 6 m o más, erró 27 cm contra 17 de la cuenta de la altura. Promediarlas tampoco mejora (19). Por eso se usa solo para confirmar si baja.
 
+## ¿Por qué bajaría? Las pruebas
+`python scripts/medir_evidencia.py` (menos de un minuto, sin red) escribe `data/evidencia.json`.
+
+**La lluvia prevista a 7 días en el Alto Paraná** (Paranaíba, Grande, Tietê, Paranapanema, Ivaí y Piquirí, según su superficie), contra la NASA. Son pronósticos hechos en su momento, sin nada que ajustar:
+
+| | NOAA, 7 temporadas | Promedio con el europeo, 4 temporadas | Se muestra |
+|---|---|---|---|
+| Se previó poca (0,85 veces lo normal o menos) y llovió menos que lo normal | 90 % (553 días); octubre a marzo, 95 % | 95 %; 96 % | 8 de cada 10 |
+| Sin mirar el pronóstico, llovió menos que lo normal | 70 % | 71 % | no |
+| Se previeron 15 mm o más y no llovió más del doble | 98 % (584 días); 99 % | 99 %; 99 % | 9 de cada 10 |
+
+Con cada temporada pesando igual, el más bajo es 89 %. La NASA marca unos 15 % menos que los pluviómetros. La cuenta de la altura usa Open-Meteo, que todavía no se pudo medir.
+
+**Itaipú a 7 días.** Con más de 18.000 m³/s, cuando los ríos de Brasil decían 10 % menos o más, soltó menos en 86 % de 108 días (12 temporadas) y en 80 % de los 21 de esta crecida. Con 12.000 o más, en esta crecida fue 64 %: ahí no se dice.
+
+**Cuánto depende de la lluvia que falta caer.** Con los datos del 29/12/2026, el cambio al 8/1, en cm:
+
+| | Sin una gota más | Con la prevista | Con el doble |
+|---|---|---|---|
+| Corrientes | −62 | −33 | −12 |
+| Paso de la Patria | −81 | −48 | −20 |
+| Itatí | −172 | −127 | −83 |
+
+- **Corregido:** la frase del doble de lluvia multiplicaba solo los primeros 7 días y hablaba del día 10. Decía 14 cm en Corrientes y eran 21; en Itatí, 27 y eran 44.
+- **Es frágil:** con los datos del día anterior, si llovía el doble Corrientes no bajaba. Por eso la frase cambia sola.
+- **Lo ya medido alcanza hasta el 5/1** en Corrientes: el agua que salió de Itaipú hasta el 28/12 tarda de 4 a 8 días. El 8/1 depende de lo que salga del 31/12 al 4/1, que se estima con los ríos de Brasil.
+
+**Formosa, Clorinda y Asunción (29/12/2026).** En la cuenta rehecha a 7 días, Clorinda dijo entre 53 y 67 cm de más los últimos tres días, y Formosa entre 14 y 31. Se miró qué pasó otras veces que Concepción ya bajaba 10 cm y Clorinda, a 6 m o más, seguía subiendo (114 días, 12 temporadas): en 7 días subió hasta 23 cm más en 9 de cada 10 días. La curva daba 41. Formosa a 7,3 m o más (82 días, 5 temporadas): hasta 40 cm, y nunca más de 64. La curva daba 82. **No se puso como límite en la página:** depende de lo rápido que viene subiendo, en 2019 Clorinda subió 83 cm, y quedarse corto es peor que pasarse. Sirve para saber que la curva no es confiable ahí.
+
+**El punto más alto.** `python scripts/medir_tope.py` (20 segundos). El tope de antes se cumplía 80 % en todos los años, pero 70, 76 y 66 % con el Paraguay alto, como ahora (Corrientes, Paso de la Patria, Itatí). Se agrandó hasta llegar a 80 % también ahí, con el río arriba de la marca:
+
+| | Se suma | Otros años | Con el Paraguay alto | Esta crecida |
+|---|---|---|---|---|
+| Corrientes | 10 cm (antes 3) | 84 %, 12 temporadas | 80 %, 8 temporadas | no lo pasó en 30 días |
+| Paso de la Patria | 16 cm (antes 4) | 87 %, 14 | 80 %, 8 | lo pasó 1 de 37 |
+| Itatí | 101 cm: no se muestra | 92 %, 12 | 84 %, solo 6 | no lo pasó en 28 |
+
+Con el río a menos de un metro por debajo de la marca, en esta crecida se pasó 11 de 32 días en Corrientes y 14 de 26 en Paso de la Patria: ahí no hay tope. En Clorinda lo pasó 4 de 19. Formosa tiene 7 temporadas y en esta crecida todavía no se cumplieron los 30 días. En la prueba no se usa la lluvia que cayó después: se supone la normal de la época. La página usa la prevista, así que no es exactamente la misma cuenta.
+
+**El Iguazú, en Andresito o en Salto Caxias.** Del 21 al 28/12 bajó 73 % en Andresito y 11 % en Salto Caxias. No se contradicen: Salto Caxias queda río arriba y había bajado 65 % del 20 al 27, hasta que el 28 pasó de 1.448 a 2.693 m³/s. Esa agua todavía no estaba en Andresito.
+
+**El pronóstico del INA del 22/12** se sacó de lo que la página bajó el 29/12 a la mañana y quedó en el historial del repositorio.
+
 ## Lo que se probó y no se puso
 `python scripts/comparar_cuentas.py` repite las que se pueden cambiar con un parámetro (menos de un minuto). Las demás se probaron una vez, al hacer la cuenta.
 

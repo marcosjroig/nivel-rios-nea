@@ -281,6 +281,9 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `data/frase.json` | Cuántas veces se cumplió la frase de cada ciudad |
 | `data/impacto_afluentes.json` | Qué hizo el río cuando llovió en cada afluente |
 | `data/history/` | Una foto por día, para auditar y probar |
+| `data/pronosticos_publicados.json` | El pronóstico que se publicó cada día (últimos 60), para compararlo con lo que pasó. Lo escribe `scripts/publicados.py` |
+| `data/tope.json` | Cuánto sumarle al punto más alto para no quedarse corto 8 de cada 10 veces. Lo escribe `scripts/medir_tope.py` |
+| `data/evidencia.json` | Cuántas veces se cumplieron las pruebas de "¿Por qué bajaría?". Lo escribe `scripts/medir_evidencia.py` |
 | `data/noticias.json` | Alturas de prensa cargadas a mano. Hoy está vacío: solo se usa si se corta una fuente oficial |
 | `data/estaciones_ina.json` | Lista de escalas del INA en la cuenca |
 | **Programa** | |

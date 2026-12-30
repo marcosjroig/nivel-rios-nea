@@ -1,0 +1,108 @@
+{
+ "note": "Generado por scripts/medir_evidencia.py. little: se previó poca lluvia y llovió menos que lo normal. double: no llovió más del doble de lo previsto. usual: llovió menos que lo normal, sin mirar el pronóstico. itaipu: los ríos de Brasil decían bastante menos en 7 días, y soltó menos. of_10: el porcentaje más bajo, sobre 10 y para abajo",
+ "rain": {
+  "from": "2021-03-24",
+  "to": "2026-12-26",
+  "little": {
+   "of_10": 8,
+   "seasons": 7,
+   "noaa": {
+    "days": 553,
+    "seasons": 7,
+    "pct": 90,
+    "pct_seasons": 89
+   },
+   "noaa_oct_mar": {
+    "days": 162,
+    "seasons": 7,
+    "pct": 95,
+    "pct_seasons": 97
+   },
+   "promedio": {
+    "days": 245,
+    "seasons": 4,
+    "pct": 95,
+    "pct_seasons": 95
+   },
+   "promedio_oct_mar": {
+    "days": 64,
+    "seasons": 4,
+    "pct": 96,
+    "pct_seasons": 98
+   }
+  },
+  "double": {
+   "of_10": 9,
+   "seasons": 7,
+   "noaa": {
+    "days": 584,
+    "seasons": 7,
+    "pct": 98,
+    "pct_seasons": 99
+   },
+   "noaa_oct_mar": {
+    "days": 461,
+    "seasons": 6,
+    "pct": 99,
+    "pct_seasons": 99
+   },
+   "promedio": {
+    "days": 289,
+    "seasons": 4,
+    "pct": 99,
+    "pct_seasons": 99
+   },
+   "promedio_oct_mar": {
+    "days": 219,
+    "seasons": 4,
+    "pct": 99,
+    "pct_seasons": 99
+   }
+  },
+  "usual": {
+   "of_10": 6,
+   "seasons": 7,
+   "noaa": {
+    "days": 1049,
+    "seasons": 7,
+    "pct": 70,
+    "pct_seasons": 70
+   },
+   "noaa_oct_mar": {
+    "days": 499,
+    "seasons": 7,
+    "pct": 67,
+    "pct_seasons": 69
+   },
+   "promedio": {
+    "days": 512,
+    "seasons": 4,
+    "pct": 71,
+    "pct_seasons": 68
+   },
+   "promedio_oct_mar": {
+    "days": 237,
+    "seasons": 4,
+    "pct": 67,
+    "pct_seasons": 61
+   }
+  }
+ },
+ "itaipu": {
+  "of_10": 8,
+  "seasons": 12,
+  "to": "2026-12-28",
+  "others": {
+   "days": 108,
+   "seasons": 12,
+   "pct": 86,
+   "pct_seasons": 92
+  },
+  "this_flood": {
+   "days": 21,
+   "seasons": 1,
+   "pct": 80,
+   "pct_seasons": 80
+  }
+ }
+}

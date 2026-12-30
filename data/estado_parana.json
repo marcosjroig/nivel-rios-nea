@@ -2420,6 +2420,7 @@
      "official_city": "corrientes",
      "top_m": 8.4,
      "pct": 70,
+     "top8_m": 8.47,
      "sure": "70 % seguro de que no pasa de 8,40 m"
     },
     "month": {
@@ -2717,10 +2718,438 @@
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
       "▲ El Paraguay sigue creciendo: hace que baje más lento.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 14 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 21 cm más alto."
      ]
     },
-    "over": null
+    "over": null,
+    "evidence": {
+     "kind": "baja",
+     "title": "¿Por qué bajaría?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "baja",
+       "head": "Ya medido",
+       "text": "Itaipú suelta 13 % menos que el 21/12. Llega acá entre el 1/1 y el 5/1."
+      },
+      {
+       "id": "en_contra",
+       "dir": "sube",
+       "head": "En contra",
+       "text": "el Paraguay subió 65 cm en 7 días en Clorinda y frena la bajada."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia en el Alto Paraná",
+       "text": "poca, 32 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+      },
+      {
+       "id": "ina",
+       "dir": "ina",
+       "head": "El INA calcula parecido",
+       "text": "8,22 m el 5/1 y 7,61 m el 12/1."
+      }
+     ],
+     "date": "2027-01-08",
+     "days": 10,
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 3.700 menos que el 21/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
+      },
+      {
+       "id": "en_contra",
+       "tone": "sube",
+       "text": "El Paraguay todavía sube (65 cm en 7 días en Clorinda) y frena la bajada. Más arriba, en Concepción, ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "lluvia",
+       "tone": "neutro",
+       "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 50 mm (normal, 36). Si llueve el doble, igual bajaría, pero menos."
+      },
+      {
+       "id": "ina",
+       "tone": "baja",
+       "text": "El INA también calcula que baja: 8,22 m el 5/1 y 7,61 m el 12/1. Nosotros: 8,17 m el 5/1 y 7,42 m el 12/1."
+      }
+     ],
+     "rivers": [
+      {
+       "id": "itaipu",
+       "name": "Itaipú",
+       "place": "lo que suelta la represa",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 30491
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 26435
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-05"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "iguazu",
+       "name": "Iguazú",
+       "place": "Andresito",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5041
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1371
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-05"
+       ],
+       "measured": true,
+       "note": "Más arriba, en Salto Caxias, volvió a subir el 28/12: de 1.400 a 2.700 m³/s."
+      },
+      {
+       "id": "porto_primavera",
+       "name": "Paraná de más arriba",
+       "place": "represa Porto Primavera",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 14452
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 5998
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-02",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranapanema",
+       "name": "Paranapanema",
+       "place": "represa Rosana",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 3814
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3396
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-02",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "ivai",
+       "name": "Ivaí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5308
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1596
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "piquiri",
+       "name": "Piquirí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 2874
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1187
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-07"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "sur",
+       "name": "Ríos de Mato Grosso do Sul",
+       "place": "Ivinhema, Amambai e Iguatemi",
+       "trend": "igual",
+       "from": {
+        "date": "2026-12-21",
+        "value": 4230
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3953
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranaiba",
+       "name": "Paranaíba",
+       "place": "represa São Simão",
+       "trend": "más",
+       "from": {
+        "date": "2026-12-21",
+        "value": 1311
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1472
+       },
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": true,
+       "note": "Ya viene adentro del agua de Porto Primavera: no se suma aparte."
+      },
+      {
+       "id": "paraguay",
+       "name": "Paraguay",
+       "place": "altura en Clorinda",
+       "trend": "más",
+       "from": {
+        "date": "2026-12-22",
+        "value": 8.99
+       },
+       "to": {
+        "date": "2026-12-29",
+        "value": 9.64
+       },
+       "unit": "m",
+       "arrives": [
+        "2026-12-29",
+        "2027-01-03"
+       ],
+       "measured": true,
+       "note": "Más arriba, en Concepción, ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "pilcomayo",
+       "name": "Pilcomayo (alto)",
+       "place": null,
+       "trend": null,
+       "from": null,
+       "to": null,
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": false,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 97 mm; lo normal son 31. La cuenta de la altura no mira este río."
+      },
+      {
+       "id": "bermejo",
+       "name": "Bermejo",
+       "place": null,
+       "trend": null,
+       "from": null,
+       "to": null,
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": false,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 119 mm; lo normal son 41. La cuenta de la altura no mira este río."
+      }
+     ],
+     "measured": {
+      "last": "2026-12-28",
+      "all_until": "2027-01-01",
+      "some_until": "2027-01-05",
+      "itaipu_next": {
+       "date": "2027-01-04",
+       "change_m3s": -4900,
+       "margin_m3s": 4600,
+       "of_10": 8
+      },
+      "text": "Toda el agua de Itaipú que llega hasta el 1/1 ya salió de la represa y está medida. La última ya medida termina de pasar el 5/1. Después manda lo que todavía viene por los ríos de Brasil: por lo que ya se midió ahí, el 4/1 Itaipú soltaría unos 4.900 m³/s menos (4.600 más o menos). Cuando esos ríos bajaban así, Itaipú soltó menos 8 de cada 10 veces."
+     },
+     "if_rain": {
+      "none_cm": -62,
+      "forecast_cm": -33,
+      "double_cm": -12,
+      "text": "Cálculo nuestro para el 8/1: sin una gota más, el río estaría unos 60 cm más bajo que hoy. Con la lluvia prevista, unos 35 cm más bajo que hoy. Si llueve el doble, unos 10 cm más bajo que hoy. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+     },
+     "rain": {
+      "mm": 32,
+      "normal_mm": 58,
+      "days": 7,
+      "of_10": 8,
+      "seasons": 7,
+      "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Cuando se previó así de poca, llovió menos que lo normal 8 de cada 10 veces.",
+      "double_of_10": 9,
+      "double_text": "En el Alto Paraná no llovió más del doble de lo previsto 9 de cada 10 veces.",
+      "nearby": {
+       "mm": 50,
+       "normal_mm": 36
+      },
+      "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 50 mm (normal, 36): más que lo normal, y esa lluvia llega antes.",
+      "later_text": "Del 6/1 al 13/1 se anuncian 102 mm más (normal, unos 59), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+     },
+     "ina": {
+      "issued_at": "2026-12-29T00:00-03:00",
+      "city": "corrientes",
+      "agrees": true,
+      "points": [
+       {
+        "date": "2027-01-05",
+        "ina_m": 8.22,
+        "low_m": 7.85,
+        "high_m": 8.65,
+        "own_m": 8.17,
+        "diff_cm": -5
+       },
+       {
+        "date": "2027-01-12",
+        "ina_m": 7.61,
+        "low_m": 7.1,
+        "high_m": 7.9,
+        "own_m": 7.42,
+        "diff_cm": -19
+       }
+      ],
+      "text": "El INA también calcula que baja: 8,22 m el 5/1 y 7,61 m el 12/1. Nosotros: 8,17 m el 5/1 y 7,42 m el 12/1. Es su cálculo del 29/12."
+     },
+     "unknown": "No sabemos cuánta agua traen hoy el Pilcomayo y el Bermejo: no encontramos quién publique su caudal al día."
+    }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 8.58,
+      "measured_m": 8.31,
+      "error_cm": 27
+     },
+     {
+      "said": "2026-12-21",
+      "for": "2026-12-28",
+      "days": 7,
+      "said_m": 8.59,
+      "measured_m": 8.27,
+      "error_cm": 32
+     },
+     {
+      "said": "2026-12-20",
+      "for": "2026-12-27",
+      "days": 7,
+      "said_m": 8.71,
+      "measured_m": 8.23,
+      "error_cm": 48
+     },
+     {
+      "said": "2026-12-19",
+      "for": "2026-12-26",
+      "days": 7,
+      "said_m": 8.72,
+      "measured_m": 8.16,
+      "error_cm": 56
+     },
+     {
+      "said": "2026-12-18",
+      "for": "2026-12-25",
+      "days": 7,
+      "said_m": 8.65,
+      "measured_m": 8.15,
+      "error_cm": 50
+     },
+     {
+      "said": "2026-12-17",
+      "for": "2026-12-24",
+      "days": 7,
+      "said_m": 8.52,
+      "measured_m": 8.13,
+      "error_cm": 39
+     },
+     {
+      "said": "2026-12-16",
+      "for": "2026-12-23",
+      "days": 7,
+      "said_m": 8.28,
+      "measured_m": 8.13,
+      "error_cm": 15
+     },
+     {
+      "said": "2026-12-15",
+      "for": "2026-12-22",
+      "days": 7,
+      "said_m": 8.0,
+      "measured_m": 8.08,
+      "error_cm": -8
+     },
+     {
+      "said": "2026-12-14",
+      "for": "2026-12-21",
+      "days": 7,
+      "said_m": 7.63,
+      "measured_m": 7.99,
+      "error_cm": -36
+     },
+     {
+      "said": "2026-12-13",
+      "for": "2026-12-20",
+      "days": 7,
+      "said_m": 7.64,
+      "measured_m": 7.95,
+      "error_cm": -31
+     }
+    ],
+    "ina": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 8.35,
+      "measured_m": 8.31,
+      "error_cm": 4,
+      "low_m": 7.9,
+      "high_m": 8.5,
+      "inside": true
+     }
+    ],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": "Rehecho después: es la cuenta de hoy puesta en los días pasados, con la lluvia que de verdad cayó. Esos días no la sabíamos, y la cuenta ya aprendió de parte de esta crecida: no prueba cuánto habríamos acertado. A 7 días, 7 veces dijo de más y 3 veces dijo de menos. La peor: 56 cm de más, para el 26/12.",
+    "ina_text": "El INA: el 22/12 calculó 8,35 m para el 29/12 y midió 8,31."
    },
    "own": {
     "points": [
@@ -3389,6 +3818,7 @@
      "official_city": "corrientes",
      "top_m": 8.95,
      "pct": 75,
+     "top8_m": 9.07,
      "sure": "75 % seguro de que no pasa de 8,95 m"
     },
     "month": {
@@ -3686,10 +4116,426 @@
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
       "▲ El Paraguay sigue creciendo: hace que baje más lento.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 18 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 28 cm más alto."
      ]
     },
-    "over": null
+    "over": null,
+    "evidence": {
+     "kind": "baja",
+     "title": "¿Por qué bajaría?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "baja",
+       "head": "Ya medido",
+       "text": "Itaipú suelta 13 % menos que el 21/12. Llega acá entre el 1/1 y el 5/1."
+      },
+      {
+       "id": "en_contra",
+       "dir": "sube",
+       "head": "En contra",
+       "text": "el Paraguay subió 65 cm en 7 días en Clorinda y frena la bajada."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia en el Alto Paraná",
+       "text": "poca, 32 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+      },
+      {
+       "id": "ina",
+       "dir": "ina",
+       "head": "El INA, para Corrientes",
+       "text": "también calcula una baja, 8,22 m el 5/1 y 7,61 m el 12/1."
+      }
+     ],
+     "date": "2027-01-08",
+     "days": 10,
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 3.700 menos que el 21/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 5/1."
+      },
+      {
+       "id": "en_contra",
+       "tone": "sube",
+       "text": "El Paraguay todavía sube (65 cm en 7 días en Clorinda) y frena la bajada. Más arriba, en Concepción, ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "lluvia",
+       "tone": "neutro",
+       "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 50 mm (normal, 36). Si llueve el doble, igual bajaría, pero menos."
+      },
+      {
+       "id": "ina",
+       "tone": "baja",
+       "text": "El INA no da alturas para Paso de la Patria. Para Corrientes también calcula una baja: 8,22 m el 5/1 y 7,61 m el 12/1."
+      }
+     ],
+     "rivers": [
+      {
+       "id": "itaipu",
+       "name": "Itaipú",
+       "place": "lo que suelta la represa",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 30491
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 26435
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-05"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "iguazu",
+       "name": "Iguazú",
+       "place": "Andresito",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5041
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1371
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-04"
+       ],
+       "measured": true,
+       "note": "Más arriba, en Salto Caxias, volvió a subir el 28/12: de 1.400 a 2.700 m³/s."
+      },
+      {
+       "id": "porto_primavera",
+       "name": "Paraná de más arriba",
+       "place": "represa Porto Primavera",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 14452
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 5998
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-02",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranapanema",
+       "name": "Paranapanema",
+       "place": "represa Rosana",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 3814
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3396
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-02",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "ivai",
+       "name": "Ivaí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5308
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1596
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "piquiri",
+       "name": "Piquirí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 2874
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1187
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-07"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "sur",
+       "name": "Ríos de Mato Grosso do Sul",
+       "place": "Ivinhema, Amambai e Iguatemi",
+       "trend": "igual",
+       "from": {
+        "date": "2026-12-21",
+        "value": 4230
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3953
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-10"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranaiba",
+       "name": "Paranaíba",
+       "place": "represa São Simão",
+       "trend": "más",
+       "from": {
+        "date": "2026-12-21",
+        "value": 1311
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1472
+       },
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": true,
+       "note": "Ya viene adentro del agua de Porto Primavera: no se suma aparte."
+      },
+      {
+       "id": "paraguay",
+       "name": "Paraguay",
+       "place": "altura en Clorinda",
+       "trend": "más",
+       "from": {
+        "date": "2026-12-22",
+        "value": 8.99
+       },
+       "to": {
+        "date": "2026-12-29",
+        "value": 9.64
+       },
+       "unit": "m",
+       "arrives": [
+        "2026-12-29",
+        "2027-01-03"
+       ],
+       "measured": true,
+       "note": "Más arriba, en Concepción, ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "pilcomayo",
+       "name": "Pilcomayo (alto)",
+       "place": null,
+       "trend": null,
+       "from": null,
+       "to": null,
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": false,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 97 mm; lo normal son 31. La cuenta de la altura no mira este río."
+      },
+      {
+       "id": "bermejo",
+       "name": "Bermejo",
+       "place": null,
+       "trend": null,
+       "from": null,
+       "to": null,
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": false,
+       "note": "No encontramos su caudal publicado al día: no sabemos cuánta agua trae. En 7 días se esperan 119 mm; lo normal son 41. La cuenta de la altura no mira este río."
+      }
+     ],
+     "measured": {
+      "last": "2026-12-28",
+      "all_until": "2027-01-01",
+      "some_until": "2027-01-05",
+      "itaipu_next": {
+       "date": "2027-01-04",
+       "change_m3s": -4900,
+       "margin_m3s": 4600,
+       "of_10": 8
+      },
+      "text": "Toda el agua de Itaipú que llega hasta el 1/1 ya salió de la represa y está medida. La última ya medida termina de pasar el 5/1. Después manda lo que todavía viene por los ríos de Brasil: por lo que ya se midió ahí, el 4/1 Itaipú soltaría unos 4.900 m³/s menos (4.600 más o menos). Cuando esos ríos bajaban así, Itaipú soltó menos 8 de cada 10 veces."
+     },
+     "if_rain": {
+      "none_cm": -81,
+      "forecast_cm": -48,
+      "double_cm": -20,
+      "text": "Cálculo nuestro para el 8/1: sin una gota más, el río estaría unos 80 cm más bajo que hoy. Con la lluvia prevista, unos 50 cm más bajo que hoy. Si llueve el doble, unos 20 cm más bajo que hoy. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+     },
+     "rain": {
+      "mm": 32,
+      "normal_mm": 58,
+      "days": 7,
+      "of_10": 8,
+      "seasons": 7,
+      "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Cuando se previó así de poca, llovió menos que lo normal 8 de cada 10 veces.",
+      "double_of_10": 9,
+      "double_text": "En el Alto Paraná no llovió más del doble de lo previsto 9 de cada 10 veces.",
+      "nearby": {
+       "mm": 50,
+       "normal_mm": 36
+      },
+      "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 50 mm (normal, 36): más que lo normal, y esa lluvia llega antes.",
+      "later_text": "Del 6/1 al 13/1 se anuncian 102 mm más (normal, unos 59), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+     },
+     "ina": {
+      "issued_at": "2026-12-29T00:00-03:00",
+      "city": "corrientes",
+      "agrees": true,
+      "points": [
+       {
+        "date": "2027-01-05",
+        "ina_m": 8.22,
+        "low_m": 7.85,
+        "high_m": 8.65,
+        "own_m": null,
+        "diff_cm": null
+       },
+       {
+        "date": "2027-01-12",
+        "ina_m": 7.61,
+        "low_m": 7.1,
+        "high_m": 7.9,
+        "own_m": null,
+        "diff_cm": null
+       }
+      ],
+      "text": "El INA no da alturas para Paso de la Patria. Para Corrientes también calcula una baja: 8,22 m el 5/1 y 7,61 m el 12/1. Es su cálculo del 29/12."
+     },
+     "unknown": "No sabemos cuánta agua traen hoy el Pilcomayo y el Bermejo: no encontramos quién publique su caudal al día."
+    }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 9.09,
+      "measured_m": 8.87,
+      "error_cm": 22
+     },
+     {
+      "said": "2026-12-21",
+      "for": "2026-12-28",
+      "days": 7,
+      "said_m": 9.11,
+      "measured_m": 8.84,
+      "error_cm": 27
+     },
+     {
+      "said": "2026-12-20",
+      "for": "2026-12-27",
+      "days": 7,
+      "said_m": 9.15,
+      "measured_m": 8.78,
+      "error_cm": 37
+     },
+     {
+      "said": "2026-12-19",
+      "for": "2026-12-26",
+      "days": 7,
+      "said_m": 9.07,
+      "measured_m": 8.71,
+      "error_cm": 36
+     },
+     {
+      "said": "2026-12-18",
+      "for": "2026-12-25",
+      "days": 7,
+      "said_m": 8.96,
+      "measured_m": 8.69,
+      "error_cm": 27
+     },
+     {
+      "said": "2026-12-17",
+      "for": "2026-12-24",
+      "days": 7,
+      "said_m": 8.83,
+      "measured_m": 8.66,
+      "error_cm": 17
+     },
+     {
+      "said": "2026-12-16",
+      "for": "2026-12-23",
+      "days": 7,
+      "said_m": 8.59,
+      "measured_m": 8.67,
+      "error_cm": -8
+     },
+     {
+      "said": "2026-12-15",
+      "for": "2026-12-22",
+      "days": 7,
+      "said_m": 8.24,
+      "measured_m": 8.63,
+      "error_cm": -39
+     },
+     {
+      "said": "2026-12-14",
+      "for": "2026-12-21",
+      "days": 7,
+      "said_m": 7.94,
+      "measured_m": 8.58,
+      "error_cm": -64
+     },
+     {
+      "said": "2026-12-13",
+      "for": "2026-12-20",
+      "days": 7,
+      "said_m": 7.96,
+      "measured_m": 8.49,
+      "error_cm": -53
+     }
+    ],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": "Rehecho después: es la cuenta de hoy puesta en los días pasados, con la lluvia que de verdad cayó. Esos días no la sabíamos, y la cuenta ya aprendió de parte de esta crecida: no prueba cuánto habríamos acertado. A 7 días, 6 veces dijo de más y 4 veces dijo de menos. La peor: 64 cm de menos, para el 21/12.",
+    "ina_text": null
    },
    "own": {
     "points": [
@@ -4328,6 +5174,7 @@
      "official_city": "corrientes",
      "top_m": 9.03,
      "pct": 65,
+     "top8_m": null,
      "sure": "65 % seguro de que no pasa de 9,03 m"
     },
     "month": {
@@ -4624,10 +5471,376 @@
      "sure": "Acertó 8 de cada 10 veces: las dos cuentas coinciden",
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 27 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 45 cm más alto."
      ]
     },
-    "over": null
+    "over": null,
+    "evidence": {
+     "kind": "baja",
+     "title": "¿Por qué bajaría?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "baja",
+       "head": "Ya medido",
+       "text": "Itaipú suelta 13 % menos que el 21/12. Llega acá entre el 31/12 y el 4/1."
+      },
+      {
+       "id": "en_contra",
+       "dir": "sube",
+       "head": "En contra",
+       "text": "en el Iguazú y Misiones se espera más lluvia que lo normal: 50 mm en 7 días."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia en el Alto Paraná",
+       "text": "poca, 32 mm en 7 días. Acierta 8 de 10. Con el doble, igual bajaría."
+      },
+      {
+       "id": "ina",
+       "dir": "ina",
+       "head": "El INA, para Corrientes",
+       "text": "también calcula una baja, 8,22 m el 5/1 y 7,61 m el 12/1."
+      }
+     ],
+     "date": "2027-01-08",
+     "days": 10,
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "Itaipú suelta 6.000 m³/s menos que el 24/12 y el Iguazú trae 3.700 menos que el 21/12. Lo de Itaipú, ya medido, está llegando y sigue hasta el 4/1."
+      },
+      {
+       "id": "lluvia",
+       "tone": "neutro",
+       "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Una previsión así se cumplió 8 de cada 10 veces. Más cerca, en el Iguazú y Misiones, más que lo normal: 50 mm (normal, 36). Si llueve el doble, igual bajaría, pero menos."
+      },
+      {
+       "id": "ina",
+       "tone": "baja",
+       "text": "El INA no da alturas para Itatí. Para Corrientes también calcula una baja: 8,22 m el 5/1 y 7,61 m el 12/1."
+      }
+     ],
+     "rivers": [
+      {
+       "id": "itaipu",
+       "name": "Itaipú",
+       "place": "lo que suelta la represa",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 30491
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 26435
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2026-12-31",
+        "2027-01-04"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "iguazu",
+       "name": "Iguazú",
+       "place": "Andresito",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5041
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1371
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2026-12-31",
+        "2027-01-04"
+       ],
+       "measured": true,
+       "note": "Más arriba, en Salto Caxias, volvió a subir el 28/12: de 1.400 a 2.700 m³/s."
+      },
+      {
+       "id": "porto_primavera",
+       "name": "Paraná de más arriba",
+       "place": "represa Porto Primavera",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 14452
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 5998
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-09"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranapanema",
+       "name": "Paranapanema",
+       "place": "represa Rosana",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 3814
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3396
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2027-01-01",
+        "2027-01-09"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "ivai",
+       "name": "Ivaí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 5308
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1596
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2026-12-31",
+        "2027-01-09"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "piquiri",
+       "name": "Piquirí",
+       "place": "último puesto",
+       "trend": "menos",
+       "from": {
+        "date": "2026-12-21",
+        "value": 2874
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1187
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2026-12-31",
+        "2027-01-06"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "sur",
+       "name": "Ríos de Mato Grosso do Sul",
+       "place": "Ivinhema, Amambai e Iguatemi",
+       "trend": "igual",
+       "from": {
+        "date": "2026-12-21",
+        "value": 4230
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 3953
+       },
+       "unit": "m³/s",
+       "arrives": [
+        "2026-12-31",
+        "2027-01-09"
+       ],
+       "measured": true,
+       "note": null
+      },
+      {
+       "id": "paranaiba",
+       "name": "Paranaíba",
+       "place": "represa São Simão",
+       "trend": "más",
+       "from": {
+        "date": "2026-12-21",
+        "value": 1311
+       },
+       "to": {
+        "date": "2026-12-28",
+        "value": 1472
+       },
+       "unit": "m³/s",
+       "arrives": null,
+       "measured": true,
+       "note": "Ya viene adentro del agua de Porto Primavera: no se suma aparte."
+      }
+     ],
+     "measured": {
+      "last": "2026-12-28",
+      "all_until": "2026-12-31",
+      "some_until": "2027-01-04",
+      "itaipu_next": {
+       "date": "2027-01-04",
+       "change_m3s": -4900,
+       "margin_m3s": 4600,
+       "of_10": 8
+      },
+      "text": "Toda el agua de Itaipú que llega hasta el 31/12 ya salió de la represa y está medida. La última ya medida termina de pasar el 4/1. Después manda lo que todavía viene por los ríos de Brasil: por lo que ya se midió ahí, el 4/1 Itaipú soltaría unos 4.900 m³/s menos (4.600 más o menos). Cuando esos ríos bajaban así, Itaipú soltó menos 8 de cada 10 veces."
+     },
+     "if_rain": {
+      "none_cm": -172,
+      "forecast_cm": -127,
+      "double_cm": -83,
+      "text": "Cálculo nuestro para el 8/1: sin una gota más, el río estaría unos 170 cm más bajo que hoy. Con la lluvia prevista, unos 125 cm más bajo que hoy. Si llueve el doble, unos 85 cm más bajo que hoy. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+     },
+     "rain": {
+      "mm": 32,
+      "normal_mm": 58,
+      "days": 7,
+      "of_10": 8,
+      "seasons": 7,
+      "text": "En el Alto Paraná se espera poca lluvia: 32 mm en 7 días (normal, 58). Cuando se previó así de poca, llovió menos que lo normal 8 de cada 10 veces.",
+      "double_of_10": 9,
+      "double_text": "En el Alto Paraná no llovió más del doble de lo previsto 9 de cada 10 veces.",
+      "nearby": {
+       "mm": 50,
+       "normal_mm": 36
+      },
+      "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 50 mm (normal, 36): más que lo normal, y esa lluvia llega antes.",
+      "later_text": "Del 6/1 al 13/1 se anuncian 102 mm más (normal, unos 59), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+     },
+     "ina": {
+      "issued_at": "2026-12-29T00:00-03:00",
+      "city": "corrientes",
+      "agrees": true,
+      "points": [
+       {
+        "date": "2027-01-05",
+        "ina_m": 8.22,
+        "low_m": 7.85,
+        "high_m": 8.65,
+        "own_m": null,
+        "diff_cm": null
+       },
+       {
+        "date": "2027-01-12",
+        "ina_m": 7.61,
+        "low_m": 7.1,
+        "high_m": 7.9,
+        "own_m": null,
+        "diff_cm": null
+       }
+      ],
+      "text": "El INA no da alturas para Itatí. Para Corrientes también calcula una baja: 8,22 m el 5/1 y 7,61 m el 12/1. Es su cálculo del 29/12."
+     },
+     "unknown": null
+    }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 9.23,
+      "measured_m": 8.99,
+      "error_cm": 24
+     },
+     {
+      "said": "2026-12-21",
+      "for": "2026-12-28",
+      "days": 7,
+      "said_m": 9.19,
+      "measured_m": 8.98,
+      "error_cm": 21
+     },
+     {
+      "said": "2026-12-20",
+      "for": "2026-12-27",
+      "days": 7,
+      "said_m": 9.29,
+      "measured_m": 8.94,
+      "error_cm": 35
+     },
+     {
+      "said": "2026-12-19",
+      "for": "2026-12-26",
+      "days": 7,
+      "said_m": 9.23,
+      "measured_m": 8.81,
+      "error_cm": 42
+     },
+     {
+      "said": "2026-12-18",
+      "for": "2026-12-25",
+      "days": 7,
+      "said_m": 9.1,
+      "measured_m": 8.83,
+      "error_cm": 27
+     },
+     {
+      "said": "2026-12-17",
+      "for": "2026-12-24",
+      "days": 7,
+      "said_m": 8.91,
+      "measured_m": 8.86,
+      "error_cm": 5
+     },
+     {
+      "said": "2026-12-16",
+      "for": "2026-12-23",
+      "days": 7,
+      "said_m": 8.75,
+      "measured_m": 8.96,
+      "error_cm": -21
+     },
+     {
+      "said": "2026-12-15",
+      "for": "2026-12-22",
+      "days": 7,
+      "said_m": 8.41,
+      "measured_m": 8.98,
+      "error_cm": -57
+     },
+     {
+      "said": "2026-12-14",
+      "for": "2026-12-21",
+      "days": 7,
+      "said_m": 8.19,
+      "measured_m": 8.93,
+      "error_cm": -74
+     },
+     {
+      "said": "2026-12-13",
+      "for": "2026-12-20",
+      "days": 7,
+      "said_m": 8.3,
+      "measured_m": 8.91,
+      "error_cm": -61
+     }
+    ],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": "Rehecho después: es la cuenta de hoy puesta en los días pasados, con la lluvia que de verdad cayó. Esos días no la sabíamos, y la cuenta ya aprendió de parte de esta crecida: no prueba cuánto habríamos acertado. A 7 días, 6 veces dijo de más y 4 veces dijo de menos. La peor: 74 cm de menos, para el 21/12.",
+    "ina_text": null
    },
    "own": {
     "points": [
@@ -5184,6 +6397,16 @@
      "seasons": 16
     }
    },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": null,
+    "ina_text": null
+   },
    "own": {
     "points": [
      {
@@ -5703,6 +6926,7 @@
      "official_city": "formosa",
      "top_m": null,
      "pct": null,
+     "top8_m": null,
      "sure": "sin %: en los años que probamos, el río nunca estuvo tan alto. A 7 días acertó 1 de cada 10 veces en esta crecida"
     },
     "month": {
@@ -5905,7 +7129,152 @@
       14
      ],
      "text": "Ojo: esta cuenta puede decir de más. En los últimos 3 días se pasó entre 14 y 31 cm a 7 días, y más arriba, en Concepción, el río ya baja."
+    },
+    "evidence": {
+     "kind": "paraguay",
+     "title": "¿Por qué sigue subiendo?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "sube",
+       "head": "Ya medido",
+       "text": "en Formosa subió 125 cm en 7 días. Ahora sube unos 15 cm por día."
+      },
+      {
+       "id": "en_camino",
+       "dir": "sube",
+       "head": "Deducido, no medido",
+       "text": "falta llegar agua que pasó por Concepción antes del 25/12."
+      },
+      {
+       "id": "a_favor",
+       "dir": "baja",
+       "head": "A favor",
+       "text": "en Concepción, río arriba, ya bajó 30 cm desde el 25/12."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia río arriba",
+       "text": "78 mm en 7 días (normal, 40). Puede demorar la bajada."
+      }
+     ],
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "En Concepción, río arriba, el Paraguay ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "aca",
+       "tone": "sube",
+       "text": "En Formosa todavía sube unos 15 cm por día. No sabemos qué día empezaría a bajar acá."
+      },
+      {
+       "id": "lluvia",
+       "tone": "sube",
+       "text": "En el Chaco y el centro y norte de Paraguay se esperan 78 mm en 7 días (normal, 40): puede demorar la bajada."
+      },
+      {
+       "id": "ina",
+       "tone": "neutro",
+       "text": "El INA espera que el Paraguay siga subiendo durante unos 7 días, cada vez más despacio, y que pueda acercarse a su récord o superarlo. Dice que podría empezar a frenarse hacia el 4 de enero."
+      }
+     ],
+     "number_ok": false,
+     "number_text": "La altura exacta de la curva no es confiable después del tercer día: en esta crecida nuestra cuenta se viene pasando."
     }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 10.75,
+      "measured_m": 10.55,
+      "error_cm": 20
+     },
+     {
+      "said": "2026-12-21",
+      "for": "2026-12-28",
+      "days": 7,
+      "said_m": 10.71,
+      "measured_m": 10.4,
+      "error_cm": 31
+     },
+     {
+      "said": "2026-12-20",
+      "for": "2026-12-27",
+      "days": 7,
+      "said_m": 10.42,
+      "measured_m": 10.28,
+      "error_cm": 14
+     },
+     {
+      "said": "2026-12-19",
+      "for": "2026-12-26",
+      "days": 7,
+      "said_m": 10.24,
+      "measured_m": 10.11,
+      "error_cm": 13
+     },
+     {
+      "said": "2026-12-18",
+      "for": "2026-12-25",
+      "days": 7,
+      "said_m": 9.7,
+      "measured_m": 9.94,
+      "error_cm": -24
+     },
+     {
+      "said": "2026-12-17",
+      "for": "2026-12-24",
+      "days": 7,
+      "said_m": 9.6,
+      "measured_m": 9.76,
+      "error_cm": -16
+     },
+     {
+      "said": "2026-12-16",
+      "for": "2026-12-23",
+      "days": 7,
+      "said_m": 9.32,
+      "measured_m": 9.54,
+      "error_cm": -22
+     },
+     {
+      "said": "2026-12-15",
+      "for": "2026-12-22",
+      "days": 7,
+      "said_m": 9.13,
+      "measured_m": 9.3,
+      "error_cm": -17
+     },
+     {
+      "said": "2026-12-14",
+      "for": "2026-12-21",
+      "days": 7,
+      "said_m": 8.55,
+      "measured_m": 9.06,
+      "error_cm": -51
+     },
+     {
+      "said": "2026-12-13",
+      "for": "2026-12-20",
+      "days": 7,
+      "said_m": 8.24,
+      "measured_m": 8.78,
+      "error_cm": -54
+     }
+    ],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": "Rehecho después: es la cuenta de hoy puesta en los días pasados, con la lluvia que de verdad cayó. Esos días no la sabíamos, y la cuenta ya aprendió de parte de esta crecida: no prueba cuánto habríamos acertado. A 7 días, 4 veces dijo de más y 6 veces dijo de menos. La peor: 54 cm de menos, para el 20/12.",
+    "ina_text": null
    },
    "own": {
     "points": [
@@ -6496,6 +7865,7 @@
      "official_city": "clorinda",
      "top_m": null,
      "pct": null,
+     "top8_m": null,
      "sure": "sin %: en los años que probamos, el río nunca estuvo tan alto. A 7 días acertó 4 de cada 10 veces en esta crecida"
     },
     "month": {
@@ -6775,7 +8145,152 @@
       55
      ],
      "text": "Ojo: esta cuenta puede decir de más. En los últimos 3 días se pasó entre 53 y 67 cm a 7 días, y más arriba, en Concepción, el río ya baja."
+    },
+    "evidence": {
+     "kind": "paraguay",
+     "title": "¿Por qué sigue subiendo?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "sube",
+       "head": "Ya medido",
+       "text": "en Clorinda subió 65 cm en 7 días. Ahora sube unos 9 cm por día."
+      },
+      {
+       "id": "en_camino",
+       "dir": "sube",
+       "head": "Deducido, no medido",
+       "text": "falta llegar agua que pasó por Concepción antes del 25/12."
+      },
+      {
+       "id": "a_favor",
+       "dir": "baja",
+       "head": "A favor",
+       "text": "en Concepción, río arriba, ya bajó 30 cm desde el 25/12."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia río arriba",
+       "text": "78 mm en 7 días (normal, 40). Puede demorar la bajada."
+      }
+     ],
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "En Concepción, río arriba, el Paraguay ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "aca",
+       "tone": "sube",
+       "text": "En Clorinda todavía sube unos 9 cm por día. No sabemos qué día empezaría a bajar acá."
+      },
+      {
+       "id": "lluvia",
+       "tone": "sube",
+       "text": "En el Chaco y el centro y norte de Paraguay se esperan 78 mm en 7 días (normal, 40): puede demorar la bajada."
+      },
+      {
+       "id": "ina",
+       "tone": "neutro",
+       "text": "El INA espera que el Paraguay llegue a su punto más alto en Puerto Pilcomayo en los próximos días."
+      }
+     ],
+     "number_ok": false,
+     "number_text": "La altura exacta de la curva no es confiable después del tercer día: en esta crecida nuestra cuenta se viene pasando."
     }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [
+     {
+      "said": "2026-12-22",
+      "for": "2026-12-29",
+      "days": 7,
+      "said_m": 10.17,
+      "measured_m": 9.64,
+      "error_cm": 53
+     },
+     {
+      "said": "2026-12-21",
+      "for": "2026-12-28",
+      "days": 7,
+      "said_m": 10.24,
+      "measured_m": 9.57,
+      "error_cm": 67
+     },
+     {
+      "said": "2026-12-20",
+      "for": "2026-12-27",
+      "days": 7,
+      "said_m": 10.04,
+      "measured_m": 9.49,
+      "error_cm": 55
+     },
+     {
+      "said": "2026-12-19",
+      "for": "2026-12-26",
+      "days": 7,
+      "said_m": 9.76,
+      "measured_m": 9.38,
+      "error_cm": 38
+     },
+     {
+      "said": "2026-12-18",
+      "for": "2026-12-25",
+      "days": 7,
+      "said_m": 9.3,
+      "measured_m": 9.35,
+      "error_cm": -5
+     },
+     {
+      "said": "2026-12-17",
+      "for": "2026-12-24",
+      "days": 7,
+      "said_m": 9.26,
+      "measured_m": 9.24,
+      "error_cm": 2
+     },
+     {
+      "said": "2026-12-16",
+      "for": "2026-12-23",
+      "days": 7,
+      "said_m": 9.04,
+      "measured_m": 9.13,
+      "error_cm": -9
+     },
+     {
+      "said": "2026-12-15",
+      "for": "2026-12-22",
+      "days": 7,
+      "said_m": 8.9,
+      "measured_m": 8.99,
+      "error_cm": -9
+     },
+     {
+      "said": "2026-12-14",
+      "for": "2026-12-21",
+      "days": 7,
+      "said_m": 8.32,
+      "measured_m": 8.83,
+      "error_cm": -51
+     },
+     {
+      "said": "2026-12-13",
+      "for": "2026-12-20",
+      "days": 7,
+      "said_m": 8.11,
+      "measured_m": 8.66,
+      "error_cm": -55
+     }
+    ],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": "Rehecho después: es la cuenta de hoy puesta en los días pasados, con la lluvia que de verdad cayó. Esos días no la sabíamos, y la cuenta ya aprendió de parte de esta crecida: no prueba cuánto habríamos acertado. A 7 días, 5 veces dijo de más y 5 veces dijo de menos. La peor: 67 cm de más, para el 28/12.",
+    "ina_text": null
    },
    "own": {
     "points": [
@@ -7337,6 +8852,7 @@
      "official_city": "clorinda",
      "top_m": null,
      "pct": null,
+     "top8_m": null,
      "sure": "sin %: todavía no medimos cuánto acierta acá"
     },
     "month": {
@@ -7552,7 +9068,66 @@
       55
      ],
      "text": "Ojo: esta cuenta puede decir de más. En los últimos 3 días se pasó, en Clorinda, entre 53 y 67 cm a 7 días, y más arriba, en Concepción, el río ya baja."
+    },
+    "evidence": {
+     "kind": "paraguay",
+     "title": "¿Por qué sigue subiendo?",
+     "short": [
+      {
+       "id": "medido",
+       "dir": "sube",
+       "head": "Ya medido",
+       "text": "en Asunción subió 61 cm en 7 días. Ahora sube unos 7 cm por día."
+      },
+      {
+       "id": "en_camino",
+       "dir": "sube",
+       "head": "Deducido, no medido",
+       "text": "falta llegar agua que pasó por Concepción antes del 25/12."
+      },
+      {
+       "id": "a_favor",
+       "dir": "baja",
+       "head": "A favor",
+       "text": "en Concepción, río arriba, ya bajó 30 cm desde el 25/12."
+      },
+      {
+       "id": "lluvia",
+       "dir": "lluvia",
+       "head": "Lluvia río arriba",
+       "text": "78 mm en 7 días (normal, 40). Puede demorar la bajada."
+      }
+     ],
+     "lines": [
+      {
+       "id": "medido",
+       "tone": "baja",
+       "text": "En Concepción, río arriba, el Paraguay ya baja: 30 cm desde el 25/12."
+      },
+      {
+       "id": "aca",
+       "tone": "sube",
+       "text": "En Asunción todavía sube unos 7 cm por día. No sabemos qué día empezaría a bajar acá."
+      },
+      {
+       "id": "lluvia",
+       "tone": "sube",
+       "text": "En el Chaco y el centro y norte de Paraguay se esperan 78 mm en 7 días (normal, 40): puede demorar la bajada."
+      }
+     ],
+     "number_ok": false,
+     "number_text": "La altura exacta de la curva no es confiable después del tercer día: en esta crecida nuestra cuenta se viene pasando."
     }
+   },
+   "track": {
+    "since": "2026-12-29",
+    "published": [],
+    "claims": [],
+    "redone": [],
+    "ina": [],
+    "text": "Guardamos cada pronóstico desde el 29/12. Todavía no hay ninguno para comparar.",
+    "redone_text": null,
+    "ina_text": null
    },
    "own": {
     "points": [

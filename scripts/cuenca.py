@@ -207,7 +207,7 @@ class Cuenca:
                 if None in h.values():
                     continue
                 cayo, viene, falta = self.lluvias(lugares, dia)
-                viene = {g: [x * lluvia_x if n < 7 + atraso else x for n, x in enumerate(v)] for g, v in viene.items()}  # para decir qué pasaría si llueve más
+                viene = {g: [x * lluvia_x for x in v] for g, v in viene.items()}  # todos los días previstos: para decir qué pasaría si llueve más, o nada
                 if cual in W.ALTO and W.solo_rio_alto(conf, h[ciudad][-1]):
                     mod = self.modelo["rivers"][ciudad].get(W.ALTO[cual], mod)
                 x = W.rasgos(mod["features"], h, cayo, min(self.oni[-1][2], self.modelo["oni_max"]), self.modelo["medians"])

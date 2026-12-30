@@ -12,6 +12,7 @@ import fechas
 from reglas import REGLAS
 
 MEDIDA = json.loads((Path(__file__).resolve().parent.parent / "data" / "certeza.json").read_text("utf-8"))["rivers"]
+TOPE = json.loads((Path(__file__).resolve().parent.parent / "data" / "tope.json").read_text("utf-8"))["rivers"]
 R = REGLAS["certeza"]
 SIN = {"alto": "sin %: en los años que probamos, el río nunca estuvo tan alto", "bajo": "sin %: con el río tan bajo no lo probamos", "vecino": "sin %: todavía no medimos cuánto acierta acá"}
 
@@ -44,6 +45,7 @@ class Certeza:
         x, h = MEDIDA[ciudad][cuenta], h0
         self.motivo = "alto" if h > x["highest_m"] else "bajo" if h < x["evac_m"] - REGLAS["probado_desde_m_bajo_evacuacion"] else None
         self.alto, sit = x["highest_m"], "sobre" if h >= x["evac_m"] else "cerca" if h >= x["evac_m"] - 1 else "resto"
+        self.situacion = sit
         self.s, self.grupo = x["situations"][sit], "resto" if sit == "resto" else "alto"
         self.errores = fechas.errores(ciudad, cuenta, self.grupo)
         self.casos = [self.s["certainty"]] + ([self.s["apart"]["high_paraguay"]] if paraguay_alto and "high_paraguay" in self.s["apart"] else [])
@@ -74,6 +76,14 @@ class Certeza:
         if self.motivo:  # sin años parecidos, solo vale lo que ya se comprobó en esta crecida
             v = v if self.motivo == "alto" else []
         return redondo(min(v)[0]) if v else None
+
+    def tope(self):
+        """Centímetros que se le suman a la altura más alta de la curva para que no la pase 8 de cada 10 veces o más. None si no se puede decir (REGLAS.md)."""
+        x = TOPE[self.ciudad][self.cuenta][self.situacion]
+        e = x["this_flood"] if self.ahora else None
+        if self.motivo or x["extra_cm"] is None or x["seasons"] < R["temporadas_minimas"] or x["extra_cm"] > R["tope_maximo_cm"] or (e and e["closed"] < R["dias_minimos_esta_crecida"]):
+            return None
+        return x["extra_cm"]
 
     def altura(self, d):
         ks = sorted(self.margen)

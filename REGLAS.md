@@ -144,6 +144,32 @@ Una cuenta mira la altura del río, sus vecinos y la lluvia. La otra es la contr
 - Debajo va "¿Por qué bajaría?", en tres líneas cortas, sin números de caudal (van en la "i"): qué trae menos agua, qué lo frena y cuánto cambiaría si lloviera el doble de lo previsto.
 - Dice si baja, no cuánto.
 
+### ¿Por qué bajaría? Las pruebas
+Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Son cuatro líneas a la vista, siempre en este orden, y lo demás en "Ver las pruebas". Si falta un dato, esa línea no va.
+1. **Ya medido:** cuánta agua menos sale de Itaipú y trae el Iguazú, desde qué día, y entre qué fechas llega. Las fechas salen de `data/contraprueba.json`.
+2. **En contra:** lo que sube. El Paraguay, y si no le llega a la ciudad, los ríos de Brasil que traen más.
+3. **La lluvia:** cuánta se espera en el Alto Paraná (los cinco afluentes que llegan a Itaipú), cuántas veces se cumplió una previsión así y si el río igual bajaría lloviendo el doble. Si más cerca, en el Iguazú y Misiones, se espera más que lo normal, se dice ahí mismo.
+4. **El INA:** qué calcula para los mismos días. Si no coincide, también se dice. Solo da alturas de Corrientes: en las otras ciudades se aclara.
+
+- **Nunca "bajan todos los ríos".** La tabla dice cuáles traen menos, cuáles más y de cuáles no se sabe. Del Bermejo y el Pilcomayo nadie publica el caudal al día, y la cuenta de la altura no los mira.
+- **Se separa lo medido de lo que falta llover.** Se rehace la cuenta sin una gota más, con la lluvia prevista y con el doble, **en todos los días** hasta esa fecha.
+- **"Una previsión así se cumplió N de cada 10 veces"** quiere decir: se previó poca lluvia y llovió menos que lo normal. Sale de pronósticos viejos de verdad (`scripts/medir_evidencia.py`). Vale el número más bajo, y con menos de 8 de cada 10 no se escribe (`segura_desde`). Solo se dice con la NOAA o MET Noruega: con Open-Meteo no se midió.
+- **Asunción, Clorinda y Formosa** no llevan "bajaría". Dicen si río arriba ya baja, cuánto sube ahí, la lluvia que se espera y lo que dice el INA. No se da el día en que empezaría a bajar. Si la cuenta viene diciendo de más, o acertó menos de la mitad de las veces a 7 días, `number_ok` es falso y se dice que la altura de la curva no es confiable después del tercer día.
+
+- **Pegado a la curva van los renglones cortos** (`short`): título y texto, 100 letras o menos. Uno que no entra no se corta: queda solo en las pruebas. "El INA calcula parecido" se escribe si en todos los días la diferencia es de 20 cm o menos (`ina_parecido_cm`); si no, dice que calcula otra altura u otra cosa.
+- **El Iguazú se mira en Andresito**, el puesto más cercano al Paraná, y no en Salto Caxias, una represa de más arriba. Si en Salto Caxias volvió a subir, se dice al lado.
+- En Formosa, Clorinda y Asunción el título es "¿Por qué sigue subiendo?" mientras suba. Que falta llegar agua que ya pasó por Concepción es "deducido, no medido", y solo se dice hasta 10 días después de que ahí empezó a bajar.
+
+### "No pasaría de X m"
+Campo `fall.peak.top8_m`, medido por `scripts/medir_tope.py` en `data/tope.json`. A la altura más alta de la curva se le suma lo que hizo falta para cumplirse **8 de cada 10 veces o más en las tres cosas a la vez**: en las temporadas no vistas, en los días con el Paraguay alto y en esta crecida. Es `null`, y no se muestra ningún tope ni puntitos, si no se llega, si hay menos de 8 temporadas, si el río está más alto que lo probado, si esta crecida todavía no lo pudo comprobar, o si habría que sumar más de `tope_maximo_cm`: un tope así asusta y no dice nada.
+
+### Lo que dijimos y lo que pasó
+Campo `track`, cuenta en `scripts/publicados.py`.
+1. **Cada actualización guarda el pronóstico publicado** en `data/pronosticos_publicados.json`: un renglón por día (vale el último de ese día) y los últimos `guardar_dias` días. Lo guardado no se corrige nunca. Rehacer la cuenta sin red (`--offline`) no guarda nada.
+2. **Se compara solo** con lo que después se midió, a 1, 3 y 7 días, y se ven todos los errores: el peor va en la frase. También si se cumplió cada "más bajo que hoy".
+3. **Lo de días en que no se guardaba se llama siempre "rehecho después".** Es la cuenta de hoy puesta en un día pasado, con la lluvia que de verdad cayó, y ya aprendió de parte de esta crecida. No prueba cuánto habríamos acertado y nunca se suma con lo publicado.
+4. Al lado va lo que había calculado el INA, con el mismo trato.
+
 ## 3. Cómo se escribe el "por qué"
 Cada gráfica y cada tabla lleva un texto que explica por qué dice lo que dice. El programa lo arma con los datos del momento, en este orden, y **si falta un dato, esa frase no se escribe**:
 
@@ -262,8 +288,10 @@ Seguridad y claridad para el vecino:
     "clorinda": {"propio": "clorinda", "puertos": ["corrientes"], "niveles": ["corrientes"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 6.0, "aprende_rio_alto_m": 1.5},
     "formosa": {"propio": "formosa", "puertos": ["clorinda", "corrientes"], "niveles": ["clorinda"], "paraguay": ["concepcion", "asuncion", "rosario"], "lluvia": ["paraguay_arriba", "pantanal"], "evac_m": 8.3}
   },
-  "certeza": {"objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
+  "certeza": {"tope_maximo_cm": 50, "objetivo": 0.8, "punto_mas_alto": 0.8, "temporadas_minimas": 8, "temporadas_para_mostrar": 5, "dias_minimos_esta_crecida": 5, "esta_crecida_hasta_dia": 14, "redondeo_pct": 5, "dias_de_la_chance": [7, 14, 21, 30, 45, 60, 75, 90, 120], "fechas_de_la_chance": [16, 30, 60, 90], "bordes_del_rango": [0.1, 0.9], "desvio_maximo_de_la_chance_pct": 15, "maximo_pct": 95},
   "acuerdo": {"dias": 10, "baja_cm": 5, "dato_maximo_dias": 3},
+  "evidencia": {"lluvia_minima_mm": 15, "itaipu_desde_m3s": 18000, "itaipu_baja_pct": 10, "cambio_pct": 10, "cambio_represa_pct": 3, "renglon_letras": 100, "ina_parecido_cm": 20, "agua_en_camino_dias": 10},
+  "publicado": {"guardar_dias": 60, "a_dias": [1, 3, 7], "rehechos": 10, "filas": 20},
   "frase": {"dias_minimos": 7, "alturas_a_dias": 7, "segura_desde": 8},
   "fecha_estimada": {"hasta_dia": 120, "miembros_por_temporada": 8, "dias_del_error": [3, 7, 14, 21, 30, 45, 60, 90, 120], "temporadas_nino_fuerte": 3},
   "dias_de_la_cuenta": [1, 2, 3, 5, 7, 10, 14, 16, 21, 30, 45, 60, 75, 90, 120],
@@ -317,7 +345,7 @@ Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además
 3. `python scripts/medir_fechas.py`, que vuelve a medir las fechas estimadas (Brier) y guarda los errores con que se simula.
 4. `python scripts/medir_contraprueba.py`, que vuelve a medir el reparto del agua y los datos dudosos.
 5. `python scripts/medir_alto_parana.py`, que vuelve a medir el Alto Paraná.
-6. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad.
+6. `python scripts/medir_frase.py`, que vuelve a medir la frase de cada ciudad. Después, `medir_acuerdo.py`, `medir_evidencia.py` y `medir_tope.py`.
 7. `python scripts/medir_lluvia.py` y `python scripts/medir_servicio_altura.py`, si cambian las zonas, los cortes o los servicios de lluvia.
 8. `python scripts/comparar_cuentas.py`, que compara la cuenta con sus variantes.
 

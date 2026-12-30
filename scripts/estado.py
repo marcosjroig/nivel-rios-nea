@@ -8,10 +8,12 @@ from pathlib import Path
 import alto_parana
 import bajada
 import contraprueba
+import evidencia
 import frase
 import cuenca as cu
 import motor as m
 import porque
+import publicados
 import servicios_lluvia
 from certeza import MEDIDA, Certeza, redondo
 from reglas import REGLAS
@@ -78,7 +80,7 @@ def _signo(v, dec=0):
     return ("+" if v > 0 else "") + num(v, dec)
 
 
-def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas=None):
+def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas=None, publicado=None):
     crecidas = crecidas or json.loads(CRECIDAS.read_text("utf-8"))["rivers"]
     S, curva = ins["series"], m.CurvaHQ(cal["hq_corrientes"]["table"])
     lluvias = ins.get("rain", {})
@@ -300,6 +302,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
     for x in base["compare"].values():  # la cuenta incluye el día de partida: se saca, para que sean los 180 días siguientes
         for f in x["strong"]:
             f["days_over"] -= f["level_m"] >= x["evac_m"]
+    alto_p = alto_parana.seguro(S)
     for c in cal["cities"]:
         serie = "h_" + c["id"]
         obs = [{"date": a[:10], "level_m": v} for a, v in (S.get(serie) or {}).get("points", [])][-31:]
@@ -322,10 +325,12 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
         parte = out
         if viejo and c["id"] in viejo["cities"]:
             parte, texto = viejo, "No tenemos un reporte nuevo del INA. El último que leímos ya es viejo."
+        if baja and not baja.get("stable"):
+            baja["evidence"] = evidencia.seguro(c["id"], S, cuenca, base, alto_p, baja, propio["points"], ins.get("forecast_ina"), niv, texto if parte is out else None)
         rec = c["max"][1] if c["max"] else None
         cruza, temprano, tarde = (next((p["date"] for p in propio["points"] if rec and p[k] >= rec), None) for k in ("level_m", "high_m", "low_m"))
         ciudades.append({"id": c["id"], "name": c["name"], "intro": c["intro"], "upstream": [_llegada(u, c["id"], niv) for u in c["upstream"]], "observed": obs,
-                         "fall": baja, "own": {**propio, "kind": "estimacion", "confidence": "media"},
+                         "fall": baja, "track": publicados.bloque(c["id"], S, publicado, cuenca), "own": {**propio, "kind": "estimacion", "confidence": "media"},
                          "record": {"level_m": rec, "already": bool(rec and obs and obs[-1]["level_m"] >= rec), "own_estimate_date": cruza,
                                     "own_estimate_range": [temprano, tarde] if cruza else None},
                          "ina": ins.get("forecast_ina") if c["id"] == "corrientes" else None,
@@ -341,7 +346,7 @@ def construir(ins, cal, ahora: datetime, modo="en_vivo", registro=None, crecidas
                     "rain": porque.lluvias(c, matriz, base["rain_check"]), "tributaries": porque.afluentes(c, base, imp), "learning": porque.aprende(c)}
     base["why_compare"] = {r: porque.comparacion(x, r) for r, x in base["compare"].items()}
     base["balance"] = contraprueba.seguro(S)
-    base["upper_parana"] = alto_parana.seguro(S)
+    base["upper_parana"] = alto_p
     base["why_dams"], base["why_nino"] = porque.represas(por_id, S, base["tributaries"]), porque.nino(base["nino"])
     usadas = {"ina_reporte", "noaa", "municipio", "estimacion", "gdelt"} | {s["source"] for s in S.values()} | {r["source"] for r in lluvias.values()}
     usadas |= {x["source"] for x in (ins.get("forecast_ina"), out) if x}
@@ -400,7 +405,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
         cert.motivo = "vecino"
     r = bajada.proyectar(hoy, h0, paths, cert, evac, pico_oficial)
     niv = r["peak"]["level_m"]
-    r["peak"] = {**punto_alto(r["points"], hoy.isoformat(), h0, niv, pico_oficial, f["like"] or i, ya_baja(S["h_" + i], niv - h0)), "top_m": r["peak"]["top_m"], "pct": r["peak"]["pct"],
+    r["peak"] = {**punto_alto(r["points"], hoy.isoformat(), h0, niv, pico_oficial, f["like"] or i, ya_baja(S["h_" + i], niv - h0)), "top_m": r["peak"]["top_m"], "pct": r["peak"]["pct"], "top8_m": None if (t8 := cert.tope()) is None else round(niv + t8 / 100, 2),
                  "sure": f"{r['peak']['pct']} % seguro de que no pasa de {num(r['peak']['top_m'])} m" if r["peak"]["pct"] else cert.sin() if cert.motivo else "sin %: pasó muy pocas veces para medirlo"}
     x, al = MEDIDA[ref][s["model"]]["situations"], cu.leer("alturas_historicas.json")
     ini, serie = date.fromisoformat(al["from"]), al["levels"][otro[2:]]

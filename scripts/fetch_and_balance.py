@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fuentes as fu  # noqa: E402
+import publicados  # noqa: E402
 import servicios_lluvia  # noqa: E402
 from estado import construir  # noqa: E402
 from motor import ART, ultimo, vencido  # noqa: E402
@@ -25,6 +26,7 @@ from textos import CIUDADES  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
+PUBLICADO = DATA / "pronosticos_publicados.json"  # lo que se publicó cada día, para comparar después
 # Se muestran, pero no entran en ninguna cuenta: si fallan, se dice solo en Fuentes (REGLAS.md, sección 3)
 # La NOAA y MET Noruega entran solo si Open-Meteo lleva más de un día sin responder (servicios_lluvia.para_la_cuenta)
 NO_ENTRAN = ("Noticias", "INA pronóstico", "INA reporte", "Lluvia NOAA", "Lluvia MET Noruega", "Lluvia SMN")
@@ -198,7 +200,11 @@ def main():
         cuenta = [r for r in reg if r["used"]]
         bien = sum(r["ok"] for r in cuenta)
         modo = "en_vivo" if bien == len(cuenta) else "parcial" if bien else "respaldo"
-    nuevo = construir(ins, cal, ahora, modo, reg)
+    dicho = leer(PUBLICADO)
+    if dicho is None:  # la primera vez: lo que ya quedó guardado de los días anteriores
+        for p in sorted((DATA / "history").glob("*.json")):
+            dicho = publicados.agregar(dicho, leer(p))
+    nuevo = construir(ins, cal, ahora, modo, reg, publicado=dicho)
     if not a.offline:
         servicios_lluvia.guardar(ins, ahora)
     validar(nuevo)
@@ -210,7 +216,9 @@ def main():
         return
     guardar(DATA / "insumos.json", ins)
     guardar(DATA / "estado_parana.json", nuevo)
-    guardar(DATA / "history" / f"{ahora.date()}.json", nuevo)
+    if not a.offline:  # rehacer la cuenta sin red no es publicar: lo que ya se dijo no se toca
+        guardar(DATA / "history" / f"{ahora.date()}.json", nuevo)
+        publicados.escribir(PUBLICADO, publicados.agregar(dicho, nuevo))
     print(f"Actualizado ({modo}): Corrientes {nuevo['headline']['level_m']} m")
 
 

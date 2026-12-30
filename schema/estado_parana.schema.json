@@ -94,7 +94,8 @@
      "record",
      "fall",
      "why",
-     "emergency"
+     "emergency",
+     "track"
     ],
     "properties": {
      "own": {
@@ -177,7 +178,8 @@
          ],
          "required": [
           "pct",
-          "sure"
+          "sure",
+          "top8_m"
          ],
          "properties": {
           "pct": {
@@ -186,6 +188,13 @@
           "sure": {
            "type": "string",
            "minLength": 5
+          },
+          "top8_m": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "No pasaría de X m: se cumplió 8 de cada 10 veces o más. null: no se muestra tope"
           }
          }
         },
@@ -308,6 +317,268 @@
           "type": "string"
          }
         }
+       },
+       "evidence": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "¿Por qué bajaría? Las pruebas. scripts/evidencia.py",
+        "required": [
+         "kind",
+         "lines",
+         "title",
+         "short"
+        ],
+        "if": {
+         "properties": {
+          "kind": {
+           "const": "baja"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "date",
+          "days",
+          "rivers",
+          "measured",
+          "if_rain",
+          "rain",
+          "ina",
+          "unknown"
+         ]
+        },
+        "else": {
+         "required": [
+          "number_ok",
+          "number_text"
+         ]
+        },
+        "properties": {
+         "kind": {
+          "enum": [
+           "baja",
+           "paraguay"
+          ]
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "id",
+            "tone",
+            "text"
+           ],
+           "properties": {
+            "id": {
+             "enum": [
+              "medido",
+              "en_contra",
+              "aca",
+              "lluvia",
+              "ina"
+             ]
+            },
+            "tone": {
+             "enum": [
+              "baja",
+              "sube",
+              "neutro"
+             ]
+            },
+            "text": {
+             "type": "string"
+            }
+           }
+          }
+         },
+         "rivers": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "id",
+            "name",
+            "place",
+            "trend",
+            "from",
+            "to",
+            "unit",
+            "arrives",
+            "measured",
+            "note"
+           ],
+           "properties": {
+            "trend": {
+             "enum": [
+              "menos",
+              "más",
+              "igual",
+              null
+             ]
+            },
+            "measured": {
+             "type": "boolean"
+            }
+           }
+          }
+         },
+         "rain": {
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "of_10": {
+            "type": [
+             "integer",
+             "null"
+            ],
+            "minimum": 8,
+            "maximum": 9
+           },
+           "double_of_10": {
+            "type": [
+             "integer",
+             "null"
+            ],
+            "minimum": 8,
+            "maximum": 9
+           }
+          }
+         },
+         "title": {
+          "type": "string"
+         },
+         "short": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "id",
+            "dir",
+            "head",
+            "text"
+           ],
+           "properties": {
+            "dir": {
+             "enum": [
+              "baja",
+              "sube",
+              "lluvia",
+              "ina"
+             ]
+            },
+            "head": {
+             "type": "string",
+             "maxLength": 60
+            },
+            "text": {
+             "type": "string",
+             "maxLength": 98
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "track": {
+      "type": "object",
+      "description": "Lo que dijimos y lo que pasó. scripts/publicados.py. redone: rehecho después, no se publicó",
+      "required": [
+       "since",
+       "published",
+       "claims",
+       "redone",
+       "ina",
+       "text",
+       "redone_text",
+       "ina_text"
+      ],
+      "properties": {
+       "since": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "text": {
+        "type": "string"
+       },
+       "redone_text": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^Rehecho después"
+       },
+       "ina_text": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "published": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "said",
+          "for",
+          "days",
+          "said_m",
+          "measured_m",
+          "error_cm",
+          "low_m",
+          "high_m",
+          "inside"
+         ]
+        }
+       },
+       "redone": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "said",
+          "for",
+          "days",
+          "said_m",
+          "measured_m",
+          "error_cm"
+         ]
+        }
+       },
+       "ina": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "said",
+          "for",
+          "days",
+          "said_m",
+          "measured_m",
+          "error_cm"
+         ]
+        }
+       },
+       "claims": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "said",
+          "for",
+          "than_m",
+          "measured_m",
+          "ok"
+         ]
+        }
        }
       }
      }
@@ -328,7 +599,7 @@
     "why_compare"
    ],
    "properties": {
-     "rain_check": {
+    "rain_check": {
      "type": "object",
      "description": "Lluvia prevista: qué dice cada servicio y la chance medida. scripts/servicios_lluvia.py",
      "required": [
