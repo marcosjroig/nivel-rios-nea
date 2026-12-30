@@ -204,6 +204,24 @@ Medido como se sabría ese día, no eligiendo el máximo con lo que pasó despu�
 - **Cortes vecinos:** 18 por ciudad, en el archivo. En Clorinda acertaron 67 a 89 % de los casos; con el río ya sobre la marca el rango es más corto (9 a 17), pero son 7 temporadas.
 - **Límite:** Concepción llegó a 9,70 m. El caso más alto medido es 8,66. Con el río más desparramado puede tardar más: no hay con qué comprobarlo.
 
+### Simulador con el pasado: probado, no entra
+`scripts/medir_simulador.py`, `data/simulador.json`. El río de cada día con la lluvia que cayó desde esa fecha en los otros años. Días de río alto, sin ver esa temporada ni las vecinas. Cada rango prometía 80:
+
+| A 10 días | El margen de hoy: cayó adentro / ancho | Solo la lluvia de otros años | Lluvia de otros años y error de la cuenta |
+|---|---|---|---|
+| Corrientes | 78 / 82 cm | 43 / 40 cm | 83 / 92 cm |
+| Paso de la Patria | 79 / 104 | 39 / 48 | 83 / 114 |
+| Itatí | 78 / 114 | 46 / 59 | 84 / 130 |
+| Clorinda | 79 / 35 | 47 / 16 | 83 / 40 |
+
+- **La chance de estar más bajo que hoy** no mejora en ningún plazo (7, 10, 14 y 30 días): da igual o un poco peor.
+- **Por qué:** el margen de hoy sale de errores con lluvia desconocida, así que ya trae adentro la lluvia de otros años.
+- **"En todos los veranos bajaría" no es 100 %.** A 10 días, cuando los otros años coincidieron todos, el río no bajó 7 de cada 100 días en Corrientes, Paso e Itatí, y 3 en Clorinda. A 30 días, entre 8 y 17.
+- Formosa: menos de 8 temporadas, sin medir.
+
+### Itatí baja 80 cm y Corrientes 10: ¿puede ser?
+Sí. Desde 1981 hubo 20 días en que Itatí bajó más de 60 cm en 7 días y Corrientes menos de 25, en 14 temporadas: 1987 (90 y 7), 1995 (90 y 19), 2009 (93 y 9). Cuando la cuenta dijo que Itatí bajaría 50 cm más que Corrientes (92 días, 15 temporadas), dijo 61 y pasó 62. **Pero en esta crecida dijo 63 y pasó 27:** Itatí viene bajando menos de lo calculado.
+
 ### Bermejo y Pilcomayo: qué se sabe
 `scripts/medir_bermejo.py`. **Sí hay altura al día** (estaciones automáticas del INA; se comparó con el puesto: 2 y 3 cm de diferencia). El caudal se publica con meses de atraso.
 

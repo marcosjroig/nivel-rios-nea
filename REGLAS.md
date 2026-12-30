@@ -401,6 +401,8 @@ Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica c
 - **Paraguay:** la ciudad subió 20 cm o más en 7 días y Concepción ya bajó 10 cm desde su máximo: subiría menos que la semana pasada. Nunca se dice que por eso baje.
 - **Cuándo dejaría de subir** (Clorinda, Asunción y Formosa): se cuenta desde el máximo de Concepción (`stop_rising` en `data/razones.json`). Solo si Concepción llegó a 5,5 m, ya bajó 10 cm hace 7 días o menos, y la ciudad todavía sube. Se dice entre qué fechas y "al menos por un tiempo": 1 de cada 5 veces volvió a subir después. Dice cuándo, nunca hasta qué altura. Con menos de 8 temporadas (Formosa) van los casos, sin %. **Si Concepción está más alta que en todos los casos medidos, va solo en el desplegable y se dice.**
 - El número de esta crecida cuenta desde 5 días. Con menos, se dice cuántos son.
+- **"Probamos con la lluvia de 45 veranos"** (`scripts/medir_simulador.py`) mide solo cuánto depende de la lluvia. No es una probabilidad ni un margen: el error de la cuenta no está ahí. No reemplaza al rango de la curva: se probó y no ganó.
+- **Itatí puede bajar mucho más que Corrientes:** el Paraguay alto sostiene a Corrientes y a Itatí no. No es un error.
 - **Las causas no se multiplican:** Itaipú y Yacyretá son en parte la misma agua.
 - **Bermejo y Pilcomayo:** hay altura al día (INA). El caudal se deduce de ella (`data/bermejo_pilcomayo.json`) y dice "deducido, no medido". No entran en la cuenta de la altura.
 

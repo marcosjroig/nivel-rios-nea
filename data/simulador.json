@@ -1,0 +1,350 @@
+{
+ "note": "Generado por scripts/medir_simulador.py. in_range_pct: cuántas veces lo que pasó cayó en el rango que prometía 80. width_cm: ancho del rango. miss2: error de la chance de estar más bajo que hoy (menos es mejor). No está en la página",
+ "rivers": {
+  "corrientes": {
+   "7": {
+    "days": 1282,
+    "seasons": 27,
+    "page": {
+     "in_range_pct": 80,
+     "width_cm": 49,
+     "miss2": 0.08
+    },
+    "only_rain": {
+     "in_range_pct": 34,
+     "width_cm": 17,
+     "miss2": 0.094,
+     "said_all_fall_days": 622,
+     "and_did_not_pct": 5
+    },
+    "rain_and_error": {
+     "in_range_pct": 85,
+     "width_cm": 56,
+     "miss2": 0.08
+    }
+   },
+   "10": {
+    "days": 1279,
+    "seasons": 27,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 82,
+     "miss2": 0.1
+    },
+    "only_rain": {
+     "in_range_pct": 43,
+     "width_cm": 40,
+     "miss2": 0.109,
+     "said_all_fall_days": 549,
+     "and_did_not_pct": 7
+    },
+    "rain_and_error": {
+     "in_range_pct": 83,
+     "width_cm": 92,
+     "miss2": 0.099
+    }
+   },
+   "14": {
+    "days": 1274,
+    "seasons": 27,
+    "page": {
+     "in_range_pct": 77,
+     "width_cm": 117,
+     "miss2": 0.099
+    },
+    "only_rain": {
+     "in_range_pct": 51,
+     "width_cm": 75,
+     "miss2": 0.108,
+     "said_all_fall_days": 433,
+     "and_did_not_pct": 8
+    },
+    "rain_and_error": {
+     "in_range_pct": 82,
+     "width_cm": 133,
+     "miss2": 0.103
+    }
+   },
+   "30": {
+    "days": 1259,
+    "seasons": 27,
+    "page": {
+     "in_range_pct": 76,
+     "width_cm": 187,
+     "miss2": 0.082
+    },
+    "only_rain": {
+     "in_range_pct": 57,
+     "width_cm": 139,
+     "miss2": 0.085,
+     "said_all_fall_days": 389,
+     "and_did_not_pct": 14
+    },
+    "rain_and_error": {
+     "in_range_pct": 78,
+     "width_cm": 201,
+     "miss2": 0.084
+    }
+   }
+  },
+  "paso_patria": {
+   "7": {
+    "days": 1190,
+    "seasons": 25,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 62,
+     "miss2": 0.092
+    },
+    "only_rain": {
+     "in_range_pct": 32,
+     "width_cm": 21,
+     "miss2": 0.106,
+     "said_all_fall_days": 554,
+     "and_did_not_pct": 6
+    },
+    "rain_and_error": {
+     "in_range_pct": 84,
+     "width_cm": 70,
+     "miss2": 0.092
+    }
+   },
+   "10": {
+    "days": 1187,
+    "seasons": 25,
+    "page": {
+     "in_range_pct": 79,
+     "width_cm": 104,
+     "miss2": 0.113
+    },
+    "only_rain": {
+     "in_range_pct": 39,
+     "width_cm": 48,
+     "miss2": 0.129,
+     "said_all_fall_days": 484,
+     "and_did_not_pct": 7
+    },
+    "rain_and_error": {
+     "in_range_pct": 83,
+     "width_cm": 114,
+     "miss2": 0.113
+    }
+   },
+   "14": {
+    "days": 1176,
+    "seasons": 25,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 146,
+     "miss2": 0.121
+    },
+    "only_rain": {
+     "in_range_pct": 49,
+     "width_cm": 88,
+     "miss2": 0.129,
+     "said_all_fall_days": 383,
+     "and_did_not_pct": 11
+    },
+    "rain_and_error": {
+     "in_range_pct": 82,
+     "width_cm": 159,
+     "miss2": 0.121
+    }
+   },
+   "30": {
+    "days": 1165,
+    "seasons": 25,
+    "page": {
+     "in_range_pct": 77,
+     "width_cm": 209,
+     "miss2": 0.085
+    },
+    "only_rain": {
+     "in_range_pct": 62,
+     "width_cm": 152,
+     "miss2": 0.088,
+     "said_all_fall_days": 421,
+     "and_did_not_pct": 16
+    },
+    "rain_and_error": {
+     "in_range_pct": 79,
+     "width_cm": 222,
+     "miss2": 0.085
+    }
+   }
+  },
+  "itati": {
+   "7": {
+    "days": 858,
+    "seasons": 21,
+    "page": {
+     "in_range_pct": 79,
+     "width_cm": 74,
+     "miss2": 0.082
+    },
+    "only_rain": {
+     "in_range_pct": 31,
+     "width_cm": 26,
+     "miss2": 0.093,
+     "said_all_fall_days": 410,
+     "and_did_not_pct": 7
+    },
+    "rain_and_error": {
+     "in_range_pct": 85,
+     "width_cm": 82,
+     "miss2": 0.082
+    }
+   },
+   "10": {
+    "days": 852,
+    "seasons": 21,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 114,
+     "miss2": 0.088
+    },
+    "only_rain": {
+     "in_range_pct": 46,
+     "width_cm": 59,
+     "miss2": 0.097,
+     "said_all_fall_days": 361,
+     "and_did_not_pct": 7
+    },
+    "rain_and_error": {
+     "in_range_pct": 84,
+     "width_cm": 130,
+     "miss2": 0.088
+    }
+   },
+   "14": {
+    "days": 844,
+    "seasons": 21,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 161,
+     "miss2": 0.104
+    },
+    "only_rain": {
+     "in_range_pct": 52,
+     "width_cm": 104,
+     "miss2": 0.113,
+     "said_all_fall_days": 324,
+     "and_did_not_pct": 10
+    },
+    "rain_and_error": {
+     "in_range_pct": 82,
+     "width_cm": 191,
+     "miss2": 0.104
+    }
+   },
+   "30": {
+    "days": 824,
+    "seasons": 21,
+    "page": {
+     "in_range_pct": 75,
+     "width_cm": 241,
+     "miss2": 0.079
+    },
+    "only_rain": {
+     "in_range_pct": 65,
+     "width_cm": 169,
+     "miss2": 0.084,
+     "said_all_fall_days": 375,
+     "and_did_not_pct": 17
+    },
+    "rain_and_error": {
+     "in_range_pct": 77,
+     "width_cm": 246,
+     "miss2": 0.08
+    }
+   }
+  },
+  "clorinda": {
+   "7": {
+    "days": 3658,
+    "seasons": 34,
+    "page": {
+     "in_range_pct": 79,
+     "width_cm": 23,
+     "miss2": 0.076
+    },
+    "only_rain": {
+     "in_range_pct": 50,
+     "width_cm": 10,
+     "miss2": 0.082,
+     "said_all_fall_days": 1425,
+     "and_did_not_pct": 3
+    },
+    "rain_and_error": {
+     "in_range_pct": 83,
+     "width_cm": 26,
+     "miss2": 0.076
+    }
+   },
+   "10": {
+    "days": 3659,
+    "seasons": 34,
+    "page": {
+     "in_range_pct": 79,
+     "width_cm": 35,
+     "miss2": 0.067
+    },
+    "only_rain": {
+     "in_range_pct": 47,
+     "width_cm": 16,
+     "miss2": 0.072,
+     "said_all_fall_days": 1399,
+     "and_did_not_pct": 3
+    },
+    "rain_and_error": {
+     "in_range_pct": 83,
+     "width_cm": 40,
+     "miss2": 0.069
+    }
+   },
+   "14": {
+    "days": 3653,
+    "seasons": 34,
+    "page": {
+     "in_range_pct": 79,
+     "width_cm": 55,
+     "miss2": 0.066
+    },
+    "only_rain": {
+     "in_range_pct": 44,
+     "width_cm": 26,
+     "miss2": 0.07,
+     "said_all_fall_days": 1342,
+     "and_did_not_pct": 3
+    },
+    "rain_and_error": {
+     "in_range_pct": 83,
+     "width_cm": 60,
+     "miss2": 0.068
+    }
+   },
+   "30": {
+    "days": 3639,
+    "seasons": 33,
+    "page": {
+     "in_range_pct": 78,
+     "width_cm": 131,
+     "miss2": 0.099
+    },
+    "only_rain": {
+     "in_range_pct": 44,
+     "width_cm": 68,
+     "miss2": 0.109,
+     "said_all_fall_days": 1005,
+     "and_did_not_pct": 8
+    },
+    "rain_and_error": {
+     "in_range_pct": 81,
+     "width_cm": 142,
+     "miss2": 0.103
+    }
+   }
+  },
+  "formosa": {}
+ }
+}
