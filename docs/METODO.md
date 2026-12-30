@@ -158,6 +158,49 @@ Se esconde todo lo que publicó la represa y se compara. Error medio en m³/s:
 
 A favor: Concepción superó por un metro su propio récord, así que esos casos no alcanzan para descartarla. Se probó corregir con lo que la cuenta erró 3 y 5 días antes: en otros años no mejora en ninguna de las cinco cuentas de forma pareja. No se cambió.
 
+## La prueba hacia atrás (30/12/2026)
+`scripts/medir_1998.py`, `data/prueba_1998.json`. La cuenta de producción, sin tocar, puesta en cada día de otras crecidas. Pesos, lluvia típica, alturas del medio, topes y márgenes se rehacen sin esa temporada ni las vecinas. Lluvia medida y caudales con 2 días de atraso. Borrando todo lo posterior a tres días de prueba, da lo mismo. **Puede ser algo optimista:** los puertos y cortes se eligieron mirando también estas crecidas.
+
+Error medio en cm con **lluvia típica**; al lado, el mejor de los dos métodos simples ("igual que hoy" y "sigue al ritmo de 3 días"). Formosa no tiene datos antes de 2006.
+
+| A 7 / 14 / 30 días | Todas las crecidas | 1998 | 1982-83 | 1992 | 2015-16 | Esta crecida |
+|---|---|---|---|---|---|---|
+| Corrientes | 19·58 / 42·96 / 69·142 | 23·39 / 58·62 / 112·115 | 20·39 / 57·68 / **126·98** | 19·43 / 43·63 / 83·113 | 21·38 / 42·65 / 89·115 | 28·53 / 60·84 / 102·128 |
+| Paso de la Patria | 24·65 / 53·107 / 75·168 | 27·43 / 65·68 / 122·125 | 24·46 / 73·80 / **156·116** | 21·51 / 48·74 / 89·125 | 25·42 / 48·72 / 97·125 | 34·62 / 71·99 / 115·151 |
+| Itatí | 27·77 / 60·139 / 80·199 | 36·50 / **79·75** / 133·134 | 37·60 / 93·101 / **177·141** | 30·62 / 64·89 / 104·122 | 30·47 / 56·76 / 102·128 | 40·67 / 80·107 / 119·171 |
+| Clorinda | 8·17 / 20·42 / 45·98 | 12·20 / 28·47 / 71·108 | 10·13 / 23·36 / 46·74 | 7·10 / 19·27 / 70·82 | 11·19 / 25·42 / 63·94 | 26·42 / 78·111 / 276·303 |
+| Asunción | 10·17 / 23·42 / 47·100 | 13·20 / 29·46 / 71·106 | 12·14 / 26·38 / 50·78 | 7·11 / 20·29 / 75·89 | 11·18 / 25·41 / 64·97 | 32·40 / 87·108 / 293·319 |
+| Formosa | 8·13 / 12·31 / 53·103 | sin datos | sin datos | sin datos | 8·14 / 19·35 / 66·102 | 16·33 / 50·102 / **192·190** |
+
+En **negrita**, donde perdemos. En "todas", cada temporada pesa igual y le ganamos a los dos métodos en 2 de cada 3 temporadas o más, en todas las ciudades y plazos.
+
+- **1998 a 30 días casi no le ganamos a "igual que hoy" en el Paraná.** Con la lluvia que cayó de verdad (el techo) el error baja de 112 a 47 cm en Corrientes: lo que falta es saber la lluvia.
+- **Antes del máximo fallamos más.** Con el río subiendo en 1998, a 14 días en Corrientes erramos 80 cm y nos quedamos 65 cortos; el mejor método simple, 63. Bajando, 37 contra 56.
+- **La fecha del máximo, 7 días antes:** de 4 crecidas, en Corrientes 3 con el día justo y una 3 días después. En Clorinda erró 9, 5, 9 y 2 días. **14 días antes no sirve en Corrientes:** en las 4 dijo que el máximo era ese día o en una semana.
+- **Peor fallo:** Corrientes 117 cm a 7 días, 261 a 30; Itatí, 192 y 358. En 1983, con los días de río bajo antes de la crecida, 221 a 7 días.
+- **Cuántas veces cayó en el rango que prometía 80, a 7 días:** todas, 83 a 88. **En esta crecida, menos:** Corrientes 66, Paso 75, Itatí 69, Clorinda 52, Asunción 43, Formosa 62. Está más alta que todo lo medido y se quedó corta.
+- **Con la lluvia pronosticada de verdad, esta crecida** a 7 / 14 días: Corrientes 23 / 34, Paso 27 / 38, Itatí 31 / 49, Clorinda 25 / 68, Asunción 30 / 77, Formosa 15 / 49. En 2015-16 el pronóstico cambió poco.
+- **1998 aprendiendo solo de lo anterior a julio de 1996:** casi igual (Corrientes 22 a 7 días y 58 a 14). La cuenta no depende de haber visto lo que vino después.
+- **La cuenta más simple (respaldo)** erra más en 1998 a 7 días en todas: 25 contra 23 en Corrientes, 17 contra 12 en Clorinda. A 14 y 30 días en Corrientes erra un poco menos.
+- **Rosario con la escala corrida:** sacando esos tramos, todas las crecidas y 1998 cambian 1 cm o menos. No se toca.
+- **Días sin probar** por falta de una lectura: 71 en Corrientes, Paso e Itatí en 2015-16; 27 en 1992. Itatí en 1998 va sin caudales de Brasil, que empiezan en 2000. La NASA cambia de escala entre 1997 y 2001.
+
+**2026 con río bajo** (1/1 al 14/10, aparte, no entra en la nota): a 7 días Corrientes 37 contra 37, Paso 39 contra 40, **Itatí 51 contra 45**, Clorinda 19 contra 28, Asunción 21 contra 29, Formosa 25 contra 28. Con río bajo casi no le ganamos a los métodos simples en el Paraná.
+
+### La primera versión contra la de hoy
+La del commit a10590c, con sus propios números, en los mismos días de río alto y sin lluvia prevista en ninguna. Esa versión había visto esos años; la de hoy no. **1983, 1992 y 1998 no se pueden comparar:** pedía Formosa, Itaipú y Andresito, que no tienen datos.
+
+| Error en cm, primera → hoy | Desde 2006: 7 días | 14 días | Esta crecida: 7 días | 14 días |
+|---|---|---|---|---|
+| Corrientes | 33 → 20 | 54 → 40 | 32 → 28 | 85 → 62 |
+| Paso de la Patria | 43 → 26 | 72 → 47 | 39 → 34 | 90 → 70 |
+| Itatí | 60 → 27 | 106 → 51 | 53 → 40 | 99 → 82 |
+| Clorinda | 20 → 8 | 45 → 20 | 51 → 26 | 137 → 78 |
+| Asunción | 22 → 10 | 50 → 25 | 55 → 32 | 146 → 87 |
+| Formosa | 11 → 6 | 29 → 12 | 18 → 16 | 71 → 50 |
+
+- **Donde la primera era mejor o igual:** en 2015-16 a 10 y 14 días en el Paraná (Corrientes 32 contra 37 a 14 días), que ella había visto. A 30 días en Corrientes desde 2006: 67 contra 74. En esta crecida, Itatí a 1 y 3 días (14 contra 18 a 3) y Paso a 3 (igual).
+
 ## Las causas, una por una (30/12/2026)
 `scripts/medir_razones.py`. % de los días / % con cada temporada pesando igual, en temporadas que la cuenta no vio.
 

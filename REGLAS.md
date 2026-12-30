@@ -423,6 +423,10 @@ Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica c
 - **Cada día usa solo lo que se sabía ese día.** La cuenta no vio esa temporada ni las dos vecinas.
 - **Con lluvia típica es la prueba honesta; con la lluvia que cayó es el techo.** No se mezclan.
 - **"Le gana" solo si** erra menos que el mejor de dos métodos simples ("igual que hoy" y "sigue al ritmo de 3 días") y gana en 2 de cada 3 temporadas. Si empata o pierde, también se publica.
+- **Una crecida es un solo caso,** aunque cruce el 1 de julio. Se dice cuántas son, no cuántos días.
+- **Lo que salió** (`scripts/medir_1998.py`, `data/prueba_1998.json`): a 7 días le ganamos a los dos métodos simples en todas las crecidas probadas. A 30 días en el Paraná perdimos en 1983 y casi empatamos en 1998: esa altura no se da como segura. Antes del máximo la cuenta queda corta. La fecha del máximo a 14 días no sirve en el Paraná.
+- **En esta crecida el rango acierta menos de lo que promete** (4 a 8 de cada 10 a 7 días). Se dice con el número de esta crecida.
+- Si se cambia la cuenta, se corre de nuevo esta prueba y se compara.
 - **La escala de la nota de 1 a 10 se escribe antes de ver los resultados,** y va separada por plazo y por grupo de ciudades.
 
 ## Para no volver atrás
