@@ -253,20 +253,25 @@
   }
   // Los dibujitos de cada renglón de "por qué" (fall.evidence)
   const ICO = { baja: "▼", sube: "▲", lluvia: `<svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.4 1.4A3.4 3.4 0 0 1 17.6 14ZM8.5 17l-1 4M12.5 17l-1 4M16.5 17l-1 4"/></svg>`, ina: "◇", neutro: "＝" };
-  const renglon = (dir, html) => `<li class="${esc(dir)}"><span class="pqi" aria-hidden="true">${ICO[dir] || ICO.neutro}</span><p>${html}</p></li>`;
+  const renglon = (dir, html, clase = "") => `<li class="${esc(dir)}${clase}"><span class="pqi" aria-hidden="true">${ICO[dir] || ICO.neutro}</span><p>${html}</p></li>`;
   /** "Cómo llegamos a esta conclusión" (fall.evidence.reasons, scripts/razones.py). Cerrada: la conclusión y su probabilidad. Lo que no se midió no aparece. */
   function razones(c) {
-    const r = c.fall?.evidence?.reasons, el = $("razones"), abierto = razonesDe === c.id && !!el.querySelector("details")?.open; razonesDe = c.id; // un dato nuevo no cierra lo que se está leyendo
-    const parte = (t, h) => (h ? `<h4>${t}</h4>${h}` : ""), p = (t) => (t ? `<p>${esc(t)}</p>` : ""), lista = (x) => (x.length ? `<ul class="pun">${x.map((t) => `<li>${t}</li>`).join("")}</ul>` : "");
-    const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span><small>${esc(x.how)}</small>`);
-    const grupo = (t, si, nota = "") => { const x = r.causes.filter(si); return x.length ? `<h4>${t}</h4>${nota && x.some((c) => c.pct != null) ? `<small>${nota}</small>` : ""}<ul class="cau">${x.map(fila).join("")}</ul>` : ""; };
+    const r = c.fall?.evidence?.reasons, el = $("razones"), antes = razonesDe === c.id ? el.querySelector("details") : null, abierto = !!antes?.open, como = !!antes?.classList.contains("ver"); razonesDe = c.id; // un dato nuevo no cierra lo que se está leyendo
+    const det = (t) => (t ? `<small class="det">${esc(t)}</small>` : ""), parte = (t, x, d) => (x ? `<h4>${t}</h4><p>${esc(x)}</p>${det(d)}` : "");
+    const paso = (x) => renglon(x.dir, `${esc(x.text)}${det(x.how)}`, x.main ? "" : " det");
+    const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span>${det(x.how)}`);
+    const grupo = (t, x, f) => (x.length ? `<h4>${t}</h4><ul class="cau">${x.map(f).join("")}</ul>` : "");
     const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b></span></summary>`
-      + parte("Ya pasó", r.past.length ? `<small>Son hechos: no llevan porcentaje.${r.past.some((x) => x.id.startsWith("lluvia")) ? " Cuánta de esa lluvia llega al río depende del suelo y de lo que guarden las represas." : ""}</small><ul class="cau">${r.past.map((x) => renglon(x.dir, `${esc(x.text)}<small>${esc(x.how)}</small>`)).join("")}</ul>` : "")
-      + grupo("Falta pasar", (x) => x.dir !== "sube", "Vale el más bajo: otros años o esta crecida.") + grupo("Falta pasar, en contra", (x) => x.dir === "sube")
-      + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><small>${esc(r.total_text)}</small></div>`
-      + parte("Margen de error", p(r.margin_text)) + parte("En caso de que…", lista(r.if.map(esc))) + parte("Qué tan buenos son los datos", lista(r.data.map((x) => `<strong>${esc(x.name)}</strong><small>${esc(x.error_text)}</small>`))) + parte("Lo que no sabemos", p(r.unknown)) + "</details>";
-    if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) d.open = abierto; } else if (!abierto && h) el.querySelector("details").open = false; // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
+      + grupo("Ya pasó", r.past, paso) + grupo("Falta pasar", r.causes.filter((x) => x.dir !== "sube"), fila) + grupo("Falta pasar, en contra", r.causes.filter((x) => x.dir === "sube"), fila)
+      + `<button type="button" class="ab" aria-expanded="false">${COMO[0]}</button>`
+      + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><p>${esc(r.total_text)}</p>${det(r.total_how)}</div>`
+      + parte("Margen de error", r.margin_text, r.margin_how) + (r.if.length ? `<h4>En caso de que…</h4><ul class="pun">${r.if.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${det(r.if_how)}` : "")
+      + (r.data.length ? `<details class="dat"><summary>Qué tan buenos son los datos</summary><ul class="pun">${r.data.map((x) => `<li>${esc(x.name)}: ${esc(x.short)}${det(x.error_text)}</li>`).join("")}</ul></details>` : "") + parte("Lo que no sabemos", r.unknown, r.unknown_how) + "</details>";
+    if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) { d.open = abierto; verComo(como); } } else if (!abierto && h) { el.querySelector("details").open = false; verComo(false); } // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
   }
+  /** Muestra u oculta, de una sola vez, cómo se calculó cada renglón. */
+  function verComo(si) { const b = $("razones").querySelector(".ab"); b.parentElement.classList.toggle("ver", si); b.setAttribute("aria-expanded", String(si)); b.textContent = COMO[+si]; }
+  const COMO = ["Ver cómo se calculó cada una", "Ocultar cómo se calculó"];
   let razonesDe = "", razonesHtml = "";
   /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
   function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {
@@ -540,12 +545,12 @@
     const con = x.rivers.filter((q) => q.measured && q.from && q.to), sin = x.rivers.filter((q) => !q.measured), i = x.ina, nos = i?.points.some((q) => q.own_m != null);
     let h = `<h3>El agua que ya se midió</h3><ul class="pqs">${[["baja", linea("medido")], ["sube", linea("en_contra")]].filter(([, t]) => t).map(([d, t]) => renglon(d, esc(t))).join("")}</ul>`
       + (con.length ? tabla(["Río (m³/s)", "Hace 7 días", "Ahora", "Llega acá"], con.map(rio)) : "") + p(x.measured?.text);
-    if (x.rain || x.if_rain) h += `<h3>La lluvia que falta caer</h3>${p(x.rain?.text)}${p(x.rain?.nearby_text)}${p(x.if_rain?.text)}${p(x.rain?.double_text)}${p(x.rain?.later_text)}`;
+    if (x.rain || x.if_rain) h += `<h3>La lluvia que falta caer</h3>${p(x.rain?.text)}${p(x.rain?.nearby_text)}${x.reasons ? "" : p(x.if_rain?.text)}${p(x.rain?.double_text)}${p(x.rain?.later_text)}`;
     if (i) h += `<h3>${nos ? "El INA y nosotros" : "El INA"}</h3>${p(i.text)}${tabla(["Día", "INA", ...(nos ? ["Nosotros", "Diferencia"] : [])], i.points.map((q) => `<tr><td>${dia(q.date)}</td><td>${num(q.ina_m)} m <small>entre ${num(q.low_m)} y ${num(q.high_m)}</small></td>${nos ? `<td>${q.own_m == null ? "sin dato" : `${num(q.own_m)} m`}</td><td>${q.diff_cm == null ? "" : `${Math.abs(q.diff_cm)} cm`}</td>` : ""}</tr>`))}`;
     if (k?.ina_text) h += p(k.ina_text);
     h += dichos;
-    // de los ríos sin medir, la primera frase ya la dice "unknown"
-    if (x.unknown) h += `<h3>Lo que no sabemos</h3>${p(x.unknown)}${sin.map((q) => p(`${q.name}: ${(q.note || "").replace(/^No encontramos.*?agua trae\. /, "")}`)).join("")}`;
+    // con la sección "Cómo llegamos a esta conclusión", esto y "si no llueve más" ya están ahí. De los ríos sin medir, la primera frase ya la dice "unknown"
+    if (x.unknown && !x.reasons) h += `<h3>Lo que no sabemos</h3>${p(x.unknown)}${sin.map((q) => p(`${q.name}: ${(q.note || "").replace(/^No encontramos.*?agua trae\. /, "")}`)).join("")}`;
     return h;
   }
   let devolver = [], despues = null;
@@ -588,6 +593,7 @@
       else if (d?.ver) cerrarVentana(() => abrir(d.ver)); });
   }
   let volverA = "";
+  $("razones").addEventListener("click", (e) => { const b = /** @type {any} */ (e.target).closest(".ab"); if (!b) return; const y = b.getBoundingClientRect().top; verComo(b.getAttribute("aria-expanded") !== "true"); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: "instant" }); }); // el botón queda donde estaba el dedo
   document.querySelector("main").addEventListener("click", (e) => { const d = /** @type {any} */ (e.target).closest("[data-hoja],[data-mini]")?.dataset;
     if (d?.hoja) { volverA = `[data-hoja="${d.hoja}"]`; hoja(d.hoja); } else if (d?.mini) { volverA = `[data-mini="${d.mini}"]`; mini(d.mini); } });
   $("cciu").addEventListener("change", (e) => { const id = /** @type {any} */ (e.target).value; history.replaceState(null, "", `#${id}`); elegir(id); });

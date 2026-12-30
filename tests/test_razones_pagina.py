@@ -64,6 +64,17 @@ def con(cambiar=viene_menos, mm=2):
     return hacer(lambda i: (servicios(i, mm), cambiar(i)))
 
 
+def hacer_series(cambiar):
+    from test_evidencia import INS
+    i = copy.deepcopy(INS)
+    cambiar(i)
+    return i["series"]
+
+
+class SIN_LLUVIA:
+    caida = staticmethod(lambda ids: None)
+
+
 def ids(r):
     return [c["id"] for c in r["causes"]]
 
@@ -75,7 +86,7 @@ def test_todo_junto_cumple_el_esquema_y_el_total_se_mide_solo(archivos):
     assert {"yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones_mas"} <= set(ids(r)) and len(ids(r)) == len(set(ids(r)))
     x = json.loads(rz.acuerdo.ARCHIVO.read_text("utf-8"))["rivers"]["corrientes"]
     assert r["total_pct"] == min(x["both"]["pct"], x["both"]["pct_seasons"], x["this_flood"]["pct"])
-    assert "No es el promedio de las causas" in r["total_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_text"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_text"]
+    assert "No es un promedio de las causas" in r["total_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_how"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_how"]
     assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [d["name"] for d in r["data"]] == ["h_corrientes", "q_yacyreta_out", "lluvia_medida"] and [d["name"] for d in de(e, "formosa")["data"]] == ["h_formosa", "h_concepcion", "lluvia_medida"]
     t = json.dumps(r, ensure_ascii=False)
     assert not re.search(r"\bva a\b|percentil|residuo|NaN|None|\d\.\d{1,2}(\D|$)", t), t
@@ -109,7 +120,7 @@ def test_un_archivo_roto_no_frena_la_pagina_ni_a_las_otras_causas(archivos):
 
 def test_el_iguazu_que_no_se_sabe_se_dice_y_no_es_causa(archivos):
     r = de(con(), "corrientes")
-    assert "iguazu" not in ids(r) and "Si del Iguazú llegará menos agua" in r["unknown"] and "Pilcomayo" in r["unknown"]
+    assert "iguazu" not in ids(r) and "No sabemos si del Iguazú llegará menos agua" in r["unknown"] and "Pilcomayo" in r["unknown"]
 
 
 def test_a_itati_no_le_llega_el_paraguay(archivos):
@@ -176,9 +187,9 @@ def test_lo_que_ya_paso_va_aparte_con_fecha_y_sin_porcentaje(archivos):
     assert {"itaipu", "yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones"} <= set(x)
     for c in x.values():
         assert "pct" not in c and re.search(r"\d+/\d+", c["text"]) and "%" not in c["text"] and "seguro" not in c["text"] + c["how"] and len(c["text"]) <= 100
-    assert [c["id"] for c in r["past"]][:3] == ["arriba", "itaipu", "yacyreta"] and all("llegaría entre" in x[i]["how"].lower() for i in ("arriba", "itaipu", "yacyreta"))  # el caudal medido va primero
+    assert [c["id"] for c in r["past"]][:3] == ["arriba", "itaipu", "yacyreta"] and all("llegaría entre" in (x[i]["text"] + x[i]["how"]).lower() for i in ("arriba", "itaipu", "yacyreta"))  # el caudal medido va primero
     assert "Tarda 6 días o más" in x["lluvia_alto_parana"]["how"]  # nunca el tiempo de Misiones
-    assert "estimada, no medida" in x["lluvia_alto_parana"]["how"] and re.search(r"cayeron \d+ mm del .* Lo normal: \d+", x["lluvia_alto_parana"]["text"])
+    assert "estimada, no medida" in x["lluvia_alto_parana"]["how"] and re.search(r"cayeron \d+ mm del .* \(normal, \d+\)", x["lluvia_alto_parana"]["text"])
 
 
 def test_si_falta_un_dia_de_lluvia_no_se_rellena():
@@ -218,7 +229,40 @@ def test_la_seccion_en_la_pagina():
     assert '!r ? ""' in v and "<details" in v and "<summary>" in v  # se abre con el teclado, sin programar nada
     arriba = v[v.index("<summary>"):v.index("</summary>")]
     assert "r.claim" in arriba and "r.total_pct" in arriba and "razonesDe === c.id" in v
-    assert v.index("Ya pasó") < v.index("grupo(\"Falta pasar\"") < v.index("grupo(\"Falta pasar, en contra\"") < v.index("r.total_text") < v.index("r.margin_text") < v.index("r.if.") < v.index("r.data") < v.index("r.unknown")
+    orden = ['grupo("Ya pasó"', 'grupo("Falta pasar"', 'grupo("Falta pasar, en contra"', "<button", "r.total_text", "r.margin_text", "r.if.map", "r.data.map", "r.unknown"]
+    assert [v.index(x) for x in orden] == sorted(v.index(x) for x in orden)
     assert "#razones:empty{display:none}" in CSS
-    for k in ("text", "how", "name", "error_text"):
+    for k in ("text", "name", "short"):
         assert f"esc(x.{k})" in v
+
+
+def test_la_letra_chica_va_toda_detras_de_un_solo_boton():
+    v = JS[JS.index("function razones(c)"):JS.index("let razonesDe")]
+    assert 'renglon(x.dir, `${esc(x.text)}' in v  # la flecha sale de dir: un renglón escondido no la pierde
+    assert v.count("<button") == 1 and v.count("<small") == 1 and '<small class="det">' in v and "aria-expanded" in v and '"Ver cómo se calculó cada una"' in v
+    assert "#razones details:not(.ver) .det{display:none}" in CSS
+    for k in ("det(x.how)", "det(r.total_how)", "r.margin_how", "det(r.if_how)", "det(x.error_text)", "r.unknown_how"):
+        assert k in v, k
+
+
+def test_a_la_vista_es_corto(archivos):
+    e = con(mm=MUCHA)
+    for i in (*ABAJO, *ARRIBA):
+        r = de(e, i)
+        assert sum(c["main"] for c in r["past"]) <= 4 and len(r["if"]) <= 2
+        for t in [r["margin_text"], r["unknown"], *r["if"], *(c["text"] for c in r["causes"] + r["past"])]:
+            assert t is None or (len(t) <= 100 and t.endswith(".") and not re.search(r"\. [A-ZÁ]", t)), t  # una sola frase
+    x = [c["id"] for c in de(e, "corrientes")["past"] if c["main"]]
+    assert x == ["itaipu", "iguazu", "paraguay", "lluvia_alto_parana"]
+
+
+def test_lo_que_va_en_contra_no_queda_detras_del_boton(archivos):
+    sube = lambda i: (viene_menos(i), i["series"]["q_yacyreta_out"].update(points=[[d, 20000 * 1.03 ** k] for k, (d, _) in enumerate(i["series"]["q_yacyreta_out"]["points"])]))  # noqa: E731
+    r = rz.ya_paso("corrientes", hacer_series(sube), SIN_LLUVIA, date(2026, 12, 28), 8)
+    y = next(c for c in r if c["id"] == "yacyreta")
+    assert y["dir"] == "sube" and y["main"] and sum(c["main"] for c in r) <= 4
+
+
+def test_no_se_repite_en_ver_las_pruebas():
+    v = JS[JS.index("function pruebas(c)"):JS.index("let devolver")]
+    assert 'x.reasons ? "" : p(x.if_rain?.text)' in v and "x.unknown && !x.reasons" in v

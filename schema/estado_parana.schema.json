@@ -499,7 +499,11 @@
            "margin_text",
            "if",
            "data",
-           "unknown"
+           "unknown",
+           "total_how",
+           "margin_how",
+           "if_how",
+           "unknown_how"
           ],
           "properties": {
            "claim": {
@@ -592,7 +596,8 @@
             "type": "array",
             "items": {
              "type": "string"
-            }
+            },
+            "maxItems": 2
            },
            "data": {
             "type": "array",
@@ -601,13 +606,17 @@
              "additionalProperties": false,
              "required": [
               "name",
-              "error_text"
+              "error_text",
+              "short"
              ],
              "properties": {
               "name": {
                "type": "string"
               },
               "error_text": {
+               "type": "string"
+              },
+              "short": {
                "type": "string"
               }
              }
@@ -628,7 +637,8 @@
               "id",
               "dir",
               "text",
-              "how"
+              "how",
+              "main"
              ],
              "properties": {
               "id": {
@@ -647,9 +657,34 @@
               },
               "how": {
                "type": "string"
+              },
+              "main": {
+               "type": "boolean",
+               "description": "true: a la vista. false: detrás del botón"
               }
              }
             }
+           },
+           "total_how": {
+            "type": "string"
+           },
+           "margin_how": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "if_how": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "unknown_how": {
+            "type": [
+             "string",
+             "null"
+            ]
            }
           }
          }
