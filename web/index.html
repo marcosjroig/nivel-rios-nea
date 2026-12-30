@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nivel de los Ríos NEA</title>
-<meta name="claude:search" content="Monitor comunitario de los ríos Paraná y Paraguay en el litoral noreste argentino. Se elige una ciudad (Corrientes, Posadas, Itatí, Paso de la Patria, Formosa, Clorinda o Asunción) y muestra su altura, lo que viene de río arriba, la lluvia y una curva que muestra cuándo bajaría. Un mapa animado muestra el agua corriendo y se tocan puertos y represas para ver el detalle.">
+<!-- El título va tres veces (title, og:title y h1) y la descripción cuatro: se cambian todas juntas y una prueba exige que coincidan -->
+<title>Crecidas y bajantes del Paraná y el Paraguay, día por día</title>
+<meta name="description" content="Cuánto mide el río, si se espera que suba o baje y por qué, siguiendo el agua desde Brasil. Para Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda y Asunción.">
+<meta property="og:title" content="Crecidas y bajantes del Paraná y el Paraguay, día por día">
+<meta property="og:description" content="Cuánto mide el río, si se espera que suba o baje y por qué, siguiendo el agua desde Brasil. Para Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda y Asunción.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="claude:search" content="Cuánto mide el río, si se espera que suba o baje y por qué, siguiendo el agua desde Brasil. Para Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda y Asunción.">
+<meta name="version" content="">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1 8 9 13 1M8 9v6' stroke='%231f5f93' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header>
-  <div class="top">
-    <div>
-      <p class="sub"><strong class="marca">Nivel de los Ríos NEA</strong> · Paraná y Paraguay, ciudad por ciudad</p>
-      <h1 id="titulo">Cómo viene el río</h1>
-    </div>
-    <div class="chips" id="chips" aria-live="polite"><span class="chip">Buscando los datos…</span></div>
-  </div>
-  <div class="ciudades"><span id="lciu">¿Dónde estás?</span><div id="ciudades" role="group" aria-labelledby="lciu"></div></div>
-</header>
+<header id="barra"><button type="button" class="casa" data-inicio aria-label="Inicio: volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><h1 id="titulo">Crecidas y bajantes del Paraná y el Paraguay, día por día</h1></header>
+<p id="desc">Cuánto mide el río, si se espera que suba o baje y por qué, siguiendo el agua desde Brasil.<span class="solo-pc"> Para Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda y Asunción.</span></p>
+<div class="chips" id="chips" aria-live="polite"><span class="chip">Buscando los datos…</span></div>
+<div class="ciudades"><span id="lciu">Elegí tu ciudad</span><div id="ciudades" role="group" aria-labelledby="lciu"></div></div>
 <p class="aviso" id="aviso"><strong>No reemplaza los partes ni las alertas oficiales</strong> de Prefectura Naval, INA, EBY o Defensa Civil. <strong>Esta página no ordena evacuar.</strong> Si <span id="avisa">Defensa Civil</span> te avisa o ves que el agua se acerca, salí. <span id="tel">En Argentina: <a href="tel:103">103</a>. En Paraguay: <a href="tel:911">911</a>.</span></p>
 <main>
-  <div class="donde"><h1>Nivel de los Ríos NEA</h1><select id="cciu" aria-label="Elegí tu ciudad"></select><div id="senal" class="senal" hidden></div></div>
+  <div class="donde"><select id="cciu" aria-label="Elegí tu ciudad"></select><div id="senal" class="senal" hidden></div></div>
   <div class="col">
   <section id="ahora" aria-label="Altura del río"><div class="alto" id="alto" aria-live="polite"></div></section>
   <section id="ruta" class="card mapa">
-    <div class="ch"><h2>Mapa del río</h2><span><button id="pausa" type="button" aria-pressed="false">Pausar animación</button><button type="button" class="inf" data-hoja="mapa" aria-label="De dónde salen los datos del mapa"></button></span></div>
+    <div class="ch"><h2>Mapa del río</h2><span><button id="pausa" type="button" aria-pressed="false">Pausar</button><button type="button" class="inf" data-hoja="mapa" aria-label="De dónde salen los datos del mapa"></button></span></div>
     <div class="maparea"><svg id="base" viewBox="0 0 760 960" aria-hidden="true"></svg><canvas id="agua" aria-hidden="true"></canvas><svg id="mapa" viewBox="0 0 760 960" role="group" aria-label="Esquema de la cuenca: el agua baja por el Paraná y el Paraguay hasta Corrientes"></svg></div>
     <ul class="ley" id="leymapa">
-      <li class="solo-pc"><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Subió en un día</li><li><b class="tv">▼</b>Bajó en un día</li>
+      <li class="solo-pc"><i class="fll"></i>Dirección del agua</li><li><b class="tr">▲</b>Sube</li><li><b class="tv">▼</b>Baja</li>
       <li><i class="halo-l"></i>Sobre la marca de evacuación</li><li class="solo-pc"><i class="des-l"></i>Agua fuera del cauce</li><li class="mu">Tocá un punto para ver el detalle</li><li class="mu solo-pc">Cada ciudad mide desde su propio cero: los metros de una no se comparan con los de otra</li>
     </ul>
   </section>
@@ -37,7 +38,7 @@
     <div class="ch"><h2 id="tcur">Qué pasará</h2><button type="button" class="inf" data-hoja="curva" aria-label="De dónde salen la curva y las fechas"></button></div>
     <div class="cb"><div class="curva"><svg id="curva" role="img" aria-label="Altura del río: medida, estimada y pronóstico del INA"></svg><div id="cinfo" class="tip" hidden></div></div>
       <ul class="ley" id="leycurva"></ul>
-      <p id="ojo"></p><div id="hitos"></div><div id="baja"></div><p id="frase"></p></div>
+      <p id="ojo"></p><div id="baja"></div><div id="hitos"></div><p id="frase"></p></div>
   </section>
   <section class="card" id="cviene">
     <div class="ch"><h2>Lo que viene de río arriba</h2><button type="button" class="inf" data-hoja="rio" aria-label="De dónde salen los datos de río arriba"></button></div>
@@ -60,13 +61,13 @@
   <details id="gnino"><summary>El Niño y las crecidas pasadas</summary><div id="nino"></div><h3>Este El Niño contra los otros fuertes</h3><p class="nota sigue" aria-hidden="true" hidden>La tabla sigue hacia el costado →</p><div class="scroll" tabindex="0" aria-label="Comparación con otros años de El Niño"><table id="comp"></table></div><div id="pqcomp"></div><p class="nota">Lluvia desde el 1 de octubre hasta esta fecha de cada año.</p></details>
   <details id="gnoti"><summary>En las noticias</summary><ul id="noti"></ul><p class="nota">Se buscan solas y no las revisamos. No cambian ningún cálculo.</p></details>
 </div>
-<footer><p id="pagina"></p><p class="pc">Código abierto y gratuito, por el honor. Datos: INA, ONS Brasil, NASA, NOAA y Open-Meteo. <a href="https://github.com/marcosjroig/nivel-rios-nea/blob/main/REGLAS.md">Reglas con las que calculamos</a>.</p></footer>
-<dialog id="hoja" aria-labelledby="htit"><div class="hcab"><h2 id="htit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="hcuerpo"></div></dialog>
-<dialog id="mini" aria-labelledby="mtit"><div class="hcab"><h2 id="mtit"></h2><button type="button" class="xx" aria-label="Cerrar">×</button></div><div id="mcuerpo"></div></dialog>
+<footer><p id="pagina"></p><p id="autor" hidden></p><p class="pc">Código abierto y gratuito, por el honor. Datos: INA, ONS Brasil, NASA, NOAA y Open-Meteo. <a href="https://github.com/marcosjroig/nivel-rios-nea/blob/main/REGLAS.md">Reglas con las que calculamos</a>.</p></footer>
+<dialog id="hoja" aria-labelledby="htit"><div class="hcab"><button type="button" class="casa" data-inicio aria-label="Inicio: cerrar y volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><h2 id="htit"></h2><button type="button" class="xx" aria-label="Cerrar" autofocus>×</button></div><div id="hcuerpo"></div></dialog>
+<dialog id="mini" aria-labelledby="mtit"><div class="hcab"><button type="button" class="casa" data-inicio aria-label="Inicio: cerrar y volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><h2 id="mtit"></h2><button type="button" class="xx" aria-label="Cerrar" autofocus>×</button></div><div id="mcuerpo"></div></dialog>
 <div id="tip" class="tip" hidden></div>
 <div id="fondo" hidden></div>
 <aside id="panel" role="dialog" aria-modal="true" aria-labelledby="ptit" hidden tabindex="-1">
-  <div class="pcab"><div class="ph"><div><h2 id="ptit"></h2><p id="psub"></p></div><button id="cerrar" type="button" aria-label="Cerrar">×</button></div>
+  <div class="pcab"><div class="ph"><button type="button" class="casa" data-inicio aria-label="Inicio: cerrar y volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><div><h2 id="ptit"></h2><p id="psub"></p></div><button id="cerrar" type="button" aria-label="Cerrar">×</button></div>
   <div class="tabs" role="tablist" aria-label="Detalle"></div></div>
   <div id="pcuerpo" role="tabpanel" tabindex="0"></div>
 </aside>

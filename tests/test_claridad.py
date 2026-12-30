@@ -58,7 +58,7 @@ def test_el_telefono_es_el_del_pais_de_la_ciudad():
 def test_no_se_dice_sale_de_evacuacion():
     t = textos(REAL)
     assert not re.search(r"(sale|salida|saldría) de evacuación|nivel de evacuación", t, re.I)
-    assert "Sale de evacuación" not in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
+    assert "Sale de evacuación" not in JS and "`Baja de los ${ev}`" in JS and "Es la marca de evacuación" in JS
 
 
 def test_los_cambios_llevan_las_fechas_de_las_lecturas():

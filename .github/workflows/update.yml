@@ -40,7 +40,7 @@ jobs:
           git pull --rebase -X theirs # si alguien subió algo mientras tanto, valen los datos recién bajados
           git push
       - name: Armar el sitio
-        run: mkdir -p _site/data && cp web/* _site/ && cp data/estado_parana.json _site/data/
+        run: mkdir -p _site/data && cp web/* _site/ && cp data/estado_parana.json _site/data/ && python scripts/version.py _site # la versión, para que una página abierta se renueve sola
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: pages

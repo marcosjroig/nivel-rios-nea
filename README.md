@@ -1,4 +1,4 @@
-# Nivel de los Ríos NEA
+# Crecidas y bajantes del Paraná y el Paraguay, día por día
 
 Tablero gratuito y de código abierto sobre los ríos Paraná y Paraguay en el litoral noreste argentino. Se elige la ciudad (Corrientes, Paso de la Patria, Itatí, Posadas, Formosa, Clorinda o Asunción) y se ve qué le llega de río arriba. Un link terminado en `#formosa` abre directo esa ciudad. Hecho para vecinos, y para que cualquier técnico, programador o municipio pueda auditarlo.
 
@@ -122,9 +122,9 @@ Primero se usa la lluvia prevista, que llega al día 16. Después hay tres casos
 Se compara la lluvia desde el 1 de octubre, la altura el mismo día del año y lo que hizo el río después. Siempre contra los otros El Niño fuertes (`fuerte_oni`) y contra los años sin El Niño.
 
 ### Cuánto acierta
-1. **"80 % seguro"** quiere decir que, al probar la cuenta con otros años, 80 de cada 100 veces la realidad cayó dentro de lo que se muestra.
+1. **"Qué tan seguro: 8 de 10"** quiere decir que, al probar la cuenta con otros años, 8 de cada 10 veces la realidad cayó dentro de lo que se muestra.
 2. Se muestra el número más bajo entre todos los años, los días con el Paraguay alto y esta crecida.
-3. Se ve siempre en las tarjetas. Si no se pudo medir, dice "sin %" y por qué.
+3. Se dice igual en todos los recuadros, con diez puntitos. Lo que no llega a 8 de 10 no se muestra.
 4. La chance de una fecha ("4 de cada 10") se muestra solo si en otros años lo que dijo se pareció a lo que pasó.
 5. Ninguna fecha estimada va sola: lleva su rango y cuántas veces se cumplieron rangos así.
 6. Hay una frase por ciudad (en computadora, debajo de las fechas; en celular, en la "i" de la curva): lo más útil que se cumplió 8 de cada 10 veces o más. Si ninguna llega, se dice que es poco segura.
@@ -180,7 +180,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 
 ## 5. Reglas de diseño
 - **No se cambian** el dibujo ni los colores de la gráfica del río y del mapa animado. A la gráfica solo se le puede sacar información, nunca cambiarle los trazos. Si un cálculo nuevo necesita mostrarse, va en los cuadros que ya existen.
-- **Cinco partes, en este orden y nada más** (pedido por el dueño el 29/12/2026): 1. altura; 2. mapa del río; 3. curva con sus tres datos; 4. "Lo que viene de río arriba", una sola tabla; 5. lluvia de 3 días. Qué va en cada una: `REGLAS.md`, sección 3.
+- **Cinco partes, en este orden y nada más** (pedido por el dueño el 29/12/2026): 1. altura; 2. mapa del río; 3. curva, con el porqué y los recuadros; 4. "Lo que viene de río arriba", una sola tabla; 5. lluvia de 3 días. Qué va en cada una: `REGLAS.md`, sección 3.
 - **En computadora** van en dos columnas: a la izquierda la altura y el mapa, que acompaña al deslizar; a la derecha la curva y lo que viene; abajo, la lluvia.
 - **El color dice algo:** rojo, sobre la marca o sube; verde, baja; naranja, meseta y dato viejo; azul, lo que se toca. Siempre con una flecha o una palabra. Lo que sobra o falta de lluvia no va en rojo ni en verde.
 - **En celular** va todo en una columna. A 390x780 el cuadro de la altura, cerrado, ocupa menos de un tercio de la pantalla y el mapa empieza en la primera pantalla.
@@ -188,7 +188,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
   - Las partes se mueven de verdad, no solo a la vista, para que el lector de pantalla y el teclado sigan el mismo orden.
   - Tiene que entrar en 320, 390 y 430 px, y acostado.
 - **Nada se borra:** los textos y las tablas largas están en `#guardado` y se abren con la "i" de cada parte (`HOJAS`), una sola por parte. No se repiten: es el mismo cuadro, prestado. De dónde sale cada parte está en `FUENTES`; una fuente nueva se agrega ahí.
-- **Siempre a la vista:** el % de acierto o "sin %", el rango de fechas, "Dato viejo" y una fuente que falló y entra en la cuenta. Adentro de la flechita: cuándo se midió, el récord, el teléfono y que la página no ordena evacuar.
+- **Siempre a la vista:** la casita, qué día se midió la altura, "Qué tan seguro", el rango de fechas, "Dato viejo" y una fuente que falló y entra en la cuenta. Adentro de la flechita: la hora de la medición, el récord, el teléfono y que la página no ordena evacuar.
 - **Rojo solo para problemas.** Las flechas de agua son celestes.
 - El agua animada va siempre aguas abajo. Nunca se da vuelta una flecha para mostrar que el río sube.
 - Hay un botón para pausar. Si el sistema pide menos movimiento, el agua sigue y los halos dejan de latir.
@@ -204,7 +204,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 - **Si una tabla no entra,** un aviso dice que sigue hacia el costado. En celular cada fila de una tabla ancha se lee como una ficha.
 - **Para tocar con el dedo:** botones de 44 px de alto y enlaces de 24 como mínimo. El mapa queda como está.
 - **Si la señal es mala:** la letra de internet no frena la página. Se muestra enseguida la última copia guardada, con su fecha, y a los 20 segundos se deja de esperar. Si no hay copia, se dice "Revisá la señal", con un botón para reintentar y los teléfonos de emergencias.
-- El título de la pestaña nombra la ciudad, y la dirección la guarda. No hay menú.
+- La dirección guarda la ciudad. No hay menú: la casita de arriba lleva al principio, también desde las ventanas.
 
 ## 6. Reglas para cambiar algo
 1. **Leer antes** este archivo, `REGLAS.md` y `docs/METODO.md`.
@@ -223,6 +223,7 @@ Posadas tiene su propio texto. El cierre da el rango ("entre tal y tal fecha"), 
 | Lluvia caída (NASA POWER) | Alrededor de una vez por día, dentro de esa misma acción |
 | Lluvia histórica, El Niño y caudales de Brasil ([historia.yml](.github/workflows/historia.yml)) | Una vez por mes |
 | Página ya abierta en el navegador | Vuelve a buscar los datos cada 10 minutos |
+| Diseño nuevo en una página ya abierta | Se recarga sola, una vez, cuando nadie la está usando. Al publicar, `scripts/version.py` deja la huella de `web/` en `version.json` y la página la compara |
 
 La acción corre las pruebas, baja los datos, guarda solo si cambió algo y publica. Si GitHub falla al publicar, prueba otra vez a los 30 segundos. Las pruebas corren cuando cambia el código, no en la actualización de cada 3 horas; si fallan, no publica. La calibración no se rehace sola: se corre a mano.
 
@@ -296,6 +297,7 @@ El push corre las pruebas, baja los datos y publica el sitio.
 | `scripts/porque.py`, `textos.py` | "Por qué decimos esto" y "Resumen de situación" |
 | `scripts/reglas.py` | Lee la configuración de `REGLAS.md` |
 | `scripts/estado.py` | Arma el JSON final |
+| `scripts/version.py` | Al publicar, pone la huella de `web/` para que las páginas abiertas sepan que hay un diseño nuevo |
 | `scripts/aprendizaje_banco.py`, `aprendizaje_prevista.py` | Prueban otras cuentas y bajan pronósticos viejos de lluvia |
 | `scripts/calibrar_lluvia.py`, `medir_certeza.py`, `medir_fechas.py`, `medir_frase.py`, `comparar_cuentas.py`, `impacto_afluentes.py` | Calibran y prueban |
 | `scripts/bajar_historia.py`, `bajar_alturas.py`, `bajar_caudales.py`, `listar_estaciones.py` | Bajan la historia |

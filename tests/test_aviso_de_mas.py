@@ -50,4 +50,4 @@ def test_repasar_no_cambia_la_cuenta_de_hoy():
 
 def test_en_celular_se_ve():
     html, css, js = ((RAIZ / "web" / f).read_text("utf-8") for f in ("index.html", "estilo.css", "app.js"))
-    assert html.index('id="ojo"') < html.index('id="hitos"') and '$("ojo").textContent = f.fall?.over?.text ||' in js and ".movil #ojo" not in css
+    assert html.index('id="ojo"') < html.index('id="hitos"') and '$("ojo").textContent = !confiable ? `Ojo: ${pb.number_text' in js and ": f.fall?.over?.text ||" in js and js.count('$("ojo")') == 1 and ".movil #ojo" not in css

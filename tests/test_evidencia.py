@@ -112,7 +112,8 @@ def test_el_acierto_es_de_poca_lluvia_y_de_los_servicios_medidos():
     mucha = de(hacer(lambda i: servicios(i, 20)), "corrientes")["rain"]
     assert mucha["of_10"] is None and "más lluvia que lo normal" in mucha["text"]
     sin = de(hacer(), "corrientes")  # sin la NOAA ni MET Noruega: el acierto no se midió con Open-Meteo
-    assert sin["rain"] is None and "Hoy no podemos comparar la lluvia" in textos(sin)
+    assert sin["rain"] is None
+    assert "lluvia" not in [x["id"] for x in sin["lines"] + sin["short"]] and "comparar" not in json.dumps(sin, ensure_ascii=False)  # sin previsión comparable, ese renglón no sale
 
 
 def test_si_mas_cerca_llueve_de_mas_se_ve():

@@ -69,7 +69,7 @@ def test_las_represas_dicen_el_plazo():
     assert "Yacyretá suelta más agua que hace 7 días" in crece and "el Paraguay sigue creciendo (70 cm en 7 días)" in crece
     for di in (-400, 400):
         assert "agua que el día anterior" in facil(estado(rios={"q_itaipu_out": lambda j: 28000 + di * j}), "iguazu")
-    assert 'sube: "sube", baja: "baja"' not in JS and "Subió en un día" in HTML
+    assert 'sube: "sube", baja: "baja"' not in JS and "cm por día" in JS
 
 
 @pytest.mark.parametrize("i", CIUDADES)

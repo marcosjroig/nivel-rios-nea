@@ -42,7 +42,8 @@ def test_cada_i_abre_un_texto_que_existe():
     """Un solo detalle escondido por parte: de dónde sale el dato y, abajo, la explicación. Lo que se guarda no se pierde."""
     hojas = re.search(r"const HOJAS = \{(.*?)\};", JS, re.S)[1]
     claves = re.findall(r"(\w+): \[", hojas)
-    assert sorted(claves) == sorted(re.findall(r'class="inf" data-hoja="(\w+)"', HTML)) == ["curva", "lluvia", "mapa", "rio"]
+    assert sorted(set(claves) - {"pruebas"}) == sorted(re.findall(r'class="inf" data-hoja="(\w+)"', HTML)) == ["curva", "lluvia", "mapa", "rio"]
+    assert "pruebas" in claves and 'data-hoja="pruebas">Ver las pruebas' in JS  # no es una "i": es un botón, al lado del porqué
     guardado = set(re.findall(r'"(\w+)"', re.sub(r': \["[^"]+"', "", hojas)))
     assert guardado == {"frase", "lectura", "porque", "gnumeros", "gnino", "gnoti", "viene", "gafl", "grep", "glluvia"}
     assert all(f'id="{x}"' in HTML for x in guardado) and 'curva($("curva2"), $("cinfo2"), true)' in JS  # la gráfica con todo
@@ -56,7 +57,7 @@ def test_ninguna_fuente_queda_sin_nombrar():
 def test_el_cuadro_rojo_es_corto_y_se_abre_con_la_flechita():
     v = JS[JS.index("function vista()"):JS.index("const HOJAS")]
     arriba, adentro = v[v.index("<details"):v.index("</summary>")], v[v.index("</summary>"):v.index("</details>")]
-    assert "Altura del río" in arriba and "Dato viejo" in arriba and "porDia(r)" in arriba and 'class="abrir"' in arriba
+    assert "Altura medida" in arriba and "dia(p.observed_at)" in arriba and "Altura del río" in arriba and "Dato viejo" in arriba and "porDia(r)" in arriba and 'class="abrir"' in arriba
     assert not re.search(r"medido\(|sobre\(|DREN|Defensa|te avisa", arriba)
     for x in ("te avisa o ves que el agua se acerca, salí.", "Esta página no ordena evacuar.", 'href="tel:${esc(em.phone)}"', "medido(p)", "tendencia(c.observed)", "sobre(c, n.main.level_m)", "DREN[dr]", "${rec}", "son el promedio de"):
         assert x in adentro, x
@@ -77,11 +78,11 @@ def test_lo_poco_seguro_no_se_muestra():
 
 
 def test_las_tres_fechas_se_entienden_solas_y_ninguna_va_sin_rango():
-    assert "Cuándo habrá bajado 1 metro" in JS and "Cuándo habrá bajado de la marca de evacuación" in JS
+    assert '"Punto más alto"' in JS and '"Baja 1 metro"' in JS and "`Baja de los ${ev}`" in JS
     assert "${s.slice(8, 10)}-${s.slice(5, 7)}-${s.slice(0, 4)}" in JS and 'class="flecha"' in JS  # 28-12-2026 → 04-01-2027
     k = JS[JS.index("cuando = (k) =>"):JS.index("const hito =")]
     assert "k.estimate" in k and k.index("if (!e?.from)") < k.index("if (!e.date)") < k.index("hacia el")  # sin rango no hay fecha
-    assert "después del ${fecha(e.from)}" in k and "o más tarde" in k and k.count("seg]") == 3 and "desde su punto más alto" in JS  # qué tan segura es, siempre
+    assert "después del ${fecha(e.from)}" in k and "o más tarde" in k and k.count("de10(k)]") == 2  # qué tan segura es, siempre
 
 
 def test_el_reparto_del_agua_dice_lo_mismo_que_la_tabla():

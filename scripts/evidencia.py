@@ -166,8 +166,8 @@ def si_llueve(cuenca, ciudad, k, fecha):
     return x
 
 
-def si_doble(si, de=""):
-    return f" Si llueve el doble{de}, igual bajaría, pero menos." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else f" Si llueve el doble{de}, ya no bajaría en esos días."
+def si_doble(si):
+    return " Si llueve el doble, igual bajaría, pero menos." if si["double_cm"] <= -REGLAS["acuerdo"]["baja_cm"] else " Si llueve el doble, ya no bajaría en esos días."
 
 
 def lluvia(base, cuenca, si):
@@ -250,8 +250,6 @@ def cortos(ciudad, S, hoy, rr, med, si, llu, di, contra_corta):
     if llu:
         c, x = REGLAS["lluvia_comparada"], llu["mm"] / llu["normal_mm"] if llu["normal_mm"] else 1
         f.append(("lluvia", "lluvia", "Lluvia en el Alto Paraná", " ".join(p for p in (f"{'poca' if x <= c['poca'] else 'mucha' if x >= c['mucha'] else 'lo normal'}, {llu['mm']} mm en 7 días.", f"Acierta {llu['of_10']} de 10." if llu["of_10"] else "", doble) if p)))
-    elif doble:
-        f.append(("lluvia", "lluvia", "Lluvia en el Alto Paraná", "hoy no la podemos comparar. " + doble))
     if di:
         pts = " y ".join(f"{metros(p['ina_m'])} m el {dm(date.fromisoformat(p['date']))}" for p in di["points"][:2])
         cerca = all(p["diff_cm"] is not None and abs(p["diff_cm"]) <= R["ina_parecido_cm"] for p in di["points"])
@@ -273,8 +271,6 @@ def bloque(ciudad, S, cuenca, base, alto_p, acuerdo, camino, ina, niv):
     med, l_med = medido(rr, S, hoy, alto_p, niv, ciudad)
     si = si_llueve(cuenca, ciudad, k, fecha)
     llu, l_llu = lluvia(base, cuenca, si)
-    if not l_llu and si:
-        l_llu = "Hoy no podemos comparar la lluvia prevista en el Alto Paraná." + si_doble(si, " de lo que usa la cuenta")
     di, l_ina = del_ina(ina, ciudad, hoy, niv, camino)
     py, suben = next((r for r in rr if r["id"] == "paraguay"), None), [r["name"][0].lower() + r["name"][1:] if r["id"] == "sur" else "el " + r["name"] for r in rr if r["id"] in A_ITAIPU + ("iguazu",) and r["trend"] == "más"]
     contra, contra_corta = [], None
