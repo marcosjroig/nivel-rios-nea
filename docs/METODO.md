@@ -429,7 +429,7 @@ Es lo que en inglés se llama *machine learning*. Acá es sencillo: la computado
 | Dato | Fuente | Atraso |
 |---|---|---|
 | Altura de los ríos | INA, una por día desde 1981 | 1 día |
-| Lluvia que cayó | NASA POWER, por satélite, desde 1981 | unos días; se completa con Open-Meteo |
+| Lluvia que cayó | NASA POWER, modelo corregido con mediciones, desde 1981 | unos días; se completa con Open-Meteo |
 | Lluvia prevista | Open-Meteo, hasta 16 días | del día |
 | El Niño | NOAA, índice ONI | unos 50 días, y la prueba lo respeta |
 
@@ -644,7 +644,7 @@ Contra lo normal del mes, solo la NOAA, todos sus días: 1 a 3, 6,1 contra 9,4; 
 | Se esperaban 15 mm o más (2.108) | 34 % | 53 % | 14 % |
 | Los dos se llevan 30 mm o más (286) | 66 % | 25 % | 9 % |
 
-Cuando el promedio espera 15 mm o más, en la zona caen en promedio 7 menos según la NASA, que a su vez marca 15 % de menos.
+Cuando el promedio espera 15 mm o más, en la zona caen en promedio 7 menos según la NASA.
 
 ### ¿Con qué servicio erra menos la altura?
 `scripts/medir_servicio_altura.py`. Mismos días para todos, la cuenta sin esa temporada ni las vecinas, del modelo europeo solo hay desde marzo de 2024. Error en cm con el río a un metro de la marca o más alto. **Es una sola temporada, esta:** no alcanza para cambiar nada. "Respaldo" es el promedio 7 días y después lo típico.
@@ -748,6 +748,31 @@ Miradas y no usadas:
 
 La cuenta de caudales sola no sirve para decir cuánto: a 7 días, con el río a 6 m o más, erró 27 cm contra 17 de la cuenta de la altura. Promediarlas tampoco mejora (19). Por eso se usa solo para confirmar si baja.
 
+## Las causas de lluvia: "no llovería más de X mm"
+`python scripts/medir_razones_lluvia.py` (sin red) escribe `data/razones_lluvia.json`. Previsto: promedio de la NOAA y el modelo europeo, 7 días desde mañana, según la superficie de cada afluente. X se ajusta con las otras temporadas y se cuenta en la que quedó afuera, redondeado para arriba de 5 en 5.
+
+Se probaron cuatro formas: recta libre, los 60 días más parecidos, previsto más un número fijo, y recta que nunca da menos que lo previsto. Quedó la última: la libre erra algo menos en el Alto Paraná, pero diría "no más de 40" con 42 anunciados. Los cortes de 15 y 50 mm son los que ya usaba la página.
+
+Cuántas veces se cumplió, sobre 100. Cada número es el más bajo entre dos lluvias registradas (NASA y MERGE), octubre a marzo y temporadas parejas. 472 días y 4 temporadas; esta crecida, 40 días:
+
+| | X para 90 | Otras | Esta crecida | X para 80 | Otras | Esta crecida |
+|---|---|---|---|---|---|---|
+| Alto Paraná | previsto + 4 mm | 90 | 95 | previsto + 1 | 86 | 95 |
+| Iguazú y Misiones | previsto + 15 | 88 | 92 | previsto + 9 | 81 | 87 |
+| Paraguay río arriba | previsto x 1,15 + 12 | 90 | 82 | previsto x 1,10 + 5 | 83 | 80 |
+
+- **Con 50 mm o más previstos:** 98, 86 y 90; en esta crecida, 100, 92 y **73** (Paraguay, 23 días). En el Paraguay hay que mostrar 73, no 90.
+- **Solo la NOAA, 7 temporadas:** para 90, entre 90 y 92; para 80, entre 83 y 85. En esta crecida, el X para 80 del Paraguay se cumplió 65.
+- **Días seguidos no son casos sueltos:** hay un pronóstico cada dos días y cada uno mira siete. 40 días son unas 11 semanas distintas.
+
+**Más lluvia que lo normal en el Iguazú y Misiones (va en contra).** Cuando se previó 1,15 veces lo normal o más, llovió más que lo normal 77 % de las veces en todo el año, 64 % de octubre a marzo (59 días, 3 temporadas) y 86 % en esta crecida. Sin mirar el pronóstico, de octubre a marzo pasa 27 %; en esta crecida, 67 %. En el Paraguay río arriba: 65 % de octubre a marzo contra NASA y 56 % contra MERGE; en esta crecida, 78 %.
+
+**¿Sirve la lluvia registrada?** NASA contra MERGE, de 2021 a 2026: igual en el Alto Paraná (1,00) y el Iguazú con Misiones (1,02); en el Paraguay río arriba la NASA marca 18 % más, y en el alto Pilcomayo y el Bermejo, 26 % más. El "15 % menos que los pluviómetros" se midió en nueve estaciones de Paraguay: no vale para toda la cuenca. Cambiar una por otra mueve "poca" y "doble" 7 puntos o menos.
+
+- **Lo que se anuncia para el Alto Paraná viene pasado:** desde 2024 el promedio previó 1,46 veces lo que registró la NASA y 1,40 lo que registró MERGE. No se corrigió: la cuenta de la altura usa Open-Meteo, que no se midió.
+- **De dónde sale NASA POWER:** el propio servicio dice MERRA-2, y GEOS-IT en los últimos meses. Es un modelo corregido con mediciones, no una foto de satélite. Su día es el del sol del lugar (empieza cerca de la 1 de la mañana de Argentina); el del pronóstico guardado empieza a las 21. En una semana casi no importa.
+- `data/evidencia.json` y `data/prob_lluvia.json` se rehicieron con otro programa: iguales. **Con reparos:** "50 mm en 3 días" en octubre a marzo dijo 77 % y pasó 61 % (84 casos): algo más que los 15 puntos permitidos.
+
 ## ¿Por qué bajaría? Las pruebas
 `python scripts/medir_evidencia.py` (menos de un minuto, sin red) escribe `data/evidencia.json`.
 
@@ -759,7 +784,7 @@ La cuenta de caudales sola no sirve para decir cuánto: a 7 días, con el río a
 | Sin mirar el pronóstico, llovió menos que lo normal | 70 % | 71 % | no |
 | Se previeron 15 mm o más y no llovió más del doble | 98 % (584 días); 99 % | 99 %; 99 % | 9 de cada 10 |
 
-Con cada temporada pesando igual, el más bajo es 89 %. La NASA marca unos 15 % menos que los pluviómetros. La cuenta de la altura usa Open-Meteo, que todavía no se pudo medir.
+Con cada temporada pesando igual, el más bajo es 89 %. La cuenta de la altura usa Open-Meteo, que todavía no se pudo medir.
 
 **Itaipú a 7 días.** Con más de 18.000 m³/s, cuando los ríos de Brasil decían 10 % menos o más, soltó menos en 86 % de 108 días (12 temporadas) y en 80 % de los 21 de esta crecida. Con 12.000 o más, en esta crecida fue 64 %: ahí no se dice.
 

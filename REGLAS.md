@@ -108,7 +108,7 @@ Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica c
 9. **No se achica un rango para que quede lindo.** Se achica si acierta lo mismo.
 
 ### La lluvia: cuánto creerle
-- **La que ya cayó** sale del satélite (NASA). Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
+- **La que ya cayó** sale de la NASA: un modelo corregido con mediciones. Sirve para sumar semanas y cuencas enteras, no para decir cuánto llovió un día en un lugar: puede poner la tormenta al lado de donde fue.
 - **La prevista** es buena a 3 días, regular a 7 y mala después del día 8: ahí erra más que suponer lo normal. Se usa igual en la cuenta del río hasta el día 16, porque probada con crecidas viejas ayuda más de lo que molesta.
 - **La comparamos con otros servicios** (`scripts/servicios_lluvia.py`): la NOAA de Estados Unidos, MET Noruega (que usa el modelo europeo) y el SMN argentino. **El número que se muestra es el promedio de la NOAA y MET Noruega,** porque erró menos que cada uno por separado. Si falta uno, va el otro; si faltan los dos, Open-Meteo. Al lado va siempre entre cuánto y cuánto dan todos, y la chance medida. "Entre 15 y 70" es lo que dicen los servicios, **no un margen**: cuando se esperaban 15 mm o más, lo que cayó quedó ahí adentro solo 1 de cada 3 veces, y la mitad de las veces cayó menos.
 - Todos se comparan en los mismos días (los 3 o 7 que siguen a hoy, de medianoche a medianoche de Argentina), las mismas zonas y en mm. Del SMN hay solo la estación de la ciudad.
@@ -170,6 +170,11 @@ Campo `fall.evidence`, cuenta en `scripts/evidencia.py`. Pegados a la curva van 
 - **Pegado a la curva van los renglones cortos** (`short`): título y texto, 100 letras o menos. Uno que no entra no se corta: queda solo en las pruebas. "El INA calcula parecido" se escribe si en todos los días la diferencia es de 20 cm o menos (`ina_parecido_cm`); si no, dice que calcula otra altura u otra cosa.
 - **El Iguazú se mira en Andresito**, el puesto más cercano al Paraná, y no en Salto Caxias, una represa de más arriba. Si en Salto Caxias volvió a subir, se dice al lado.
 - En Formosa, Clorinda y Asunción el título es "¿Por qué sigue subiendo?" mientras suba. Que falta llegar agua que ya pasó por Concepción es "deducido, no medido", y solo se dice hasta 10 días después de que ahí empezó a bajar.
+
+### "No llovería más de X mm"
+- Sale de `data/razones_lluvia.json` (`scripts/medir_razones_lluvia.py`): los mm previstos a 7 días, promedio de la NOAA y MET Noruega, por `times` más `plus_mm`, para arriba de 5 en 5. Se usa el X para 90 y se dice **lo que de verdad se cumplió**: el más bajo entre las otras temporadas y esta crecida.
+- Sin uno de los dos servicios, o con más mm previstos que todo lo probado, no se dice.
+- **Si se prevé 1,15 veces lo normal o más, va en contra** y se dice, con cuánto pasa sin mirar el pronóstico.
 
 ### "No pasaría de X m"
 Campo `fall.peak.top8_m`, medido por `scripts/medir_tope.py` en `data/tope.json`. A la altura más alta de la curva se le suma lo que hizo falta para cumplirse **8 de cada 10 veces o más en las tres cosas a la vez**: en las temporadas no vistas, en los días con el Paraguay alto y en esta crecida. Es `null`, y no se muestra ningún tope ni puntitos, si no se llega, si hay menos de 8 temporadas, si el río está más alto que lo probado, si esta crecida todavía no lo pudo comprobar, o si habría que sumar más de `tope_maximo_cm`: un tope así asusta y no dice nada.
@@ -354,7 +359,7 @@ Seguridad y claridad para el vecino:
 - Las crecidas grandes medidas son pocas: el porcentaje puede estar corrido unos 10 puntos.
 - **En los El Niño fuertes las fechas fallan más.** Son 3 crecidas completas (1983, 1998 y 2016): en el Paraná el rango acertó 5 o 6 de cada 10 veces, y cuando falló el río casi siempre bajó más tarde.
 - Las superficies de los afluentes son aproximadas y falta la revisión de un hidrólogo.
-- La lluvia histórica (NASA POWER) y la pronosticada (Open-Meteo) son estimaciones por satélite y modelos, no pluviómetros. Contra los pluviómetros de Paraguay, la lluvia de un mes de la NASA difiere 22 % en promedio, a veces de más y a veces de menos (`data/calidad_datos.json`).
+- La lluvia registrada (NASA POWER) y la pronosticada son estimaciones de modelos corregidos con mediciones, no pluviómetros ni "satélite" a secas. Contra los pluviómetros de Paraguay, la de un mes difiere 22 % en promedio, a veces de más y a veces de menos (`data/calidad_datos.json`). Ya no se dice que marca 15 % de menos: no se sostiene.
 
 ## 6. Para cambiar algo
 Editar este archivo y correr `python -m pytest`. Si se toca el cálculo, además:
@@ -382,3 +387,46 @@ Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/M
 - Si la fecha en que dejaría de subir es el último día medido, la barra dice "Casi no subiría más", no una fecha pasada.
 - Si un río trae menos agua que hace una semana pero el último día volvió a subir mucho, se dicen las dos cosas.
 - "Las pruebas" empiezan por lo que ya se midió. Cuánto le erramos va después.
+
+## Cómo llegamos a esta conclusión
+
+Lo que tiene que cumplir la sección desplegable. Pedido de Marcos del 30/12.
+- **Dos partes.** "Ya pasó": agua que ya soltaron las represas, alturas medidas, lluvia ya caída. Son hechos: llevan fecha y no llevan %. "Falta pasar": cada causa con su probabilidad y cómo se calculó.
+- **Lluvia caída no es agua que llega segura.** Que llovió es un hecho; cuánta llega depende del suelo y de lo que guarden las represas. La registrada sale con días de atraso: los últimos días se dicen como estimados.
+- **El caudal ya medido río arriba es lo más firme que tenemos.** Esa agua ya pasó y viene en camino: va primero en "Ya pasó", con el día en que llegaría. No es exacto: el error medido es de hasta 8 % en Itaipú, 9 % en Yacyretá y 15 % en el Iguazú (`data/calidad_datos.json`). Se dice con su margen.
+- **El total no es el promedio de las causas,** porque dependen unas de otras. Es cuántas veces pasó lo mismo en situaciones parecidas, en temporadas que la cuenta no vio.
+- **Entre varios resultados se muestra el más bajo.** Si esta crecida da peor que las otras, vale esta. Las pocas temporadas se dicen.
+- **No se elige el corte que da mejor.** La condición se fija por una razón del río antes de mirar, y se anota cuántas se probaron. También se dice cuánto pasa sin la condición.
+- **Una causa tiene que llegar a tiempo.** Si su agua llega después de la fecha de la conclusión, no la explica: se dice que influye más tarde.
+- **Siempre se muestra lo que va en contra** (hoy: el Paraguay creciendo y la lluvia en el Iguazú y Misiones).
+- **Acá sí se ven causas con menos de 8 de 10.** Solo acá: en el resto de la página sigue la regla de 8 de 10.
+- **"No llovería más de X mm"** lleva el % que de verdad se cumplió, no el buscado. Si falta un servicio o se prevé más de lo probado, la frase no aparece.
+- **Una frase que cambia por pocos centímetros no se afirma.** "Si llueve el doble, igual bajaría" pasó a "ya no bajaría" de un día para otro: si el margen cruza el cero, se dice que no se sabe.
+- **Un mismo dato, un solo valor.** Misma fuente, mismas fechas y mismo plazo en toda la página. "Menos" o "más" dice contra cuándo: contra ayer o contra hace 7 días.
+- **Lo que no se mide se dice.** No encontramos caudal al día del Pilcomayo ni del Bermejo.
+
+## El colchón: cuando un dato falta o está mal
+
+- **Una altura de un puerto vecino** se deduce con los puertos de al lado (`scripts/completar.py`), hasta 1 a 7 días según el puerto, con su margen y diciendo "deducida, no medida". Pasado ese límite, no se completa.
+- **La altura de la propia ciudad no se deduce.** Se muestra la última medida, con su fecha.
+- **El promedio histórico del día no sirve para la altura del río:** erra de 1 a 4,5 m. Para la lluvia más allá de lo que alcanza la previsión, sí se usa lo típico de la época.
+- **Un dato muy distinto de sus vecinos** se marca dudoso. No se borra ni se corrige a mano.
+- **Si se cae toda una fuente no se inventa:** último dato con su fecha.
+- **No hay un "datos confiables al 80 %".** Cada fuente lleva su error medido (`data/calidad_datos.json`).
+- Los históricos originales no se reescriben: las correcciones van aparte, en `data/correcciones_datos.json`.
+
+## Cómo se prueba si acertamos
+
+- **La nota sale de todas las crecidas,** no de una. 1983, 1992, 1998, 2016 y la actual se muestran una por una.
+- **El río bajo va aparte** y nunca se promedia con una crecida: daría un error lindo que no dice nada.
+- **Cada día usa solo lo que se sabía ese día.** La cuenta no vio esa temporada ni las dos vecinas.
+- **Con lluvia típica es la prueba honesta; con la lluvia que cayó es el techo.** No se mezclan.
+- **"Le gana" solo si** erra menos que el mejor de dos métodos simples ("igual que hoy" y "sigue al ritmo de 3 días") y gana en 2 de cada 3 temporadas. Si empata o pierde, también se publica.
+- **La escala de la nota de 1 a 10 se escribe antes de ver los resultados,** y va separada por plazo y por grupo de ciudades.
+
+## Para no volver atrás
+
+- **Este documento es el corazón del proyecto.** Si una regla no está acá, no existe; si el programa hace otra cosa, manda este documento y se corrige el programa.
+- Todo lo que se descubre o se decide se escribe acá el mismo día, antes de publicar. Los números y lo que se probó y se descartó, en `docs/METODO.md`.
+- Ningún cambio se publica sin su regla escrita y, si se puede, una prueba que avise si alguien la rompe.
+- Antes de probar una idea, buscarla en `docs/METODO.md`.
