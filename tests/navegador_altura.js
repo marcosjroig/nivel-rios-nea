@@ -49,6 +49,7 @@ const CASOS = {
     if (horas > 24) ok(!/próximos 3 días/.test(t.lluvia) && /Previsión hecha el/.test(t.lluvia) && (/ya pasaron/.test(t.lluvia) === horas > 76), `${q}: lluvia ${t.lluvia.slice(0, 160)}`);
     else ok(/próximos 3 días: del \d+\/\d+ al \d+\/\d+/.test(t.lluvia), `${q}: lluvia sin fecha`);
     if (caso === "record" && c.id === "formosa") ok(/Récord: ya superó/.test(t.todo) && !/podría pasar/.test(t.todo), `${q}: ${t.todo}`);
+    ok(/Medido el \d+\/\d+ a las 0/.test(t.todo) === ["corrientes", "itati", "clorinda"].includes(c.id) && /7 cm menos/.test(t.todo) === (c.id === "formosa"), `${q}: hora ${t.todo.slice(-420)}`);
     // las ventanas: tienen que abrir y no contradecir
     if (["normal", "caido"].includes(caso)) for (const h of ["curva", "rio", "lluvia"]) { await p.click(`.inf[data-hoja="${h}"]`); await p.clock.fastForward(200); const x = await p.innerText("#hoja"); ok(!/NaN|undefined/.test(x) && (!hay || x.includes("Cuenta hecha con la altura")), `${q}: ventana ${h}`); await p.keyboard.press("Escape"); await p.clock.fastForward(200); await p.waitForTimeout(40); }
     if (caso === "normal" && c.id === "corrientes") { await p.clock.fastForward(29 * 6e4 - 20000); await p.waitForTimeout(60); ok(pedidos === 1, `${q}: insistió, ${pedidos}`); }

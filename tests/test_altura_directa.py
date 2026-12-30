@@ -92,5 +92,6 @@ def test_las_corridas_no_se_frenan_entre_ellas():
     assert all(int(re.search(r"timeout-minutes: (\d+)", t)[1]) <= 60 for t in (u, h))
 
 
-def test_la_hora_cero_del_ina_no_se_muestra():
-    assert "sinHora(d) ?" in JS and not re.search(r"[^\w]hora\((n\.provenance|f\.at|f\.q_out|p\.observed_at)\S*\)(?!\.slice\(0, 5\))", JS)
+def test_la_hora_cero_va_solo_donde_esta_comprobada():
+    assert {k for k, s in fu.en_vivo()["series"].items() if s["hour_ok"]} == {"corrientes", "itati", "clorinda"}
+    assert "sinHora(d) && !E.live?.series?.[p.data.slice(2)]?.hour_ok ?" in JS and not re.search(r"[^\w]hora\((n\.provenance|f\.at|f\.q_out|p\.observed_at)\S*\)(?!\.slice\(0, 5\))", JS)

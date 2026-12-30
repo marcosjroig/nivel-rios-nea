@@ -8,7 +8,7 @@
   const cm = (v) => (v == null ? "" : `${signo(Math.round(v * 100), 0)} cm`);
   const TZ = "America/Argentina/Buenos_Aires";
   const hora = (s) => (s ? new Date(s).toLocaleString("es-AR", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).replace(",", "") : "sin hora");
-  const sinHora = (s) => s?.slice(11, 16) === "00:00"; // el INA pone 00:00 a toda lectura del día: esa hora es falsa y no se muestra
+  const sinHora = (s) => s?.slice(11, 16) === "00:00"; // el INA pone 00:00 a toda lectura del día: se muestra solo donde está comprobada (HORA_COMPROBADA en scripts/fuentes.py)
   const momento = (s) => (sinHora(s) ? hora(s).slice(0, 5) : hora(s));
   const aLas = (s) => hora(s).replace(" ", " a las ");
   const dia = (s) => `${+s.slice(8, 10)}/${+s.slice(5, 7)}`;
@@ -25,7 +25,7 @@
   const esViejo = (n) => (viejo(n) && n.provenance[0] ? `Dato viejo (${hora(n.provenance[0].observed_at).slice(0, 5)})` : viejo(n) ? "Dato viejo" : "");
   /** Cuándo se midió. La hora solo se dice si la fuente la da: la prensa, Paraguay y el INA dan solo el día. */
   const medido = (p) => { const d = p.observed_at, h = `${+d.slice(11, 13)}${d.slice(14, 16) === "00" ? "" : d.slice(13, 16)}`;
-    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${sinHora(d) ? "" : ` a las ${h}\u00a0h`}`}; ahora puede estar distinto.`; };
+    return `${p.mode === "noticia" ? `Dato de la prensa del ${dia(d)}` : `Medido el ${dia(d)}${sinHora(d) && !E.live?.series?.[p.data.slice(2)]?.hour_ok ? "" : ` a las ${h}\u00a0h`}`}; ahora puede estar distinto.`; };
   const grave = (n) => n.status === "evacuacion" || n.status === "record";
 
   const T = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
@@ -562,7 +562,7 @@
       ${sobre(c, n.main.level_m) ? `<p>${sobre(c, n.main.level_m)}</p>` : n.status === "sin_umbral" ? "<p>Esta ciudad no tiene una marca de evacuación cargada</p>" : ""}${rec ? `<p>${rec}</p>` : ""}${/reflujo/.test(dr) ? `<p>${esc(DREN[dr])}</p>` : ""}
       <p>${tendencia(obs) ? `${tendencia(obs).replace(/^\S+ /, "")}. ` : ""}${p ? medido(p) : "Sin lecturas."}${r ? ` Los cm por día son el promedio de ${r.n} días.` : ""}</p>
       <p><strong>Si ${esc(em.who)} te avisa o ves que el agua se acerca, salí.</strong> Esta página no ordena evacuar. En ${esc(em.country)}: <a href="tel:${esc(em.phone)}">${esc(em.phone)}</a>.</p>
-      <p><small>${esc(origen(n))}.</small></p></details>`;
+      <p><small>${esc(origen(n))}.${c.id === "formosa" ? " Otra lectura de Prefectura del mismo día puede dar unos 7 cm menos, y no sabemos cuál es la buena." : ""}</small></p></details>`;
     const fr = c.fall?.phrase;
     $("frase").innerHTML = fr && fr.of_10 >= 8 && fr.kind !== "sigue_sobre_la_marca" && (!fr.until || fr.until >= hoy()) ? `<strong>${esc(fr.text)}</strong> <span class="mu nw">Qué tan seguro: ${fr.of_10} de 10.</span>${c.fall.stable ? " La altura la maneja la represa: por eso no se marca una fecha de bajada." : ""}` : c.fall?.stable ? "La altura la maneja la represa: por eso no se marca una fecha de bajada." : c.own.missing.length ? `No hay estimación propia: falta ${esc(c.own.missing.join(", "))}.` : "";
     matriz(c);
