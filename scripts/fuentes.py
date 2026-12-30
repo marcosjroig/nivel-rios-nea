@@ -8,6 +8,7 @@ import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import reporte_ina
 from motor import ART
@@ -64,8 +65,11 @@ def bajar(url, timeout=40, intentos=3):
     raise RuntimeError(f"{url.split('?')[0]}: {error}")
 
 
+ARGENTINA = ZoneInfo("America/Argentina/Buenos_Aires")  # con los horarios de verano de antes: sin eso, las lecturas de 0 h de esos veranos caen en el día anterior
+
+
 def _iso(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(ART).isoformat(timespec="minutes")
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(ARGENTINA).isoformat(timespec="minutes")
 
 
 def parse_observaciones(js, minimo, maximo):
