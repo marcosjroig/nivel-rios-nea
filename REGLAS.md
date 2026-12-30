@@ -66,6 +66,17 @@ Todo lo que baja de Brasil pasa por Itaipú. La página dice de qué río viene 
 
 Los números están en docs/METODO.md, "El Alto Paraná".
 
+### Cómo llegamos a esta conclusión: las causas de ríos
+Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica cada día con `scripts/razones_rios.py`.
+1. **Una causa tiene que llegar a tiempo.** Se compara el agua que está llegando hoy a Corrientes con la que estaría llegando dentro de 10 días, con los días de viaje medidos. Lo que Yacyretá suelte después no explica esa fecha.
+2. **La regla es una sola:** el río en crecida (Yacyretá 20.000 m³/s, Itaipú 18.000, Iguazú 4.000) y nuestra cuenta diciendo 10 % menos o más. Son los cortes que ya usaba la página. Si no se cumple, no se afirma: se dice que no se sabe.
+3. **Paraguay:** la ciudad subió 20 cm o más en 7 días y Concepción ya bajó 10 cm desde su máximo: subiría menos que la semana pasada. No quiere decir que baje.
+4. **Se muestra el número más bajo** entre las otras temporadas (por día y por temporada) y esta crecida, si tiene 5 días o más. Al lado, cuántas veces pasa igual sin mirar la causa.
+5. **Menos de 8 de cada 10** se puede mostrar solo adentro de este desplegable. Afuera sigue la regla de siempre.
+6. **La probabilidad total se mide sola.** Nunca es el promedio ni el producto de las causas: Itaipú y Yacyretá son en parte la misma agua.
+7. **Con el doble de lluvia no se afirma que bajaría** si el margen de la cuenta es más grande que la baja.
+8. **Bermejo y Pilcomayo:** el INA publica su altura al día. El caudal se deduce de ella (`data/bermejo_pilcomayo.json`) y lleva "deducido, no medido". No entran en la cuenta de la altura.
+
 ### Dos fuentes del mismo dato
 1. **Manda la de siempre,** la que se probó con los otros años. La otra se baja igual, en cada vuelta, y se comparan los días que publicaron las dos.
 2. **La otra la reemplaza solo si se cumplen tres cosas** (`respaldo`): la de siempre está vieja, la otra trae un dato más nuevo, y venían coincidiendo (5 días o más, con 10 % o 10 cm de diferencia como mucho). Nunca se mezclan en una misma serie.
