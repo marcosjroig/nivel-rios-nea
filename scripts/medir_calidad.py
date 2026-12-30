@@ -3,9 +3,8 @@
 
   python scripts/medir_calidad.py [carpeta]     carpeta: dónde guardar lo bajado (INA, ANA, NOAA, NASA), para no pedirlo otra vez
 
-Escribe tres archivos y no toca ningún dato histórico:
+Escribe dos archivos y no toca ningún dato histórico. Lee el pasado ya corregido (pasado.py):
   data/calidad_datos.json       por fuente: error MEDIDO contra otra lectura, cobertura, último dato y problemas
-  data/correcciones_datos.json  lo que está mal en las series guardadas, con su valor correcto o su evidencia
   data/completar.json           cómo deducir la última altura que falta (lo usa completar.py), medido en temporadas no vistas
 """
 import json
@@ -20,6 +19,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fuentes as fu  # noqa: E402
+import pasado  # noqa: E402
 
 D = Path(__file__).resolve().parent.parent / "data"
 leer = lambda n: json.loads((D / n).read_text("utf-8"))  # noqa: E731
@@ -35,12 +35,6 @@ MAXIMO_CM, MAXIMO_DIAS, TEMPORADAS = 15, 7, 5  # no se completa si 8 de cada 10 
 # Escala corrida: el puerto contra sus vecinos, con los días que tarda la onda. {vecino: atrasos}
 CONTROL = {"rosario": {"concepcion": (1, 2, 3), "asuncion": (-2, -1, 0)}, "asuncion": {"clorinda": (-1, 0, 1), "concepcion": (3, 5)}, "clorinda": {"asuncion": (0, 1), "corrientes": (0,)},
            "corrientes": {"paso_patria": (0, 1), "itati": (0, 1)}, "paso_patria": {"corrientes": (0,), "itati": (0,)}, "itati": {"paso_patria": (0,), "itaibate": (0, 1)}, "itaibate": {"itati": (0, -1), "paso_patria": (0,)}}
-# Revisado a mano, día por día, contra Concepción y Asunción. suma_m: lo que habría que sumar. None: la lectura no sirve
-DUDOSOS = [("rosario", "1990-05-09", "1995-12-31", 1.0, "Marca un metro menos que lo que dicen los vecinos. El 1/1/1996 salta 1,01 m en un día, con Concepción y Asunción quietas. El comienzo es aproximado."),
-           ("rosario", "2000-12-18", "2002-12-19", -1.0, "Marca cerca de un metro de más. Entre el 19 y el 22/12/2002 baja 1,51 m, con los vecinos quietos. El comienzo es aproximado."),
-           ("rosario", "2011-02-19", "2011-08-31", None, "Marca unos dos metros menos que lo que dicen los vecinos. Del 25/8 al 1/9 sube 30 cm exactos por día, con Concepción quieta: parecen números puestos, no leídos."),
-           ("rosario", "2011-12-06", "2012-04-06", None, "No acompaña a los vecinos: un metro de más, sin salto claro."),
-           ("rosario", "2012-11-26", "2013-04-04", None, "No acompaña a los vecinos: un metro de más; sube 30 cm por día tres días seguidos.")]
 PLUVIOMETROS = ["PA000086068", "PA000086134", "PA000086297", "PAM00086097", "PAM00086192", "PAM00086218", "PAM00086233", "PAM00086255", "PAM00086260"]
 DIA = pd.Timedelta(days=1)
 
@@ -65,26 +59,14 @@ def diaria(s):
     return s
 
 
-def historia():
-    a = leer("alturas_historicas.json")
+def historia(corregidas=True):
+    a = pasado.alturas(corregidas)
     ix = pd.date_range(a["from"], periods=len(a["levels"]["corrientes"]))
     return pd.DataFrame(a["levels"] | {"yacyreta": a["yacyreta_m3s"]}, index=ix, dtype=float)
 
 
 def temporada(ix):
     return np.asarray(ix.year + (ix.month >= 7))
-
-
-def corregir(H, cor):
-    """Las series con las correcciones aplicadas, en memoria. Se puede repetir: lo ya corregido queda igual."""
-    H = H.copy()
-    for c in cor["dates"]:
-        for p, v in c["values"].items():
-            H.loc[pd.Timestamp(c["from"]):pd.Timestamp(c["to"]), p] = pd.Series(v, dtype=float).values
-    for c in cor["scale"]:
-        q = slice(c["from"], c["to"])
-        H.loc[q, c["port"]] = np.nan  # para ajustar no se usan: ni siquiera sumando el metro
-    return H
 
 
 # ---------------------------------------------------------------- medidas
@@ -110,7 +92,7 @@ def tramos_corridos(H, puerto, vecinos):
         w = np.sqrt(np.clip(1.5 * s / np.maximum(abs(e), 1e-9), 0, 1) * (abs(e) < 6 * s))
     m = pd.Series(e * 100, H.index[ok]).rolling(31, center=True, min_periods=15).median()
     mal = m.abs() > max(400 * s, 25)
-    return round(100 * s, 1), [{"from": str(x.index[0].date()), "to": str(x.index[-1].date()), "cm": round(float(x.median()))} for _, x in m[mal].groupby((mal != mal.shift()).cumsum()[mal]) if len(x) >= 20]
+    return round(100 * s, 1), [{"from": str(x.index[0].date()), "to": str(x.index[-1].date()), "cm": round(float(x.median()))} for _, x in m[mal].groupby(((mal != mal.shift()) | (mal.index.to_series().diff() > 5 * DIA)).cumsum()[mal]) if len(x) >= 20]
 
 
 def automatica(carpeta, puerto, H):
@@ -218,33 +200,10 @@ def medir_completar(H):
 
 
 # ---------------------------------------------------------------- todo junto
-def correcciones(H, carpeta):
-    """Los días guardados un día antes de lo que corresponde: el INA fecha a las 0 h de acá, y en los horarios de verano eso caía en el día anterior."""
-    crudas = {p: diaria(serie_ina(carpeta, s, lo=-3, hi=50)) for p, s in INA.items()} | {"yacyreta": diaria(serie_ina(carpeta, 26685, lo=0))}
-    ver = pd.Series([(d + DIA / 2).tz_localize(fu.ARGENTINA).utcoffset() == timedelta(hours=-2) for d in H.index], H.index)
-    out = []
-    for _, x in ver[ver].groupby((ver != ver.shift()).cumsum()[ver]):
-        a, b = x.index[0] - DIA, x.index[-1] + DIA
-        ix, val = pd.date_range(a, b), {}
-        for p, r in crudas.items():
-            v = r.reindex(ix)
-            v = v.where(v.notna(), H[p].reindex(ix).where(ix.isin([a, b])))  # los bordes que el INA no trae quedan como estaban
-            if v.notna().any() and ((v - H[p].reindex(ix)).abs() > .005).any():
-                val[p] = [None if np.isnan(z) else round(float(z), 2) for z in v]
-        if val:
-            out.append({"from": str(a.date()), "to": str(b.date()), "values": val})
-    return out
-
-
 def main():
     carpeta = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
-    H0, ins = historia(), leer("insumos.json")
-    cor = {"note": "Generado por scripts/medir_calidad.py. Errores encontrados en las series guardadas. No se aplican solas: los archivos originales no se tocan. Ver docs/METODO.md, «Calidad de los datos».",
-           "dates": correcciones(H0, carpeta),
-           "scale": [{"port": p, "from": a, "to": b, "add_m": s, "evidence": t} for p, a, b, s, t in DUDOSOS],
-           "restored": [{"port": "iguazu", "date": "2014-06-10", "value_m": 38.6, "evidence": "Se borró porque subió 10,1 m en un día y el límite es 10. Pero fue la crecida del Iguazú: el 9/6 marcó 28,5, el 11/6 marcó 36,1 y Salto Caxias soltó 21.304 m³/s el 8/6."}]}
-    H = corregir(H0, cor)
-    q = leer("caudales_historicos.json")
+    H0, H, ins, cor = historia(False), historia(), leer("insumos.json"), pasado.correcciones()
+    q = pasado.caudales()
     Q = pd.DataFrame(q["flow"], index=pd.date_range(q["from"], periods=len(q["flow"]["itaipu"])), dtype=float)
     comp, tabla = medir_completar(H)
     for (p, con, g), r in tabla.items():
@@ -259,11 +218,11 @@ def main():
         F.append({"id": i, "name": nombre, "org": org, "error": e, "error_text": texto, "coverage_pct": round(100 * float(s.notna().mean()), 1), "coverage_from": str(s.index[0].date()), "last": ult and ult[:10], "problems": list(notas)})
 
     n = lambda v: str(v).replace(".", ",")  # noqa: E731
-    escala = {p: tramos_corridos(corregir(H0, {**cor, "scale": []}), p, v) for p, v in CONTROL.items()}
+    escala = {p: tramos_corridos(H, p, v) for p, v in CONTROL.items()}
     for p, (s, t) in escala.items():
         print("escala", p, "se aparta de los vecinos", s, "cm;", t)
     for p in NOMBRE:
-        notas = [f"{t['from']} a {t['to']}: no coincide con los puertos vecinos por unos {abs(t['cm'])} cm. No se sabe cuál de ellos está mal." for t in escala.get(p, (0, []))[1] if not any(c["port"] == p and c["from"] <= t["to"] and t["from"] <= c["to"] for c in cor["scale"])]
+        notas = [f"{t['from']} a {t['to']}: no coincide con los puertos vecinos por unos {abs(t['cm'])} cm. No se sabe cuál de ellos está mal." for t in escala.get(p, (0, []))[1]]
         org = "DMH de Paraguay" if p in fu.DMH_PUERTOS else "INA, escala de Prefectura Naval"
         if p in AUTOMATICAS:
             x = automatica(carpeta, p, H.assign(**{p: diaria(serie_ina(carpeta, INA[p], lo=-3, hi=50)).reindex(H.index)}))
@@ -286,8 +245,8 @@ def main():
             e = error(z, "cm", "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso", "techo")
             texto = f"No hay otra lectura. Contra lo que dicen los puertos vecinos difiere {n(e['mean'])} cm en promedio en esta crecida: el error de lectura es menor."
         if p in INA:
-            notas.append("En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día.")
-        notas += [f"{c['from'][:4]} a {c['to'][:4]}: escala o lectura mal. {c['evidence']}" for c in cor["scale"] if c["port"] == p]
+            notas.append("En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte.")
+        notas += [f"{c['from']} a {c['to']}: {c['reason']}" for c in cor if c["series"] == "h_" + p and c["kind"] != "fecha"]
         fuente("h_" + p, "Altura en " + NOMBRE[p], org, H0[p], e, texto, ultimo("h_" + p), notas=notas)
 
     # ---- caudales
@@ -331,7 +290,6 @@ def main():
     escribir = lambda f, o, s=None: (D / f).write_text(json.dumps(o, ensure_ascii=False, indent=s, separators=None if s else (",", ":")) + "\n", "utf-8")  # noqa: E731
     escribir("completar.json", {"note": "Generado por scripts/medir_calidad.py. Cómo deducir la última altura de un puerto con sus vecinos. margin_cm: 8 de cada 10 veces erró eso o menos, en el peor de tres grupos (todos los días, río alto, esta crecida). Ver docs/METODO.md, «Calidad de los datos».",
                                 "measured_to": str(H.index[-1].date()), "max_margin_cm": MAXIMO_CM, "ports": comp}, 1)
-    escribir("correcciones_datos.json", cor)
     escribir("calidad_datos.json", {"note": "Generado por scripts/medir_calidad.py. mean: diferencia media; p80: 8 de cada 10 días difiere eso o menos. kind: segunda_lectura = otra medición del mismo lugar; misma_lectura = parece el mismo dato publicado dos veces, no prueba nada; techo = comparación indirecta, el error del dato es menor. No existe un '% de confiabilidad' general: cada fuente tiene el suyo.",
                                     "measured_to": str(H.index[-1].date()), "sources": F}, 1)
     for f in F:

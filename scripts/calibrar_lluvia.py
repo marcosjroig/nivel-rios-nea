@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 import lluvia as W
+import pasado
 from reglas import REGLAS
 
 D = Path(__file__).resolve().parent.parent / "data"
@@ -18,11 +19,12 @@ KS, MODELO, TOPE = REGLAS["dias_de_la_cuenta"], REGLAS["modelo"], REGLAS["tope_d
 FUERZA = 300  # cuánto se frena a los coeficientes para que no se ajusten a la casualidad. Con 100 y 1000 el error casi no cambia
 TOPE_ONI = 2.6  # el El Niño más fuerte con que se pudo calibrar
 
-ll, al = leer("lluvia_historica.json"), leer("alturas_historicas.json")
+CORREGIDA = REGLAS["historia_corregida"]  # falso hasta el próximo reajuste: la cuenta de hoy aprendió con los originales
+ll, al = leer("lluvia_historica.json"), pasado.alturas(CORREGIDA)
 areas = {s["id"]: s["area_km2"] for r in leer("subcuencas.json")["rios"].values() for s in r}
 A = pd.DataFrame(al["levels"], index=pd.date_range(al["from"], periods=len(al["levels"]["corrientes"])), dtype=float)  # tal como se midió
 H = pd.DataFrame({c: A[c].interpolate(limit=REGLAS["hueco_maximo_dias"], limit_area="inside") for c in A})
-_q = leer("caudales_historicos.json")
+_q = pasado.caudales(CORREGIDA)
 _q = pd.DataFrame(_q["flow"], index=pd.date_range(_q["from"], periods=len(_q["flow"]["itaipu"])), dtype=float)
 for _k, _v in W.CAUDALES.items():  # miles de m3/s, con el atraso con que se publican
     H[_k] = (_q[_v].sum(axis=1, skipna=False).interpolate(limit=REGLAS["hueco_maximo_dias"], limit_area="inside") / 1000).shift(REGLAS["atraso_caudales_dias"]).reindex(H.index)

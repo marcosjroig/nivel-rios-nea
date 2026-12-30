@@ -7,6 +7,7 @@ from datetime import date, timedelta
 import numpy as np
 
 import contraprueba as cp
+import pasado
 from medir_contraprueba import Banco, col, corr, leer, linea, D
 
 ALTO = 14000  # m³/s que traen los ríos medidos: desde ahí el agua se desparrama por el valle y tarda más
@@ -45,7 +46,7 @@ def nnls(A, b, vueltas=4000):
 
 
 def datos():
-    a, c = leer("alturas_historicas.json"), leer("caudales_historicos.json")
+    a, c = pasado.alturas(), pasado.caudales()
     ini, n = date.fromisoformat(c["from"]), len(c["flow"]["itaipu"])
     f = lambda v: np.array([np.nan if x is None else float(x) for x in v])  # noqa: E731
     X = {k: f(v) for k, v in c["flow"].items()}

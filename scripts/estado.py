@@ -12,6 +12,7 @@ import evidencia
 import frase
 import cuenca as cu
 import motor as m
+import pasado
 import porque
 import publicados
 import servicios_lluvia
@@ -412,7 +413,7 @@ def _proyeccion(c, S, sendas, crecidas, evac, pico_oficial, habitual=None):
     niv = r["peak"]["level_m"]
     r["peak"] = {**punto_alto(r["points"], hoy.isoformat(), h0, niv, pico_oficial, f["like"] or i, ya_baja(S["h_" + i], niv - h0)), "top_m": r["peak"]["top_m"], "pct": r["peak"]["pct"], "top8_m": None if (t8 := cert.tope()) is None else round(niv + t8 / 100, 2),
                  "sure": f"{r['peak']['pct']} % seguro de que no pasa de {num(r['peak']['top_m'])} m" if r["peak"]["pct"] else cert.sin() if cert.motivo else "sin %: pasó muy pocas veces para medirlo"}
-    x, al = MEDIDA[ref][s["model"]]["situations"], cu.leer("alturas_historicas.json")
+    x, al = MEDIDA[ref][s["model"]]["situations"], pasado.alturas(REGLAS["historia_corregida"])
     ini, serie = date.fromisoformat(al["from"]), al["levels"][otro[2:]]
     de = lambda e: serie[k] if 0 <= (k := (date.fromisoformat(e["peak_date"]) - ini).days) < len(serie) else None  # noqa: E731
     r |= bajada.contexto(bajada.juntar(crecidas, f["events"]), niv, uo and uo[1], de)

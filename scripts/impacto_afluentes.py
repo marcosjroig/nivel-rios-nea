@@ -30,7 +30,7 @@ def medir(cambio, tipico, sel):
 
 
 def main():
-    q = C.leer("caudales_historicos.json")
+    q = C.pasado.caudales(C.CORREGIDA)
     Q = pd.DataFrame(q["flow"], index=pd.date_range(q["from"], periods=len(q["flow"]["itaipu"])), dtype=float).interpolate(limit=3)
     out = {"nota": "Generado por scripts/impacto_afluentes.py", "rain": {}, "flow": {}}
     for rio in ("corrientes", "clorinda"):

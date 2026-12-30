@@ -814,9 +814,25 @@ Lo mide `scripts/medir_calidad.py` y queda en `data/calidad_datos.json`. **No ha
 Están en `data/correcciones_datos.json`, con su prueba. **Los archivos originales no se tocaron.**
 - **Fechas corridas un día** en todas las series del INA durante siete horarios de verano (1988 a 1993, 2007 a 2009; unos 860 días). Se guardaron con la hora de hoy. `fuentes.py` ya usa la hora que regía: la próxima descarga completa sale bien. Hoy no cambia nada. Corregirlo mueve el error del pronóstico 0,2 cm o menos.
 - **Rosario (Paraguay):** un metro de menos de 1990 a 1995 (salta 1,01 m el 1/1/1996), un metro de más de fines de 2000 a 2002, y tres tramos dudosos entre 2011 y 2013. Sacarlos baja el error de Clorinda a 7 días de 7,5 a 7,3 cm, pero gana en 16 de 28 temporadas: no alcanza para cambiar la cuenta.
-- **Clorinda y Asunción** se separan 40 a 85 cm en 1990 y unos 70 cm de enero a abril de 2026. No se sabe cuál está mal.
-- **Itá Ibaté e Itatí** no coinciden de septiembre a diciembre de 1995.
+- **Clorinda y Asunción** se separan 40 a 85 cm en 1990. No se sabe cuál está mal.
 - **Puerto Iguazú, 10/6/2014:** se había borrado 38,6 m por el límite de salto, y era una crecida verdadera.
+
+### Correcciones guardadas y qué cambiarían (30/12/2026)
+`data/correcciones_datos.json`: 64 anotadas, 61 aprobadas. Las de fecha son una por serie y verano (53). Las otras 8 aprobadas: cinco tramos de Rosario, Itá Ibaté 1995, Clorinda 2026 y Puerto Iguazú 10/6/2014. Dudosas: Clorinda 7 al 29/1/2026, Clorinda noviembre de 2015 y Rosario noviembre de 1985.
+- **Resuelto: en 2026 estaba mal Clorinda, no Asunción.** Del 30/1 al 15/4 es la altura de Asunción más un número fijo (1,12 y después 1,22 m): copiada, no leída. El 16/4 baja 47 cm mientras Asunción sube 24 y Formosa 27.
+- **Resuelto: en 1995 estaba mal Itá Ibaté, no Itatí.** Itatí coincide con Paso de la Patria y Corrientes.
+- La segunda serie de Clorinda (Red Hidrológica, 6524) no sirve de testigo: en 2026 también repite Asunción más 0,58 o 0,61 m.
+- **Si la cuenta aprendiera con el pasado corregido** (error en cm, temporadas no vistas):
+
+| Ciudad | 7 días: hoy → corregido | Temporadas que gana | 14 días: hoy → corregido | Temporadas que gana |
+|---|---|---|---|---|
+| Corrientes | 16,4 → 16,4 | 9 de 16 | 40,3 → 40,5 | 10 de 24 |
+| Paso de la Patria | 20,9 → 20,9 | 13 de 21 | 48,1 → 48,4 | 10 de 22 |
+| Itatí | 23,7 → 23,7 | 8 de 16 | 54,0 → 54,5 | 5 de 18 |
+| Clorinda | 7,5 → 7,3 | 15 de 25 | 16,6 → 16,2 | 13 de 28 |
+| Formosa | 5,7 → 5,8 | 1 de 5 | 11,6 → 11,7 | 3 de 7 |
+
+No llega a 2 de cada 3 temporadas en ninguna: **la cuenta no se cambia**.
 
 ### Cuando falta la última lectura de un puerto
 `completar.py` parte de la última lectura del puerto y le suma lo que cambiaron los vecinos. Se midió escondiendo lecturas que existen, siempre al final, en temporadas que la cuenta no vio (ni las dos de al lado). Error medio en cm con el río alto:

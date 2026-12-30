@@ -8,6 +8,7 @@ from pathlib import Path
 import completar
 import lluvia as W
 import motor as m
+import pasado
 from reglas import REGLAS
 
 D = Path(__file__).resolve().parent.parent / "data"
@@ -88,7 +89,7 @@ class Cuenca:
 
     def comparacion(self, rio, evac):
         """Este año contra los otros: lluvia desde el 1 de octubre, altura el mismo día y qué hizo el río después."""
-        al = leer("alturas_historicas.json")
+        al = pasado.alturas(REGLAS["historia_corregida"])
         niv, ia, ir = al["levels"][rio], date.fromisoformat(al["from"]), date.fromisoformat(self.hist["from"])
         py = "paraguay_arriba" if rio == "clorinda" else "paraguay_medio"  # solo los afluentes que le llegan
         gr = {g: W.media_areal(self.hist["rain"], self.areas, g) for g in (py, "parana_medio")}

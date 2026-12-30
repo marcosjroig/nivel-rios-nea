@@ -23,7 +23,7 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte."
    ]
   },
   {
@@ -47,7 +47,7 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte."
    ]
   },
   {
@@ -71,8 +71,7 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "1995-09-17 a 1995-12-30: no coincide con los puertos vecinos por unos 76 cm. No se sabe cuál de ellos está mal.",
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte."
    ]
   },
   {
@@ -81,8 +80,8 @@
    "org": "INA, escala de Prefectura Naval",
    "error": {
     "mean": 9.8,
-    "p80": 14.4,
-    "worst": 45.4,
+    "p80": 14.3,
+    "worst": 45.2,
     "bias": 2.0,
     "unit": "cm",
     "against": "lo que dicen los puertos vecinos para ese día: el error de lectura es menor que eso",
@@ -96,8 +95,8 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "1995-09-01 a 1995-12-29: no coincide con los puertos vecinos por unos 107 cm. No se sabe cuál de ellos está mal.",
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte.",
+    "1995-09-01 a 1995-12-30: Casi quieta en 0,6 a 0,8 m, y un metro por debajo de lo que dicen Paso de la Patria y Corrientes. Itatí sí coincide con ellos. El 1/1/1996 salta a 1,5 m."
    ]
   },
   {
@@ -121,7 +120,7 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte."
    ]
   },
   {
@@ -134,7 +133,8 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte.",
+    "2014-06-10 a 2014-06-10: Se había borrado porque subió 10,1 m en un día y el límite es 10. Pero fue la crecida del Iguazú: el 9/6 marcó 28,5, el 11/6 marcó 36,1 y Salto Caxias soltó 21.304 m³/s el 8/6."
    ]
   },
   {
@@ -158,10 +158,13 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "1990-04-29 a 1990-08-09: no coincide con los puertos vecinos por unos 44 cm. No se sabe cuál de ellos está mal.",
+    "1990-04-29 a 1990-08-10: no coincide con los puertos vecinos por unos 44 cm. No se sabe cuál de ellos está mal.",
     "1990-09-09 a 1990-10-23: no coincide con los puertos vecinos por unos 85 cm. No se sabe cuál de ellos está mal.",
-    "2026-01-07 a 2026-04-16: no coincide con los puertos vecinos por unos 74 cm. No se sabe cuál de ellos está mal.",
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "2026-01-07 a 2026-01-29: no coincide con los puertos vecinos por unos 51 cm. No se sabe cuál de ellos está mal.",
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte.",
+    "2026-01-30 a 2026-04-15: Es la altura de Asunción más un número fijo (1,12 m y después 1,22 m), con el río moviéndose: copiada, no leída. Lo normal son unos 0,6 m. El 16/4 baja 47 cm mientras Asunción sube 24 y Formosa 27.",
+    "2026-01-07 a 2026-01-29: Entre 0,9 y 1,2 m más que Asunción, cuando lo normal son 0,6. No es una copia exacta: no se sabe desde qué día está mal.",
+    "2015-11-05 a 2015-12-03: Asunción más 0,50 m exactos durante 29 días en que el río se movió 2 metros. Parece copiada, pero la diferencia es la normal: el valor puede estar bien."
    ]
   },
   {
@@ -185,7 +188,7 @@
    "coverage_from": "2006-01-01",
    "last": "2026-12-29",
    "problems": [
-    "En la historia guardada, los días de siete horarios de verano entre 1988 y 2009 están corridos un día."
+    "En los datos originales, los días de siete horarios de verano entre 1988 y 2009 están corridos un día. Corregido aparte."
    ]
   },
   {
@@ -209,9 +212,9 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "1990-05-07 a 1990-08-06: no coincide con los puertos vecinos por unos 37 cm. No se sabe cuál de ellos está mal.",
+    "1990-05-07 a 1990-08-07: no coincide con los puertos vecinos por unos 37 cm. No se sabe cuál de ellos está mal.",
     "1990-09-09 a 1990-10-23: no coincide con los puertos vecinos por unos 80 cm. No se sabe cuál de ellos está mal.",
-    "2026-01-07 a 2026-04-16: no coincide con los puertos vecinos por unos 73 cm. No se sabe cuál de ellos está mal."
+    "2026-01-06 a 2026-01-28: no coincide con los puertos vecinos por unos 50 cm. No se sabe cuál de ellos está mal."
    ]
   },
   {
@@ -257,13 +260,16 @@
    "coverage_from": "2000-01-01",
    "last": "2026-12-29",
    "problems": [
-    "1985-03-27 a 1985-05-04: no coincide con los puertos vecinos por unos 101 cm. No se sabe cuál de ellos está mal.",
-    "2014-03-21 a 2014-05-01: no coincide con los puertos vecinos por unos 118 cm. No se sabe cuál de ellos está mal.",
-    "1990 a 1995: escala o lectura mal. Marca un metro menos que lo que dicen los vecinos. El 1/1/1996 salta 1,01 m en un día, con Concepción y Asunción quietas. El comienzo es aproximado.",
-    "2000 a 2002: escala o lectura mal. Marca cerca de un metro de más. Entre el 19 y el 22/12/2002 baja 1,51 m, con los vecinos quietos. El comienzo es aproximado.",
-    "2011 a 2011: escala o lectura mal. Marca unos dos metros menos que lo que dicen los vecinos. Del 25/8 al 1/9 sube 30 cm exactos por día, con Concepción quieta: parecen números puestos, no leídos.",
-    "2011 a 2012: escala o lectura mal. No acompaña a los vecinos: un metro de más, sin salto claro.",
-    "2012 a 2013: escala o lectura mal. No acompaña a los vecinos: un metro de más; sube 30 cm por día tres días seguidos."
+    "1985-03-26 a 1985-05-13: no coincide con los puertos vecinos por unos 92 cm. No se sabe cuál de ellos está mal.",
+    "2000-09-12 a 2000-10-12: no coincide con los puertos vecinos por unos 66 cm. No se sabe cuál de ellos está mal.",
+    "2000-11-02 a 2000-12-17: no coincide con los puertos vecinos por unos 71 cm. No se sabe cuál de ellos está mal.",
+    "2014-03-17 a 2014-06-08: no coincide con los puertos vecinos por unos 84 cm. No se sabe cuál de ellos está mal.",
+    "1990-05-09 a 1995-12-31: Marca un metro menos que lo que dicen los vecinos. El 1/1/1996 salta 1,01 m en un día, con Concepción y Asunción quietas. El comienzo es aproximado.",
+    "2000-12-18 a 2002-12-19: Marca cerca de un metro de más. Entre el 19 y el 22/12/2002 baja 1,51 m, con los vecinos quietos. El comienzo es aproximado.",
+    "2011-02-19 a 2011-08-31: Marca unos dos metros menos que lo que dicen los vecinos. Del 25/8 al 1/9 sube 30 cm exactos por día, con Concepción quieta: parecen números puestos, no leídos.",
+    "2011-12-06 a 2012-04-06: No acompaña a los vecinos: un metro de más, sin salto claro.",
+    "2012-11-26 a 2013-04-04: No acompaña a los vecinos: un metro de más; sube 30 cm por día tres días seguidos.",
+    "1985-10-30 a 1985-11-30: Asunción menos 0,05 m exactos durante 32 días. Parece copiada de Asunción, o al revés."
    ]
   },
   {
@@ -400,7 +406,7 @@
    "error_text": "Contra pluviómetros de Paraguay, la lluvia de un mes difiere 22 % en promedio, a veces de más y a veces de menos. En tres días seguidos con lluvia, 48 %: sirve para semanas y zonas grandes, no para un día.",
    "coverage_pct": 100.0,
    "coverage_from": "1981-01-01",
-   "last": "2026-12-26",
+   "last": "2026-12-27",
    "problems": [
     "Es un punto contra un cuadro de unos 50 km: en una cuenca entera la diferencia es menor.",
     "Alto Pilcomayo: el promedio cae de cerca de 1.850 a 650 mm por año desde fines de 1997, por un cambio de satélite.",

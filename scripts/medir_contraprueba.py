@@ -14,6 +14,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import contraprueba as cp  # noqa: E402
+import pasado  # noqa: E402
 
 D = Path(__file__).resolve().parent.parent / "data"
 leer = lambda n: json.loads((D / n).read_text("utf-8"))  # noqa: E731
@@ -41,7 +42,7 @@ CUANTIL = {"yacyreta": 95, "itaipu": 95}  # cada testigo, solo, discrepa así en
 # ---------------------------------------------------------------- datos
 def datos(carpeta):
     import fuentes as fu
-    a, c = leer("alturas_historicas.json"), leer("caudales_historicos.json")
+    a, c = pasado.alturas(), pasado.caudales()
     ini = date.fromisoformat(a["from"])
     n = len(a["levels"]["corrientes"])
     dias = [ini + timedelta(days=i) for i in range(n)]

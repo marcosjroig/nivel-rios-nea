@@ -310,6 +310,7 @@ Seguridad y claridad para el vecino:
   "suavizar_dias": [21, 30],
   "atraso_caudales_dias": 2,
   "probado_desde_m_bajo_evacuacion": 3,
+  "historia_corregida": false,
   "hueco_maximo_dias": 4,
   "salto_imposible_m": {"iguazu": 10, "otros": 1.5},
   "tope_dato_raro": 3,
@@ -403,6 +404,14 @@ Lo que tiene que cumplir la sección desplegable. Pedido de Marcos del 30/12.
 - **Si se cae toda una fuente no se inventa:** último dato con su fecha.
 - **No hay un "datos confiables al 80 %".** Cada fuente lleva su error medido (`data/calidad_datos.json`).
 - Los históricos originales no se reescriben: las correcciones van aparte, en `data/correcciones_datos.json`.
+
+### El pasado se corrige una sola vez
+- **El original queda como se bajó.** Cada corrección se guarda aparte con serie, fechas, valor viejo y nuevo, motivo, fuente, quién la comprobó y cuándo.
+- **Una sola función lee la historia:** `scripts/pasado.py`. Ningún programa abre los originales por su cuenta.
+- **"Aprobada" se aplica; "dudosa" solo se anota.** Es dudosa cuando no se sabe cuál de dos puertos está mal.
+- **Una corrección aprobada no se vuelve a hacer.** Si el original cambia y ya no coincide, se respeta el nuevo y se avisa (`corregir_pasado.py --control`).
+- **Si una lectura está mal y no hay otra medida, el día queda vacío.** No se le suma el metro que falta.
+- **La cuenta del pronóstico sigue con los originales** (`historia_corregida`: falso). Se cambia solo en un reajuste, si gana en temporadas no vistas y con todas las mediciones hechas de nuevo.
 
 ## Cómo se prueba si acertamos
 
