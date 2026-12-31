@@ -353,21 +353,21 @@
   /** "Cómo llegamos a esta conclusión" (fall.evidence.reasons, scripts/razones.py). Cerrada: la conclusión y su probabilidad. Lo que no se midió no aparece. */
   function razones(c) {
     const r = c.fall?.evidence?.reasons, el = $("razones"), antes = razonesDe === c.id ? el.querySelector("details") : null, abierto = !!antes?.open, como = !!antes?.classList.contains("ver"); razonesDe = c.id; // un dato nuevo no cierra lo que se está leyendo
-    const det = (t) => (t ? `<small class="det">${esc(t)}</small>` : ""), parte = (t, x, d) => (x ? `<h4>${t}</h4><p>${esc(x)}</p>${det(d)}` : "");
-    const paso = (x) => renglon(x.dir, `${esc(x.text)}${det(x.how)}`, x.main ? "" : " det");
-    const fila = (x) => renglon(x.dir, `<span class="cq"><span>${esc(x.text)}</span> <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b></span>${det(x.how)}`);
-    const grupo = (t, x, f) => (x.length ? `<h4>${t}</h4><ul class="cau">${x.map(f).join("")}</ul>` : "");
-    const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.total_pct} %</b>${r.total_warning ? ` <em class="avm">${esc(r.total_warning)}</em>` : ""}</span></summary>`
-      + grupo("Ya pasó", r.past, paso) + grupo("Falta pasar", r.causes.filter((x) => x.dir !== "sube"), fila) + grupo("Falta pasar, en contra", r.causes.filter((x) => x.dir === "sube"), fila)
-      + `<button type="button" class="ab" aria-expanded="false">${COMO[0]}</button>`
-      + `<div class="tot"><p class="cq"><strong>Todo junto</strong> <b>${r.total_pct} %</b></p><p>${esc([r.total_warning, r.total_text].filter(Boolean).join(" "))}</p>${det(r.total_how)}</div>`
-      + parte("Margen de error", [r.margin_text, r.margin_flood].filter(Boolean).join(" "), r.margin_how) + grupo("Cuándo dejaría de subir", r.stop ? [r.stop] : [], (x) => fila(x) + renglon("neutro", esc(x.warning))) + (r.if.length ? `<h4>En caso de que…</h4><ul class="pun">${r.if.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${det(r.if_how)}` : "")
-      + (r.data.length ? `<details class="dat"><summary>Qué tan buenos son los datos</summary><ul class="pun">${r.data.map((x) => `<li>${esc(x.name)}: ${esc(x.short)}${det(x.error_text)}</li>`).join("")}</ul></details>` : "") + parte("Lo que no sabemos", r.unknown, r.unknown_how) + PRUEBAS + "</details>";
+    const junto = (t) => esc(t).replace(/(\d) (m|mm|cm|días)\b/g, "$1\u00a0$2"); // el número no se separa de su unidad
+    const fila = (x) => renglon(x.dir, `<span class="cq"><strong>${junto(x.text.replace(/\.$/, ""))}</strong>${x.pct == null && !x.tag ? "" : ` <b${x.pct == null ? ' class="med"' : ""}>${x.pct == null ? esc(x.tag) : `${x.pct} %`}</b>`}</span>${x.why ? `<span class="cpq">${junto(x.why)}</span>` : ""}`);
+    const linea = (t, x) => (x ? `<p class="lin"><strong>${t}</strong> ${junto(x)}</p>` : ""), num1 = (t, ...x) => (x.some(Boolean) ? `<h4>${t}</h4>${x.filter(Boolean).map((y) => `<p>${esc(y)}</p>`).join("")}` : "");
+    const h = !r ? "" : `<details><summary><strong>Cómo llegamos a esta conclusión</strong><span>${esc(r.claim)} <b class="nw">Probabilidad: ${r.pct} %</b>${r.total_warning ? ` <em class="avm">${esc(r.total_warning)}</em>` : ""}</span></summary>`
+      + `<ul class="cau">${[...r.causes, ...r.against].map(fila).join("")}</ul>`
+      + (r.average_of ? `<div class="tot"><p class="cq"><strong>Promedio de los ${r.average_of} cálculos</strong> <b>${r.pct} %</b></p>${r.check_warning ? `<p>${esc(r.check_text)} ${esc(r.check_warning)}</p>` : ""}</div>` : "")
+      + linea("Margen de error:", r.margin_text) + linea("Qué puede fallar:", r.risk) + linea("Los datos:", r.base)
+      + `<button type="button" class="ab" aria-expanded="false">${COMO[0]}</button><div class="num">`
+      + r.causes.map((x) => num1(esc(x.text), x.how)).join("") + num1("Todo junto", r.check_text, r.total_how) + num1("Margen de error", r.margin_flood, r.margin_how) + num1("En caso de que…", ...r.if, r.if_how) + num1("Lo que no sabemos", r.unknown, r.unknown_how)
+      + num1("Lo que ya pasó", ...r.past.map((x) => `${x.text} ${x.how}`)) + num1("Cuánto erran los datos", ...r.data.map((x) => `${x.name}: ${x.error_text}`)) + PRUEBAS + "</div></details>";
     if (h !== razonesHtml) { el.innerHTML = razonesHtml = h; const d = el.querySelector("details"); if (d) { d.open = abierto; verComo(como); } } else if (!abierto && h) { el.querySelector("details").open = false; verComo(false); } // la curva se vuelve a dibujar seguido: si nada cambió no se toca, para no perder el foco del teclado
   }
-  /** Muestra u oculta, de una sola vez, cómo se calculó cada renglón. */
+  /** Muestra u oculta, de una sola vez, todos los números. */
   function verComo(si) { const b = $("razones").querySelector(".ab[aria-expanded]"); b.parentElement.classList.toggle("ver", si); b.setAttribute("aria-expanded", String(si)); b.textContent = COMO[+si]; }
-  const COMO = ["Ver cómo se calculó cada una", "Ocultar cómo se calculó"];
+  const COMO = ["Ver los números", "Ocultar los números"];
   let razonesDe = "", razonesHtml = "";
   /** La gráfica del río. todo: con todas las líneas de referencia. En celular, además, sin los rombos del INA y con menos días medidos. */
   function curva(svg = $("curva"), tip = $("cinfo"), todo = false) {

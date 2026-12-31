@@ -83,15 +83,19 @@ def test_todo_junto_cumple_el_esquema_y_el_total_se_mide_solo(archivos):
     e = con(mm=MUCHA)
     fb.validar(json.loads(json.dumps(e)))
     r = de(e, "corrientes")
-    assert {"yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones_mas"} <= set(ids(r)) and len(ids(r)) == len(set(ids(r)))
+    assert {"yacyreta", "paraguay", "lluvia_alto_parana", "lluvia_iguazu_misiones"} <= set(ids(r)) and len(ids(r)) == len(set(ids(r)))
     x = json.loads(rz.acuerdo.ARCHIVO.read_text("utf-8"))["rivers"]["corrientes"]
     assert r["total_pct"] == min(x["both"]["pct"], x["both"]["pct_seasons"], x["this_flood"]["pct"])
-    assert "No es un promedio de las causas" in r["total_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_how"] and f"el recuadro dice {r['total_pct'] // 10} de 10" in r["total_how"]
+    for i in (*ABAJO, *ARRIBA):  # lo que pidió Marcos: el % final es el promedio de los % que se ven
+        k = de(e, i)
+        p = [c["pct"] for c in k["causes"] if c["pct"] is not None]
+        assert len(p) > 1 and k["average_of"] == len(p) and k["pct"] == sum(p) // len(p)
+    assert "bajó 86 de cada 100" in r["check_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_how"]
     assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [d["name"] for d in r["data"]] == ["h_corrientes", "q_yacyreta_out", "lluvia_medida"] and [d["name"] for d in de(e, "formosa")["data"]] == ["h_formosa", "h_concepcion", "lluvia_medida"]
     t = json.dumps(r, ensure_ascii=False)
     assert not re.search(r"\bva a\b|percentil|residuo|NaN|None|\d\.\d{1,2}(\D|$)", t), t
     for i in ("corrientes", "paso_patria", "itati", "formosa"):
-        assert all(len(c["text"]) <= 100 and c["how"] == c["how"].strip() for c in de(e, i)["causes"])
+        assert all(len(c["text"]) <= 60 and len(c["why"]) <= 100 and not re.search("m³|temporada|de 100|Otros años", c["why"]) and c["how"] == c["how"].strip() for c in de(e, i)["causes"])
 
 
 def test_sin_archivos_no_hay_seccion_y_con_uno_sale_esa_parte(archivos):
@@ -105,7 +109,7 @@ def test_sin_archivos_no_hay_seccion_y_con_uno_sale_esa_parte(archivos):
     archivos({"razones_lluvia.json": PRUEBA["razones_lluvia.json"]})
     r = de(con(), "corrientes")
     assert "lluvia_alto_parana" in ids(r) and "yacyreta" not in ids(r)
-    assert next(c for c in r["past"] if c["id"] == "paraguay")["dir"] == "sube"  # lo que va en contra se ve igual
+    assert next(c for c in r["past"] if c["id"] == "paraguay")["dir"] == "sube"
 
 
 def test_un_archivo_roto_no_frena_la_pagina_ni_a_las_otras_causas(archivos):
@@ -139,10 +143,13 @@ def test_en_el_paraguay_no_se_dice_bajaria(archivos, i):
     r = de(con(), i)
     assert "subiría menos" in r["claim"] and "bajaría" not in r["claim"] and [c["id"] for c in r["past"]][:2] == ["altura", "concepcion"] and r["margin_text"]
     d = copy.deepcopy(PRUEBA)
-    for rango, dice in (([-900, 0, 900], "No quiere decir que baje"), ([-900, -899, -898], "según nuestra curva")):  # si las dos cuentas no coinciden, se dicen las dos
-        d["razones.json"]["causes"]["paraguay"]["cities"][i]["high_river_next7_cm"] = rango
+    for alto in (900, -898):  # si las dos cuentas no coinciden, se dice la más alta
+        d["razones.json"]["causes"]["paraguay"]["cities"][i]["high_river_next7_cm"] = [-900, -899, alto]
         archivos(d)
-        assert dice in de(con(), i)["margin_text"]
+        e = con()
+        c = next(c for c in e["cities"] if c["id"] == i)
+        p, h = next(p for p in c["own"]["points"] if (date.fromisoformat(p["date"]) - date.fromisoformat(c["observed"][-1]["date"])).days == 7), c["observed"][-1]["level_m"]
+        assert f"Puede llegar a {rz.metros(max(p['high_m'], h + alto / 100))} m: preparate para eso." in de(e, i)["margin_text"]
     d["razones.json"]["causes"]["paraguay"]["cities"][i] = med(79)
     archivos(d)
     assert de(con(), i) is None  # menos de 8 de cada 10
@@ -170,11 +177,11 @@ def test_se_dice_cuanto_pasa_sin_mirar_la_causa():
 def test_la_lluvia_usa_la_franja_de_hoy_y_solo_servicios_medidos():
     z = PRUEBA["razones_lluvia.json"]["regions"][0]
     base = lambda mm, por=("noaa", "noruega"): {"tributaries": [{"id": i, "area_km2": 10, "next7": {"normal_mm": 50}} for i in z["zones"]], "rain_check": {"zones": {i: {"7": {"best_mm": mm, "best_by": list(por)}} for i in z["zones"]}}}  # noqa: E731
-    assert "no llovería más de 45 mm en 7 días" in rz.lluvia(z, base(14))[0]["text"]  # para arriba, de 5 en 5
-    mas, tope = rz.lluvia(z, base(59))
-    assert mas["dir"] == "sube" and mas["tag"] == "Previsto" and "no llovería más de 100 mm" in tope["text"]  # sin medir "más que lo normal", va sin %
+    assert "no más de 45 mm" in rz.lluvia(z, base(14))[0]["text"]  # para arriba, de 5 en 5
     uno, = rz.lluvia({**z, "more": med(64)}, base(59))
-    assert uno["pct"] == 64 and "No pasaría de 100 mm: 84 de 100." in uno["how"]
+    assert uno["dir"] == "sube" and uno["pct"] == 84 and "no más de 100 mm" in uno["text"] and "juega en contra" in uno["why"] and "Que llueva más que lo normal: 64 de 100." in uno["how"]
+    mas, = rz.lluvia({**z, "more": med(64)}, base(70))
+    assert mas["pct"] is None and mas["tag"] == "En contra"  # sin tope medido no lleva %: subiría el promedio con algo que va en contra
     assert [c["dir"] for c in rz.lluvia(z, base(70))] == ["sube"]  # más que todo lo probado: no hay tope
     assert rz.lluvia(z, base(14, ["open_meteo"])) == [] and rz.lluvia(z, {"tributaries": base(1)["tributaries"], "rain_check": None}) == []
 
@@ -182,7 +189,7 @@ def test_la_lluvia_usa_la_franja_de_hoy_y_solo_servicios_medidos():
 def test_la_lluvia_que_llega_tarde_se_dice(archivos):
     r = de(con(mm=MUCHA), "corrientes")
     c = {c["id"]: c["how"] for c in r["causes"]}
-    assert re.search(r"La que caiga desde el \d+/\d+ llegaría después del \d+/1", c["lluvia_iguazu_misiones_mas"])
+    assert re.search(r"La que caiga desde el \d+/\d+ llegaría después del \d+/1", c["lluvia_iguazu_misiones"])
 
 
 def test_lo_que_ya_paso_va_aparte_con_fecha_y_sin_porcentaje(archivos):
@@ -227,44 +234,49 @@ def test_ningun_numero_de_prueba_llega_a_la_pagina():
         assert not p.exists() or MARCA not in p.read_text("utf-8")
 
 
+def test_el_promedio_y_su_comprobacion():
+    c = lambda *p: [{"pct": x} for x in p]  # noqa: E731
+    x = rz.cierre(c(95, 88, 92, 81, 86), 86, "Comprobado.")
+    assert (x["pct"], x["average_of"], x["check_warning"]) == (88, 5, None)
+    assert "no coinciden" in rz.cierre(c(95, 91), 80, "Comprobado.")["check_warning"]
+    x = rz.cierre(c(95, None), 80)
+    assert (x["pct"], x["average_of"]) == (80, None)  # con uno solo no hay promedio
+
+
 def test_la_seccion_en_la_pagina():
     assert HTML.index('id="baja"') < HTML.index('id="razones"') < HTML.index('id="hitos"')
     v = JS[JS.index("function razones(c)"):JS.index("let razonesDe")]
     assert '!r ? ""' in v and "<details" in v and "<summary>" in v  # se abre con el teclado, sin programar nada
     arriba = v[v.index("<summary>"):v.index("</summary>")]
-    assert "r.claim" in arriba and "r.total_pct" in arriba and "razonesDe === c.id" in v
-    orden = ['grupo("Ya pasó"', 'grupo("Falta pasar"', 'grupo("Falta pasar, en contra"', "<button", "r.total_text", "r.margin_text", "r.if.map", "r.data.map", "r.unknown"]
+    assert "r.claim" in arriba and "r.pct" in arriba and "razonesDe === c.id" in v
+    orden = ["r.causes, ...r.against", "Promedio de los", "r.margin_text", "r.risk", "r.base", "<button", "r.total_how", "r.unknown", "r.past.map", "r.data.map", "PRUEBAS"]
     assert [v.index(x) for x in orden] == sorted(v.index(x) for x in orden)
-    assert "#razones:empty{display:none}" in CSS
-    for k in ("text", "name", "short"):
-        assert f"esc(x.{k})" in v
+    assert "#razones:empty{display:none}" in CSS and "No es un promedio" not in JS
 
 
-def test_la_letra_chica_va_toda_detras_de_un_solo_boton():
+def test_los_numeros_van_todos_detras_de_un_solo_boton():
     v = JS[JS.index("function razones(c)"):JS.index("let razonesDe")]
-    assert 'renglon(x.dir, `${esc(x.text)}' in v  # la flecha sale de dir: un renglón escondido no la pierde
-    assert v.count("<button") == 1 and v.count("<small") == 1 and '<small class="det">' in v and "aria-expanded" in v and '"Ver cómo se calculó cada una"' in v
-    assert "#razones details:not(.ver) .det{display:none}" in CSS
-    for k in ("det(x.how)", "det(r.total_how)", "r.margin_how", "det(r.if_how)", "det(x.error_text)", "r.unknown_how"):
-        assert k in v, k
+    antes, atras = v[:v.index("<button")], v[v.index("<button"):]
+    assert v.count("<button") == 1 and "aria-expanded" in v and '"Ver los números"' in v and "#razones details:not(.ver) .num{display:none}" in CSS
+    for k in ("x.how", "r.total_how", "r.margin_flood", "r.margin_how", "r.if_how", "x.error_text", "r.unknown_how"):
+        assert k in atras and k not in antes, k
 
 
 def test_a_la_vista_es_corto(archivos):
     e = con(mm=MUCHA)
     for i in (*ABAJO, *ARRIBA):
         r = de(e, i)
-        assert sum(c["main"] for c in r["past"]) <= 4 and len(r["if"]) <= 2
-        for t in [r["margin_text"], r["unknown"], *r["if"], *(c["text"] for c in r["causes"] + r["past"])]:
-            assert t is None or (len(t) <= 100 and t.endswith(".") and not re.search(r"\. [A-ZÁ]", t)), t  # una sola frase
-    x = [c["id"] for c in de(e, "corrientes")["past"] if c["main"]]
-    assert x == ["itaipu", "iguazu", "paraguay", "lluvia_alto_parana"]
+        assert len(r["causes"]) + len(r["against"]) <= 7
+        for t in [r["risk"], r["base"], *(c["text"] for c in r["causes"] + r["against"])]:
+            assert len(t) <= 115 and t.endswith("."), t
+        assert len(r["margin_text"]) <= 150
 
 
-def test_lo_que_va_en_contra_no_queda_detras_del_boton(archivos):
-    sube = lambda i: (viene_menos(i), i["series"]["q_yacyreta_out"].update(points=[[d, 20000 * 1.03 ** k] for k, (d, _) in enumerate(i["series"]["q_yacyreta_out"]["points"])]))  # noqa: E731
-    r = rz.ya_paso("corrientes", hacer_series(sube), SIN_LLUVIA, date(2026, 12, 28), 8)
-    y = next(c for c in r if c["id"] == "yacyreta")
-    assert y["dir"] == "sube" and y["main"] and sum(c["main"] for c in r) <= 4
+def test_lo_que_ya_paso_en_contra_se_ve_y_no_se_repite():
+    p = [{"id": "yacyreta", "dir": "sube", "text": "a"}, {"id": "lluvia_x", "dir": "sube", "text": "b"}, {"id": "itaipu", "dir": "baja", "text": "c"}]
+    assert [x["text"] for x in rz.ya_en_contra(p, [])] == ["a", "b"]
+    assert [x["text"] for x in rz.ya_en_contra(p, [{"id": "lluvia_x_mas", "dir": "sube", "why": ""}])] == ["a"]
+    assert [x["text"] for x in rz.ya_en_contra(p, [{"id": "yacyreta", "dir": "baja", "why": ""}])] == ["a", "b"]  # una causa a favor no tapa lo que va en contra
 
 
 def test_no_se_repite_en_ver_las_pruebas():
@@ -286,7 +298,7 @@ def test_bermejo_y_pilcomayo_deducidos_no_medidos(archivos):
     fb.validar(json.loads(json.dumps(e)))
     ev_ = next(c for c in e["cities"] if c["id"] == "corrientes")["fall"]["evidence"]
     x = next(c for c in ev_["reasons"]["past"] if c["id"] == "andes")
-    assert "poca agua" in x["text"] and "deducido, no medido" in x["text"] and len(x["text"]) <= 100 and not x["main"]
+    assert "poca agua" in x["text"] and "deducido, no medido" in x["text"] and len(x["text"]) <= 100
     assert ev_["unknown"] is None and "Pilcomayo" not in ev_["reasons"]["unknown"]
     assert all("no sabemos cuánta agua" not in r["note"] for r in ev_["rivers"] if r["id"] in ("bermejo", "pilcomayo"))
     assert {t["id"]: bool(t["deduced"]) for t in e["basin"]["tributaries"] if t["id"] in ("bermejo", "pilcomayo")} == {"bermejo": True, "pilcomayo": True}
@@ -302,7 +314,7 @@ def test_el_margen_dice_cuanto_acerto_en_esta_crecida(archivos):
         pct = prueba[i]["groups"]["this_flood"]["typical"]["7"]["in_range_pct"]
         c = next(c for c in e["cities"] if c["id"] == i)["fall"]
         assert c["certainty"]["range_this_flood"] == pct and f"a 7 días, el rango de la curva acertó {pct} de cada 100 veces" in c["evidence"]["reasons"]["margin_flood"]
-    assert "más alto que lo calculado" in de(e, "corrientes")["margin_how"]
+    assert "más alto que lo calculado" in de(e, "corrientes")["margin_text"]
     assert "range_this_flood" in JS and "margin_flood" in JS
 
 
@@ -313,17 +325,18 @@ def test_cuando_dejaria_de_subir_no_es_cuando_baja(archivos):
     try:
         rz.razones_rios.deja_de_subir = lambda *a: d  # DATO DE PRUEBA
         x = rz.deja_de_subir({}, date(2026, 12, 29), "clorinda", MEDIDO)
-        assert x["text"] == "Dejaría de subir, al menos por un tiempo, entre el 3/1 y el 17/1." and x["pct"] == 80 and x["tag"] is None
-        assert "nunca estuvo tan alto" in x["warning"] and "Dejar de subir no es bajar." in x["how"] and "9,70" in x["how"]
+        assert x["text"] == "Dejaría de subir, por un tiempo, entre el 3/1 y el 17/1." and x["pct"] == 80 and x["tag"] is None
+        assert "más tarde" in x["why"] and "nunca estuvo tan alto" in x["how"] and "Dejar de subir no es bajar." in x["how"] and "9,70" in x["how"]
         d.update(pct=None, cases=6)
         assert rz.deja_de_subir({}, date(2026, 12, 29), "formosa", MEDIDO)["tag"] == "Solo 6 casos"
         r = de(con(), "clorinda")
-        assert r["stop"] and r["unknown"] is None and "bajaría" not in json.dumps(r["stop"], ensure_ascii=False)
+        p = next(c for c in r["causes"] if c["id"] == "deja_de_subir")
+        assert r["unknown"] is None and "bajaría" not in json.dumps(p, ensure_ascii=False)
         d["to"] = "2026-12-29"
         assert rz.deja_de_subir({}, date(2026, 12, 29), "clorinda", MEDIDO) is None  # una fecha que ya pasó no se dice
     finally:
         rz.razones_rios.deja_de_subir = viejo
-    assert "reasons.stop" not in JS and JS.count("r.stop") == 2  # solo en el desplegable
+    assert "deja_de_subir" not in JS  # solo en el desplegable, como un cálculo más
 
 
 def test_mas_alto_que_lo_medido_se_avisa_tambien_cerrada(archivos):
@@ -332,7 +345,7 @@ def test_mas_alto_que_lo_medido_se_avisa_tambien_cerrada(archivos):
     assert rz.mas_alto("clorinda", S(9.64), hoy) == aviso and rz.mas_alto("clorinda", S(9.22), hoy) is None  # 9,22 en 1983
     assert rz.mas_alto("clorinda", {}, hoy) is None
     e = con(lambda i: (viene_menos(i), i["series"]["h_clorinda"]["points"][-1].__setitem__(1, 9.64)))
-    assert all("medido con el río más bajo" in c["text"] for c in (de(e, "corrientes") or {"causes": []})["causes"] if c["id"] == "paraguay")
+    assert all("con el río más bajo" in c["why"] for c in (de(e, "corrientes") or {"causes": []})["causes"] if c["id"] == "paraguay")
     f = JS[JS.index("function razones("):JS.index("function verComo(")]
     assert f.index("r.total_warning") < f.index("</summary>")
 
@@ -352,5 +365,5 @@ def test_la_barra_no_da_un_dia_sin_rango_y_el_iguazu_dice_que_mide():
 
 def test_ver_las_pruebas_va_adentro_de_la_seccion():
     """Dos cosas parecidas juntas confundían: con la sección, el botón va adentro y al final; sin ella, no se pierde."""
-    assert JS.count('data-hoja="pruebas"') == 1 and '${pb.reasons ? "" : PRUEBAS}' in JS and 'r.unknown_how) + PRUEBAS + "</details>"' in JS
-    assert JS.count('".ab[aria-expanded]"') == 2  # y no se mezcla con "Ver cómo se calculó cada una"
+    assert JS.count('data-hoja="pruebas"') == 1 and '${pb.reasons ? "" : PRUEBAS}' in JS and '+ PRUEBAS + "</div></details>"' in JS
+    assert JS.count('".ab[aria-expanded]"') == 2  # y no se mezcla con "Ver los números"

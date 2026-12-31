@@ -488,25 +488,30 @@
            "object",
            "null"
           ],
-          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. past: ya pasó, sin %. causes: falta pasar",
+          "description": "Cómo llegamos a esta conclusión. scripts/razones.py. pct: el promedio de los pct de causes",
           "additionalProperties": false,
           "required": [
            "claim",
            "total_pct",
-           "total_text",
-           "past",
            "causes",
            "margin_text",
            "if",
            "data",
            "unknown",
+           "past",
            "total_how",
            "margin_how",
            "if_how",
            "unknown_how",
            "margin_flood",
-           "stop",
-           "total_warning"
+           "total_warning",
+           "pct",
+           "average_of",
+           "check_text",
+           "check_warning",
+           "base",
+           "against",
+           "risk"
           ],
           "properties": {
            "claim": {
@@ -516,9 +521,6 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 95
-           },
-           "total_text": {
-            "type": "string"
            },
            "causes": {
             "type": "array",
@@ -534,18 +536,20 @@
               "days",
               "seasons",
               "this_flood_pct",
-              "tag"
+              "tag",
+              "why"
              ],
              "properties": {
               "id": {
                "type": "string",
-               "pattern": "^(itaipu|iguazu|yacyreta|paraguay|lluvia_[a-z_]+)$"
+               "pattern": "^(itaipu|iguazu|yacyreta|paraguay|sube_menos|deja_de_subir|lluvia_[a-z_]+)$"
               },
               "dir": {
                "enum": [
                 "baja",
                 "sube",
-                "lluvia"
+                "lluvia",
+                "neutro"
                ]
               },
               "text": {
@@ -581,10 +585,14 @@
                ]
               },
               "tag": {
-               "enum": [
-                "Previsto",
-                null
-               ]
+               "type": [
+                "string",
+                "null"
+               ],
+               "pattern": "^(En contra|Solo \\d+ casos)$"
+              },
+              "why": {
+               "type": "string"
               }
              }
             }
@@ -609,17 +617,13 @@
              "additionalProperties": false,
              "required": [
               "name",
-              "error_text",
-              "short"
+              "error_text"
              ],
              "properties": {
               "name": {
                "type": "string"
               },
               "error_text": {
-               "type": "string"
-              },
-              "short": {
                "type": "string"
               }
              }
@@ -640,8 +644,7 @@
               "id",
               "dir",
               "text",
-              "how",
-              "main"
+              "how"
              ],
              "properties": {
               "id": {
@@ -660,10 +663,6 @@
               },
               "how": {
                "type": "string"
-              },
-              "main": {
-               "type": "boolean",
-               "description": "true: a la vista. false: detrás del botón"
               }
              }
             }
@@ -695,55 +694,63 @@
              "null"
             ]
            },
-           "stop": {
-            "type": [
-             "object",
-             "null"
-            ],
-            "description": "Cuándo dejaría de subir (Clorinda, Asunción y Formosa). No es cuándo baja",
-            "additionalProperties": false,
-            "required": [
-             "dir",
-             "text",
-             "pct",
-             "tag",
-             "how",
-             "warning"
-            ],
-            "properties": {
-             "dir": {
-              "const": "neutro"
-             },
-             "text": {
-              "type": "string"
-             },
-             "pct": {
-              "type": [
-               "integer",
-               "null"
-              ],
-              "maximum": 95
-             },
-             "tag": {
-              "type": [
-               "string",
-               "null"
-              ]
-             },
-             "how": {
-              "type": "string"
-             },
-             "warning": {
-              "type": "string"
-             }
-            }
-           },
            "total_warning": {
             "type": [
              "string",
              "null"
             ],
             "description": "El río está hoy más alto que cuando se midió el %. Se ve también con la sección cerrada"
+           },
+           "pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 95
+           },
+           "average_of": {
+            "type": [
+             "integer",
+             "null"
+            ],
+            "minimum": 2
+           },
+           "check_text": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "check_warning": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "base": {
+            "type": "string"
+           },
+           "against": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "dir",
+              "text"
+             ],
+             "properties": {
+              "dir": {
+               "enum": [
+                "sube"
+               ]
+              },
+              "text": {
+               "type": "string"
+              }
+             }
+            }
+           },
+           "risk": {
+            "type": "string"
            }
           }
          }
