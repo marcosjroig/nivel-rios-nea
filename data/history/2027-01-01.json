@@ -1,7 +1,7 @@
 {
  "schema_version": "1.3",
- "generated_at": "2027-01-01T16:46-03:00",
- "mode": "parcial",
+ "generated_at": "2027-01-01T17:26-03:00",
+ "mode": "en_vivo",
  "live": {
   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones",
   "every_min": 30,
@@ -244,8 +244,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_out",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -256,8 +256,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_spill",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -268,8 +268,8 @@
      "url": "https://dados.ons.org.br/",
      "data": "q_itaipu_in",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -412,8 +412,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_iguazu",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -424,8 +424,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_andresito",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -574,8 +574,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_posadas",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -724,8 +724,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -736,8 +736,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_in",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -748,8 +748,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "q_yacyreta_spill",
      "observed_at": "2026-12-30T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 64.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 65.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -760,8 +760,8 @@
      "url": "https://www.eby.gov.py/category/nivelembalse/",
      "data": "h_lago_yacyreta",
      "observed_at": "2026-12-30T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 64.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 65.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -893,8 +893,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_itati",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1036,8 +1036,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_paso_patria",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1155,8 +1155,8 @@
      "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
      "data": "h_asuncion",
      "observed_at": "2027-01-01T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 16.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 17.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1320,8 +1320,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_clorinda",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1332,8 +1332,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_clorinda",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1487,8 +1487,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1580,8 +1580,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1592,8 +1592,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1780,8 +1780,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_corrientes",
      "observed_at": "2026-12-31T00:04-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.7,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1792,8 +1792,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "q_yacyreta_out",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": false,
      "notes": null
@@ -1804,8 +1804,8 @@
      "url": "https://alerta.ina.gob.ar/a5/secciones",
      "data": "h_formosa",
      "observed_at": "2026-12-31T00:00-03:00",
-     "captured_at": "2027-01-01T16:46-03:00",
-     "publication_lag_h": 40.8,
+     "captured_at": "2027-01-01T17:26-03:00",
+     "publication_lag_h": 41.4,
      "confidence": "alta",
      "stale": true,
      "notes": null
@@ -1885,16 +1885,16 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 52,
    "stale": false,
-   "next3_low_mm": 17,
+   "next3_low_mm": 12,
    "next3_high_mm": 28,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 23 mm en 3 días. Los servicios dan entre 17 y 28 mm. Chance de 15 mm o más: 55 %.",
+   "next3_text": "Unos 23 mm en 3 días. Los servicios dan entre 12 y 28 mm. Chance de 15 mm o más: 55 %.",
    "impact_dq_m3s": [
     620,
     1447
@@ -1927,7 +1927,7 @@
    },
    "local": false,
    "last5_mm": 40,
-   "prob_today": 97,
+   "prob_today": 99,
    "next3_mm": 18,
    "trend": "se mantiene",
    "impact_cm": [
@@ -1937,7 +1937,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 49,
    "stale": false,
    "next3_low_mm": 16,
@@ -1967,7 +1967,7 @@
    },
    "local": false,
    "last5_mm": 85,
-   "prob_today": 43,
+   "prob_today": 37,
    "next3_mm": 26,
    "trend": "se mantiene",
    "impact_cm": [
@@ -1977,16 +1977,16 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 87,
    "stale": false,
-   "next3_low_mm": 14,
+   "next3_low_mm": 18,
    "next3_high_mm": 34,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 26 mm en 3 días. Los servicios dan entre 14 y 34 mm. Chance de 15 mm o más: 65 %.",
+   "next3_text": "Unos 26 mm en 3 días. Los servicios dan entre 18 y 34 mm. Chance de 15 mm o más: 65 %.",
    "impact_dq_m3s": [
     346,
     808
@@ -2015,7 +2015,7 @@
    },
    "local": false,
    "last5_mm": 35,
-   "prob_today": 58,
+   "prob_today": 63,
    "next3_mm": 27,
    "trend": "se mantiene",
    "impact_cm": [
@@ -2025,7 +2025,7 @@
    "impact_note": "Es un cálculo aproximado: el Paraguay crecido frena la salida",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 45,
    "stale": false,
    "next3_low_mm": 12,
@@ -2055,23 +2055,23 @@
    },
    "local": true,
    "last5_mm": 113,
-   "prob_today": 0,
+   "prob_today": 2,
    "next3_mm": 11,
    "trend": "afloja",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 122,
    "stale": false,
    "next3_low_mm": 10,
-   "next3_high_mm": 16,
+   "next3_high_mm": 14,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 11 mm en 3 días. Los servicios dan entre 10 y 16 mm. Chance de 15 mm o más: 20 %."
+   "next3_text": "Unos 11 mm en 3 días. Los servicios dan entre 10 y 14 mm. Chance de 15 mm o más: 20 %."
   },
   {
    "id": "local_posadas",
@@ -2084,14 +2084,14 @@
    },
    "local": true,
    "last5_mm": 96,
-   "prob_today": 49,
+   "prob_today": 20,
    "next3_mm": 36,
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 105,
    "stale": false,
    "next3_low_mm": 20,
@@ -2113,14 +2113,14 @@
    },
    "local": true,
    "last5_mm": 119,
-   "prob_today": 0,
+   "prob_today": 4,
    "next3_mm": 15,
    "trend": "afloja",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 123,
    "stale": false,
    "next3_low_mm": 12,
@@ -2142,23 +2142,23 @@
    },
    "local": true,
    "last5_mm": 115,
-   "prob_today": 0,
+   "prob_today": 4,
    "next3_mm": 10,
    "trend": "afloja",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 127,
    "stale": false,
    "next3_low_mm": 9,
-   "next3_high_mm": 13,
+   "next3_high_mm": 11,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 10 mm en 3 días. Los servicios dan entre 9 y 13 mm. Chance de 15 mm o más: 20 %."
+   "next3_text": "Unos 10 mm en 3 días. Los servicios dan entre 9 y 11 mm. Chance de 15 mm o más: 20 %."
   },
   {
    "id": "local_formosa",
@@ -2171,23 +2171,23 @@
    },
    "local": true,
    "last5_mm": 100,
-   "prob_today": 22,
+   "prob_today": 25,
    "next3_mm": 21,
    "trend": "afloja",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 103,
    "stale": false,
-   "next3_low_mm": 13,
+   "next3_low_mm": 18,
    "next3_high_mm": 24,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 21 mm en 3 días. Los servicios dan entre 13 y 24 mm. Chance de 15 mm o más: 50 %."
+   "next3_text": "Unos 21 mm en 3 días. Los servicios dan entre 18 y 24 mm. Chance de 15 mm o más: 50 %."
   },
   {
    "id": "local_clorinda",
@@ -2200,23 +2200,23 @@
    },
    "local": true,
    "last5_mm": 66,
-   "prob_today": 77,
+   "prob_today": 85,
    "next3_mm": 25,
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 69,
    "stale": false,
-   "next3_low_mm": 11,
+   "next3_low_mm": 10,
    "next3_high_mm": 35,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 25 mm en 3 días. Los servicios dan entre 11 y 35 mm. Chance de 15 mm o más: 65 %."
+   "next3_text": "Unos 25 mm en 3 días. Los servicios dan entre 10 y 35 mm. Chance de 15 mm o más: 65 %."
   },
   {
    "id": "local_asuncion",
@@ -2229,23 +2229,23 @@
    },
    "local": true,
    "last5_mm": 64,
-   "prob_today": 77,
+   "prob_today": 85,
    "next3_mm": 25,
    "trend": "se mantiene",
    "impact_cm": null,
    "impact_note": "No sube el río: carga los desagües",
    "kind": "modelo",
    "confidence": "media",
-   "at": "2027-01-01T08:47-03:00",
+   "at": "2027-01-01T17:26-03:00",
    "api_mm": 68,
    "stale": false,
-   "next3_low_mm": 12,
+   "next3_low_mm": 13,
    "next3_high_mm": 35,
    "next3_by": [
     "noaa",
     "noruega"
    ],
-   "next3_text": "Unos 25 mm en 3 días. Los servicios dan entre 12 y 35 mm. Chance de 15 mm o más: 65 %."
+   "next3_text": "Unos 25 mm en 3 días. Los servicios dan entre 13 y 35 mm. Chance de 15 mm o más: 65 %."
   }
  ],
  "cities": [
@@ -2416,12 +2416,12 @@
    "fall": {
     "minus_1m": {
      "early": "2027-01-08",
-     "mid": "2027-01-11",
+     "mid": "2027-01-12",
      "late": "2027-01-26",
      "scenarios": {
-      "poca": "2027-01-11",
-      "normal": "2027-01-11",
-      "mucha": "2027-01-11"
+      "poca": "2027-01-12",
+      "normal": "2027-01-12",
+      "mucha": "2027-01-12"
      },
      "chance": 9,
      "chances": [
@@ -2446,7 +2446,7 @@
      "pct": 55,
      "sure": "55 % seguro",
      "estimate": {
-      "date": "2027-01-11",
+      "date": "2027-01-12",
       "from": "2027-01-08",
       "to": "2027-01-26",
       "sure": "poco segura: acertó 6 de cada 10, suele bajar más tarde"
@@ -2454,12 +2454,12 @@
     },
     "below_evac": {
      "early": "2027-01-11",
-     "mid": "2027-01-14",
+     "mid": "2027-01-15",
      "late": null,
      "scenarios": {
-      "poca": "2027-01-14",
-      "normal": "2027-01-14",
-      "mucha": "2027-01-14"
+      "poca": "2027-01-15",
+      "normal": "2027-01-15",
+      "mucha": "2027-01-15"
      },
      "chance": 7,
      "chances": [
@@ -2484,9 +2484,9 @@
      "pct": null,
      "sure": "chance en 30 días: 7 de cada 10",
      "estimate": {
-      "date": "2027-01-14",
+      "date": "2027-01-15",
       "from": "2027-01-11",
-      "to": "2027-03-01",
+      "to": "2027-02-25",
       "sure": "poco segura: acertó 5 de cada 10, suele bajar más tarde"
      }
     },
@@ -2801,7 +2801,7 @@
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
       "▲ El Paraguay sigue creciendo: hace que baje más lento.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 25 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 30 cm más alto."
      ]
     },
     "over": null,
@@ -2825,7 +2825,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "si llueve el doble de lo previsto, igual bajaría."
+       "text": "si llueve el doble de lo previsto, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -2850,12 +2850,12 @@
       {
        "id": "lluvia",
        "tone": "neutro",
-       "text": "En el Alto Paraná se espera una lluvia parecida a lo normal: 62 mm en 7 días (normal, 58). Más cerca, en el Iguazú y Misiones, más que lo normal: 47 mm (normal, 31). Si llueve el doble, igual bajaría, pero menos."
+       "text": "En el Alto Paraná se espera una lluvia parecida a lo normal: 62 mm en 7 días (normal, 58). Más cerca, en el Iguazú y Misiones, más que lo normal: 47 mm (normal, 31). Si llueve el doble, no sabemos si bajaría."
       },
       {
        "id": "ina",
        "tone": "baja",
-       "text": "El INA también calcula que baja: 8,10 m el 5/1 y 7,14 m el 12/1. Nosotros: 8,03 m el 5/1 y 7,17 m el 12/1."
+       "text": "El INA también calcula que baja: 8,10 m el 5/1 y 7,14 m el 12/1. Nosotros: 8,04 m el 5/1 y 7,28 m el 12/1."
       }
      ],
      "rivers": [
@@ -3100,10 +3100,10 @@
      },
      "if_rain": {
       "none_cm": -110,
-      "forecast_cm": -98,
-      "double_cm": -72,
-      "double_sure": true,
-      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 110 cm más bajo que hoy. Con la lluvia prevista, unos 100 cm más bajo que hoy. Si llueve el doble, unos 70 cm más bajo que hoy. Ese día puede estar hasta 70 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+      "forecast_cm": -87,
+      "double_cm": -57,
+      "double_sure": false,
+      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 110 cm más bajo que hoy. Con la lluvia prevista, unos 85 cm más bajo que hoy. Si llueve el doble, unos 55 cm más bajo que hoy. Ese día puede estar hasta 70 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
      },
      "rain": {
       "mm": 62,
@@ -3119,7 +3119,7 @@
        "normal_mm": 31
       },
       "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 47 mm (normal, 31): más que lo normal, y esa lluvia llega antes.",
-      "later_text": "Del 8/1 al 16/1 se anuncian 86 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+      "later_text": "Del 8/1 al 16/1 se anuncian 103 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
      },
      "ina": {
       "issued_at": "2026-12-31T00:00-03:00",
@@ -3131,19 +3131,19 @@
         "ina_m": 8.1,
         "low_m": 7.7,
         "high_m": 8.5,
-        "own_m": 8.03,
-        "diff_cm": -7
+        "own_m": 8.04,
+        "diff_cm": -6
        },
        {
         "date": "2027-01-12",
         "ina_m": 7.14,
         "low_m": 6.85,
         "high_m": 7.65,
-        "own_m": 7.17,
-        "diff_cm": 3
+        "own_m": 7.28,
+        "diff_cm": 14
        }
       ],
-      "text": "El INA también calcula que baja: 8,10 m el 5/1 y 7,14 m el 12/1. Nosotros: 8,03 m el 5/1 y 7,17 m el 12/1. Es su cálculo del 31/12."
+      "text": "El INA también calcula que baja: 8,10 m el 5/1 y 7,14 m el 12/1. Nosotros: 8,04 m el 5/1 y 7,28 m el 12/1. Es su cálculo del 31/12."
      },
      "unknown": null,
      "reasons": {
@@ -3267,15 +3267,15 @@
         "tag": null
        }
       ],
-      "margin_text": "Para el 10/1 calculamos 7,40 m, pero puede ser entre 6,78 y 8,11.",
+      "margin_text": "Para el 10/1 calculamos 7,51 m, pero puede ser entre 6,89 y 8,22.",
       "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 66 de cada 100 veces.",
       "margin_how": "Hoy tiene 8,38. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 23 cm más alto que lo calculado.",
       "stop": null,
       "if": [
-       "Si llueve el doble de lo previsto, igual bajaría.",
+       "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 43 de cada 100 veces."
       ],
-      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 110 cm más bajo que hoy; con la lluvia prevista, unos 100 cm más bajo que hoy; con el doble, unos 70 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 69 de cada 100 veces.",
+      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 110 cm más bajo que hoy; con la lluvia prevista, unos 85 cm más bajo que hoy; con el doble, unos 55 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 69 de cada 100 veces.",
       "data": [
        {
         "name": "Altura en Corrientes",
@@ -3451,27 +3451,27 @@
      },
      {
       "date": "2027-01-03",
-      "level_m": 8.27,
-      "low_m": 8.09,
-      "high_m": 8.39,
+      "level_m": 8.28,
+      "low_m": 8.1,
+      "high_m": 8.4,
       "phase": "bajada",
       "pct": 70,
       "forecast": true
      },
      {
       "date": "2027-01-04",
-      "level_m": 8.15,
-      "low_m": 7.9,
-      "high_m": 8.33,
+      "level_m": 8.16,
+      "low_m": 7.91,
+      "high_m": 8.34,
       "phase": "bajada",
       "pct": 70,
       "forecast": true
      },
      {
       "date": "2027-01-05",
-      "level_m": 8.03,
-      "low_m": 7.72,
-      "high_m": 8.27,
+      "level_m": 8.04,
+      "low_m": 7.73,
+      "high_m": 8.28,
       "phase": "bajada",
       "pct": 70,
       "forecast": true
@@ -3480,223 +3480,223 @@
       "date": "2027-01-06",
       "level_m": 7.9,
       "low_m": 7.53,
-      "high_m": 8.23,
+      "high_m": 8.24,
       "phase": "bajada",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-07",
-      "level_m": 7.76,
-      "low_m": 7.33,
-      "high_m": 8.19,
+      "level_m": 7.77,
+      "low_m": 7.34,
+      "high_m": 8.2,
       "phase": "bajada",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-08",
-      "level_m": 7.64,
-      "low_m": 7.15,
-      "high_m": 8.16,
+      "level_m": 7.68,
+      "low_m": 7.19,
+      "high_m": 8.21,
       "phase": "bajada",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-09",
-      "level_m": 7.52,
-      "low_m": 6.97,
-      "high_m": 8.14,
+      "level_m": 7.6,
+      "low_m": 7.04,
+      "high_m": 8.21,
       "phase": "bajada",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-10",
-      "level_m": 7.4,
-      "low_m": 6.78,
-      "high_m": 8.11,
+      "level_m": 7.51,
+      "low_m": 6.89,
+      "high_m": 8.22,
       "phase": "bajada",
       "pct": 80,
       "forecast": true
      },
      {
       "date": "2027-01-11",
-      "level_m": 7.29,
-      "low_m": 6.61,
-      "high_m": 8.12,
+      "level_m": 7.39,
+      "low_m": 6.71,
+      "high_m": 8.23,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-12",
-      "level_m": 7.17,
-      "low_m": 6.43,
-      "high_m": 8.13,
+      "level_m": 7.28,
+      "low_m": 6.54,
+      "high_m": 8.23,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-13",
-      "level_m": 7.06,
-      "low_m": 6.26,
-      "high_m": 8.13,
+      "level_m": 7.16,
+      "low_m": 6.36,
+      "high_m": 8.24,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 6.94,
-      "low_m": 6.08,
-      "high_m": 8.14,
+      "level_m": 7.04,
+      "low_m": 6.18,
+      "high_m": 8.24,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 6.93,
-      "low_m": 6.07,
-      "high_m": 8.13,
+      "level_m": 6.95,
+      "low_m": 6.09,
+      "high_m": 8.15,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 6.91,
-      "low_m": 6.05,
-      "high_m": 8.11,
+      "level_m": 6.86,
+      "low_m": 6.0,
+      "high_m": 8.06,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-17",
-      "level_m": 6.91,
-      "low_m": 6.03,
-      "high_m": 8.11,
+      "level_m": 6.86,
+      "low_m": 5.97,
+      "high_m": 8.06,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-18",
-      "level_m": 6.91,
-      "low_m": 6.0,
-      "high_m": 8.11,
+      "level_m": 6.86,
+      "low_m": 5.95,
+      "high_m": 8.06,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-19",
-      "level_m": 6.91,
-      "low_m": 5.97,
-      "high_m": 8.11,
+      "level_m": 6.86,
+      "low_m": 5.92,
+      "high_m": 8.06,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-20",
-      "level_m": 6.91,
-      "low_m": 5.95,
-      "high_m": 8.11,
+      "level_m": 6.86,
+      "low_m": 5.9,
+      "high_m": 8.06,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-21",
-      "level_m": 6.91,
-      "low_m": 5.92,
-      "high_m": 8.11,
-      "phase": "meseta",
+      "level_m": 6.86,
+      "low_m": 5.87,
+      "high_m": 8.06,
+      "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-22",
-      "level_m": 6.92,
-      "low_m": 5.89,
-      "high_m": 8.12,
-      "phase": "meseta",
+      "level_m": 6.87,
+      "low_m": 5.84,
+      "high_m": 8.07,
+      "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-23",
-      "level_m": 6.92,
-      "low_m": 5.85,
-      "high_m": 8.12,
+      "level_m": 6.87,
+      "low_m": 5.8,
+      "high_m": 8.07,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-24",
-      "level_m": 6.92,
-      "low_m": 5.82,
-      "high_m": 8.12,
+      "level_m": 6.88,
+      "low_m": 5.77,
+      "high_m": 8.08,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-25",
-      "level_m": 6.93,
-      "low_m": 5.78,
-      "high_m": 8.13,
+      "level_m": 6.88,
+      "low_m": 5.74,
+      "high_m": 8.08,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-26",
-      "level_m": 6.93,
-      "low_m": 5.74,
-      "high_m": 8.13,
+      "level_m": 6.89,
+      "low_m": 5.7,
+      "high_m": 8.09,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-27",
-      "level_m": 6.93,
-      "low_m": 5.71,
-      "high_m": 8.13,
+      "level_m": 6.89,
+      "low_m": 5.67,
+      "high_m": 8.09,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-28",
-      "level_m": 6.94,
-      "low_m": 5.67,
-      "high_m": 8.14,
+      "level_m": 6.9,
+      "low_m": 5.64,
+      "high_m": 8.1,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-29",
-      "level_m": 6.94,
-      "low_m": 5.64,
-      "high_m": 8.14,
+      "level_m": 6.9,
+      "low_m": 5.6,
+      "high_m": 8.1,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-30",
-      "level_m": 6.94,
-      "low_m": 5.6,
-      "high_m": 8.14,
+      "level_m": 6.91,
+      "low_m": 5.57,
+      "high_m": 8.11,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
@@ -3737,7 +3737,7 @@
     ],
     "source": "ina_prono",
     "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-    "captured_at": "2027-01-01T16:46-03:00"
+    "captured_at": "2027-01-01T17:26-03:00"
    },
    "emergency": {
     "country": "Argentina",
@@ -3770,7 +3770,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (47 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 3 a 7 días. Entre el 3 y el 9 de enero bajaría unos 12 cm por día. Entre el 10 y el 16 de enero bajaría unos 9 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (47 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 3 a 7 días. Entre el 3 y el 16 de enero bajaría unos 11 cm por día.",
       "kind": "estimacion"
      },
      {
@@ -3816,7 +3816,7 @@
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+14 cm); bajaron Yacyretá (−3.900 m³/s), Itaipú (−5.500 m³/s) y el Iguazú (−300 m³/s). Son dos empujes contrarios: por eso en Corrientes el río cambia de a poco.",
     "rain": "De las cuencas que le mandan agua a Corrientes, donde más llovió en los últimos 5 días fue: Cuenca Río Paraguay (media y baja), 85 mm. Esa agua tarda 1 a 15 días en llegar a Corrientes: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Cuenca Río Paraguay (media y baja), 26 mm. En la ciudad cayeron 113 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 11 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 767 mm desde el 1 de octubre. Lo normal son 455. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Tebicuary; Iguazú; Chaco; Paranapanema; Alto Paraguay y Pantanal; Ivaí y Piquirí; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 767 mm desde el 1 de octubre. Lo normal son 455. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Tebicuary; Iguazú; Chaco; Paranapanema; Alto Paraguay y Pantanal; Ivaí y Piquirí; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 39 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 6.241 días de 44 temporadas desde 1981, con el río en Corrientes a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 18 cm en promedio; en esta crecida, por 25 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -4005,12 +4005,12 @@
    "fall": {
     "minus_1m": {
      "early": "2027-01-07",
-     "mid": "2027-01-09",
-     "late": "2027-01-14",
+     "mid": "2027-01-10",
+     "late": "2027-01-15",
      "scenarios": {
-      "poca": "2027-01-09",
-      "normal": "2027-01-09",
-      "mucha": "2027-01-09"
+      "poca": "2027-01-10",
+      "normal": "2027-01-10",
+      "mucha": "2027-01-10"
      },
      "chance": 9,
      "chances": [
@@ -4035,18 +4035,18 @@
      "pct": 65,
      "sure": "65 % seguro",
      "estimate": {
-      "date": "2027-01-09",
+      "date": "2027-01-10",
       "from": "2027-01-07",
-      "to": "2027-01-14",
+      "to": "2027-01-15",
       "sure": "poco segura: acertó 6 de cada 10, suele bajar más tarde"
      }
     },
     "below_evac": {
-     "early": "2027-01-11",
+     "early": "2027-01-12",
      "mid": null,
      "late": null,
      "scenarios": {
-      "poca": "2027-01-23",
+      "poca": "2027-01-21",
       "normal": null,
       "mucha": null
      },
@@ -4074,8 +4074,8 @@
      "sure": "chance en 30 días: 7 de cada 10",
      "estimate": {
       "date": "2027-01-31",
-      "from": "2027-01-11",
-      "to": "2027-03-11",
+      "from": "2027-01-12",
+      "to": "2027-03-06",
       "sure": "poco segura: acertó 5 de cada 10, suele bajar más tarde"
      }
     },
@@ -4374,9 +4374,9 @@
     },
     "phrase": {
      "kind": "sigue_sobre_la_marca",
-     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 10 de enero.",
+     "text": "Seguiría sobre la marca de evacuación por lo menos hasta el 11 de enero.",
      "of_10": 8,
-     "until": "2027-01-10",
+     "until": "2027-01-11",
      "sure": "Frases como esta se cumplieron 8 de cada 10 veces."
     },
     "stable": false,
@@ -4390,7 +4390,7 @@
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
       "▲ El Paraguay sigue creciendo: hace que baje más lento.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 30 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 37 cm más alto."
      ]
     },
     "over": null,
@@ -4689,10 +4689,10 @@
      },
      "if_rain": {
       "none_cm": -133,
-      "forecast_cm": -116,
-      "double_cm": -86,
+      "forecast_cm": -105,
+      "double_cm": -68,
       "double_sure": false,
-      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 135 cm más bajo que hoy. Con la lluvia prevista, unos 115 cm más bajo que hoy. Si llueve el doble, unos 85 cm más bajo que hoy. Ese día puede estar hasta 95 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 135 cm más bajo que hoy. Con la lluvia prevista, unos 105 cm más bajo que hoy. Si llueve el doble, unos 70 cm más bajo que hoy. Ese día puede estar hasta 95 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
      },
      "rain": {
       "mm": 62,
@@ -4708,7 +4708,7 @@
        "normal_mm": 31
       },
       "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 47 mm (normal, 31): más que lo normal, y esa lluvia llega antes.",
-      "later_text": "Del 8/1 al 16/1 se anuncian 86 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+      "later_text": "Del 8/1 al 16/1 se anuncian 103 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
      },
      "ina": {
       "issued_at": "2026-12-31T00:00-03:00",
@@ -4856,7 +4856,7 @@
         "tag": null
        }
       ],
-      "margin_text": "Para el 10/1 calculamos 7,68 m, pero puede ser entre 6,90 y 8,61.",
+      "margin_text": "Para el 10/1 calculamos 7,79 m, pero puede ser entre 7,01 y 8,72.",
       "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 75 de cada 100 veces.",
       "margin_how": "Hoy tiene 8,84. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 30 cm más alto que lo calculado.",
       "stop": null,
@@ -4864,7 +4864,7 @@
        "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 41 de cada 100 veces."
       ],
-      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 135 cm más bajo que hoy; con la lluvia prevista, unos 115 cm más bajo que hoy; con el doble, unos 85 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 71 de cada 100 veces.",
+      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 135 cm más bajo que hoy; con la lluvia prevista, unos 105 cm más bajo que hoy; con el doble, unos 70 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 71 de cada 100 veces.",
       "data": [
        {
         "name": "Altura en Paso de la Patria",
@@ -5019,36 +5019,36 @@
      },
      {
       "date": "2027-01-02",
-      "level_m": 8.78,
-      "low_m": 8.64,
-      "high_m": 8.87,
+      "level_m": 8.79,
+      "low_m": 8.65,
+      "high_m": 8.88,
       "phase": "meseta",
       "pct": 65,
       "forecast": true
      },
      {
       "date": "2027-01-03",
-      "level_m": 8.68,
-      "low_m": 8.45,
-      "high_m": 8.81,
+      "level_m": 8.69,
+      "low_m": 8.46,
+      "high_m": 8.82,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-04",
-      "level_m": 8.54,
-      "low_m": 8.23,
-      "high_m": 8.76,
+      "level_m": 8.55,
+      "low_m": 8.24,
+      "high_m": 8.77,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-05",
-      "level_m": 8.4,
-      "low_m": 8.01,
-      "high_m": 8.71,
+      "level_m": 8.41,
+      "low_m": 8.02,
+      "high_m": 8.72,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
@@ -5056,7 +5056,7 @@
      {
       "date": "2027-01-06",
       "level_m": 8.25,
-      "low_m": 7.78,
+      "low_m": 7.79,
       "high_m": 8.69,
       "phase": "bajada",
       "pct": 75,
@@ -5064,216 +5064,216 @@
      },
      {
       "date": "2027-01-07",
-      "level_m": 8.09,
-      "low_m": 7.55,
-      "high_m": 8.66,
-      "phase": "bajada",
-      "pct": 80,
-      "forecast": true
-     },
-     {
-      "date": "2027-01-08",
-      "level_m": 7.95,
-      "low_m": 7.33,
-      "high_m": 8.64,
-      "phase": "bajada",
-      "pct": 80,
-      "forecast": true
-     },
-     {
-      "date": "2027-01-09",
-      "level_m": 7.81,
-      "low_m": 7.11,
-      "high_m": 8.62,
-      "phase": "bajada",
-      "pct": 80,
-      "forecast": true
-     },
-     {
-      "date": "2027-01-10",
-      "level_m": 7.68,
-      "low_m": 6.9,
-      "high_m": 8.61,
-      "phase": "bajada",
-      "pct": 80,
-      "forecast": true
-     },
-     {
-      "date": "2027-01-11",
-      "level_m": 7.55,
-      "low_m": 6.69,
-      "high_m": 8.64,
-      "phase": "bajada",
-      "pct": 80,
-      "forecast": true
-     },
-     {
-      "date": "2027-01-12",
-      "level_m": 7.41,
-      "low_m": 6.48,
+      "level_m": 8.1,
+      "low_m": 7.56,
       "high_m": 8.67,
       "phase": "bajada",
       "pct": 80,
       "forecast": true
      },
      {
+      "date": "2027-01-08",
+      "level_m": 8.0,
+      "low_m": 7.38,
+      "high_m": 8.69,
+      "phase": "bajada",
+      "pct": 80,
+      "forecast": true
+     },
+     {
+      "date": "2027-01-09",
+      "level_m": 7.89,
+      "low_m": 7.19,
+      "high_m": 8.7,
+      "phase": "bajada",
+      "pct": 80,
+      "forecast": true
+     },
+     {
+      "date": "2027-01-10",
+      "level_m": 7.79,
+      "low_m": 7.01,
+      "high_m": 8.72,
+      "phase": "bajada",
+      "pct": 80,
+      "forecast": true
+     },
+     {
+      "date": "2027-01-11",
+      "level_m": 7.66,
+      "low_m": 6.8,
+      "high_m": 8.76,
+      "phase": "bajada",
+      "pct": 80,
+      "forecast": true
+     },
+     {
+      "date": "2027-01-12",
+      "level_m": 7.53,
+      "low_m": 6.59,
+      "high_m": 8.79,
+      "phase": "bajada",
+      "pct": 80,
+      "forecast": true
+     },
+     {
       "date": "2027-01-13",
-      "level_m": 7.28,
-      "low_m": 6.27,
-      "high_m": 8.71,
+      "level_m": 7.4,
+      "low_m": 6.39,
+      "high_m": 8.82,
       "phase": "bajada",
       "pct": 80,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 7.15,
-      "low_m": 6.06,
-      "high_m": 8.74,
+      "level_m": 7.27,
+      "low_m": 6.18,
+      "high_m": 8.86,
       "phase": "bajada",
       "pct": 80,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 7.14,
-      "low_m": 6.05,
-      "high_m": 8.73,
+      "level_m": 7.17,
+      "low_m": 6.08,
+      "high_m": 8.76,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 7.14,
-      "low_m": 6.05,
-      "high_m": 8.73,
+      "level_m": 7.07,
+      "low_m": 5.98,
+      "high_m": 8.66,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-17",
-      "level_m": 7.14,
-      "low_m": 6.03,
-      "high_m": 8.73,
+      "level_m": 7.08,
+      "low_m": 5.97,
+      "high_m": 8.67,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-18",
-      "level_m": 7.14,
-      "low_m": 6.01,
-      "high_m": 8.73,
+      "level_m": 7.08,
+      "low_m": 5.95,
+      "high_m": 8.67,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-19",
-      "level_m": 7.15,
-      "low_m": 6.0,
-      "high_m": 8.74,
+      "level_m": 7.09,
+      "low_m": 5.94,
+      "high_m": 8.68,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-20",
-      "level_m": 7.15,
-      "low_m": 5.98,
-      "high_m": 8.74,
+      "level_m": 7.09,
+      "low_m": 5.92,
+      "high_m": 8.68,
       "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-21",
-      "level_m": 7.15,
-      "low_m": 5.96,
-      "high_m": 8.74,
-      "phase": "meseta",
+      "level_m": 7.1,
+      "low_m": 5.91,
+      "high_m": 8.69,
+      "phase": "bajada",
       "pct": 80,
       "forecast": false
      },
      {
       "date": "2027-01-22",
-      "level_m": 7.15,
-      "low_m": 5.94,
-      "high_m": 8.74,
-      "phase": "meseta",
+      "level_m": 7.1,
+      "low_m": 5.89,
+      "high_m": 8.69,
+      "phase": "bajada",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-23",
-      "level_m": 7.16,
-      "low_m": 5.92,
-      "high_m": 8.75,
+      "level_m": 7.11,
+      "low_m": 5.87,
+      "high_m": 8.7,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-24",
-      "level_m": 7.16,
-      "low_m": 5.89,
-      "high_m": 8.75,
+      "level_m": 7.11,
+      "low_m": 5.85,
+      "high_m": 8.7,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-25",
-      "level_m": 7.16,
-      "low_m": 5.87,
-      "high_m": 8.75,
+      "level_m": 7.12,
+      "low_m": 5.82,
+      "high_m": 8.71,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-26",
-      "level_m": 7.16,
-      "low_m": 5.85,
-      "high_m": 8.75,
+      "level_m": 7.12,
+      "low_m": 5.8,
+      "high_m": 8.71,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-27",
-      "level_m": 7.17,
-      "low_m": 5.82,
-      "high_m": 8.76,
+      "level_m": 7.13,
+      "low_m": 5.78,
+      "high_m": 8.72,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-28",
-      "level_m": 7.17,
-      "low_m": 5.8,
-      "high_m": 8.76,
+      "level_m": 7.13,
+      "low_m": 5.76,
+      "high_m": 8.72,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-29",
-      "level_m": 7.17,
-      "low_m": 5.78,
-      "high_m": 8.76,
+      "level_m": 7.13,
+      "low_m": 5.74,
+      "high_m": 8.72,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
      },
      {
       "date": "2027-01-30",
-      "level_m": 7.17,
-      "low_m": 5.75,
-      "high_m": 8.76,
+      "level_m": 7.14,
+      "low_m": 5.72,
+      "high_m": 8.73,
       "phase": "meseta",
       "pct": 75,
       "forecast": false
@@ -5317,7 +5317,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (47 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 2 a 7 días. Entre el 3 y el 9 de enero bajaría unos 14 cm por día. Entre el 10 y el 16 de enero bajaría unos 10 cm por día, porque el Paraguay sigue muy alto y se vacía despacio, y además en un año de El Niño suele seguir lloviendo.",
+      "text": "El río está cerca de su punto más alto, porque el Paraguay sigue creciendo (47 cm en 7 días). Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 2 a 7 días. Entre el 3 y el 16 de enero bajaría unos 12 cm por día.",
       "kind": "estimacion"
      },
      {
@@ -5363,7 +5363,7 @@
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Clorinda (+14 cm); bajaron Yacyretá (−3.900 m³/s) e Itaipú (−5.500 m³/s). Son dos empujes contrarios: por eso en Paso de la Patria el río cambia de a poco.",
     "rain": "De las cuencas que le mandan agua a Paso de la Patria, donde más llovió en los últimos 5 días fue: Alto Paraná (Brasil/Misiones), 44 mm. Esa agua tarda 1 a 7 días en llegar a Paso de la Patria: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Alto Paraná (Brasil/Misiones), 23 mm. En la ciudad cayeron 115 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 10 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 767 mm desde el 1 de octubre. Lo normal son 455. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Tebicuary; Iguazú; Chaco; Paranapanema; Alto Paraguay y Pantanal; Ivaí y Piquirí; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá, Tebicuary y Chaco) llovieron 767 mm desde el 1 de octubre. Lo normal son 455. Es lo más lluvioso de los 46 años con datos. En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Tebicuary; Iguazú; Chaco; Paranapanema; Alto Paraguay y Pantanal; Ivaí y Piquirí; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 39 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.813 días de 44 temporadas desde 1981, con el río en Paso de la Patria a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 20 cm en promedio; en esta crecida, por 29 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -5590,12 +5590,12 @@
     },
     "below_evac": {
      "early": "2027-01-06",
-     "mid": "2027-01-08",
-     "late": "2027-01-14",
+     "mid": "2027-01-09",
+     "late": "2027-01-16",
      "scenarios": {
-      "poca": "2027-01-08",
-      "normal": "2027-01-08",
-      "mucha": "2027-01-08"
+      "poca": "2027-01-09",
+      "normal": "2027-01-09",
+      "mucha": "2027-01-09"
      },
      "chance": 9,
      "chances": [
@@ -5620,9 +5620,9 @@
      "pct": 75,
      "sure": "75 % seguro",
      "estimate": {
-      "date": "2027-01-08",
+      "date": "2027-01-09",
       "from": "2027-01-06",
-      "to": "2027-01-14",
+      "to": "2027-01-16",
       "sure": "poco segura: acertó 5 de cada 10, suele bajar más tarde"
      }
     },
@@ -5936,7 +5936,7 @@
      "sure": "Acertó 8 de cada 10 veces: las dos cuentas coinciden",
      "why": [
       "▼ Viene menos agua de Itaipú y del Iguazú.",
-      "▲ Si llueve el doble de lo previsto, ese día estaría unos 41 cm más alto."
+      "▲ Si llueve el doble de lo previsto, ese día estaría unos 51 cm más alto."
      ]
     },
     "over": null,
@@ -5960,7 +5960,7 @@
        "id": "lluvia",
        "dir": "lluvia",
        "head": "Lluvia en el Alto Paraná",
-       "text": "si llueve el doble de lo previsto, igual bajaría."
+       "text": "si llueve el doble de lo previsto, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -5980,7 +5980,7 @@
       {
        "id": "lluvia",
        "tone": "neutro",
-       "text": "En el Alto Paraná se espera una lluvia parecida a lo normal: 62 mm en 7 días (normal, 58). Más cerca, en el Iguazú y Misiones, más que lo normal: 47 mm (normal, 31). Si llueve el doble, igual bajaría, pero menos."
+       "text": "En el Alto Paraná se espera una lluvia parecida a lo normal: 62 mm en 7 días (normal, 58). Más cerca, en el Iguazú y Misiones, más que lo normal: 47 mm (normal, 31). Si llueve el doble, no sabemos si bajaría."
       },
       {
        "id": "ina",
@@ -6169,10 +6169,10 @@
      },
      "if_rain": {
       "none_cm": -210,
-      "forecast_cm": -175,
-      "double_cm": -134,
-      "double_sure": true,
-      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 210 cm más bajo que hoy. Con la lluvia prevista, unos 175 cm más bajo que hoy. Si llueve el doble, unos 135 cm más bajo que hoy. Ese día puede estar hasta 120 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
+      "forecast_cm": -163,
+      "double_cm": -112,
+      "double_sure": false,
+      "text": "Cálculo nuestro para el 10/1: sin una gota más, el río estaría unos 210 cm más bajo que hoy. Con la lluvia prevista, unos 165 cm más bajo que hoy. Si llueve el doble, unos 110 cm más bajo que hoy. Ese día puede estar hasta 120 cm más alto que lo calculado. La baja sale del agua y la lluvia que ya se midieron; la lluvia que falta caer la achica."
      },
      "rain": {
       "mm": 62,
@@ -6188,7 +6188,7 @@
        "normal_mm": 31
       },
       "nearby_text": "Más cerca, en el Iguazú y Misiones, se esperan 47 mm (normal, 31): más que lo normal, y esa lluvia llega antes.",
-      "later_text": "Del 8/1 al 16/1 se anuncian 86 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
+      "later_text": "Del 8/1 al 16/1 se anuncian 103 mm más (normal, unos 66), pero tan lejos la previsión casi no acierta: por eso decimos si bajaría y no cuánto."
      },
      "ina": {
       "issued_at": "2026-12-31T00:00-03:00",
@@ -6311,15 +6311,15 @@
         "tag": null
        }
       ],
-      "margin_text": "Para el 10/1 calculamos 7,17 m, pero puede ser entre 6,12 y 8,35.",
+      "margin_text": "Para el 10/1 calculamos 7,29 m, pero puede ser entre 6,24 y 8,47.",
       "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 69 de cada 100 veces.",
       "margin_how": "Hoy tiene 8,92. El rango busca acertar 8 de cada 10 veces. En esta crecida, a 10 días, el río quedó en promedio 36 cm más alto que lo calculado.",
       "stop": null,
       "if": [
-       "Si llueve el doble de lo previsto, igual bajaría.",
+       "Si llueve el doble de lo previsto, no sabemos si bajaría.",
        "Cuando volvió a venir más agua de Itaipú y del Iguazú, bajó solo 51 de cada 100 veces."
       ],
-      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 210 cm más bajo que hoy; con la lluvia prevista, unos 175 cm más bajo que hoy; con el doble, unos 135 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 81 de cada 100 veces.",
+      "if_how": "Nuestra cuenta para ese día: si no llueve más, unos 210 cm más bajo que hoy; con la lluvia prevista, unos 165 cm más bajo que hoy; con el doble, unos 110 cm más bajo que hoy. Con más de 60 mm en 7 días en Misiones, bajó 81 de cada 100 veces.",
       "data": [
        {
         "name": "Altura en Itatí",
@@ -6474,9 +6474,9 @@
      },
      {
       "date": "2027-01-02",
-      "level_m": 8.71,
-      "low_m": 8.52,
-      "high_m": 8.95,
+      "level_m": 8.72,
+      "low_m": 8.53,
+      "high_m": 8.96,
       "phase": "bajada",
       "pct": 70,
       "forecast": true
@@ -6501,9 +6501,9 @@
      },
      {
       "date": "2027-01-05",
-      "level_m": 8.02,
-      "low_m": 7.5,
-      "high_m": 8.61,
+      "level_m": 8.01,
+      "low_m": 7.49,
+      "high_m": 8.6,
       "phase": "bajada",
       "pct": 70,
       "forecast": true
@@ -6528,87 +6528,105 @@
      },
      {
       "date": "2027-01-08",
-      "level_m": 7.47,
-      "low_m": 6.64,
-      "high_m": 8.41,
+      "level_m": 7.51,
+      "low_m": 6.68,
+      "high_m": 8.45,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-09",
-      "level_m": 7.32,
-      "low_m": 6.38,
-      "high_m": 8.38,
+      "level_m": 7.4,
+      "low_m": 6.46,
+      "high_m": 8.46,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-10",
-      "level_m": 7.17,
-      "low_m": 6.12,
-      "high_m": 8.35,
+      "level_m": 7.29,
+      "low_m": 6.24,
+      "high_m": 8.47,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-11",
-      "level_m": 7.07,
-      "low_m": 5.91,
-      "high_m": 8.37,
+      "level_m": 7.2,
+      "low_m": 6.05,
+      "high_m": 8.5,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-12",
-      "level_m": 6.97,
-      "low_m": 5.71,
-      "high_m": 8.39,
+      "level_m": 7.12,
+      "low_m": 5.86,
+      "high_m": 8.53,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-13",
-      "level_m": 6.88,
-      "low_m": 5.51,
-      "high_m": 8.41,
+      "level_m": 7.03,
+      "low_m": 5.67,
+      "high_m": 8.56,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 6.78,
-      "low_m": 5.31,
-      "high_m": 8.43,
+      "level_m": 6.95,
+      "low_m": 5.48,
+      "high_m": 8.6,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 6.75,
-      "low_m": 5.28,
-      "high_m": 8.4,
+      "level_m": 6.8,
+      "low_m": 5.33,
+      "high_m": 8.45,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 6.72,
-      "low_m": 5.25,
-      "high_m": 8.37,
+      "level_m": 6.66,
+      "low_m": 5.19,
+      "high_m": 8.31,
       "phase": "bajada",
       "pct": 75,
       "forecast": true
      },
      {
       "date": "2027-01-17",
+      "level_m": 6.69,
+      "low_m": 5.22,
+      "high_m": 8.34,
+      "phase": "bajada",
+      "pct": 75,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-18",
+      "level_m": 6.72,
+      "low_m": 5.25,
+      "high_m": 8.37,
+      "phase": "bajada",
+      "pct": 75,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-19",
       "level_m": 6.75,
       "low_m": 5.28,
       "high_m": 8.4,
@@ -6617,7 +6635,7 @@
       "forecast": false
      },
      {
-      "date": "2027-01-18",
+      "date": "2027-01-20",
       "level_m": 6.78,
       "low_m": 5.31,
       "high_m": 8.43,
@@ -6626,7 +6644,7 @@
       "forecast": false
      },
      {
-      "date": "2027-01-19",
+      "date": "2027-01-21",
       "level_m": 6.8,
       "low_m": 5.33,
       "high_m": 8.45,
@@ -6635,100 +6653,82 @@
       "forecast": false
      },
      {
-      "date": "2027-01-20",
-      "level_m": 6.83,
-      "low_m": 5.36,
-      "high_m": 8.48,
-      "phase": "meseta",
-      "pct": 75,
-      "forecast": false
-     },
-     {
-      "date": "2027-01-21",
-      "level_m": 6.86,
-      "low_m": 5.39,
-      "high_m": 8.51,
-      "phase": "subida",
-      "pct": 75,
-      "forecast": false
-     },
-     {
       "date": "2027-01-22",
-      "level_m": 6.87,
-      "low_m": 5.39,
-      "high_m": 8.52,
-      "phase": "subida",
+      "level_m": 6.82,
+      "low_m": 5.34,
+      "high_m": 8.47,
+      "phase": "meseta",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-23",
-      "level_m": 6.89,
-      "low_m": 5.39,
-      "high_m": 8.54,
+      "level_m": 6.84,
+      "low_m": 5.34,
+      "high_m": 8.49,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-24",
-      "level_m": 6.91,
-      "low_m": 5.39,
-      "high_m": 8.56,
+      "level_m": 6.86,
+      "low_m": 5.34,
+      "high_m": 8.51,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-25",
-      "level_m": 6.92,
-      "low_m": 5.39,
-      "high_m": 8.57,
+      "level_m": 6.88,
+      "low_m": 5.35,
+      "high_m": 8.53,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-26",
-      "level_m": 6.94,
-      "low_m": 5.39,
-      "high_m": 8.59,
+      "level_m": 6.9,
+      "low_m": 5.35,
+      "high_m": 8.55,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-27",
-      "level_m": 6.96,
-      "low_m": 5.39,
-      "high_m": 8.61,
+      "level_m": 6.92,
+      "low_m": 5.35,
+      "high_m": 8.57,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-28",
-      "level_m": 6.97,
-      "low_m": 5.39,
-      "high_m": 8.62,
+      "level_m": 6.94,
+      "low_m": 5.35,
+      "high_m": 8.59,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-29",
-      "level_m": 6.99,
-      "low_m": 5.39,
-      "high_m": 8.64,
+      "level_m": 6.96,
+      "low_m": 5.36,
+      "high_m": 8.61,
       "phase": "subida",
       "pct": 70,
       "forecast": false
      },
      {
       "date": "2027-01-30",
-      "level_m": 7.01,
-      "low_m": 5.39,
-      "high_m": 8.66,
+      "level_m": 6.98,
+      "low_m": 5.36,
+      "high_m": 8.63,
       "phase": "subida",
       "pct": 70,
       "forecast": false
@@ -6772,7 +6772,7 @@
     "curve": [
      {
       "title": "En resumen",
-      "text": "El río está cerca de su punto más alto. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 2 a 5 días. Entre el 2 y el 8 de enero bajaría unos 20 cm por día. Entre el 9 y el 16 de enero bajaría unos 9 cm por día, porque en un año de El Niño suele seguir lloviendo.",
+      "text": "El río está cerca de su punto más alto. Debería frenar porque Yacyretá suelta menos agua que hace 7 días: pasó de 37.400 a 30.200 m³/s, y esa agua es la que llega acá en 2 a 5 días. Entre el 2 y el 8 de enero bajaría unos 19 cm por día. Entre el 9 y el 16 de enero bajaría unos 11 cm por día, porque en un año de El Niño suele seguir lloviendo.",
       "kind": "estimacion"
      },
      {
@@ -6813,7 +6813,7 @@
     ],
     "upstream": "En los últimos 3 días bajaron Yacyretá (−3.900 m³/s), Itaipú (−5.500 m³/s) y el Iguazú (−300 m³/s). Cuando esa agua llegue a Itatí, el río debería aflojar.",
     "rain": "De las cuencas que le mandan agua a Itatí, donde más llovió en los últimos 5 días fue: Alto Paraná (Brasil/Misiones), 44 mm. Esa agua tarda 2 a 6 días en llegar a Itatí: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días, de esas cuencas, lo más fuerte se espera en: Alto Paraná (Brasil/Misiones), 23 mm. En la ciudad cayeron 119 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 15 mm en 3 días.",
-    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Iguazú; Paranapanema; Ivaí y Piquirí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Iguazú, 42 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraná (Iguazú, Ivaí, Paranapanema y Misiones) llovieron 751 mm desde el 1 de octubre. Lo normal son 495. Es el 3.º más lluvioso de los 46 años con datos. En estos días vienen aflojando: Grande; Paranaíba; Tietê; Misiones y este de Paraguay; Iguazú; Paranapanema; Ivaí y Piquirí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Ivaí y Piquirí, 39 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Corrientes subió así: Iguazú (unos 139 mm), unos 135 cm en unos 9 días; Ivaí y Piquirí (unos 126 mm), unos 131 cm en unos 11 días; Misiones y este de Paraguay (unos 131 mm), unos 114 cm en unos 8 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 4.007 días de 44 temporadas desde 1981, con el río en Itatí a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 28 cm en promedio; en esta crecida, por 32 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -7520,7 +7520,7 @@
    ],
    "fall": {
     "minus_1m": {
-     "early": "2027-01-29",
+     "early": "2027-01-28",
      "mid": null,
      "late": null,
      "scenarios": {
@@ -7535,8 +7535,8 @@
      "sure": "sin %: en los años que probamos, el río nunca estuvo tan alto",
      "estimate": {
       "date": "2027-02-10",
-      "from": "2027-01-29",
-      "to": "2027-04-12",
+      "from": "2027-01-28",
+      "to": "2027-04-11",
       "sure": "no hay con qué comprobarla: el río está más alto que lo probado"
      }
     },
@@ -7563,12 +7563,12 @@
     },
     "peak": {
      "from": "2027-01-09",
-     "to": "2027-01-19",
-     "level_m": 11.38,
+     "to": "2027-01-17",
+     "level_m": 11.45,
      "falling": false,
      "falls": [
-      "2027-01-20",
-      "2027-01-20"
+      "2027-01-18",
+      "2027-01-18"
      ],
      "official_city": "formosa",
      "top_m": null,
@@ -7878,7 +7878,7 @@
         "tag": null
        }
       ],
-      "margin_text": "Hasta 46 cm más según crecidas parecidas, 55 cm más según nuestra curva: preparate para la más alta.",
+      "margin_text": "Hasta 46 cm más según crecidas parecidas, 56 cm más según nuestra curva: preparate para la más alta.",
       "margin_flood": "En esta crecida, a 7 días, el rango de la curva acertó 62 de cada 100 veces.",
       "margin_how": "Las dos cuentas no coinciden y no sabemos cuál acierta. En las crecidas parecidas fue así 8 de cada 10 veces, en días así y con el río muy alto. Bajó solo 14 de cada 100 veces.",
       "stop": {
@@ -8049,18 +8049,18 @@
      },
      {
       "date": "2027-01-03",
-      "level_m": 10.98,
-      "low_m": 10.93,
-      "high_m": 11.15,
+      "level_m": 10.99,
+      "low_m": 10.94,
+      "high_m": 11.16,
       "phase": "subida",
       "pct": 60,
       "forecast": true
      },
      {
       "date": "2027-01-04",
-      "level_m": 11.05,
-      "low_m": 10.96,
-      "high_m": 11.27,
+      "level_m": 11.06,
+      "low_m": 10.97,
+      "high_m": 11.28,
       "phase": "subida",
       "pct": 30,
       "forecast": true
@@ -8076,225 +8076,225 @@
      },
      {
       "date": "2027-01-06",
-      "level_m": 11.17,
-      "low_m": 11.01,
-      "high_m": 11.51,
+      "level_m": 11.18,
+      "low_m": 11.02,
+      "high_m": 11.52,
       "phase": "subida",
       "pct": 10,
       "forecast": true
      },
      {
       "date": "2027-01-07",
-      "level_m": 11.23,
-      "low_m": 11.04,
-      "high_m": 11.63,
+      "level_m": 11.24,
+      "low_m": 11.05,
+      "high_m": 11.64,
       "phase": "subida",
       "pct": 10,
       "forecast": true
      },
      {
       "date": "2027-01-08",
-      "level_m": 11.28,
-      "low_m": 11.06,
-      "high_m": 11.74,
+      "level_m": 11.31,
+      "low_m": 11.09,
+      "high_m": 11.77,
       "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-09",
-      "level_m": 11.33,
-      "low_m": 11.09,
-      "high_m": 11.84,
+      "level_m": 11.38,
+      "low_m": 11.14,
+      "high_m": 11.89,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-10",
-      "level_m": 11.38,
-      "low_m": 11.11,
-      "high_m": 11.95,
+      "level_m": 11.45,
+      "low_m": 11.18,
+      "high_m": 12.02,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-11",
-      "level_m": 11.38,
-      "low_m": 11.08,
-      "high_m": 12.01,
+      "level_m": 11.45,
+      "low_m": 11.16,
+      "high_m": 12.08,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-12",
-      "level_m": 11.38,
-      "low_m": 11.05,
-      "high_m": 12.06,
+      "level_m": 11.45,
+      "low_m": 11.13,
+      "high_m": 12.14,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-13",
-      "level_m": 11.38,
-      "low_m": 11.03,
-      "high_m": 12.12,
+      "level_m": 11.45,
+      "low_m": 11.1,
+      "high_m": 12.19,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 11.38,
-      "low_m": 11.0,
-      "high_m": 12.18,
+      "level_m": 11.45,
+      "low_m": 11.07,
+      "high_m": 12.25,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 11.38,
-      "low_m": 11.0,
-      "high_m": 12.18,
+      "level_m": 11.42,
+      "low_m": 11.04,
+      "high_m": 12.22,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 11.37,
-      "low_m": 10.99,
-      "high_m": 12.17,
+      "level_m": 11.39,
+      "low_m": 11.01,
+      "high_m": 12.19,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-17",
-      "level_m": 11.34,
-      "low_m": 10.96,
-      "high_m": 12.14,
+      "level_m": 11.36,
+      "low_m": 10.98,
+      "high_m": 12.16,
       "phase": "meseta",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-18",
-      "level_m": 11.32,
-      "low_m": 10.94,
-      "high_m": 12.12,
-      "phase": "meseta",
+      "level_m": 11.33,
+      "low_m": 10.95,
+      "high_m": 12.13,
+      "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-19",
-      "level_m": 11.29,
-      "low_m": 10.91,
-      "high_m": 12.09,
-      "phase": "meseta",
+      "level_m": 11.3,
+      "low_m": 10.92,
+      "high_m": 12.1,
+      "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-20",
-      "level_m": 11.26,
-      "low_m": 10.88,
-      "high_m": 12.06,
+      "level_m": 11.28,
+      "low_m": 10.9,
+      "high_m": 12.08,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-21",
-      "level_m": 11.23,
-      "low_m": 10.85,
-      "high_m": 12.03,
+      "level_m": 11.25,
+      "low_m": 10.87,
+      "high_m": 12.05,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-22",
-      "level_m": 11.19,
-      "low_m": 10.78,
-      "high_m": 12.0,
+      "level_m": 11.21,
+      "low_m": 10.81,
+      "high_m": 12.02,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-23",
-      "level_m": 11.15,
-      "low_m": 10.72,
-      "high_m": 11.97,
+      "level_m": 11.18,
+      "low_m": 10.74,
+      "high_m": 11.99,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-24",
-      "level_m": 11.12,
-      "low_m": 10.65,
-      "high_m": 11.94,
+      "level_m": 11.14,
+      "low_m": 10.68,
+      "high_m": 11.96,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-25",
-      "level_m": 11.08,
-      "low_m": 10.59,
-      "high_m": 11.91,
+      "level_m": 11.11,
+      "low_m": 10.62,
+      "high_m": 11.94,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-26",
-      "level_m": 11.05,
-      "low_m": 10.53,
-      "high_m": 11.88,
+      "level_m": 11.07,
+      "low_m": 10.56,
+      "high_m": 11.91,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-27",
-      "level_m": 11.01,
-      "low_m": 10.46,
-      "high_m": 11.85,
+      "level_m": 11.04,
+      "low_m": 10.49,
+      "high_m": 11.88,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-28",
-      "level_m": 10.97,
-      "low_m": 10.4,
-      "high_m": 11.82,
+      "level_m": 11.0,
+      "low_m": 10.43,
+      "high_m": 11.85,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-29",
-      "level_m": 10.94,
-      "low_m": 10.34,
-      "high_m": 11.79,
+      "level_m": 10.97,
+      "low_m": 10.37,
+      "high_m": 11.82,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-30",
-      "level_m": 10.9,
-      "low_m": 10.27,
-      "high_m": 11.76,
+      "level_m": 10.94,
+      "low_m": 10.31,
+      "high_m": 11.8,
       "phase": "bajada",
       "pct": null,
       "forecast": false
@@ -8377,7 +8377,7 @@
     ],
     "upstream": "En los últimos 3 días crecieron el Paraguay en Clorinda (+14 cm) y el Paraguay en Asunción (+12 cm). Cuando esa agua llegue a Formosa, el río debería seguir creciendo.",
     "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 35 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Formosa: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 27 mm más. En la ciudad cayeron 100 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 21 mm en 3 días, y con el río alto esa agua sale más despacio.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 25 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 29 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 1.854 días de 15 temporadas desde 2006, con el río en Formosa a menos de 3 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 8 cm en promedio; en esta crecida, por 24 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -8553,7 +8553,7 @@
    ],
    "fall": {
     "minus_1m": {
-     "early": "2027-01-26",
+     "early": "2027-01-25",
      "mid": null,
      "late": null,
      "scenarios": {
@@ -8567,9 +8567,9 @@
      "pct": null,
      "sure": "sin %: en los años que probamos, el río nunca estuvo tan alto",
      "estimate": {
-      "date": "2027-02-11",
-      "from": "2027-01-26",
-      "to": "2027-03-30",
+      "date": "2027-02-08",
+      "from": "2027-01-25",
+      "to": "2027-03-26",
       "sure": "no hay con qué comprobarla: el río está más alto que lo probado"
      }
     },
@@ -8595,13 +8595,13 @@
      }
     },
     "peak": {
-     "from": "2027-01-02",
-     "to": "2027-01-17",
-     "level_m": 9.92,
+     "from": "2027-01-08",
+     "to": "2027-01-14",
+     "level_m": 10.04,
      "falling": false,
      "falls": [
-      "2027-01-18",
-      "2027-01-18"
+      "2027-01-15",
+      "2027-01-15"
      ],
      "official_city": "clorinda",
      "top_m": null,
@@ -9153,183 +9153,192 @@
       "level_m": 9.82,
       "low_m": 9.7,
       "high_m": 10.03,
-      "phase": "meseta",
+      "phase": "subida",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-03",
-      "level_m": 9.84,
-      "low_m": 9.64,
-      "high_m": 10.15,
-      "phase": "meseta",
+      "level_m": 9.86,
+      "low_m": 9.66,
+      "high_m": 10.17,
+      "phase": "subida",
       "pct": 50,
       "forecast": true
      },
      {
       "date": "2027-01-04",
-      "level_m": 9.86,
-      "low_m": 9.58,
-      "high_m": 10.28,
-      "phase": "meseta",
+      "level_m": 9.88,
+      "low_m": 9.59,
+      "high_m": 10.29,
+      "phase": "subida",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-05",
-      "level_m": 9.88,
-      "low_m": 9.51,
-      "high_m": 10.4,
-      "phase": "meseta",
+      "level_m": 9.89,
+      "low_m": 9.52,
+      "high_m": 10.41,
+      "phase": "subida",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-06",
-      "level_m": 9.88,
-      "low_m": 9.44,
-      "high_m": 10.51,
-      "phase": "meseta",
+      "level_m": 9.89,
+      "low_m": 9.45,
+      "high_m": 10.52,
+      "phase": "subida",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-07",
-      "level_m": 9.88,
-      "low_m": 9.36,
-      "high_m": 10.61,
-      "phase": "meseta",
+      "level_m": 9.89,
+      "low_m": 9.37,
+      "high_m": 10.62,
+      "phase": "subida",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-08",
-      "level_m": 9.89,
-      "low_m": 9.3,
-      "high_m": 10.73,
+      "level_m": 9.94,
+      "low_m": 9.34,
+      "high_m": 10.78,
       "phase": "meseta",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-09",
-      "level_m": 9.9,
-      "low_m": 9.23,
-      "high_m": 10.85,
+      "level_m": 9.99,
+      "low_m": 9.31,
+      "high_m": 10.93,
       "phase": "meseta",
       "pct": 40,
       "forecast": true
      },
      {
       "date": "2027-01-10",
-      "level_m": 9.92,
-      "low_m": 9.17,
-      "high_m": 10.97,
+      "level_m": 10.04,
+      "low_m": 9.29,
+      "high_m": 11.09,
       "phase": "meseta",
       "pct": 55,
       "forecast": true
      },
      {
       "date": "2027-01-11",
-      "level_m": 9.9,
-      "low_m": 9.07,
-      "high_m": 11.05,
+      "level_m": 10.02,
+      "low_m": 9.19,
+      "high_m": 11.17,
       "phase": "meseta",
       "pct": 25,
       "forecast": true
      },
      {
       "date": "2027-01-12",
-      "level_m": 9.87,
-      "low_m": 8.97,
-      "high_m": 11.13,
+      "level_m": 10.0,
+      "low_m": 9.1,
+      "high_m": 11.26,
       "phase": "meseta",
       "pct": 25,
       "forecast": true
      },
      {
       "date": "2027-01-13",
-      "level_m": 9.85,
-      "low_m": 8.88,
-      "high_m": 11.22,
+      "level_m": 9.98,
+      "low_m": 9.01,
+      "high_m": 11.35,
       "phase": "meseta",
       "pct": 25,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 9.83,
-      "low_m": 8.78,
-      "high_m": 11.3,
+      "level_m": 9.97,
+      "low_m": 8.92,
+      "high_m": 11.44,
       "phase": "meseta",
       "pct": 25,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 9.85,
-      "low_m": 8.8,
-      "high_m": 11.32,
-      "phase": "meseta",
+      "level_m": 9.93,
+      "low_m": 8.88,
+      "high_m": 11.4,
+      "phase": "bajada",
       "pct": 5,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 9.87,
-      "low_m": 8.82,
-      "high_m": 11.34,
-      "phase": "meseta",
+      "level_m": 9.89,
+      "low_m": 8.84,
+      "high_m": 11.36,
+      "phase": "bajada",
       "pct": 5,
       "forecast": true
      },
      {
       "date": "2027-01-17",
-      "level_m": 9.84,
-      "low_m": 8.79,
-      "high_m": 11.31,
-      "phase": "meseta",
+      "level_m": 9.86,
+      "low_m": 8.81,
+      "high_m": 11.33,
+      "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-18",
-      "level_m": 9.8,
-      "low_m": 8.75,
-      "high_m": 11.27,
+      "level_m": 9.82,
+      "low_m": 8.77,
+      "high_m": 11.29,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-19",
-      "level_m": 9.77,
-      "low_m": 8.72,
-      "high_m": 11.24,
+      "level_m": 9.79,
+      "low_m": 8.74,
+      "high_m": 11.26,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-20",
-      "level_m": 9.73,
-      "low_m": 8.68,
-      "high_m": 11.2,
+      "level_m": 9.75,
+      "low_m": 8.7,
+      "high_m": 11.22,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-21",
-      "level_m": 9.7,
-      "low_m": 8.65,
-      "high_m": 11.17,
+      "level_m": 9.72,
+      "low_m": 8.67,
+      "high_m": 11.19,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-22",
+      "level_m": 9.69,
+      "low_m": 8.64,
+      "high_m": 11.16,
+      "phase": "bajada",
+      "pct": null,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-23",
       "level_m": 9.66,
       "low_m": 8.61,
       "high_m": 11.13,
@@ -9338,7 +9347,7 @@
       "forecast": false
      },
      {
-      "date": "2027-01-23",
+      "date": "2027-01-24",
       "level_m": 9.63,
       "low_m": 8.58,
       "high_m": 11.1,
@@ -9347,34 +9356,34 @@
       "forecast": false
      },
      {
-      "date": "2027-01-24",
-      "level_m": 9.6,
-      "low_m": 8.55,
-      "high_m": 11.07,
-      "phase": "bajada",
-      "pct": null,
-      "forecast": false
-     },
-     {
       "date": "2027-01-25",
-      "level_m": 9.57,
-      "low_m": 8.52,
-      "high_m": 11.04,
+      "level_m": 9.59,
+      "low_m": 8.54,
+      "high_m": 11.06,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-26",
-      "level_m": 9.54,
-      "low_m": 8.49,
-      "high_m": 11.01,
+      "level_m": 9.56,
+      "low_m": 8.51,
+      "high_m": 11.03,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-27",
+      "level_m": 9.53,
+      "low_m": 8.48,
+      "high_m": 11.0,
+      "phase": "bajada",
+      "pct": null,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-28",
       "level_m": 9.5,
       "low_m": 8.45,
       "high_m": 10.97,
@@ -9383,7 +9392,7 @@
       "forecast": false
      },
      {
-      "date": "2027-01-28",
+      "date": "2027-01-29",
       "level_m": 9.47,
       "low_m": 8.42,
       "high_m": 10.94,
@@ -9392,19 +9401,10 @@
       "forecast": false
      },
      {
-      "date": "2027-01-29",
+      "date": "2027-01-30",
       "level_m": 9.44,
       "low_m": 8.39,
       "high_m": 10.91,
-      "phase": "bajada",
-      "pct": null,
-      "forecast": false
-     },
-     {
-      "date": "2027-01-30",
-      "level_m": 9.41,
-      "low_m": 8.36,
-      "high_m": 10.88,
       "phase": "bajada",
       "pct": null,
       "forecast": false
@@ -9486,8 +9486,8 @@
      }
     ],
     "upstream": "En los últimos 3 días creció el Paraguay en Asunción (+12 cm). Cuando esa agua llegue a Clorinda, el río debería seguir creciendo.",
-    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 35 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Clorinda: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 27 mm más. En la ciudad cayeron 66 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 25 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 11 y 35 mm para esos 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 25 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
+    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 35 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Clorinda: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 27 mm más. En la ciudad cayeron 66 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 25 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 10 y 35 mm para esos 3 días.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 29 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.124 días de 38 temporadas desde 1981, con el río en Clorinda a menos de 1,5 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 7 cm en promedio; en esta crecida, por 34 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -9654,7 +9654,7 @@
    ],
    "fall": {
     "minus_1m": {
-     "early": "2027-01-27",
+     "early": "2027-01-25",
      "mid": null,
      "late": null,
      "scenarios": {
@@ -9668,21 +9668,21 @@
      "pct": null,
      "sure": "sin %: todavía no medimos cuánto acierta acá",
      "estimate": {
-      "date": "2027-02-11",
-      "from": "2027-01-27",
-      "to": "2027-03-30",
+      "date": "2027-02-08",
+      "from": "2027-01-25",
+      "to": "2027-03-25",
       "sure": "no hay con qué comprobarla: el río está más alto que lo probado"
      }
     },
     "below_evac": null,
     "peak": {
-     "from": "2027-01-02",
-     "to": "2027-01-17",
-     "level_m": 9.55,
+     "from": "2027-01-08",
+     "to": "2027-01-14",
+     "level_m": 9.67,
      "falling": false,
      "falls": [
-      "2027-01-18",
-      "2027-01-18"
+      "2027-01-15",
+      "2027-01-15"
      ],
      "official_city": "clorinda",
      "top_m": null,
@@ -10097,192 +10097,201 @@
       "level_m": 9.45,
       "low_m": 9.39,
       "high_m": 9.55,
-      "phase": "meseta",
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-03",
-      "level_m": 9.48,
-      "low_m": 9.36,
-      "high_m": 9.69,
-      "phase": "meseta",
+      "level_m": 9.49,
+      "low_m": 9.37,
+      "high_m": 9.7,
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-04",
-      "level_m": 9.5,
-      "low_m": 9.3,
-      "high_m": 9.81,
-      "phase": "meseta",
+      "level_m": 9.51,
+      "low_m": 9.31,
+      "high_m": 9.82,
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-05",
-      "level_m": 9.52,
-      "low_m": 9.23,
-      "high_m": 9.93,
-      "phase": "meseta",
+      "level_m": 9.53,
+      "low_m": 9.24,
+      "high_m": 9.94,
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-06",
-      "level_m": 9.52,
-      "low_m": 9.15,
-      "high_m": 10.04,
-      "phase": "meseta",
+      "level_m": 9.53,
+      "low_m": 9.16,
+      "high_m": 10.05,
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-07",
-      "level_m": 9.51,
-      "low_m": 9.07,
-      "high_m": 10.14,
-      "phase": "meseta",
+      "level_m": 9.53,
+      "low_m": 9.08,
+      "high_m": 10.15,
+      "phase": "subida",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-08",
-      "level_m": 9.53,
-      "low_m": 9.01,
-      "high_m": 10.26,
+      "level_m": 9.57,
+      "low_m": 9.05,
+      "high_m": 10.3,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-09",
-      "level_m": 9.54,
-      "low_m": 8.94,
-      "high_m": 10.37,
+      "level_m": 9.62,
+      "low_m": 9.02,
+      "high_m": 10.46,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-10",
-      "level_m": 9.55,
-      "low_m": 8.88,
-      "high_m": 10.49,
+      "level_m": 9.67,
+      "low_m": 8.99,
+      "high_m": 10.61,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-11",
-      "level_m": 9.53,
-      "low_m": 8.78,
-      "high_m": 10.58,
+      "level_m": 9.65,
+      "low_m": 8.9,
+      "high_m": 10.7,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-12",
-      "level_m": 9.51,
-      "low_m": 8.68,
-      "high_m": 10.66,
+      "level_m": 9.63,
+      "low_m": 8.81,
+      "high_m": 10.79,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-13",
-      "level_m": 9.49,
-      "low_m": 8.59,
-      "high_m": 10.75,
+      "level_m": 9.62,
+      "low_m": 8.72,
+      "high_m": 10.88,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-14",
-      "level_m": 9.47,
-      "low_m": 8.49,
-      "high_m": 10.83,
+      "level_m": 9.6,
+      "low_m": 8.62,
+      "high_m": 10.96,
       "phase": "meseta",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-15",
-      "level_m": 9.48,
-      "low_m": 8.43,
-      "high_m": 10.95,
-      "phase": "meseta",
+      "level_m": 9.56,
+      "low_m": 8.51,
+      "high_m": 11.03,
+      "phase": "bajada",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-16",
-      "level_m": 9.5,
-      "low_m": 8.45,
-      "high_m": 10.97,
-      "phase": "meseta",
+      "level_m": 9.52,
+      "low_m": 8.47,
+      "high_m": 10.99,
+      "phase": "bajada",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-17",
-      "level_m": 9.47,
-      "low_m": 8.42,
-      "high_m": 10.94,
-      "phase": "meseta",
+      "level_m": 9.49,
+      "low_m": 8.44,
+      "high_m": 10.96,
+      "phase": "bajada",
       "pct": null,
       "forecast": true
      },
      {
       "date": "2027-01-18",
-      "level_m": 9.43,
-      "low_m": 8.38,
-      "high_m": 10.9,
+      "level_m": 9.45,
+      "low_m": 8.4,
+      "high_m": 10.92,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-19",
-      "level_m": 9.4,
-      "low_m": 8.35,
-      "high_m": 10.87,
+      "level_m": 9.42,
+      "low_m": 8.37,
+      "high_m": 10.89,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-20",
-      "level_m": 9.36,
-      "low_m": 8.31,
-      "high_m": 10.83,
+      "level_m": 9.38,
+      "low_m": 8.33,
+      "high_m": 10.85,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-21",
-      "level_m": 9.33,
-      "low_m": 8.28,
-      "high_m": 10.8,
+      "level_m": 9.35,
+      "low_m": 8.3,
+      "high_m": 10.82,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-22",
-      "level_m": 9.3,
-      "low_m": 8.25,
-      "high_m": 10.77,
+      "level_m": 9.32,
+      "low_m": 8.27,
+      "high_m": 10.79,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-23",
+      "level_m": 9.29,
+      "low_m": 8.24,
+      "high_m": 10.76,
+      "phase": "bajada",
+      "pct": null,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-24",
       "level_m": 9.26,
       "low_m": 8.21,
       "high_m": 10.73,
@@ -10291,7 +10300,7 @@
       "forecast": false
      },
      {
-      "date": "2027-01-24",
+      "date": "2027-01-25",
       "level_m": 9.23,
       "low_m": 8.18,
       "high_m": 10.7,
@@ -10300,43 +10309,43 @@
       "forecast": false
      },
      {
-      "date": "2027-01-25",
-      "level_m": 9.2,
-      "low_m": 8.15,
-      "high_m": 10.67,
-      "phase": "bajada",
-      "pct": null,
-      "forecast": false
-     },
-     {
       "date": "2027-01-26",
-      "level_m": 9.17,
-      "low_m": 8.12,
-      "high_m": 10.64,
+      "level_m": 9.19,
+      "low_m": 8.14,
+      "high_m": 10.66,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-27",
-      "level_m": 9.14,
-      "low_m": 8.09,
-      "high_m": 10.61,
+      "level_m": 9.16,
+      "low_m": 8.11,
+      "high_m": 10.63,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-28",
-      "level_m": 9.11,
-      "low_m": 8.06,
-      "high_m": 10.58,
+      "level_m": 9.13,
+      "low_m": 8.08,
+      "high_m": 10.6,
       "phase": "bajada",
       "pct": null,
       "forecast": false
      },
      {
       "date": "2027-01-29",
+      "level_m": 9.1,
+      "low_m": 8.05,
+      "high_m": 10.57,
+      "phase": "bajada",
+      "pct": null,
+      "forecast": false
+     },
+     {
+      "date": "2027-01-30",
       "level_m": 9.07,
       "low_m": 8.02,
       "high_m": 10.54,
@@ -10345,19 +10354,10 @@
       "forecast": false
      },
      {
-      "date": "2027-01-30",
+      "date": "2027-01-31",
       "level_m": 9.04,
       "low_m": 7.99,
       "high_m": 10.51,
-      "phase": "bajada",
-      "pct": null,
-      "forecast": false
-     },
-     {
-      "date": "2027-01-31",
-      "level_m": 9.02,
-      "low_m": 7.97,
-      "high_m": 10.49,
       "phase": "bajada",
       "pct": null,
       "forecast": false
@@ -10425,8 +10425,8 @@
      }
     ],
     "upstream": null,
-    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 35 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Asunción: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 27 mm más. En la ciudad cayeron 64 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 25 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 12 y 35 mm para esos 3 días.",
-    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 25 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
+    "rain": "En la Cuenca Río Paraguay (de Asunción para arriba) llovieron 35 mm en los últimos 5 días. Esa agua tarda 1 a 15 días en llegar a Asunción: una parte ya puede haber llegado y otra todavía viene en camino. En los próximos 3 días se esperan 27 mm más. En la ciudad cayeron 64 mm en 5 días, pero esa lluvia no hace crecer el río: llena las calles y los desagües. Se esperan 25 mm en 3 días, y con el río alto esa agua sale más despacio. Es el promedio de dos servicios. No todos coinciden: dan entre 13 y 35 mm para esos 3 días.",
+    "tributaries": "En la cuenca media del Paraguay (Apa, Jejuí, Manduvirá y Chaco) llovieron 743 mm desde el 1 de octubre. Lo normal son 447. Es lo más lluvioso de los 46 años con datos. El Pantanal, en cambio, viene con lluvia menor a la normal. En estos días vienen aflojando: Chaco; Alto Paraguay y Pantanal; Centro de Paraguay (Manduvirá); Apa, Aquidabán, Ypané y Jejuí. La lluvia que viene ahora: de los afluentes que más hacen subir el río, donde más se espera es en Chaco, 29 mm en 5 días. Es poco comparado con otras veces que el río creció mucho. En otras crecidas, no en esta: cuando en 5 días llovió muy fuerte en uno de esos afluentes, el río en Clorinda subió así: Apa, Aquidabán, Ypané y Jejuí (unos 110 mm), unos 117 cm en unos 18 días; Chaco (unos 89 mm), unos 91 cm en unos 32 días; Centro de Paraguay (Manduvirá) (unos 131 mm), unos 87 cm en unos 23 días. Casi siempre llovía en varios a la vez.",
     "learning": {
      "text": "La computadora miró 5.124 días de 38 temporadas desde 1981, con el río en Clorinda a menos de 1,5 m de la marca de evacuación, o más alto. De ahí aprendió qué hizo el río en los días siguientes. Hoy usa solo lo que aprendió de días así, con el río alto: en la prueba erró menos. Después la probamos en temporadas que no había visto, y sin decirle cuánta lluvia venía. A 7 días le erró por 7 cm en promedio; en esta crecida, por 34 cm. No aprende todos los días: la rehacemos una vez por año, después de la crecida. Lo que nunca vio, como un río más alto que todos los años medidos, lo puede calcular mal.",
      "steps": [
@@ -10595,7 +10595,7 @@
      "mm": 70,
      "normal_mm": 64,
      "ratio": 1.09,
-     "max5_mm": 60
+     "max5_mm": 53
     },
     "flow_m3s": 1195,
     "flow_d7_m3s": -310,
@@ -10626,7 +10626,7 @@
      "mm": 76,
      "normal_mm": 70,
      "ratio": 1.09,
-     "max5_mm": 62
+     "max5_mm": 63
     },
     "flow_m3s": 1636,
     "flow_d7_m3s": -571,
@@ -10657,7 +10657,7 @@
      "mm": 58,
      "normal_mm": 55,
      "ratio": 1.05,
-     "max5_mm": 58
+     "max5_mm": 57
     },
     "flow_m3s": 1256,
     "flow_d7_m3s": -1364,
@@ -10688,7 +10688,7 @@
      "mm": 41,
      "normal_mm": 45,
      "ratio": 0.91,
-     "max5_mm": 38
+     "max5_mm": 32
     },
     "flow_m3s": 2382,
     "flow_d7_m3s": -1246,
@@ -10719,7 +10719,7 @@
      "mm": 39,
      "normal_mm": 38,
      "ratio": 1.03,
-     "max5_mm": 35
+     "max5_mm": 39
     },
     "flow_m3s": 2521,
     "flow_d7_m3s": -1296,
@@ -10750,7 +10750,7 @@
      "mm": 43,
      "normal_mm": 36,
      "ratio": 1.19,
-     "max5_mm": 42
+     "max5_mm": 43
     },
     "flow_m3s": 974,
     "flow_d7_m3s": -332,
@@ -10781,7 +10781,7 @@
      "mm": 50,
      "normal_mm": 27,
      "ratio": 1.85,
-     "max5_mm": 29
+     "max5_mm": 24
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -10813,7 +10813,7 @@
      "mm": 40,
      "normal_mm": 45,
      "ratio": 0.89,
-     "max5_mm": 39
+     "max5_mm": 40
     },
     "flow_m3s": 3700,
     "flow_d7_m3s": -615,
@@ -10845,7 +10845,7 @@
      "mm": 37,
      "normal_mm": 38,
      "ratio": 0.97,
-     "max5_mm": 18
+     "max5_mm": 16
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -10877,7 +10877,7 @@
      "mm": 43,
      "normal_mm": 29,
      "ratio": 1.48,
-     "max5_mm": 25
+     "max5_mm": 29
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -10909,7 +10909,7 @@
      "mm": 38,
      "normal_mm": 28,
      "ratio": 1.36,
-     "max5_mm": 10
+     "max5_mm": 24
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -10938,7 +10938,7 @@
      "mm": 45,
      "normal_mm": 26,
      "ratio": 1.73,
-     "max5_mm": 28
+     "max5_mm": 21
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -11005,7 +11005,7 @@
      "mm": 94,
      "normal_mm": 37,
      "ratio": 2.54,
-     "max5_mm": 90
+     "max5_mm": 94
     },
     "flow_m3s": null,
     "flow_d7_m3s": null,
@@ -11305,7 +11305,7 @@
    }
   },
   "news": [],
-  "rain_at": "2027-01-01T08:47-03:00",
+  "rain_at": "2027-01-01T17:26-03:00",
   "rain_doubt": [],
   "wide_days": 21,
   "rain_compared": {
@@ -11330,23 +11330,23 @@
     "alto_parana": {
      "3": {
       "mm": {
-       "open_meteo": 18,
+       "open_meteo": 12,
        "noaa": 28,
        "noruega": 17
       },
-      "agree": true,
+      "agree": false,
       "best_mm": 23,
       "best_by": [
        "noaa",
        "noruega"
       ],
-      "low_mm": 17,
+      "low_mm": 12,
       "high_mm": 28,
       "some_pct": 55,
       "some_usual_pct": 39,
       "much_pct": 5,
       "much_usual_pct": 5,
-      "text": "Unos 23 mm en 3 días. Los servicios dan entre 17 y 28 mm. Chance de 15 mm o más: 55 %."
+      "text": "Unos 23 mm en 3 días. Los servicios dan entre 12 y 28 mm. Chance de 15 mm o más: 55 %."
      },
      "7": {
       "mm": {
@@ -11371,7 +11371,7 @@
     "iguazu": {
      "3": {
       "mm": {
-       "open_meteo": 19,
+       "open_meteo": 17,
        "noaa": 20,
        "noruega": 16
       },
@@ -11412,23 +11412,23 @@
     "paraguay": {
      "3": {
       "mm": {
-       "open_meteo": 14,
+       "open_meteo": 18,
        "noaa": 34,
        "noruega": 19
       },
-      "agree": false,
+      "agree": true,
       "best_mm": 26,
       "best_by": [
        "noaa",
        "noruega"
       ],
-      "low_mm": 14,
+      "low_mm": 18,
       "high_mm": 34,
       "some_pct": 65,
       "some_usual_pct": 36,
       "much_pct": 5,
       "much_usual_pct": 5,
-      "text": "Unos 26 mm en 3 días. Los servicios dan entre 14 y 34 mm. Chance de 15 mm o más: 65 %."
+      "text": "Unos 26 mm en 3 días. Los servicios dan entre 18 y 34 mm. Chance de 15 mm o más: 65 %."
      },
      "7": {
       "mm": {
@@ -11494,7 +11494,7 @@
     "local": {
      "3": {
       "mm": {
-       "open_meteo": 16,
+       "open_meteo": 14,
        "noaa": 10,
        "noruega": 13,
        "smn": 12
@@ -11506,12 +11506,12 @@
        "noruega"
       ],
       "low_mm": 10,
-      "high_mm": 16,
+      "high_mm": 14,
       "some_pct": 20,
       "some_usual_pct": 33,
       "much_pct": 5,
       "much_usual_pct": 9,
-      "text": "Unos 11 mm en 3 días. Los servicios dan entre 10 y 16 mm. Chance de 15 mm o más: 20 %."
+      "text": "Unos 11 mm en 3 días. Los servicios dan entre 10 y 14 mm. Chance de 15 mm o más: 20 %."
      },
      "7": {
       "mm": {
@@ -11536,7 +11536,7 @@
     "local_posadas": {
      "3": {
       "mm": {
-       "open_meteo": 22,
+       "open_meteo": 23,
        "noaa": 52,
        "noruega": 21,
        "smn": 20
@@ -11578,7 +11578,7 @@
     "local_itati": {
      "3": {
       "mm": {
-       "open_meteo": 16,
+       "open_meteo": 15,
        "noaa": 12,
        "noruega": 18
       },
@@ -11619,7 +11619,7 @@
     "local_paso_patria": {
      "3": {
       "mm": {
-       "open_meteo": 13,
+       "open_meteo": 11,
        "noaa": 9,
        "noruega": 11
       },
@@ -11630,12 +11630,12 @@
        "noruega"
       ],
       "low_mm": 9,
-      "high_mm": 13,
+      "high_mm": 11,
       "some_pct": 20,
       "some_usual_pct": 32,
       "much_pct": 5,
       "much_usual_pct": 9,
-      "text": "Unos 10 mm en 3 días. Los servicios dan entre 9 y 13 mm. Chance de 15 mm o más: 20 %."
+      "text": "Unos 10 mm en 3 días. Los servicios dan entre 9 y 11 mm. Chance de 15 mm o más: 20 %."
      },
      "7": {
       "mm": {
@@ -11660,7 +11660,7 @@
     "local_formosa": {
      "3": {
       "mm": {
-       "open_meteo": 13,
+       "open_meteo": 20,
        "noaa": 24,
        "noruega": 18,
        "smn": 18
@@ -11671,13 +11671,13 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 13,
+      "low_mm": 18,
       "high_mm": 24,
       "some_pct": 50,
       "some_usual_pct": 34,
       "much_pct": 5,
       "much_usual_pct": 8,
-      "text": "Unos 21 mm en 3 días. Los servicios dan entre 13 y 24 mm. Chance de 15 mm o más: 50 %."
+      "text": "Unos 21 mm en 3 días. Los servicios dan entre 18 y 24 mm. Chance de 15 mm o más: 50 %."
      },
      "7": {
       "mm": {
@@ -11702,7 +11702,7 @@
     "local_clorinda": {
      "3": {
       "mm": {
-       "open_meteo": 11,
+       "open_meteo": 10,
        "noaa": 35,
        "noruega": 16
       },
@@ -11712,13 +11712,13 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 11,
+      "low_mm": 10,
       "high_mm": 35,
       "some_pct": 65,
       "some_usual_pct": 33,
       "much_pct": 5,
       "much_usual_pct": 8,
-      "text": "Unos 25 mm en 3 días. Los servicios dan entre 11 y 35 mm. Chance de 15 mm o más: 65 %."
+      "text": "Unos 25 mm en 3 días. Los servicios dan entre 10 y 35 mm. Chance de 15 mm o más: 65 %."
      },
      "7": {
       "mm": {
@@ -11743,7 +11743,7 @@
     "local_asuncion": {
      "3": {
       "mm": {
-       "open_meteo": 12,
+       "open_meteo": 13,
        "noaa": 35,
        "noruega": 16
       },
@@ -11753,13 +11753,13 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 12,
+      "low_mm": 13,
       "high_mm": 35,
       "some_pct": 65,
       "some_usual_pct": 33,
       "much_pct": 5,
       "much_usual_pct": 8,
-      "text": "Unos 25 mm en 3 días. Los servicios dan entre 12 y 35 mm. Chance de 15 mm o más: 65 %."
+      "text": "Unos 25 mm en 3 días. Los servicios dan entre 13 y 35 mm. Chance de 15 mm o más: 65 %."
      },
      "7": {
       "mm": {
@@ -11784,7 +11784,7 @@
     "paranaiba": {
      "3": {
       "mm": {
-       "open_meteo": 22,
+       "open_meteo": 19,
        "noaa": 16,
        "noruega": 15
       },
@@ -11795,16 +11795,16 @@
        "noruega"
       ],
       "low_mm": 15,
-      "high_mm": 22,
+      "high_mm": 19,
       "some_pct": 35,
       "some_usual_pct": 61,
       "much_pct": null,
       "much_usual_pct": 4,
-      "text": "Unos 16 mm en 3 días. Los servicios dan entre 15 y 22 mm. Chance de 15 mm o más: 35 %."
+      "text": "Unos 16 mm en 3 días. Los servicios dan entre 15 y 19 mm. Chance de 15 mm o más: 35 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 77,
+       "open_meteo": 68,
        "noaa": 68,
        "noruega": 72
       },
@@ -11815,18 +11815,18 @@
        "noruega"
       ],
       "low_mm": 68,
-      "high_mm": 77,
+      "high_mm": 72,
       "some_pct": 95,
       "some_usual_pct": 93,
       "much_pct": null,
       "much_usual_pct": 44,
-      "text": "Unos 70 mm en 7 días. Los servicios dan entre 68 y 77 mm. Chance de 15 mm o más: 95 % o más."
+      "text": "Unos 70 mm en 7 días. Los servicios dan entre 68 y 72 mm. Chance de 15 mm o más: 95 % o más."
      }
     },
     "grande": {
      "3": {
       "mm": {
-       "open_meteo": 15,
+       "open_meteo": 14,
        "noaa": 17,
        "noruega": 14
       },
@@ -11846,7 +11846,7 @@
      },
      "7": {
       "mm": {
-       "open_meteo": 75,
+       "open_meteo": 76,
        "noaa": 76,
        "noruega": 76
       },
@@ -11856,13 +11856,13 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 75,
+      "low_mm": 76,
       "high_mm": 76,
       "some_pct": 95,
       "some_usual_pct": 92,
       "much_pct": 55,
       "much_usual_pct": 45,
-      "text": "Unos 76 mm en 7 días. Los servicios dan entre 75 y 76 mm. Chance de lluvia fuerte (50 mm o más): 55 %."
+      "text": "Unos 76 mm en 7 días. Todos los servicios dan lo mismo. Chance de lluvia fuerte (50 mm o más): 55 %."
      }
     },
     "tiete": {
@@ -11888,7 +11888,7 @@
      },
      "7": {
       "mm": {
-       "open_meteo": 66,
+       "open_meteo": 75,
        "noaa": 54,
        "noruega": 63
       },
@@ -11899,18 +11899,18 @@
        "noruega"
       ],
       "low_mm": 54,
-      "high_mm": 66,
+      "high_mm": 75,
       "some_pct": 95,
       "some_usual_pct": 88,
       "much_pct": 35,
       "much_usual_pct": 35,
-      "text": "Unos 58 mm en 7 días. Los servicios dan entre 54 y 66 mm. Chance de lluvia fuerte (50 mm o más): 35 %."
+      "text": "Unos 58 mm en 7 días. Los servicios dan entre 54 y 75 mm. Chance de lluvia fuerte (50 mm o más): 35 %."
      }
     },
     "paranapanema": {
      "3": {
       "mm": {
-       "open_meteo": 13,
+       "open_meteo": 17,
        "noaa": 11,
        "noruega": 16
       },
@@ -11921,16 +11921,16 @@
        "noruega"
       ],
       "low_mm": 11,
-      "high_mm": 16,
+      "high_mm": 17,
       "some_pct": 25,
       "some_usual_pct": 44,
       "much_pct": null,
       "much_usual_pct": 4,
-      "text": "Unos 13 mm en 3 días. Los servicios dan entre 11 y 16 mm. Chance de 15 mm o más: 25 %."
+      "text": "Unos 13 mm en 3 días. Los servicios dan entre 11 y 17 mm. Chance de 15 mm o más: 25 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 39,
+       "open_meteo": 35,
        "noaa": 38,
        "noruega": 45
       },
@@ -11940,19 +11940,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 38,
+      "low_mm": 35,
       "high_mm": 45,
       "some_pct": 90,
       "some_usual_pct": 80,
       "much_pct": 20,
       "much_usual_pct": 29,
-      "text": "Unos 41 mm en 7 días. Los servicios dan entre 38 y 45 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
+      "text": "Unos 41 mm en 7 días. Los servicios dan entre 35 y 45 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
      }
     },
     "ivai_piquiri": {
      "3": {
       "mm": {
-       "open_meteo": 14,
+       "open_meteo": 15,
        "noaa": 25,
        "noruega": 13
       },
@@ -11972,7 +11972,7 @@
      },
      "7": {
       "mm": {
-       "open_meteo": 28,
+       "open_meteo": 38,
        "noaa": 51,
        "noruega": 28
       },
@@ -11994,7 +11994,7 @@
     "iguazu_afluente": {
      "3": {
       "mm": {
-       "open_meteo": 20,
+       "open_meteo": 15,
        "noaa": 25,
        "noruega": 14
       },
@@ -12014,7 +12014,7 @@
      },
      "7": {
       "mm": {
-       "open_meteo": 43,
+       "open_meteo": 29,
        "noaa": 48,
        "noruega": 38
       },
@@ -12024,19 +12024,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 38,
+      "low_mm": 29,
       "high_mm": 48,
       "some_pct": 90,
       "some_usual_pct": 81,
       "much_pct": 20,
       "much_usual_pct": 26,
-      "text": "Unos 43 mm en 7 días. Los servicios dan entre 38 y 48 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
+      "text": "Unos 43 mm en 7 días. Los servicios dan entre 29 y 48 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
      }
     },
     "misiones": {
      "3": {
       "mm": {
-       "open_meteo": 21,
+       "open_meteo": 20,
        "noaa": 33,
        "noruega": 28
       },
@@ -12046,13 +12046,13 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 21,
+      "low_mm": 20,
       "high_mm": 33,
       "some_pct": 75,
       "some_usual_pct": 38,
       "much_pct": 10,
       "much_usual_pct": 5,
-      "text": "Unos 30 mm en 3 días. Los servicios dan entre 21 y 33 mm. Chance de 15 mm o más: 75 %."
+      "text": "Unos 30 mm en 3 días. Los servicios dan entre 20 y 33 mm. Chance de 15 mm o más: 75 %."
      },
      "7": {
       "mm": {
@@ -12078,7 +12078,7 @@
     "pantanal": {
      "3": {
       "mm": {
-       "open_meteo": 14,
+       "open_meteo": 20,
        "noaa": 13,
        "noruega": 18
       },
@@ -12089,16 +12089,16 @@
        "noruega"
       ],
       "low_mm": 13,
-      "high_mm": 18,
+      "high_mm": 20,
       "some_pct": 35,
       "some_usual_pct": 50,
       "much_pct": null,
       "much_usual_pct": 2,
-      "text": "Unos 16 mm en 3 días. Los servicios dan entre 13 y 18 mm. Chance de 15 mm o más: 35 %."
+      "text": "Unos 16 mm en 3 días. Los servicios dan entre 13 y 20 mm. Chance de 15 mm o más: 35 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 48,
+       "open_meteo": 58,
        "noaa": 29,
        "noruega": 51
       },
@@ -12109,18 +12109,18 @@
        "noruega"
       ],
       "low_mm": 29,
-      "high_mm": 51,
+      "high_mm": 58,
       "some_pct": 90,
       "some_usual_pct": 93,
       "much_pct": 15,
       "much_usual_pct": 27,
-      "text": "Unos 40 mm en 7 días. Los servicios dan entre 29 y 51 mm. Chance de 15 mm o más: 90 %."
+      "text": "Unos 40 mm en 7 días. Los servicios dan entre 29 y 58 mm. Chance de 15 mm o más: 90 %."
      }
     },
     "norte_paraguay": {
      "3": {
       "mm": {
-       "open_meteo": 13,
+       "open_meteo": 9,
        "noaa": 38,
        "noruega": 17
       },
@@ -12130,17 +12130,17 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 13,
+      "low_mm": 9,
       "high_mm": 38,
       "some_pct": 70,
       "some_usual_pct": 37,
       "much_pct": 5,
       "much_usual_pct": 4,
-      "text": "Unos 28 mm en 3 días. Los servicios dan entre 13 y 38 mm. Chance de 15 mm o más: 70 %."
+      "text": "Unos 28 mm en 3 días. Los servicios dan entre 9 y 38 mm. Chance de 15 mm o más: 70 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 23,
+       "open_meteo": 36,
        "noaa": 49,
        "noruega": 25
       },
@@ -12150,19 +12150,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 23,
+      "low_mm": 25,
       "high_mm": 49,
       "some_pct": 85,
       "some_usual_pct": 73,
       "much_pct": 15,
       "much_usual_pct": 25,
-      "text": "Unos 37 mm en 7 días. Los servicios dan entre 23 y 49 mm. Chance de 15 mm o más: 85 %."
+      "text": "Unos 37 mm en 7 días. Los servicios dan entre 25 y 49 mm. Chance de 15 mm o más: 85 %."
      }
     },
     "chaco": {
      "3": {
       "mm": {
-       "open_meteo": 17,
+       "open_meteo": 19,
        "noaa": 24,
        "noruega": 28
       },
@@ -12172,17 +12172,17 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 17,
+      "low_mm": 19,
       "high_mm": 28,
       "some_pct": 65,
       "some_usual_pct": 33,
       "much_pct": 5,
       "much_usual_pct": 3,
-      "text": "Unos 26 mm en 3 días. Los servicios dan entre 17 y 28 mm. Chance de 15 mm o más: 65 %."
+      "text": "Unos 26 mm en 3 días. Los servicios dan entre 19 y 28 mm. Chance de 15 mm o más: 65 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 35,
+       "open_meteo": 49,
        "noaa": 44,
        "noruega": 43
       },
@@ -12192,19 +12192,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 35,
-      "high_mm": 44,
+      "low_mm": 43,
+      "high_mm": 49,
       "some_pct": 90,
       "some_usual_pct": 69,
       "much_pct": 20,
       "much_usual_pct": 20,
-      "text": "Unos 43 mm en 7 días. Los servicios dan entre 35 y 44 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
+      "text": "Unos 43 mm en 7 días. Los servicios dan entre 43 y 49 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
      }
     },
     "asuncion_central": {
      "3": {
       "mm": {
-       "open_meteo": 9,
+       "open_meteo": 16,
        "noaa": 37,
        "noruega": 14
       },
@@ -12214,17 +12214,17 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 9,
+      "low_mm": 14,
       "high_mm": 37,
       "some_pct": 65,
       "some_usual_pct": 32,
       "much_pct": 5,
       "much_usual_pct": 7,
-      "text": "Unos 25 mm en 3 días. Los servicios dan entre 9 y 37 mm. Chance de 15 mm o más: 65 %."
+      "text": "Unos 25 mm en 3 días. Los servicios dan entre 14 y 37 mm. Chance de 15 mm o más: 65 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 12,
+       "open_meteo": 40,
        "noaa": 60,
        "noruega": 17
       },
@@ -12234,19 +12234,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 12,
+      "low_mm": 17,
       "high_mm": 60,
       "some_pct": 85,
       "some_usual_pct": 64,
       "much_pct": 15,
       "much_usual_pct": 26,
-      "text": "Unos 38 mm en 7 días. Los servicios dan entre 12 y 60 mm. Chance de 15 mm o más: 85 %."
+      "text": "Unos 38 mm en 7 días. Los servicios dan entre 17 y 60 mm. Chance de 15 mm o más: 85 %."
      }
     },
     "tebicuary": {
      "3": {
       "mm": {
-       "open_meteo": 18,
+       "open_meteo": 20,
        "noaa": 20,
        "noruega": 21
       },
@@ -12256,17 +12256,17 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 18,
+      "low_mm": 20,
       "high_mm": 21,
       "some_pct": 50,
       "some_usual_pct": 34,
       "much_pct": 5,
       "much_usual_pct": 5,
-      "text": "Unos 21 mm en 3 días. Los servicios dan entre 18 y 21 mm. Chance de 15 mm o más: 50 %."
+      "text": "Unos 21 mm en 3 días. Los servicios dan entre 20 y 21 mm. Chance de 15 mm o más: 50 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 31,
+       "open_meteo": 33,
        "noaa": 54,
        "noruega": 36
       },
@@ -12276,19 +12276,19 @@
        "noaa",
        "noruega"
       ],
-      "low_mm": 31,
+      "low_mm": 33,
       "high_mm": 54,
       "some_pct": 90,
       "some_usual_pct": 65,
       "much_pct": 20,
       "much_usual_pct": 24,
-      "text": "Unos 45 mm en 7 días. Los servicios dan entre 31 y 54 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
+      "text": "Unos 45 mm en 7 días. Los servicios dan entre 33 y 54 mm. Chance de lluvia fuerte (50 mm o más): 20 %."
      }
     },
     "pilcomayo": {
      "3": {
       "mm": {
-       "open_meteo": 40,
+       "open_meteo": 46,
        "noaa": 24,
        "noruega": 36
       },
@@ -12299,16 +12299,16 @@
        "noruega"
       ],
       "low_mm": 24,
-      "high_mm": 40,
+      "high_mm": 46,
       "some_pct": 75,
       "some_usual_pct": 34,
       "much_pct": null,
       "much_usual_pct": 2,
-      "text": "Unos 30 mm en 3 días. Los servicios dan entre 24 y 40 mm. Chance de 15 mm o más: 75 %."
+      "text": "Unos 30 mm en 3 días. Los servicios dan entre 24 y 46 mm. Chance de 15 mm o más: 75 %."
      },
      "7": {
       "mm": {
-       "open_meteo": 66,
+       "open_meteo": 62,
        "noaa": 43,
        "noruega": 58
       },
@@ -12319,18 +12319,18 @@
        "noruega"
       ],
       "low_mm": 43,
-      "high_mm": 66,
+      "high_mm": 62,
       "some_pct": 95,
       "some_usual_pct": 75,
       "much_pct": 30,
       "much_usual_pct": 18,
-      "text": "Unos 50 mm en 7 días. Los servicios dan entre 43 y 66 mm. Chance de lluvia fuerte (50 mm o más): 30 %."
+      "text": "Unos 50 mm en 7 días. Los servicios dan entre 43 y 62 mm. Chance de lluvia fuerte (50 mm o más): 30 %."
      }
     },
     "bermejo": {
      "3": {
       "mm": {
-       "open_meteo": 62,
+       "open_meteo": 68,
        "noaa": 37,
        "noruega": 58
       },
@@ -12341,16 +12341,16 @@
        "noruega"
       ],
       "low_mm": 37,
-      "high_mm": 62,
+      "high_mm": 68,
       "some_pct": 95,
       "some_usual_pct": 36,
       "much_pct": 15,
       "much_usual_pct": 3,
-      "text": "Unos 48 mm en 3 días. Los servicios dan entre 37 y 62 mm. Chance de 15 mm o más: 95 % o más."
+      "text": "Unos 48 mm en 3 días. Los servicios dan entre 37 y 68 mm. Chance de 15 mm o más: 95 % o más."
      },
      "7": {
       "mm": {
-       "open_meteo": 126,
+       "open_meteo": 143,
        "noaa": 66,
        "noruega": 123
       },
@@ -12361,12 +12361,12 @@
        "noruega"
       ],
       "low_mm": 66,
-      "high_mm": 126,
+      "high_mm": 143,
       "some_pct": 95,
       "some_usual_pct": 78,
       "much_pct": 75,
       "much_usual_pct": 21,
-      "text": "Unos 94 mm en 7 días. Los servicios dan entre 66 y 126 mm. Chance de lluvia fuerte (50 mm o más): 75 %."
+      "text": "Unos 94 mm en 7 días. Los servicios dan entre 66 y 143 mm. Chance de lluvia fuerte (50 mm o más): 75 %."
      }
     }
    }
@@ -12822,8 +12822,8 @@
   },
   {
    "name": "Pronóstico de lluvia paranaiba",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Paranaíba",
    "used": true,
@@ -12831,8 +12831,8 @@
   },
   {
    "name": "Pronóstico de lluvia grande",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Grande",
    "used": true,
@@ -12840,8 +12840,8 @@
   },
   {
    "name": "Pronóstico de lluvia tiete",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Tietê",
    "used": true,
@@ -12849,8 +12849,8 @@
   },
   {
    "name": "Pronóstico de lluvia paranapanema",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Paranapanema",
    "used": true,
@@ -12858,8 +12858,8 @@
   },
   {
    "name": "Pronóstico de lluvia ivai_piquiri",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Ivaí y Piquirí",
    "used": true,
@@ -12867,8 +12867,8 @@
   },
   {
    "name": "Pronóstico de lluvia iguazu",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Iguazú",
    "used": true,
@@ -12876,8 +12876,8 @@
   },
   {
    "name": "Pronóstico de lluvia misiones",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Misiones y este de Paraguay",
    "used": true,
@@ -12885,8 +12885,8 @@
   },
   {
    "name": "Pronóstico de lluvia pantanal",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Alto Paraguay y Pantanal",
    "used": true,
@@ -12894,8 +12894,8 @@
   },
   {
    "name": "Pronóstico de lluvia norte_paraguay",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Apa, Aquidabán, Ypané y Jejuí",
    "used": true,
@@ -12903,8 +12903,8 @@
   },
   {
    "name": "Pronóstico de lluvia chaco",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Chaco",
    "used": true,
@@ -12912,8 +12912,8 @@
   },
   {
    "name": "Pronóstico de lluvia asuncion_central",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Centro de Paraguay (Manduvirá)",
    "used": true,
@@ -12921,8 +12921,8 @@
   },
   {
    "name": "Pronóstico de lluvia tebicuary",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Tebicuary",
    "used": true,
@@ -12930,8 +12930,8 @@
   },
   {
    "name": "Pronóstico de lluvia pilcomayo",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Pilcomayo (alto)",
    "used": true,
@@ -12939,44 +12939,17 @@
   },
   {
    "name": "Pronóstico de lluvia bermejo",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia prevista en Bermejo",
    "used": true,
    "last": "2027-01-01"
   },
   {
-   "name": "Lluvia NOAA",
-   "ok": true,
-   "error": null,
-   "org": "NOAA (Estados Unidos)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2027-01-01"
-  },
-  {
-   "name": "Lluvia MET Noruega",
-   "ok": true,
-   "error": null,
-   "org": "MET Noruega (modelo europeo)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2027-01-01"
-  },
-  {
-   "name": "Lluvia SMN",
-   "ok": true,
-   "error": null,
-   "org": "SMN (Argentina)",
-   "what": "lluvia prevista por otro servicio",
-   "used": false,
-   "last": "2027-01-01"
-  },
-  {
    "name": "Noticias",
    "ok": false,
-   "error": "sin noticias en los últimos 3 días",
+   "error": "https://api.gdeltproject.org/api/v2/doc/doc: HTTP Error 429: Too Many Requests",
    "org": "GDELT",
    "what": "noticias",
    "used": false,
@@ -13002,8 +12975,8 @@
   },
   {
    "name": "Lluvia alto_parana",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Alto Paraná (Brasil/Misiones)",
    "used": true,
@@ -13011,8 +12984,8 @@
   },
   {
    "name": "Lluvia iguazu",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Cuenca Río Iguazú",
    "used": true,
@@ -13020,8 +12993,8 @@
   },
   {
    "name": "Lluvia paraguay",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Cuenca Río Paraguay (media y baja)",
    "used": true,
@@ -13029,8 +13002,8 @@
   },
   {
    "name": "Lluvia paraguay_norte",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Cuenca Río Paraguay (de Asunción para arriba)",
    "used": true,
@@ -13038,8 +13011,8 @@
   },
   {
    "name": "Lluvia local",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Corrientes / Región",
    "used": true,
@@ -13047,8 +13020,8 @@
   },
   {
    "name": "Lluvia local_posadas",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Posadas",
    "used": true,
@@ -13056,8 +13029,8 @@
   },
   {
    "name": "Lluvia local_itati",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Itatí",
    "used": true,
@@ -13065,8 +13038,8 @@
   },
   {
    "name": "Lluvia local_paso_patria",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Paso de la Patria",
    "used": true,
@@ -13074,8 +13047,8 @@
   },
   {
    "name": "Lluvia local_formosa",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Formosa",
    "used": true,
@@ -13083,8 +13056,8 @@
   },
   {
    "name": "Lluvia local_clorinda",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Clorinda",
    "used": true,
@@ -13092,13 +13065,13 @@
   },
   {
    "name": "Lluvia local_asuncion",
-   "ok": false,
-   "error": "Open-Meteo rechazó el pedido por exceso (429): se sigue con otro servicio o con el último dato",
+   "ok": true,
+   "error": null,
    "org": "Open-Meteo",
    "what": "lluvia en Local Asunción",
    "used": true,
    "last": "2027-01-01"
   }
  ],
- "fetch_warning": "No respondió Open-Meteo: lluvia prevista en Paranaíba, lluvia prevista en Grande y 23 datos más. Usamos el último dato válido, del 1/1."
+ "fetch_warning": null
 }
