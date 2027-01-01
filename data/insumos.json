@@ -3,7 +3,7 @@
   "h_corrientes": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/19?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/19?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -202,12 +202,12 @@
      8.38
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_formosa": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/57?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/57?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -406,12 +406,12 @@
      10.68
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_clorinda": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/55?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/55?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -610,12 +610,12 @@
      9.71
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_posadas": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/14?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/14?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -810,12 +810,12 @@
      10.19
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_yacyreta_out": {
    "unit": "m3/s",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26685&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26685&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -1003,15 +1003,19 @@
     ],
     [
      "2026-12-30",
-     32800.0
+     32700.0
+    ],
+    [
+     "2026-12-31",
+     30200.0
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_yacyreta_in": {
    "unit": "m3/s",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26684&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26684&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-16",
@@ -1191,15 +1195,19 @@
     ],
     [
      "2026-12-30",
-     32800.0
+     32000.0
+    ],
+    [
+     "2026-12-31",
+     29500.0
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_andresito": {
    "unit": "m3/s",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26605&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26605&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -1387,15 +1395,19 @@
     ],
     [
      "2026-12-30",
+     1864.19
+    ],
+    [
+     "2026-12-31",
      1040.87
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_clorinda": {
    "unit": "m3/s",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26652&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26652&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -1584,14 +1596,18 @@
     [
      "2026-12-30",
      13744.6
+    ],
+    [
+     "2026-12-31",
+     13813.0
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_itaipu_out": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -1780,14 +1796,18 @@
     [
      "2026-12-30",
      22682
+    ],
+    [
+     "2026-12-31",
+     20942
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_itaipu_spill": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -1976,14 +1996,18 @@
     [
      "2026-12-30",
      11640
+    ],
+    [
+     "2026-12-31",
+     10090
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_itati": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/17?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/17?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -2178,12 +2202,12 @@
      8.92
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_paso_patria": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/18?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/18?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -2378,12 +2402,12 @@
      8.84
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_iguazu": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/9?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/9?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -2578,7 +2602,7 @@
      25.2
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_asuncion": {
    "unit": "m",
@@ -2772,14 +2796,18 @@
     [
      "2026-12-31",
      9.39
+    ],
+    [
+     "2027-01-01",
+     9.41
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_itaipu_in": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -2968,14 +2996,18 @@
     [
      "2026-12-30",
      20111
+    ],
+    [
+     "2026-12-31",
+     20340
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_itaipu_turb": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -3164,14 +3196,18 @@
     [
      "2026-12-30",
      11042
+    ],
+    [
+     "2026-12-31",
+     10852
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_paranaiba": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -3360,14 +3396,18 @@
     [
      "2026-12-30",
      1494
+    ],
+    [
+     "2026-12-31",
+     1195
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_grande": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -3556,14 +3596,18 @@
     [
      "2026-12-30",
      1731
+    ],
+    [
+     "2026-12-31",
+     1636
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_tiete": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -3752,14 +3796,18 @@
     [
      "2026-12-30",
      2067
+    ],
+    [
+     "2026-12-31",
+     1256
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_paranapanema": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -3948,14 +3996,18 @@
     [
      "2026-12-30",
      2371
+    ],
+    [
+     "2026-12-31",
+     2382
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_iguazu": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -4144,14 +4196,18 @@
     [
      "2026-12-30",
      1333
+    ],
+    [
+     "2026-12-31",
+     974
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_itaibate": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/16?timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/series/16?timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-14",
@@ -4346,7 +4402,7 @@
      6.8
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_concepcion": {
    "unit": "m",
@@ -4540,9 +4596,13 @@
     [
      "2026-12-31",
      9.13
+    ],
+    [
+     "2027-01-01",
+     9.02
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_rosario": {
    "unit": "m",
@@ -4736,14 +4796,18 @@
     [
      "2026-12-31",
      9.25
+    ],
+    [
+     "2027-01-01",
+     9.22
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_porto_primavera": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -4932,14 +4996,18 @@
     [
      "2026-12-30",
      6103
+    ],
+    [
+     "2026-12-31",
+     5744
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_amambai": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -5128,14 +5196,18 @@
     [
      "2026-12-30",
      398
+    ],
+    [
+     "2026-12-31",
+     374
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_ivinhema": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -5324,14 +5396,18 @@
     [
      "2026-12-30",
      2675
+    ],
+    [
+     "2026-12-31",
+     2382
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_piquiri": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -5520,14 +5596,18 @@
     [
      "2026-12-30",
      1172
+    ],
+    [
+     "2026-12-31",
+     1068
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_ivai": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -5716,14 +5796,18 @@
     [
      "2026-12-30",
      1567
+    ],
+    [
+     "2026-12-31",
+     1453
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_iguatemi": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -5912,14 +5996,18 @@
     [
      "2026-12-30",
      342
+    ],
+    [
+     "2026-12-31",
+     324
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_ivai_piquiri": {
    "unit": "m3/s",
    "source": "ons",
-   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2026.csv",
+   "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/grandezas_fluviometricas_di/GRANDEZAS_FLUVIOMETRICAS_2027.csv",
    "points": [
     [
      "2026-11-14",
@@ -6108,14 +6196,18 @@
     [
      "2026-12-30",
      2739
+    ],
+    [
+     "2026-12-31",
+     2521
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_af_pantanal": {
    "unit": "m3/s",
    "source": "ana",
-   "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=67100000&dataInicio=11/12/2026&dataFim=31/12/2026",
+   "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=67100000&dataInicio=12/12/2026&dataFim=01/01/2027",
    "points": [
     [
      "2026-12-11",
@@ -6192,9 +6284,13 @@
     [
      "2026-12-30",
      3819
+    ],
+    [
+     "2026-12-31",
+     3700
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "q_yacyreta_spill": {
    "unit": "m3/s",
@@ -6242,7 +6338,7 @@
      19500.0
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_lago_yacyreta": {
    "unit": "m",
@@ -6290,12 +6386,12 @@
      82.86
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_bermejo": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26506&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=26506&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-15",
@@ -6480,14 +6576,18 @@
     [
      "2026-12-30",
      3.25
+    ],
+    [
+     "2026-12-31",
+     3.24
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "h_pilcomayo": {
    "unit": "m",
    "source": "ina_a5",
-   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=37849&timestart=2026-11-16&timeend=2027-01-02",
+   "url": "https://alerta.ina.gob.ar/a5/obs/puntual/observaciones?series_id=37849&timestart=2026-11-17&timeend=2027-01-03",
    "points": [
     [
      "2026-11-15",
@@ -6672,9 +6772,13 @@
     [
      "2026-12-30",
      3.39
+    ],
+    [
+     "2026-12-31",
+     3.37
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   }
  },
  "meta": {
@@ -6743,12 +6847,11 @@
   ],
   "source": "ina_prono",
   "url": "https://alerta.ina.gob.ar/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=public2:last_prono_public_by_var&outputFormat=application/json",
-  "captured_at": "2026-12-31T17:10-03:00"
+  "captured_at": "2027-01-01T17:26-03:00"
  },
  "rain": {
   "alto_parana": {
    "daily_mm": [
-    0.3,
     10.7,
     34.5,
     2.6,
@@ -6761,18 +6864,18 @@
     6.5,
     11.5,
     10.8,
-    14.6
+    14.6,
+    0.6
    ],
-   "last5_mm": 46,
-   "prob_today": 88,
-   "next3_mm": 10,
+   "last5_mm": 44,
+   "prob_today": 86,
+   "next3_mm": 12,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-24.3,-25.4,-26.6,-27.2&longitude=-54.0,-55.2,-54.9,-55.6&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "iguazu": {
    "daily_mm": [
-    0.8,
     7.6,
     24.1,
     3.1,
@@ -6785,18 +6888,18 @@
     9.8,
     13.9,
     6.2,
-    5.0
+    5.0,
+    5.5
    ],
-   "last5_mm": 41,
-   "prob_today": 88,
-   "next3_mm": 32,
+   "last5_mm": 40,
+   "prob_today": 99,
+   "next3_mm": 17,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.6,-26.0,-25.8,-25.6&longitude=-49.6,-51.2,-52.7,-54.2&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "paraguay": {
    "daily_mm": [
-    0.0,
     17.9,
     23.2,
     2.9,
@@ -6809,18 +6912,18 @@
     10.1,
     21.2,
     11.9,
-    34.0
+    34.0,
+    7.9
    ],
    "last5_mm": 85,
-   "prob_today": 88,
-   "next3_mm": 7,
+   "prob_today": 37,
+   "next3_mm": 18,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-23.4,-25.3,-26.2,-26.6&longitude=-57.4,-57.6,-58.2,-57.2&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local": {
    "daily_mm": [
-    0.0,
     36.5,
     1.9,
     3.2,
@@ -6833,18 +6936,18 @@
     0.0,
     26.6,
     26.6,
-    59.6
+    59.6,
+    0.4
    ],
-   "last5_mm": 130,
-   "prob_today": 10,
-   "next3_mm": 4,
+   "last5_mm": 113,
+   "prob_today": 2,
+   "next3_mm": 14,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.47,-27.4&longitude=-58.83,-58.3&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_posadas": {
    "daily_mm": [
-    0.0,
     17.9,
     8.6,
     1.2,
@@ -6857,18 +6960,18 @@
     2.0,
     13.6,
     43.1,
-    36.7
+    36.7,
+    0.4
    ],
-   "last5_mm": 107,
-   "prob_today": 78,
-   "next3_mm": 8,
+   "last5_mm": 96,
+   "prob_today": 20,
+   "next3_mm": 23,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.37&longitude=-55.9&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_itati": {
    "daily_mm": [
-    0.0,
     33.9,
     1.8,
     4.2,
@@ -6881,18 +6984,18 @@
     0.0,
     38.4,
     28.0,
-    52.3
+    52.3,
+    0.7
    ],
-   "last5_mm": 128,
-   "prob_today": 45,
-   "next3_mm": 3,
+   "last5_mm": 119,
+   "prob_today": 4,
+   "next3_mm": 15,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.27&longitude=-58.24&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_paso_patria": {
    "daily_mm": [
-    0.0,
     37.0,
     2.3,
     3.5,
@@ -6905,18 +7008,18 @@
     0.0,
     25.5,
     22.7,
-    65.0
+    65.0,
+    1.5
    ],
-   "last5_mm": 132,
-   "prob_today": 51,
-   "next3_mm": 4,
+   "last5_mm": 115,
+   "prob_today": 4,
+   "next3_mm": 11,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-27.32&longitude=-58.57&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_formosa": {
    "daily_mm": [
-    0.0,
     40.2,
     3.6,
     3.0,
@@ -6929,18 +7032,18 @@
     3.7,
     28.7,
     10.8,
-    55.5
+    55.5,
+    1.7
    ],
-   "last5_mm": 110,
-   "prob_today": 84,
-   "next3_mm": 4,
+   "last5_mm": 100,
+   "prob_today": 25,
+   "next3_mm": 20,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-26.18&longitude=-58.17&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_clorinda": {
    "daily_mm": [
-    0.0,
     6.9,
     24.0,
     4.5,
@@ -6953,18 +7056,18 @@
     15.1,
     11.1,
     2.4,
-    32.5
+    32.5,
+    5.4
    ],
-   "last5_mm": 68,
-   "prob_today": 100,
-   "next3_mm": 7,
+   "last5_mm": 66,
+   "prob_today": 85,
+   "next3_mm": 10,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.28&longitude=-57.72&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "local_asuncion": {
    "daily_mm": [
-    0.0,
     5.7,
     25.5,
     4.8,
@@ -6977,18 +7080,18 @@
     14.7,
     8.3,
     2.1,
-    32.8
+    32.8,
+    6.1
    ],
-   "last5_mm": 66,
-   "prob_today": 100,
-   "next3_mm": 6,
+   "last5_mm": 64,
+   "prob_today": 85,
+   "next3_mm": 13,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-25.28&longitude=-57.63&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   },
   "paraguay_norte": {
    "daily_mm": [
-    1.5,
     5.4,
     32.4,
     8.1,
@@ -7001,14 +7104,15 @@
     8.5,
     4.4,
     1.3,
-    10.0
+    10.0,
+    10.4
    ],
-   "last5_mm": 27,
-   "prob_today": 91,
-   "next3_mm": 5,
+   "last5_mm": 35,
+   "prob_today": 63,
+   "next3_mm": 12,
    "source": "open_meteo",
    "url": "https://api.open-meteo.com/v1/forecast?latitude=-22.3,-23.3,-24.1,-24.9,-25.4&longitude=-56.8,-56.4,-56.2,-56.8,-57.2&daily=precipitation_sum,precipitation_probability_max&past_days=14&forecast_days=4&timezone=America%2FArgentina%2FBuenos_Aires",
-   "captured_at": "2026-12-31T17:10-03:00"
+   "captured_at": "2027-01-01T17:26-03:00"
   }
  },
  "outlook_ina": {
@@ -7026,12 +7130,11 @@
    "corrientes": "2027-01-04",
    "formosa": "2027-01-04"
   },
-  "captured_at": "2026-12-31T17:10-03:00"
+  "captured_at": "2027-01-01T17:26-03:00"
  },
  "lluvia_afluentes": {
   "medida": {
    "paranaiba": {
-    "2026-08-18": 0.0,
     "2026-08-19": 0.1,
     "2026-08-20": 0.0,
     "2026-08-21": 0.3,
@@ -7163,10 +7266,10 @@
     "2026-12-25": 0.1,
     "2026-12-26": 0.0,
     "2026-12-27": 0.0,
-    "2026-12-28": 0.3
+    "2026-12-28": 0.3,
+    "2026-12-29": 0.5
    },
    "grande": {
-    "2026-08-18": 0.0,
     "2026-08-19": 0.0,
     "2026-08-20": 0.0,
     "2026-08-21": 0.0,
@@ -7298,10 +7401,10 @@
     "2026-12-25": 1.5,
     "2026-12-26": 0.4,
     "2026-12-27": 2.1,
-    "2026-12-28": 1.1
+    "2026-12-28": 1.1,
+    "2026-12-29": 0.4
    },
    "tiete": {
-    "2026-08-18": 0.0,
     "2026-08-19": 0.0,
     "2026-08-20": 0.0,
     "2026-08-21": 0.0,
@@ -7433,10 +7536,10 @@
     "2026-12-25": 2.4,
     "2026-12-26": 1.2,
     "2026-12-27": 2.9,
-    "2026-12-28": 1.8
+    "2026-12-28": 1.8,
+    "2026-12-29": 1.3
    },
    "paranapanema": {
-    "2026-08-18": 0.1,
     "2026-08-19": 0.0,
     "2026-08-20": 0.1,
     "2026-08-21": 0.0,
@@ -7568,10 +7671,10 @@
     "2026-12-25": 1.5,
     "2026-12-26": 2.4,
     "2026-12-27": 9.4,
-    "2026-12-28": 2.7
+    "2026-12-28": 2.7,
+    "2026-12-29": 1.3
    },
    "ivai_piquiri": {
-    "2026-08-18": 0.1,
     "2026-08-19": 0.0,
     "2026-08-20": 0.2,
     "2026-08-21": 0.0,
@@ -7703,10 +7806,10 @@
     "2026-12-25": 1.4,
     "2026-12-26": 2.6,
     "2026-12-27": 8.6,
-    "2026-12-28": 8.2
+    "2026-12-28": 8.2,
+    "2026-12-29": 0.7
    },
    "iguazu": {
-    "2026-08-18": 0.0,
     "2026-08-19": 0.1,
     "2026-08-20": 0.7,
     "2026-08-21": 0.0,
@@ -7838,10 +7941,10 @@
     "2026-12-25": 2.8,
     "2026-12-26": 2.6,
     "2026-12-27": 8.5,
-    "2026-12-28": 8.4
+    "2026-12-28": 8.4,
+    "2026-12-29": 1.5
    },
    "misiones": {
-    "2026-08-18": 0.3,
     "2026-08-19": 4.9,
     "2026-08-20": 6.6,
     "2026-08-21": 0.0,
@@ -7973,10 +8076,10 @@
     "2026-12-25": 1.5,
     "2026-12-26": 5.3,
     "2026-12-27": 7.0,
-    "2026-12-28": 31.9
+    "2026-12-28": 31.9,
+    "2026-12-29": 4.3
    },
    "pantanal": {
-    "2026-08-18": 0.0,
     "2026-08-19": 0.0,
     "2026-08-20": 0.0,
     "2026-08-21": 0.0,
@@ -8108,10 +8211,10 @@
     "2026-12-25": 0.4,
     "2026-12-26": 1.7,
     "2026-12-27": 4.6,
-    "2026-12-28": 2.2
+    "2026-12-28": 2.2,
+    "2026-12-29": 0.3
    },
    "norte_paraguay": {
-    "2026-08-18": 0.2,
     "2026-08-19": 1.8,
     "2026-08-20": 4.8,
     "2026-08-21": 0.0,
@@ -8243,10 +8346,10 @@
     "2026-12-25": 0.4,
     "2026-12-26": 1.7,
     "2026-12-27": 7.7,
-    "2026-12-28": 2.5
+    "2026-12-28": 2.5,
+    "2026-12-29": 1.1
    },
    "chaco": {
-    "2026-08-18": 4.8,
     "2026-08-19": 15.9,
     "2026-08-20": 2.9,
     "2026-08-21": 0.1,
@@ -8378,10 +8481,10 @@
     "2026-12-25": 0.0,
     "2026-12-26": 4.3,
     "2026-12-27": 3.5,
-    "2026-12-28": 4.1
+    "2026-12-28": 4.1,
+    "2026-12-29": 3.0
    },
    "asuncion_central": {
-    "2026-08-18": 3.5,
     "2026-08-19": 15.5,
     "2026-08-20": 5.8,
     "2026-08-21": 0.0,
@@ -8513,10 +8616,10 @@
     "2026-12-25": 0.2,
     "2026-12-26": 4.7,
     "2026-12-27": 5.4,
-    "2026-12-28": 6.5
+    "2026-12-28": 6.5,
+    "2026-12-29": 2.1
    },
    "tebicuary": {
-    "2026-08-18": 2.0,
     "2026-08-19": 14.5,
     "2026-08-20": 5.2,
     "2026-08-21": 0.0,
@@ -8648,10 +8751,10 @@
     "2026-12-25": 0.5,
     "2026-12-26": 6.6,
     "2026-12-27": 4.0,
-    "2026-12-28": 11.0
+    "2026-12-28": 11.0,
+    "2026-12-29": 4.9
    },
    "pilcomayo": {
-    "2026-08-18": 8.9,
     "2026-08-19": 0.7,
     "2026-08-20": 0.2,
     "2026-08-21": 0.0,
@@ -8783,10 +8886,10 @@
     "2026-12-25": 0.7,
     "2026-12-26": 16.4,
     "2026-12-27": 8.1,
-    "2026-12-28": 10.4
+    "2026-12-28": 10.4,
+    "2026-12-29": 1.4
    },
    "bermejo": {
-    "2026-08-18": 5.9,
     "2026-08-19": 8.9,
     "2026-08-20": 0.0,
     "2026-08-21": 0.0,
@@ -8918,12 +9021,12 @@
     "2026-12-25": 0.8,
     "2026-12-26": 19.4,
     "2026-12-27": 9.2,
-    "2026-12-28": 4.9
+    "2026-12-28": 4.9,
+    "2026-12-29": 3.4
    }
   },
   "prevista": {
    "paranaiba": {
-    "2026-12-21": 0.1,
     "2026-12-22": 0.0,
     "2026-12-23": 0.0,
     "2026-12-24": 0.5,
@@ -8933,25 +9036,25 @@
     "2026-12-28": 1.3,
     "2026-12-29": 0.0,
     "2026-12-30": 0.0,
-    "2026-12-31": 1.0,
-    "2027-01-01": 6.1,
-    "2027-01-02": 1.9,
-    "2027-01-03": 5.6,
-    "2027-01-04": 12.3,
-    "2027-01-05": 8.3,
-    "2027-01-06": 25.9,
-    "2027-01-07": 16.2,
-    "2027-01-08": 16.4,
-    "2027-01-09": 15.2,
-    "2027-01-10": 26.0,
-    "2027-01-11": 30.3,
-    "2027-01-12": 22.7,
-    "2027-01-13": 5.9,
-    "2027-01-14": 2.7,
-    "2027-01-15": 9.6
+    "2026-12-31": 0.9,
+    "2027-01-01": 1.4,
+    "2027-01-02": 1.7,
+    "2027-01-03": 9.8,
+    "2027-01-04": 7.3,
+    "2027-01-05": 12.6,
+    "2027-01-06": 10.1,
+    "2027-01-07": 13.4,
+    "2027-01-08": 13.5,
+    "2027-01-09": 8.1,
+    "2027-01-10": 15.6,
+    "2027-01-11": 19.1,
+    "2027-01-12": 22.8,
+    "2027-01-13": 18.5,
+    "2027-01-14": 15.7,
+    "2027-01-15": 19.0,
+    "2027-01-16": 13.0
    },
    "grande": {
-    "2026-12-21": 0.7,
     "2026-12-22": 2.1,
     "2026-12-23": 0.5,
     "2026-12-24": 1.5,
@@ -8962,24 +9065,24 @@
     "2026-12-29": 0.0,
     "2026-12-30": 0.0,
     "2026-12-31": 0.1,
-    "2027-01-01": 0.2,
+    "2027-01-01": 0.1,
     "2027-01-02": 0.3,
-    "2027-01-03": 9.8,
-    "2027-01-04": 9.9,
-    "2027-01-05": 19.3,
-    "2027-01-06": 21.9,
-    "2027-01-07": 10.2,
-    "2027-01-08": 9.3,
-    "2027-01-09": 22.4,
-    "2027-01-10": 22.9,
-    "2027-01-11": 23.3,
-    "2027-01-12": 5.6,
-    "2027-01-13": 1.2,
-    "2027-01-14": 1.8,
-    "2027-01-15": 12.1
+    "2027-01-03": 5.7,
+    "2027-01-04": 8.4,
+    "2027-01-05": 18.0,
+    "2027-01-06": 19.7,
+    "2027-01-07": 11.5,
+    "2027-01-08": 12.9,
+    "2027-01-09": 22.1,
+    "2027-01-10": 16.3,
+    "2027-01-11": 14.8,
+    "2027-01-12": 15.3,
+    "2027-01-13": 9.5,
+    "2027-01-14": 9.9,
+    "2027-01-15": 6.9,
+    "2027-01-16": 4.0
    },
    "tiete": {
-    "2026-12-21": 0.5,
     "2026-12-22": 0.6,
     "2026-12-23": 0.2,
     "2026-12-24": 0.5,
@@ -8991,23 +9094,23 @@
     "2026-12-30": 0.0,
     "2026-12-31": 0.1,
     "2027-01-01": 2.0,
-    "2027-01-02": 1.1,
-    "2027-01-03": 8.3,
-    "2027-01-04": 6.2,
-    "2027-01-05": 21.4,
-    "2027-01-06": 20.6,
-    "2027-01-07": 3.2,
-    "2027-01-08": 5.5,
-    "2027-01-09": 9.7,
-    "2027-01-10": 9.4,
-    "2027-01-11": 4.4,
-    "2027-01-12": 0.8,
-    "2027-01-13": 0.4,
-    "2027-01-14": 0.0,
-    "2027-01-15": 2.8
+    "2027-01-02": 2.9,
+    "2027-01-03": 6.1,
+    "2027-01-04": 7.3,
+    "2027-01-05": 27.3,
+    "2027-01-06": 12.0,
+    "2027-01-07": 4.7,
+    "2027-01-08": 14.3,
+    "2027-01-09": 13.2,
+    "2027-01-10": 21.3,
+    "2027-01-11": 10.5,
+    "2027-01-12": 6.6,
+    "2027-01-13": 6.3,
+    "2027-01-14": 4.4,
+    "2027-01-15": 2.3,
+    "2027-01-16": 1.2
    },
    "paranapanema": {
-    "2026-12-21": 0.3,
     "2026-12-22": 0.7,
     "2026-12-23": 0.2,
     "2026-12-24": 0.2,
@@ -9018,24 +9121,24 @@
     "2026-12-29": 0.6,
     "2026-12-30": 0.2,
     "2026-12-31": 0.1,
-    "2027-01-01": 1.4,
-    "2027-01-02": 12.0,
-    "2027-01-03": 4.6,
-    "2027-01-04": 5.6,
-    "2027-01-05": 11.7,
-    "2027-01-06": 4.3,
-    "2027-01-07": 2.1,
-    "2027-01-08": 8.7,
-    "2027-01-09": 6.9,
-    "2027-01-10": 1.9,
-    "2027-01-11": 0.2,
-    "2027-01-12": 0.4,
-    "2027-01-13": 0.0,
-    "2027-01-14": 0.0,
-    "2027-01-15": 0.5
+    "2027-01-01": 6.2,
+    "2027-01-02": 5.9,
+    "2027-01-03": 7.8,
+    "2027-01-04": 3.7,
+    "2027-01-05": 8.2,
+    "2027-01-06": 2.7,
+    "2027-01-07": 3.9,
+    "2027-01-08": 2.7,
+    "2027-01-09": 9.5,
+    "2027-01-10": 24.8,
+    "2027-01-11": 6.1,
+    "2027-01-12": 3.3,
+    "2027-01-13": 2.1,
+    "2027-01-14": 2.4,
+    "2027-01-15": 1.1,
+    "2027-01-16": 0.0
    },
    "ivai_piquiri": {
-    "2026-12-21": 0.3,
     "2026-12-22": 0.6,
     "2026-12-23": 1.3,
     "2026-12-24": 0.2,
@@ -9045,25 +9148,25 @@
     "2026-12-28": 0.9,
     "2026-12-29": 0.6,
     "2026-12-30": 0.9,
-    "2026-12-31": 1.9,
-    "2027-01-01": 17.7,
-    "2027-01-02": 6.8,
-    "2027-01-03": 1.0,
-    "2027-01-04": 3.6,
-    "2027-01-05": 1.6,
-    "2027-01-06": 1.6,
-    "2027-01-07": 1.2,
-    "2027-01-08": 6.3,
-    "2027-01-09": 4.7,
-    "2027-01-10": 1.7,
-    "2027-01-11": 0.2,
-    "2027-01-12": 0.0,
-    "2027-01-13": 0.4,
-    "2027-01-14": 0.0,
-    "2027-01-15": 0.1
+    "2026-12-31": 1.7,
+    "2027-01-01": 17.4,
+    "2027-01-02": 5.1,
+    "2027-01-03": 1.3,
+    "2027-01-04": 8.3,
+    "2027-01-05": 11.5,
+    "2027-01-06": 1.8,
+    "2027-01-07": 3.8,
+    "2027-01-08": 6.7,
+    "2027-01-09": 5.3,
+    "2027-01-10": 14.0,
+    "2027-01-11": 3.1,
+    "2027-01-12": 1.4,
+    "2027-01-13": 4.4,
+    "2027-01-14": 3.5,
+    "2027-01-15": 0.3,
+    "2027-01-16": 0.0
    },
    "iguazu": {
-    "2026-12-21": 1.0,
     "2026-12-22": 2.6,
     "2026-12-23": 1.4,
     "2026-12-24": 0.8,
@@ -9073,25 +9176,25 @@
     "2026-12-28": 9.9,
     "2026-12-29": 4.8,
     "2026-12-30": 4.4,
-    "2026-12-31": 6.6,
-    "2027-01-01": 18.6,
-    "2027-01-02": 4.6,
-    "2027-01-03": 5.8,
-    "2027-01-04": 6.1,
-    "2027-01-05": 11.0,
+    "2026-12-31": 5.2,
+    "2027-01-01": 19.8,
+    "2027-01-02": 5.2,
+    "2027-01-03": 2.0,
+    "2027-01-04": 7.4,
+    "2027-01-05": 8.8,
     "2027-01-06": 1.8,
-    "2027-01-07": 2.5,
-    "2027-01-08": 10.2,
-    "2027-01-09": 3.8,
-    "2027-01-10": 0.4,
-    "2027-01-11": 0.3,
-    "2027-01-12": 0.1,
-    "2027-01-13": 2.5,
-    "2027-01-14": 4.8,
-    "2027-01-15": 1.6
+    "2027-01-07": 1.2,
+    "2027-01-08": 2.2,
+    "2027-01-09": 5.0,
+    "2027-01-10": 16.4,
+    "2027-01-11": 4.8,
+    "2027-01-12": 1.0,
+    "2027-01-13": 6.2,
+    "2027-01-14": 3.1,
+    "2027-01-15": 1.1,
+    "2027-01-16": 0.0
    },
    "misiones": {
-    "2026-12-21": 0.5,
     "2026-12-22": 2.1,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9101,25 +9204,25 @@
     "2026-12-28": 9.9,
     "2026-12-29": 9.4,
     "2026-12-30": 17.9,
-    "2026-12-31": 1.2,
-    "2027-01-01": 2.7,
-    "2027-01-02": 2.6,
-    "2027-01-03": 1.8,
-    "2027-01-04": 9.3,
-    "2027-01-05": 1.0,
-    "2027-01-06": 0.6,
-    "2027-01-07": 4.3,
-    "2027-01-08": 4.9,
-    "2027-01-09": 0.1,
-    "2027-01-10": 1.0,
-    "2027-01-11": 1.0,
-    "2027-01-12": 0.8,
-    "2027-01-13": 4.0,
-    "2027-01-14": 11.8,
-    "2027-01-15": 4.0
+    "2026-12-31": 1.6,
+    "2027-01-01": 3.1,
+    "2027-01-02": 13.9,
+    "2027-01-03": 1.9,
+    "2027-01-04": 4.0,
+    "2027-01-05": 0.9,
+    "2027-01-06": 0.8,
+    "2027-01-07": 1.4,
+    "2027-01-08": 8.0,
+    "2027-01-09": 5.4,
+    "2027-01-10": 8.0,
+    "2027-01-11": 1.2,
+    "2027-01-12": 0.0,
+    "2027-01-13": 1.1,
+    "2027-01-14": 0.3,
+    "2027-01-15": 0.4,
+    "2027-01-16": 0.0
    },
    "pantanal": {
-    "2026-12-21": 0.6,
     "2026-12-22": 0.6,
     "2026-12-23": 0.1,
     "2026-12-24": 0.7,
@@ -9129,25 +9232,25 @@
     "2026-12-28": 4.2,
     "2026-12-29": 0.2,
     "2026-12-30": 1.3,
-    "2026-12-31": 3.4,
-    "2027-01-01": 2.8,
-    "2027-01-02": 4.7,
-    "2027-01-03": 4.6,
-    "2027-01-04": 7.4,
-    "2027-01-05": 11.8,
-    "2027-01-06": 4.0,
-    "2027-01-07": 7.8,
-    "2027-01-08": 10.8,
-    "2027-01-09": 15.1,
-    "2027-01-10": 13.9,
-    "2027-01-11": 12.7,
-    "2027-01-12": 13.2,
-    "2027-01-13": 12.8,
-    "2027-01-14": 8.7,
-    "2027-01-15": 16.1
+    "2026-12-31": 6.4,
+    "2027-01-01": 3.6,
+    "2027-01-02": 5.2,
+    "2027-01-03": 4.3,
+    "2027-01-04": 10.5,
+    "2027-01-05": 13.2,
+    "2027-01-06": 3.6,
+    "2027-01-07": 9.1,
+    "2027-01-08": 11.6,
+    "2027-01-09": 7.2,
+    "2027-01-10": 9.8,
+    "2027-01-11": 13.1,
+    "2027-01-12": 9.0,
+    "2027-01-13": 13.6,
+    "2027-01-14": 13.5,
+    "2027-01-15": 10.6,
+    "2027-01-16": 2.2
    },
    "norte_paraguay": {
-    "2026-12-21": 1.0,
     "2026-12-22": 0.3,
     "2026-12-23": 0.0,
     "2026-12-24": 0.2,
@@ -9157,25 +9260,25 @@
     "2026-12-28": 4.8,
     "2026-12-29": 0.1,
     "2026-12-30": 1.3,
-    "2026-12-31": 6.6,
-    "2027-01-01": 3.9,
-    "2027-01-02": 1.3,
-    "2027-01-03": 0.5,
-    "2027-01-04": 13.6,
+    "2026-12-31": 7.9,
+    "2027-01-01": 2.8,
+    "2027-01-02": 2.2,
+    "2027-01-03": 2.8,
+    "2027-01-04": 4.1,
     "2027-01-05": 4.4,
-    "2027-01-06": 0.8,
-    "2027-01-07": 6.3,
-    "2027-01-08": 18.6,
-    "2027-01-09": 6.7,
-    "2027-01-10": 2.8,
-    "2027-01-11": 1.4,
-    "2027-01-12": 0.6,
-    "2027-01-13": 0.4,
-    "2027-01-14": 3.2,
-    "2027-01-15": 1.5
+    "2027-01-06": 1.4,
+    "2027-01-07": 3.0,
+    "2027-01-08": 17.7,
+    "2027-01-09": 7.3,
+    "2027-01-10": 18.6,
+    "2027-01-11": 18.1,
+    "2027-01-12": 1.4,
+    "2027-01-13": 6.6,
+    "2027-01-14": 1.4,
+    "2027-01-15": 0.8,
+    "2027-01-16": 0.0
    },
    "chaco": {
-    "2026-12-21": 0.4,
     "2026-12-22": 0.0,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9186,24 +9289,24 @@
     "2026-12-29": 0.4,
     "2026-12-30": 27.1,
     "2026-12-31": 31.4,
-    "2027-01-01": 0.7,
-    "2027-01-02": 0.4,
-    "2027-01-03": 7.1,
-    "2027-01-04": 9.7,
-    "2027-01-05": 2.5,
-    "2027-01-06": 1.0,
-    "2027-01-07": 5.4,
-    "2027-01-08": 13.1,
-    "2027-01-09": 8.1,
-    "2027-01-10": 0.0,
-    "2027-01-11": 1.7,
-    "2027-01-12": 1.5,
-    "2027-01-13": 8.3,
-    "2027-01-14": 19.5,
-    "2027-01-15": 9.8
+    "2027-01-01": 1.5,
+    "2027-01-02": 1.6,
+    "2027-01-03": 12.6,
+    "2027-01-04": 5.0,
+    "2027-01-05": 3.4,
+    "2027-01-06": 1.2,
+    "2027-01-07": 6.9,
+    "2027-01-08": 17.9,
+    "2027-01-09": 24.9,
+    "2027-01-10": 35.7,
+    "2027-01-11": 7.9,
+    "2027-01-12": 1.3,
+    "2027-01-13": 7.1,
+    "2027-01-14": 0.0,
+    "2027-01-15": 0.6,
+    "2027-01-16": 0.4
    },
    "asuncion_central": {
-    "2026-12-21": 1.1,
     "2026-12-22": 0.0,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9213,25 +9316,25 @@
     "2026-12-28": 3.9,
     "2026-12-29": 3.0,
     "2026-12-30": 23.0,
-    "2026-12-31": 14.0,
-    "2027-01-01": 2.0,
-    "2027-01-02": 1.8,
-    "2027-01-03": 0.4,
-    "2027-01-04": 16.7,
-    "2027-01-05": 1.0,
+    "2026-12-31": 14.1,
+    "2027-01-01": 6.7,
+    "2027-01-02": 2.8,
+    "2027-01-03": 5.2,
+    "2027-01-04": 8.0,
+    "2027-01-05": 0.9,
     "2027-01-06": 0.6,
-    "2027-01-07": 7.2,
-    "2027-01-08": 12.3,
-    "2027-01-09": 0.3,
-    "2027-01-10": 0.6,
-    "2027-01-11": 1.2,
-    "2027-01-12": 0.3,
-    "2027-01-13": 0.3,
-    "2027-01-14": 6.8,
-    "2027-01-15": 5.4
+    "2027-01-07": 3.2,
+    "2027-01-08": 19.3,
+    "2027-01-09": 6.5,
+    "2027-01-10": 15.9,
+    "2027-01-11": 2.5,
+    "2027-01-12": 0.0,
+    "2027-01-13": 0.6,
+    "2027-01-14": 0.0,
+    "2027-01-15": 0.0,
+    "2027-01-16": 0.0
    },
    "tebicuary": {
-    "2026-12-21": 0.8,
     "2026-12-22": 0.3,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9241,25 +9344,25 @@
     "2026-12-28": 22.2,
     "2026-12-29": 17.9,
     "2026-12-30": 30.7,
-    "2026-12-31": 1.0,
-    "2027-01-01": 1.6,
-    "2027-01-02": 3.3,
-    "2027-01-03": 4.5,
-    "2027-01-04": 11.4,
-    "2027-01-05": 0.6,
-    "2027-01-06": 0.6,
-    "2027-01-07": 4.6,
-    "2027-01-08": 3.2,
-    "2027-01-09": 0.0,
-    "2027-01-10": 0.9,
+    "2026-12-31": 1.1,
+    "2027-01-01": 0.8,
+    "2027-01-02": 6.0,
+    "2027-01-03": 6.9,
+    "2027-01-04": 6.7,
+    "2027-01-05": 0.8,
+    "2027-01-06": 0.8,
+    "2027-01-07": 1.9,
+    "2027-01-08": 10.1,
+    "2027-01-09": 18.8,
+    "2027-01-10": 19.6,
     "2027-01-11": 0.9,
-    "2027-01-12": 0.6,
-    "2027-01-13": 1.2,
-    "2027-01-14": 10.6,
-    "2027-01-15": 2.8
+    "2027-01-12": 0.0,
+    "2027-01-13": 0.0,
+    "2027-01-14": 0.0,
+    "2027-01-15": 0.0,
+    "2027-01-16": 0.0
    },
    "pilcomayo": {
-    "2026-12-21": 0.2,
     "2026-12-22": 0.0,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9269,25 +9372,25 @@
     "2026-12-28": 2.0,
     "2026-12-29": 3.5,
     "2026-12-30": 10.6,
-    "2026-12-31": 15.6,
+    "2026-12-31": 15.3,
     "2027-01-01": 2.1,
-    "2027-01-02": 10.1,
-    "2027-01-03": 12.5,
-    "2027-01-04": 32.0,
-    "2027-01-05": 7.7,
-    "2027-01-06": 1.7,
-    "2027-01-07": 7.5,
-    "2027-01-08": 33.6,
-    "2027-01-09": 51.7,
-    "2027-01-10": 7.0,
-    "2027-01-11": 1.7,
-    "2027-01-12": 3.5,
-    "2027-01-13": 10.2,
-    "2027-01-14": 4.4,
-    "2027-01-15": 15.0
+    "2027-01-02": 9.5,
+    "2027-01-03": 14.9,
+    "2027-01-04": 21.4,
+    "2027-01-05": 6.2,
+    "2027-01-06": 1.4,
+    "2027-01-07": 2.4,
+    "2027-01-08": 6.5,
+    "2027-01-09": 8.5,
+    "2027-01-10": 29.6,
+    "2027-01-11": 28.5,
+    "2027-01-12": 8.4,
+    "2027-01-13": 8.7,
+    "2027-01-14": 6.2,
+    "2027-01-15": 4.9,
+    "2027-01-16": 2.4
    },
    "bermejo": {
-    "2026-12-21": 2.4,
     "2026-12-22": 0.0,
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
@@ -9298,25 +9401,26 @@
     "2026-12-29": 3.4,
     "2026-12-30": 27.6,
     "2026-12-31": 0.7,
-    "2027-01-01": 3.1,
-    "2027-01-02": 16.5,
-    "2027-01-03": 23.6,
-    "2027-01-04": 37.5,
-    "2027-01-05": 5.0,
-    "2027-01-06": 4.6,
-    "2027-01-07": 18.4,
-    "2027-01-08": 24.3,
-    "2027-01-09": 15.6,
-    "2027-01-10": 2.1,
-    "2027-01-11": 2.6,
-    "2027-01-12": 2.3,
-    "2027-01-13": 17.2,
-    "2027-01-14": 24.7,
-    "2027-01-15": 17.5
+    "2027-01-01": 2.1,
+    "2027-01-02": 11.2,
+    "2027-01-03": 20.6,
+    "2027-01-04": 35.9,
+    "2027-01-05": 5.4,
+    "2027-01-06": 8.7,
+    "2027-01-07": 32.5,
+    "2027-01-08": 28.6,
+    "2027-01-09": 19.1,
+    "2027-01-10": 14.2,
+    "2027-01-11": 14.0,
+    "2027-01-12": 5.7,
+    "2027-01-13": 11.6,
+    "2027-01-14": 3.5,
+    "2027-01-15": 3.9,
+    "2027-01-16": 7.1
    }
   },
-  "medida_at": "2026-12-31T07:41-03:00",
-  "prevista_at": "2026-12-31T17:10-03:00"
+  "medida_at": "2027-01-01T07:56-03:00",
+  "prevista_at": "2027-01-01T17:26-03:00"
  },
  "respaldos": {
   "q_yacyreta_in": {
@@ -9365,10 +9469,10 @@
      32800.0
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00",
+   "captured_at": "2027-01-01T17:26-03:00",
    "compare": {
     "days": 10,
-    "diff": 0.9,
+    "diff": 1.2,
     "unit": "%"
    }
   },
@@ -9502,7 +9606,7 @@
      10.19
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00",
+   "captured_at": "2027-01-01T17:26-03:00",
    "compare": {
     "days": 31,
     "diff": 0.01,
@@ -9512,7 +9616,7 @@
   "q_andresito": {
    "unit": "m3/s",
    "source": "ana",
-   "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=65992500&dataInicio=11/12/2026&dataFim=31/12/2026",
+   "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx/DadosHidrometeorologicos?codEstacao=65992500&dataInicio=12/12/2026&dataFim=01/01/2027",
    "points": [
     [
      "2026-12-09",
@@ -9601,12 +9705,16 @@
     [
      "2026-12-30",
      1791
+    ],
+    [
+     "2026-12-31",
+     1700
     ]
    ],
-   "captured_at": "2026-12-31T17:10-03:00",
+   "captured_at": "2027-01-01T17:26-03:00",
    "compare": {
-    "days": 22,
-    "diff": 18.7,
+    "days": 23,
+    "diff": 17.7,
     "unit": "%"
    }
   }
@@ -9617,554 +9725,604 @@
     "alto_parana": {
      "2026-12-30": 2.9,
      "2026-12-31": 2.5,
-     "2027-01-01": 1.8,
-     "2027-01-02": 6.9,
-     "2027-01-03": 4.0,
-     "2027-01-04": 21.6,
-     "2027-01-05": 6.7,
-     "2027-01-06": 2.1,
-     "2027-01-07": 0.7
+     "2027-01-01": 6.8,
+     "2027-01-02": 1.9,
+     "2027-01-03": 3.2,
+     "2027-01-04": 23.2,
+     "2027-01-05": 7.5,
+     "2027-01-06": 0.3,
+     "2027-01-07": 0.1,
+     "2027-01-08": 20.8
     },
     "iguazu": {
      "2026-12-30": 3.1,
      "2026-12-31": 9.3,
-     "2027-01-01": 22.3,
-     "2027-01-02": 10.6,
-     "2027-01-03": 8.1,
-     "2027-01-04": 22.5,
-     "2027-01-05": 15.1,
-     "2027-01-06": 5.9,
-     "2027-01-07": 3.6
+     "2027-01-01": 20.4,
+     "2027-01-02": 5.9,
+     "2027-01-03": 6.3,
+     "2027-01-04": 7.9,
+     "2027-01-05": 10.9,
+     "2027-01-06": 0.6,
+     "2027-01-07": 1.9,
+     "2027-01-08": 8.5
     },
     "paraguay": {
      "2026-12-30": 12.0,
      "2026-12-31": 4.9,
-     "2027-01-01": 0.9,
-     "2027-01-02": 4.2,
-     "2027-01-03": 7.5,
-     "2027-01-04": 19.7,
-     "2027-01-05": 1.2,
-     "2027-01-06": 0.5,
-     "2027-01-07": 0.0
+     "2027-01-01": 2.0,
+     "2027-01-02": 2.6,
+     "2027-01-03": 8.0,
+     "2027-01-04": 23.0,
+     "2027-01-05": 0.2,
+     "2027-01-06": 0.2,
+     "2027-01-07": 0.4,
+     "2027-01-08": 21.1
     },
     "paraguay_norte": {
      "2026-12-30": 0.7,
      "2026-12-31": 4.1,
-     "2027-01-01": 1.6,
-     "2027-01-02": 5.5,
-     "2027-01-03": 12.1,
-     "2027-01-04": 21.6,
-     "2027-01-05": 3.4,
-     "2027-01-06": 1.7,
-     "2027-01-07": 0.1
+     "2027-01-01": 2.6,
+     "2027-01-02": 0.7,
+     "2027-01-03": 12.2,
+     "2027-01-04": 24.9,
+     "2027-01-05": 1.5,
+     "2027-01-06": 0.1,
+     "2027-01-07": 0.1,
+     "2027-01-08": 13.6
     },
     "local": {
      "2026-12-30": 15.0,
      "2026-12-31": 0.1,
      "2027-01-01": 0.0,
-     "2027-01-02": 1.5,
-     "2027-01-03": 4.2,
-     "2027-01-04": 4.7,
-     "2027-01-05": 0.7,
+     "2027-01-02": 0.6,
+     "2027-01-03": 8.1,
+     "2027-01-04": 0.8,
+     "2027-01-05": 0.0,
      "2027-01-06": 0.0,
-     "2027-01-07": 6.1
+     "2027-01-07": 17.5,
+     "2027-01-08": 23.0
     },
     "local_posadas": {
      "2026-12-30": 8.2,
      "2026-12-31": 0.2,
-     "2027-01-01": 0.2,
-     "2027-01-02": 0.6,
-     "2027-01-03": 3.8,
-     "2027-01-04": 22.6,
-     "2027-01-05": 3.3,
-     "2027-01-06": 0.6,
-     "2027-01-07": 0.0
+     "2027-01-01": 0.1,
+     "2027-01-02": 3.8,
+     "2027-01-03": 7.7,
+     "2027-01-04": 40.0,
+     "2027-01-05": 1.3,
+     "2027-01-06": 1.3,
+     "2027-01-07": 0.3,
+     "2027-01-08": 29.4
     },
     "local_itati": {
      "2026-12-30": 18.1,
      "2026-12-31": 0.1,
      "2027-01-01": 0.0,
-     "2027-01-02": 3.0,
-     "2027-01-03": 3.6,
-     "2027-01-04": 18.1,
-     "2027-01-05": 0.6,
-     "2027-01-06": 0.1,
-     "2027-01-07": 1.0
+     "2027-01-02": 2.1,
+     "2027-01-03": 6.9,
+     "2027-01-04": 2.6,
+     "2027-01-05": 0.0,
+     "2027-01-06": 0.2,
+     "2027-01-07": 2.3,
+     "2027-01-08": 22.6
     },
     "local_paso_patria": {
      "2026-12-30": 17.0,
      "2026-12-31": 0.1,
      "2027-01-01": 0.0,
-     "2027-01-02": 2.1,
-     "2027-01-03": 3.1,
-     "2027-01-04": 8.1,
-     "2027-01-05": 1.1,
-     "2027-01-06": 0.0,
-     "2027-01-07": 5.0
+     "2027-01-02": 0.9,
+     "2027-01-03": 7.4,
+     "2027-01-04": 0.7,
+     "2027-01-05": 0.0,
+     "2027-01-06": 0.1,
+     "2027-01-07": 14.2,
+     "2027-01-08": 21.0
     },
     "local_formosa": {
      "2026-12-30": 26.8,
      "2026-12-31": 3.2,
-     "2027-01-01": 0.9,
-     "2027-01-02": 5.6,
-     "2027-01-03": 8.7,
-     "2027-01-04": 19.8,
-     "2027-01-05": 0.8,
-     "2027-01-06": 0.5,
-     "2027-01-07": 0.0
+     "2027-01-01": 1.1,
+     "2027-01-02": 3.8,
+     "2027-01-03": 8.2,
+     "2027-01-04": 12.2,
+     "2027-01-05": 0.0,
+     "2027-01-06": 0.1,
+     "2027-01-07": 1.4,
+     "2027-01-08": 18.4
     },
     "local_clorinda": {
      "2026-12-30": 9.6,
      "2026-12-31": 13.7,
-     "2027-01-01": 0.8,
-     "2027-01-02": 2.3,
-     "2027-01-03": 11.4,
-     "2027-01-04": 9.2,
-     "2027-01-05": 0.4,
-     "2027-01-06": 0.3,
-     "2027-01-07": 0.0
+     "2027-01-01": 5.3,
+     "2027-01-02": 1.6,
+     "2027-01-03": 5.1,
+     "2027-01-04": 28.0,
+     "2027-01-05": 0.2,
+     "2027-01-06": 0.1,
+     "2027-01-07": 0.0,
+     "2027-01-08": 30.5
     },
     "local_asuncion": {
      "2026-12-30": 9.6,
      "2026-12-31": 13.7,
-     "2027-01-01": 0.8,
-     "2027-01-02": 2.3,
-     "2027-01-03": 11.4,
-     "2027-01-04": 9.2,
-     "2027-01-05": 0.4,
-     "2027-01-06": 0.3,
-     "2027-01-07": 0.0
+     "2027-01-01": 5.3,
+     "2027-01-02": 1.6,
+     "2027-01-03": 5.1,
+     "2027-01-04": 28.0,
+     "2027-01-05": 0.2,
+     "2027-01-06": 0.1,
+     "2027-01-07": 0.0,
+     "2027-01-08": 30.5
     },
     "paranaiba": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.0,
-     "2027-01-01": 0.5,
-     "2027-01-02": 1.4,
-     "2027-01-03": 2.2,
-     "2027-01-04": 10.5,
-     "2027-01-05": 10.5,
-     "2027-01-06": 12.8,
-     "2027-01-07": 1.7
+     "2027-01-01": 0.1,
+     "2027-01-02": 4.1,
+     "2027-01-03": 6.9,
+     "2027-01-04": 5.0,
+     "2027-01-05": 13.0,
+     "2027-01-06": 10.7,
+     "2027-01-07": 11.1,
+     "2027-01-08": 16.9
     },
     "grande": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.0,
      "2027-01-01": 0.0,
-     "2027-01-02": 2.3,
-     "2027-01-03": 1.5,
-     "2027-01-04": 5.8,
-     "2027-01-05": 12.5,
-     "2027-01-06": 7.0,
-     "2027-01-07": 5.8
+     "2027-01-02": 3.5,
+     "2027-01-03": 7.4,
+     "2027-01-04": 5.7,
+     "2027-01-05": 16.0,
+     "2027-01-06": 15.6,
+     "2027-01-07": 17.9,
+     "2027-01-08": 10.2
     },
     "tiete": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.1,
-     "2027-01-01": 1.1,
-     "2027-01-02": 3.1,
-     "2027-01-03": 1.0,
-     "2027-01-04": 3.0,
-     "2027-01-05": 16.8,
-     "2027-01-06": 11.5,
-     "2027-01-07": 8.8
+     "2027-01-01": 2.1,
+     "2027-01-02": 10.6,
+     "2027-01-03": 1.4,
+     "2027-01-04": 2.2,
+     "2027-01-05": 10.8,
+     "2027-01-06": 18.0,
+     "2027-01-07": 7.4,
+     "2027-01-08": 3.3
     },
     "paranapanema": {
      "2026-12-30": 0.1,
      "2026-12-31": 0.3,
-     "2027-01-01": 3.4,
-     "2027-01-02": 5.9,
-     "2027-01-03": 1.9,
-     "2027-01-04": 3.4,
-     "2027-01-05": 9.9,
-     "2027-01-06": 9.1,
-     "2027-01-07": 4.5
+     "2027-01-01": 4.4,
+     "2027-01-02": 5.6,
+     "2027-01-03": 0.9,
+     "2027-01-04": 4.3,
+     "2027-01-05": 10.5,
+     "2027-01-06": 10.8,
+     "2027-01-07": 2.3,
+     "2027-01-08": 3.2
     },
     "ivai_piquiri": {
      "2026-12-30": 0.1,
      "2026-12-31": 1.7,
-     "2027-01-01": 8.4,
-     "2027-01-02": 5.6,
+     "2027-01-01": 13.3,
+     "2027-01-02": 3.9,
      "2027-01-03": 2.9,
-     "2027-01-04": 7.0,
-     "2027-01-05": 12.9,
-     "2027-01-06": 5.7,
-     "2027-01-07": 2.8
+     "2027-01-04": 18.5,
+     "2027-01-05": 12.6,
+     "2027-01-06": 2.6,
+     "2027-01-07": 2.4,
+     "2027-01-08": 8.0
     },
     "iguazu_afluente": {
      "2026-12-30": 1.9,
      "2026-12-31": 8.9,
-     "2027-01-01": 19.7,
-     "2027-01-02": 6.5,
-     "2027-01-03": 8.4,
-     "2027-01-04": 19.2,
-     "2027-01-05": 16.1,
-     "2027-01-06": 6.9,
-     "2027-01-07": 3.0
+     "2027-01-01": 12.1,
+     "2027-01-02": 5.9,
+     "2027-01-03": 9.0,
+     "2027-01-04": 10.4,
+     "2027-01-05": 12.6,
+     "2027-01-06": 0.5,
+     "2027-01-07": 1.5,
+     "2027-01-08": 7.6
     },
     "misiones": {
      "2026-12-30": 4.0,
      "2026-12-31": 1.7,
-     "2027-01-01": 0.8,
-     "2027-01-02": 7.6,
-     "2027-01-03": 4.2,
-     "2027-01-04": 22.2,
-     "2027-01-05": 5.6,
-     "2027-01-06": 2.2,
-     "2027-01-07": 0.2
+     "2027-01-01": 11.9,
+     "2027-01-02": 2.9,
+     "2027-01-03": 3.4,
+     "2027-01-04": 26.6,
+     "2027-01-05": 6.6,
+     "2027-01-06": 0.2,
+     "2027-01-07": 0.0,
+     "2027-01-08": 22.6
     },
     "pantanal": {
      "2026-12-30": 0.5,
      "2026-12-31": 0.5,
-     "2027-01-01": 1.8,
-     "2027-01-02": 3.0,
-     "2027-01-03": 3.2,
-     "2027-01-04": 17.2,
-     "2027-01-05": 9.1,
-     "2027-01-06": 3.8,
-     "2027-01-07": 1.7
+     "2027-01-01": 1.0,
+     "2027-01-02": 2.5,
+     "2027-01-03": 3.0,
+     "2027-01-04": 7.7,
+     "2027-01-05": 3.3,
+     "2027-01-06": 1.6,
+     "2027-01-07": 1.8,
+     "2027-01-08": 8.7
     },
     "norte_paraguay": {
      "2026-12-30": 0.0,
      "2026-12-31": 2.1,
-     "2027-01-01": 2.5,
-     "2027-01-02": 3.5,
-     "2027-01-03": 16.2,
-     "2027-01-04": 21.2,
-     "2027-01-05": 5.2,
-     "2027-01-06": 2.2,
-     "2027-01-07": 0.0
+     "2027-01-01": 2.0,
+     "2027-01-02": 0.8,
+     "2027-01-03": 17.6,
+     "2027-01-04": 19.9,
+     "2027-01-05": 1.6,
+     "2027-01-06": 0.0,
+     "2027-01-07": 0.1,
+     "2027-01-08": 8.8
     },
     "chaco": {
      "2026-12-30": 3.4,
      "2026-12-31": 50.5,
-     "2027-01-01": 0.0,
-     "2027-01-02": 2.5,
-     "2027-01-03": 9.4,
-     "2027-01-04": 20.2,
-     "2027-01-05": 0.1,
-     "2027-01-06": 0.1,
-     "2027-01-07": 0.0
+     "2027-01-01": 0.3,
+     "2027-01-02": 0.0,
+     "2027-01-03": 4.5,
+     "2027-01-04": 19.0,
+     "2027-01-05": 0.0,
+     "2027-01-06": 0.0,
+     "2027-01-07": 0.1,
+     "2027-01-08": 20.6
     },
     "asuncion_central": {
      "2026-12-30": 1.6,
      "2026-12-31": 7.2,
-     "2027-01-01": 0.2,
-     "2027-01-02": 8.6,
-     "2027-01-03": 6.0,
-     "2027-01-04": 22.1,
-     "2027-01-05": 0.8,
-     "2027-01-06": 0.8,
-     "2027-01-07": 0.1
+     "2027-01-01": 3.6,
+     "2027-01-02": 0.6,
+     "2027-01-03": 4.2,
+     "2027-01-04": 32.6,
+     "2027-01-05": 1.3,
+     "2027-01-06": 0.2,
+     "2027-01-07": 0.0,
+     "2027-01-08": 20.9
     },
     "tebicuary": {
      "2026-12-30": 6.9,
      "2026-12-31": 4.7,
-     "2027-01-01": 0.3,
-     "2027-01-02": 6.8,
-     "2027-01-03": 6.3,
-     "2027-01-04": 17.1,
-     "2027-01-05": 0.8,
-     "2027-01-06": 0.3,
-     "2027-01-07": 0.0
+     "2027-01-01": 3.4,
+     "2027-01-02": 2.8,
+     "2027-01-03": 4.8,
+     "2027-01-04": 12.8,
+     "2027-01-05": 0.4,
+     "2027-01-06": 0.6,
+     "2027-01-07": 0.1,
+     "2027-01-08": 32.0
     },
     "pilcomayo": {
      "2026-12-30": 12.8,
      "2026-12-31": 8.5,
-     "2027-01-01": 1.4,
-     "2027-01-02": 12.2,
-     "2027-01-03": 11.4,
-     "2027-01-04": 7.4,
-     "2027-01-05": 1.9,
-     "2027-01-06": 5.5,
-     "2027-01-07": 8.9
+     "2027-01-01": 1.0,
+     "2027-01-02": 9.3,
+     "2027-01-03": 9.3,
+     "2027-01-04": 5.1,
+     "2027-01-05": 2.1,
+     "2027-01-06": 2.2,
+     "2027-01-07": 4.3,
+     "2027-01-08": 10.8
     },
     "bermejo": {
      "2026-12-30": 15.7,
      "2026-12-31": 6.8,
-     "2027-01-01": 0.2,
-     "2027-01-02": 1.5,
-     "2027-01-03": 26.8,
-     "2027-01-04": 19.3,
-     "2027-01-05": 1.3,
-     "2027-01-06": 1.8,
-     "2027-01-07": 5.2
+     "2027-01-01": 0.1,
+     "2027-01-02": 1.9,
+     "2027-01-03": 14.8,
+     "2027-01-04": 20.0,
+     "2027-01-05": 0.9,
+     "2027-01-06": 4.0,
+     "2027-01-07": 2.9,
+     "2027-01-08": 21.4
     }
    },
    "noruega": {
     "alto_parana": {
      "2026-12-30": 8.0,
      "2026-12-31": 1.0,
-     "2027-01-01": 4.8,
-     "2027-01-02": 2.3,
-     "2027-01-03": 1.0,
-     "2027-01-04": 16.9,
-     "2027-01-05": 1.9,
-     "2027-01-06": 1.2,
-     "2027-01-07": 8.0
+     "2027-01-01": 4.6,
+     "2027-01-02": 4.5,
+     "2027-01-03": 2.2,
+     "2027-01-04": 10.2,
+     "2027-01-05": 2.0,
+     "2027-01-06": 1.1,
+     "2027-01-07": 3.8,
+     "2027-01-08": 3.1
     },
     "iguazu": {
      "2026-12-30": 2.8,
      "2026-12-31": 4.5,
-     "2027-01-01": 20.3,
-     "2027-01-02": 5.8,
-     "2027-01-03": 3.5,
-     "2027-01-04": 12.8,
-     "2027-01-05": 6.2,
+     "2027-01-01": 22.9,
+     "2027-01-02": 5.1,
+     "2027-01-03": 2.6,
+     "2027-01-04": 8.1,
+     "2027-01-05": 11.2,
      "2027-01-06": 2.5,
-     "2027-01-07": 3.4
+     "2027-01-07": 2.1,
+     "2027-01-08": 7.3
     },
     "paraguay": {
      "2026-12-30": 21.7,
      "2026-12-31": 1.8,
-     "2027-01-01": 0.4,
-     "2027-01-02": 1.5,
-     "2027-01-03": 1.1,
-     "2027-01-04": 13.1,
-     "2027-01-05": 2.5,
+     "2027-01-01": 1.0,
+     "2027-01-02": 3.9,
+     "2027-01-03": 6.3,
+     "2027-01-04": 9.0,
+     "2027-01-05": 0.8,
      "2027-01-06": 0.8,
-     "2027-01-07": 11.7
+     "2027-01-07": 7.2,
+     "2027-01-08": 3.3
     },
     "paraguay_norte": {
      "2026-12-30": 8.3,
      "2026-12-31": 3.0,
-     "2027-01-01": 3.0,
-     "2027-01-02": 1.5,
-     "2027-01-03": 5.6,
-     "2027-01-04": 13.7,
-     "2027-01-05": 5.1,
-     "2027-01-06": 0.9,
-     "2027-01-07": 12.4
+     "2027-01-01": 2.1,
+     "2027-01-02": 2.3,
+     "2027-01-03": 3.9,
+     "2027-01-04": 9.6,
+     "2027-01-05": 1.1,
+     "2027-01-06": 1.0,
+     "2027-01-07": 1.9,
+     "2027-01-08": 1.9
     },
     "local": {
      "2026-12-30": 63.0,
      "2026-12-31": 0.2,
      "2027-01-01": 0.0,
-     "2027-01-02": 0.9,
-     "2027-01-03": 5.5,
-     "2027-01-04": 6.2,
-     "2027-01-05": 1.4,
-     "2027-01-06": 0.5,
-     "2027-01-07": 27.7
+     "2027-01-02": 1.5,
+     "2027-01-03": 6.4,
+     "2027-01-04": 4.7,
+     "2027-01-05": 1.2,
+     "2027-01-06": 0.7,
+     "2027-01-07": 16.7,
+     "2027-01-08": 2.1
     },
     "local_posadas": {
      "2026-12-30": 11.4,
      "2026-12-31": 0.0,
-     "2027-01-01": 0.0,
-     "2027-01-02": 2.1,
-     "2027-01-03": 3.0,
-     "2027-01-04": 11.2,
-     "2027-01-05": 2.3,
-     "2027-01-06": 0.8,
-     "2027-01-07": 9.5
+     "2027-01-01": 2.1,
+     "2027-01-02": 3.6,
+     "2027-01-03": 10.9,
+     "2027-01-04": 6.2,
+     "2027-01-05": 1.9,
+     "2027-01-06": 0.0,
+     "2027-01-07": 3.1,
+     "2027-01-08": 0.6
     },
     "local_itati": {
      "2026-12-30": 39.1,
      "2026-12-31": 0.2,
      "2027-01-01": 0.0,
-     "2027-01-02": 1.0,
-     "2027-01-03": 0.5,
-     "2027-01-04": 6.3,
-     "2027-01-05": 1.4,
-     "2027-01-06": 0.5,
-     "2027-01-07": 26.6
+     "2027-01-02": 1.7,
+     "2027-01-03": 10.5,
+     "2027-01-04": 5.9,
+     "2027-01-05": 1.0,
+     "2027-01-06": 0.6,
+     "2027-01-07": 15.5,
+     "2027-01-08": 0.6
     },
     "local_paso_patria": {
      "2026-12-30": 58.3,
      "2026-12-31": 0.5,
      "2027-01-01": 0.0,
-     "2027-01-02": 1.1,
-     "2027-01-03": 2.8,
-     "2027-01-04": 11.1,
-     "2027-01-05": 1.4,
+     "2027-01-02": 2.6,
+     "2027-01-03": 5.1,
+     "2027-01-04": 3.2,
+     "2027-01-05": 1.3,
      "2027-01-06": 0.5,
-     "2027-01-07": 28.3
+     "2027-01-07": 24.1,
+     "2027-01-08": 2.3
     },
     "local_formosa": {
      "2026-12-30": 40.8,
      "2026-12-31": 0.1,
-     "2027-01-01": 0.0,
-     "2027-01-02": 0.2,
-     "2027-01-03": 0.0,
-     "2027-01-04": 16.0,
+     "2027-01-01": 1.0,
+     "2027-01-02": 2.3,
+     "2027-01-03": 6.5,
+     "2027-01-04": 9.0,
      "2027-01-05": 0.9,
-     "2027-01-06": 0.4,
-     "2027-01-07": 11.8
+     "2027-01-06": 0.6,
+     "2027-01-07": 5.9,
+     "2027-01-08": 2.7
     },
     "local_clorinda": {
      "2026-12-30": 16.9,
      "2026-12-31": 0.3,
-     "2027-01-01": 1.9,
+     "2027-01-01": 2.7,
      "2027-01-02": 2.3,
-     "2027-01-03": 0.7,
-     "2027-01-04": 11.8,
-     "2027-01-05": 1.4,
-     "2027-01-06": 0.6,
-     "2027-01-07": 12.8
+     "2027-01-03": 5.2,
+     "2027-01-04": 8.1,
+     "2027-01-05": 1.1,
+     "2027-01-06": 1.2,
+     "2027-01-07": 3.3,
+     "2027-01-08": 1.9
     },
     "local_asuncion": {
      "2026-12-30": 18.7,
      "2026-12-31": 0.4,
-     "2027-01-01": 0.9,
-     "2027-01-02": 2.4,
-     "2027-01-03": 0.4,
-     "2027-01-04": 10.8,
-     "2027-01-05": 1.3,
-     "2027-01-06": 0.5,
-     "2027-01-07": 14.8
+     "2027-01-01": 1.3,
+     "2027-01-02": 2.3,
+     "2027-01-03": 5.4,
+     "2027-01-04": 8.4,
+     "2027-01-05": 0.7,
+     "2027-01-06": 1.1,
+     "2027-01-07": 2.5,
+     "2027-01-08": 1.7
     },
     "paranaiba": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.7,
-     "2027-01-01": 6.1,
-     "2027-01-02": 1.6,
-     "2027-01-03": 2.4,
-     "2027-01-04": 12.7,
-     "2027-01-05": 12.3,
-     "2027-01-06": 16.1,
-     "2027-01-07": 10.4
+     "2027-01-01": 6.2,
+     "2027-01-02": 1.2,
+     "2027-01-03": 8.2,
+     "2027-01-04": 5.9,
+     "2027-01-05": 15.7,
+     "2027-01-06": 12.2,
+     "2027-01-07": 17.1,
+     "2027-01-08": 11.6
     },
     "grande": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.0,
      "2027-01-01": 0.2,
-     "2027-01-02": 0.2,
-     "2027-01-03": 2.4,
-     "2027-01-04": 6.3,
-     "2027-01-05": 13.2,
-     "2027-01-06": 27.3,
-     "2027-01-07": 13.9
+     "2027-01-02": 0.6,
+     "2027-01-03": 4.9,
+     "2027-01-04": 8.9,
+     "2027-01-05": 17.0,
+     "2027-01-06": 21.3,
+     "2027-01-07": 10.8,
+     "2027-01-08": 12.8
     },
     "tiete": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.0,
-     "2027-01-01": 2.2,
-     "2027-01-02": 0.9,
-     "2027-01-03": 2.1,
-     "2027-01-04": 7.0,
-     "2027-01-05": 23.0,
-     "2027-01-06": 16.6,
-     "2027-01-07": 2.6
+     "2027-01-01": 1.1,
+     "2027-01-02": 2.9,
+     "2027-01-03": 5.5,
+     "2027-01-04": 5.1,
+     "2027-01-05": 14.2,
+     "2027-01-06": 26.3,
+     "2027-01-07": 2.9,
+     "2027-01-08": 6.2
     },
     "paranapanema": {
      "2026-12-30": 0.0,
      "2026-12-31": 0.3,
-     "2027-01-01": 4.0,
-     "2027-01-02": 8.4,
-     "2027-01-03": 1.1,
-     "2027-01-04": 11.3,
-     "2027-01-05": 6.1,
-     "2027-01-06": 3.7,
-     "2027-01-07": 2.3
+     "2027-01-01": 4.5,
+     "2027-01-02": 6.3,
+     "2027-01-03": 6.8,
+     "2027-01-04": 2.9,
+     "2027-01-05": 17.3,
+     "2027-01-06": 2.2,
+     "2027-01-07": 1.6,
+     "2027-01-08": 7.9
     },
     "ivai_piquiri": {
      "2026-12-30": 0.0,
      "2026-12-31": 3.4,
-     "2027-01-01": 17.3,
-     "2027-01-02": 5.5,
-     "2027-01-03": 0.9,
-     "2027-01-04": 15.8,
-     "2027-01-05": 5.1,
-     "2027-01-06": 1.1,
-     "2027-01-07": 3.9
+     "2027-01-01": 17.6,
+     "2027-01-02": 4.4,
+     "2027-01-03": 2.2,
+     "2027-01-04": 6.4,
+     "2027-01-05": 6.1,
+     "2027-01-06": 1.9,
+     "2027-01-07": 1.4,
+     "2027-01-08": 5.3
     },
     "iguazu_afluente": {
      "2026-12-30": 2.6,
      "2026-12-31": 5.7,
-     "2027-01-01": 18.5,
-     "2027-01-02": 3.8,
-     "2027-01-03": 3.6,
-     "2027-01-04": 12.5,
-     "2027-01-05": 6.4,
-     "2027-01-06": 1.6,
-     "2027-01-07": 4.4
+     "2027-01-01": 26.4,
+     "2027-01-02": 4.2,
+     "2027-01-03": 1.7,
+     "2027-01-04": 8.6,
+     "2027-01-05": 12.7,
+     "2027-01-06": 2.3,
+     "2027-01-07": 1.6,
+     "2027-01-08": 6.5
     },
     "misiones": {
      "2026-12-30": 12.3,
      "2026-12-31": 0.7,
-     "2027-01-01": 2.3,
-     "2027-01-02": 2.6,
-     "2027-01-03": 1.6,
-     "2027-01-04": 17.2,
-     "2027-01-05": 1.8,
-     "2027-01-06": 1.1,
-     "2027-01-07": 7.4
+     "2027-01-01": 7.5,
+     "2027-01-02": 14.5,
+     "2027-01-03": 1.9,
+     "2027-01-04": 11.5,
+     "2027-01-05": 0.9,
+     "2027-01-06": 1.4,
+     "2027-01-07": 5.1,
+     "2027-01-08": 2.8
     },
     "pantanal": {
      "2026-12-30": 0.1,
      "2026-12-31": 5.7,
-     "2027-01-01": 2.9,
-     "2027-01-02": 4.2,
-     "2027-01-03": 3.6,
-     "2027-01-04": 6.3,
-     "2027-01-05": 12.0,
-     "2027-01-06": 3.1,
-     "2027-01-07": 4.4
+     "2027-01-01": 5.7,
+     "2027-01-02": 2.9,
+     "2027-01-03": 4.1,
+     "2027-01-04": 10.8,
+     "2027-01-05": 14.4,
+     "2027-01-06": 5.8,
+     "2027-01-07": 8.7,
+     "2027-01-08": 4.6
     },
     "norte_paraguay": {
      "2026-12-30": 4.6,
      "2026-12-31": 2.8,
-     "2027-01-01": 3.8,
-     "2027-01-02": 1.3,
-     "2027-01-03": 8.9,
-     "2027-01-04": 11.2,
-     "2027-01-05": 7.2,
-     "2027-01-06": 1.0,
-     "2027-01-07": 13.7
+     "2027-01-01": 1.2,
+     "2027-01-02": 2.0,
+     "2027-01-03": 3.4,
+     "2027-01-04": 12.0,
+     "2027-01-05": 1.6,
+     "2027-01-06": 1.2,
+     "2027-01-07": 2.5,
+     "2027-01-08": 2.2
     },
     "chaco": {
      "2026-12-30": 16.5,
      "2026-12-31": 14.1,
-     "2027-01-01": 0.5,
-     "2027-01-02": 0.2,
-     "2027-01-03": 9.9,
-     "2027-01-04": 15.5,
-     "2027-01-05": 10.2,
-     "2027-01-06": 0.7,
-     "2027-01-07": 9.7
+     "2027-01-01": 1.3,
+     "2027-01-02": 1.4,
+     "2027-01-03": 13.0,
+     "2027-01-04": 13.4,
+     "2027-01-05": 0.6,
+     "2027-01-06": 0.8,
+     "2027-01-07": 6.7,
+     "2027-01-08": 6.8
     },
     "asuncion_central": {
      "2026-12-30": 13.9,
      "2026-12-31": 3.2,
-     "2027-01-01": 1.9,
-     "2027-01-02": 1.9,
-     "2027-01-03": 0.7,
-     "2027-01-04": 17.5,
-     "2027-01-05": 2.0,
-     "2027-01-06": 0.7,
-     "2027-01-07": 10.6
+     "2027-01-01": 3.6,
+     "2027-01-02": 2.7,
+     "2027-01-03": 4.8,
+     "2027-01-04": 6.0,
+     "2027-01-05": 0.2,
+     "2027-01-06": 0.8,
+     "2027-01-07": 0.9,
+     "2027-01-08": 1.4
     },
     "tebicuary": {
      "2026-12-30": 20.6,
      "2026-12-31": 0.0,
-     "2027-01-01": 1.8,
-     "2027-01-02": 2.8,
-     "2027-01-03": 0.9,
-     "2027-01-04": 13.3,
+     "2027-01-01": 2.5,
+     "2027-01-02": 6.2,
+     "2027-01-03": 7.0,
+     "2027-01-04": 7.9,
      "2027-01-05": 1.0,
      "2027-01-06": 0.9,
-     "2027-01-07": 5.5
+     "2027-01-07": 12.3,
+     "2027-01-08": 0.9
     },
     "pilcomayo": {
      "2026-12-30": 11.9,
      "2026-12-31": 6.0,
-     "2027-01-01": 2.0,
-     "2027-01-02": 9.9,
-     "2027-01-03": 8.6,
-     "2027-01-04": 13.4,
-     "2027-01-05": 13.7,
-     "2027-01-06": 1.1,
-     "2027-01-07": 4.0
+     "2027-01-01": 2.6,
+     "2027-01-02": 8.5,
+     "2027-01-03": 13.3,
+     "2027-01-04": 14.3,
+     "2027-01-05": 9.6,
+     "2027-01-06": 3.6,
+     "2027-01-07": 1.6,
+     "2027-01-08": 7.0
     },
     "bermejo": {
      "2026-12-30": 22.5,
      "2026-12-31": 6.6,
-     "2027-01-01": 2.9,
-     "2027-01-02": 15.9,
-     "2027-01-03": 23.4,
-     "2027-01-04": 27.6,
-     "2027-01-05": 7.0,
-     "2027-01-06": 3.4,
-     "2027-01-07": 13.6
+     "2027-01-01": 2.8,
+     "2027-01-02": 10.9,
+     "2027-01-03": 21.1,
+     "2027-01-04": 26.4,
+     "2027-01-05": 10.6,
+     "2027-01-06": 4.7,
+     "2027-01-07": 18.3,
+     "2027-01-08": 31.0
     }
    },
    "smn": {
@@ -10173,35 +10331,38 @@
      "2026-12-30": 31.0,
      "2026-12-31": 0.0,
      "2027-01-01": 0.0,
-     "2027-01-02": 0.2,
-     "2027-01-03": 12.0,
-     "2027-01-04": 5.8
+     "2027-01-02": 5.0,
+     "2027-01-03": 7.5,
+     "2027-01-04": 0.0,
+     "2027-01-05": 0.0
     },
     "local_posadas": {
      "2026-12-29": 4.5,
      "2026-12-30": 2.1,
      "2026-12-31": 3.6,
-     "2027-01-01": 1.3,
-     "2027-01-02": 1.6,
-     "2027-01-03": 2.1,
-     "2027-01-04": 30.4
+     "2027-01-01": 2.7,
+     "2027-01-02": 2.1,
+     "2027-01-03": 9.6,
+     "2027-01-04": 8.5,
+     "2027-01-05": 5.8
     },
     "local_formosa": {
      "2026-12-29": 1.5,
      "2026-12-30": 64.1,
      "2026-12-31": 3.4,
-     "2027-01-01": 0.0,
-     "2027-01-02": 0.8,
-     "2027-01-03": 0.1,
-     "2027-01-04": 10.4
+     "2027-01-01": 3.0,
+     "2027-01-02": 1.0,
+     "2027-01-03": 14.1,
+     "2027-01-04": 2.6,
+     "2027-01-05": 0.0
     }
    }
   },
-  "at": "2026-12-31T16:47-03:00",
+  "at": "2027-01-01T16:46-03:00",
   "at_by": {
-   "noaa": "2026-12-31T16:47-03:00",
-   "noruega": "2026-12-31T16:47-03:00",
-   "smn": "2026-12-31T16:47-03:00"
+   "noaa": "2027-01-01T16:46-03:00",
+   "noruega": "2027-01-01T16:46-03:00",
+   "smn": "2027-01-01T16:46-03:00"
   }
  }
 }
