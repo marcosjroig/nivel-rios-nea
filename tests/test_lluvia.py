@@ -209,3 +209,11 @@ def test_si_los_servicios_no_coinciden_se_dice():
     c = {"id": "corrientes", "name": "Corrientes"}
     assert "dan entre 15 y 70 mm" in porque.lluvias(c, fila, control({"open_meteo": 70, "noaa": 15}))
     assert "no coinciden" not in porque.lluvias(c, fila, control({"open_meteo": 70, "noaa": 60})) and "no coinciden" not in porque.lluvias(c, fila)
+
+
+def test_al_cambiar_el_dia_se_vuelve_a_pedir_la_lluvia():
+    t = lambda x: datetime.fromisoformat(x + "-03:00")  # noqa: E731
+    assert S.toca_pedir(None, t("2027-01-02T00:10"))
+    assert S.toca_pedir("2027-01-01T22:57-03:00", t("2027-01-02T00:10"))  # pasó una hora, pero es otro día
+    assert not S.toca_pedir("2027-01-02T00:10-03:00", t("2027-01-02T03:10"))
+    assert S.toca_pedir("2027-01-02T00:10-03:00", t("2027-01-02T06:10"))

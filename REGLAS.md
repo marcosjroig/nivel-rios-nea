@@ -400,10 +400,11 @@ Si el error no baja de forma pareja, el cambio no se pone, y se anota en [docs/M
 
 Lo que tiene que cumplir la sección desplegable. Pedido de Marcos del 30/12.
 - **El % final es el promedio de los cálculos.** Lo decidió Marcos: se suman los % que se ven y se divide por la cantidad, para abajo. La versión anterior mostraba otra cuenta y decía "no es un promedio": era un error nuestro.
-- **Clara y corta, "no un mundo de datos inútiles".** A la vista: qué decimos, cada causa en un renglón con su %, el promedio, el margen de error, qué puede fallar y qué tan firmes son los datos. Todo lo demás, detrás de un solo botón: "Ver los números".
+- **Un % solo no explica nada.** Marcos: "¿95 % de qué? ¿Quién sabe cómo llegamos a ese 95 %?". Cada causa dice, a la vista y sin tocar nada, tres cosas: qué pasó (con el número de hoy y el de antes), qué calculamos, y **"Por qué 95 %"**: cuántos días parecidos buscamos, de cuántos años, y en cuántos de cada 100 se cumplió.
+- **Clara, sin "un mundo de datos inútiles".** A la vista va solo lo que contesta "¿por qué?" y "¿cómo lo sabés?". Lo que es para especialistas, detrás de un solo botón: "Ver los números".
 - **Lluvia caída no es agua que llega segura.** Que llovió es un hecho; cuánta llega depende del suelo y de lo que guarden las represas. La registrada sale con días de atraso: los últimos días se dicen como estimados.
-- **El caudal ya medido río arriba es lo más firme que tenemos.** Esa agua ya pasó y viene en camino: va en el renglón de cada represa ("ya soltó menos que hace una semana, tarda de 4 a 8 días"). No es exacto: el error medido es de hasta 8 % en Itaipú, 9 % en Yacyretá y 15 % en el Iguazú (`data/calidad_datos.json`). El margen va en "Ver los números".
-- **El promedio se comprueba con el pasado.** Aparte se mide cuántas veces pasó lo mismo en situaciones parecidas (`total_pct`), en temporadas que la cuenta no vio. Va en "Ver los números". Si se aparta más de `diferencia_maxima` puntos del promedio, se muestran los dos y "Los dos números no coinciden: tomalo con cuidado". En Formosa, Clorinda y Asunción esa medición ya es una de las causas: no sirve de comprobación aparte y no se dice.
+- **El caudal ya medido río arriba es lo más firme que tenemos.** Esa agua ya pasó y viene en camino: va en el renglón de cada represa, con cuánto soltó, cuánto soltaba una semana antes y cuánto tarda en llegar. No es exacto: el error medido es de hasta 8 % en Itaipú, 9 % en Yacyretá y 15 % en el Iguazú (`data/calidad_datos.json`). El margen va en "Ver los números".
+- **El promedio se comprueba con el pasado.** Aparte se mide cuántas veces pasó lo mismo en situaciones parecidas (`total_pct`), en temporadas que la cuenta no vio. Se ve debajo del promedio, con la suma escrita: (95 + 88 + 92) ÷ 3 = 91. Si se aparta más de `diferencia_maxima` puntos del promedio, se agrega "Los dos números no coinciden: tomalo con cuidado". En Formosa, Clorinda y Asunción esa medición ya es una de las causas: no sirve de comprobación aparte y no se dice.
 - **Qué entra en el promedio:** solo lo que tiene % medido. Con un solo cálculo no se escribe "promedio": vale lo medido. Lo que juega en contra nunca suma como si ayudara: de la lluvia de más se promedia el tope ("no más de 70 mm"), no la probabilidad de que llueva más.
 - **Entre varios resultados se muestra el más bajo.** Si esta crecida da peor que las otras, vale esta. Las pocas temporadas se dicen.
 - **No se elige el corte que da mejor.** La condición se fija por una razón del río antes de mirar, y se anota cuántas se probaron. También se dice cuánto pasa sin la condición.
@@ -428,13 +429,14 @@ Lo medido está en `data/razones.json` (`scripts/medir_razones.py`); se aplica c
 
 ### "No llovería más de X mm"
 - Sale de `data/razones_lluvia.json` (`scripts/medir_razones_lluvia.py`): los mm previstos a 7 días, promedio de la NOAA y MET Noruega, por `times` más `plus_mm`, para arriba de 5 en 5. Se usa el X para 90 y se dice **lo que de verdad se cumplió**: el más bajo entre las otras temporadas y esta crecida.
+- **Al cambiar el día se vuelve a pedir la lluvia prevista,** aunque haya pasado poco: lo guardado de ayer no llega al séptimo día y la causa desaparecía de noche.
 - Sin uno de los dos servicios, o con más mm previstos que todo lo probado, no se dice.
 - **Si se prevé 1,15 veces lo normal o más, va en contra** y el renglón lo dice, con la flecha roja. Si no hay un tope medido, dice "más que lo normal", sin %.
 
 ### Cómo se muestra
 Campo `fall.evidence.reasons`, cuenta en `scripts/razones.py`. Marcos pidió calidad y claridad, no cantidad.
-1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, el promedio, margen de error, qué puede fallar y los datos. En un celular de 390 mide 1.000 px o menos.
-2. **Cada causa:** un título corto con su % y, abajo, una línea sin números difíciles que diga por qué. Los m³/s, los días, las temporadas y "otros años" van solo en "Ver los números".
+1. **Cerrada** se ve la conclusión y su probabilidad. **Abierta**, en este orden: las causas, el promedio, margen de error, qué puede fallar y los datos.
+2. **Cada causa:** un título corto con su %; abajo, qué pasó y qué calculamos; y "Por qué X %". En palabras de todos: "años" y no "temporadas", "de cada 100" y no "probabilidad condicional". El número del texto es siempre el mismo que se muestra: si vale esta crecida porque dio más bajo, se dice.
 3. **Lo que ya pasó y va en contra se ve siempre,** en un renglón sin %, salvo que otro renglón ya lo diga.
 4. **Los ríos que llegan a Itaipú se suman todos.** Mostrar solo el que más baja sería elegir. Un cambio de menos de `cambio_pct` % dice "casi lo mismo". Todos contra 7 días antes; si el último día volvió a subir, se dice.
 5. **La lluvia ya caída no se rellena:** si falta un día, el renglón no aparece. El día que todavía no terminó no cuenta. Los días que la NASA no publicó dicen "estimada, no medida".

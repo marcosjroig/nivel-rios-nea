@@ -206,6 +206,12 @@ def vigentes(ins, ahora):
     return {k: v for k, v in s.get("mm", {}).items() if al_dia(k)}
 
 
+def toca_pedir(at, ahora):
+    """Los modelos salen cada 6 horas. Si cambió el día se pide igual: lo de ayer no llega al séptimo día y la lluvia desaparecía de la página hasta la mañana."""
+    t = at and datetime.fromisoformat(at).astimezone(ART)
+    return not t or (ahora - t).total_seconds() > 5 * 3600 or t.date() != ahora.astimezone(ART).date()
+
+
 def sumar_captura(ls, k, mm, ahora):
     """Guarda lo nuevo de un servicio y conserva lo que preveía para los últimos 10 días: sirve si falta algún día."""
     desde, hoy = ((ahora.astimezone(ART).date() - timedelta(days=n)).isoformat() for n in (10, 0))

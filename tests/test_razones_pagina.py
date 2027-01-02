@@ -90,12 +90,12 @@ def test_todo_junto_cumple_el_esquema_y_el_total_se_mide_solo(archivos):
         k = de(e, i)
         p = [c["pct"] for c in k["causes"] if c["pct"] is not None]
         assert len(p) > 1 and k["average_of"] == len(p) and k["pct"] == sum(p) // len(p)
-    assert "bajó 86 de cada 100" in r["check_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_how"]
+    assert "86 de cada 100" in r["check_text"] and "sin mirar nada más: 68, y 62 en esta." in r["total_how"]
     assert re.fullmatch(r"El \d+/\d+ el río estaría más bajo que hoy\.", r["claim"]) and [d["name"] for d in r["data"]] == ["h_corrientes", "q_yacyreta_out", "lluvia_medida"] and [d["name"] for d in de(e, "formosa")["data"]] == ["h_formosa", "h_concepcion", "lluvia_medida"]
     t = json.dumps(r, ensure_ascii=False)
     assert not re.search(r"\bva a\b|percentil|residuo|NaN|None|\d\.\d{1,2}(\D|$)", t), t
     for i in ("corrientes", "paso_patria", "itati", "formosa"):
-        assert all(len(c["text"]) <= 60 and len(c["why"]) <= 100 and not re.search("m³|temporada|de 100|Otros años", c["why"]) and c["how"] == c["how"].strip() for c in de(e, i)["causes"])
+        assert all(len(c["text"]) <= 60 and len(c["why"]) <= 170 and len(c["proof"]) <= 200 and not re.search("temporada|Otros años", c["why"] + c["proof"]) and c["how"] == c["how"].strip() for c in de(e, i)["causes"])
 
 
 def test_sin_archivos_no_hay_seccion_y_con_uno_sale_esa_parte(archivos):
@@ -234,6 +234,20 @@ def test_ningun_numero_de_prueba_llega_a_la_pagina():
         assert not p.exists() or MARCA not in p.read_text("utf-8")
 
 
+def test_cada_porcentaje_dice_de_donde_sale():
+    e = con(mm=MUCHA)
+    for i in (*ABAJO, *ARRIBA):
+        for c in de(e, i)["causes"]:
+            assert c["why"] and c["proof"], c["id"]
+            if c["pct"] is not None:  # el número explicado es el que se muestra
+                n = [int(x) for x in re.findall(r"(\d+) de cada 100", c["proof"])]
+                assert c["pct"] in n or ("no ponemos más de 95" in c["proof"] and c["pct"] == 95), (c["pct"], c["proof"])
+    v = JS[JS.index("function razones(c)"):JS.index("let razonesDe")]
+    assert "Por qué ${x.pct}" in v and v.index("x.proof") < v.index("<button") and "÷ ${r.average_of}" in v
+    m = {"others": {"days": 50, "seasons": 9, "pct": 96, "pct_seasons": 97}, "this_flood": {"days": 30, "seasons": 1, "pct": 88, "pct_seasons": 88}}
+    assert rz.de_donde(m, "{n} días de {a} años.", "Pasó") == "50 días de 9 años. Pasó en 96 de cada 100. En esta crecida, en 88 de cada 100: usamos el más bajo."
+
+
 def test_el_promedio_y_su_comprobacion():
     c = lambda *p: [{"pct": x} for x in p]  # noqa: E731
     x = rz.cierre(c(95, 88, 92, 81, 86), 86, "Comprobado.")
@@ -267,7 +281,7 @@ def test_a_la_vista_es_corto(archivos):
     for i in (*ABAJO, *ARRIBA):
         r = de(e, i)
         assert len(r["causes"]) + len(r["against"]) <= 7
-        for t in [r["risk"], r["base"], *(c["text"] for c in r["causes"] + r["against"])]:
+        for t in [r["risk"], *(c["text"] for c in r["causes"] + r["against"])]:
             assert len(t) <= 115 and t.endswith("."), t
         assert len(r["margin_text"]) <= 150
 

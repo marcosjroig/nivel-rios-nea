@@ -149,7 +149,7 @@ def actualizar(ins, cal, ahora):
     if vieja and af["medida"]:
         af["medida_at"] = sello
     ls = ins.setdefault("lluvia_servicios", {"mm": {}, "at": None})
-    if not ls["at"] or (ahora - datetime.fromisoformat(ls["at"])).total_seconds() > 5 * 3600:  # los modelos salen cada 6 horas
+    if servicios_lluvia.toca_pedir(ls["at"], ahora):
         zz = servicios_lluvia.zonas()
         for k, nombre in (("noaa", "Lluvia NOAA"), ("noruega", "Lluvia MET Noruega"), ("smn", "Lluvia SMN")):
             intentar(nombre, lambda k=k: servicios_lluvia.SERVICIOS[k](zz, ahora, fu.bajar), lambda d, k=k: servicios_lluvia.sumar_captura(ls, k, d, ahora), [], servicios_lluvia.NOMBRE[k], "lluvia prevista por otro servicio",
