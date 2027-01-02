@@ -326,9 +326,9 @@ def base_de(ciudad, causas):
     if agua and all(agua):
         out.append(f"El agua de las represas puede errar cerca de {round(max(agua))} %.")
     if n("h_" + ciudad):
-        out.append(f"La altura, unos {round(n('h_' + ciudad))} cm.")
+        out.append(f"La altura puede errar unos {round(n('h_' + ciudad))} cm.")
     if n("lluvia_medida"):
-        out.append(f"La lluvia de un mes, cerca de {round(n('lluvia_medida'))} %: es lo más flojo.")
+        out.append(f"La lluvia de un mes puede errar cerca de {round(n('lluvia_medida'))} %: es lo más flojo.")
     return " ".join(out)
 
 
